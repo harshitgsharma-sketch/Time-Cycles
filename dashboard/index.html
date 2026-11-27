@@ -3,270 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Market Cycle Dashboard</title>
+<title>Time Cycles</title>
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root {
-    --bg: #f6f5f1; --card: #ffffff; --ink: #1d1d1b; --muted: #6b6a65; --line: #e4e2dc;
-    --accent: #2f5fd0; --accent-2: #d0632f; --good: #2e7d4f; --bad: #b3392f; --noise: rgba(120,120,110,.16);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #141413; --card: #1e1e1c; --ink: #ecebe6; --muted: #9b9a94; --line: #33322f;
-      --accent: #7ea2ff; --accent-2: #f0925f; --good: #6cc391; --bad: #f07b6f; --noise: rgba(200,200,190,.12);
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
-  header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; margin-bottom: 16px; }
-  h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: -.01em; }
-  .sub { color: var(--muted); font-size: 13px; }
-  .seg { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 3px; }
-  .seg button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14px;
-                padding: 6px 14px; border-radius: 6px; cursor: pointer; }
-  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-  .verdict { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent-2);
-             border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; font-size: 14px; }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
-  .card.wide { grid-column: 1 / -1; }
-  .card h2 { font-size: 15px; margin: 0; }
-  .card .num { color: var(--muted); font-weight: 500; margin-right: 6px; }
-  .card p.help { color: var(--muted); font-size: 13px; margin: 4px 0 8px; }
-  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
-  .chart { width: 100%; height: 340px; }
-  select { font: inherit; font-size: 13px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line);
-           background: var(--card); color: var(--ink); }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-  th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-  th:first-child, td:first-child { text-align: left; }
-  th { color: var(--muted); font-weight: 500; }
-  .tbl { overflow-x: auto; }
-  .pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; font-weight: 600; }
-  .pill.ok { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); }
-  .pill.no { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
-  .bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; width: 72px; margin: 4px 0 0 auto; }
-  .bar i { display: block; height: 100%; background: var(--accent); }
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
-  .tile { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
-  .tile b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
-  .tile span { color: var(--muted); font-size: 12px; }
-  footer { color: var(--muted); font-size: 12px; margin-top: 20px; }
-  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } .chart { height: 300px; } }
+  .hero { margin: 8px 0 20px; max-width: 760px; }
+  .hero p { color: var(--muted); margin: 6px 0 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+  a.area { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--line);
+           border-radius: 10px; padding: 16px; color: var(--ink); text-decoration: none; transition: border-color .15s; }
+  a.area:hover { border-color: var(--accent); text-decoration: none; }
+  .area .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .area .n { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .area h2 { font-size: 16px; margin: 0; }
+  .area .q { font-size: 13px; color: var(--muted); }
+  .area .h { font-size: 13px; line-height: 1.45; }
+  .tally { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tally .tile { min-width: 130px; background: var(--card); }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div>
-      <h1>Market Cycle Dashboard</h1>
-      <div class="sub" id="asof"></div>
-    </div>
-    <div class="seg" role="group" aria-label="Market" id="markets"></div>
-  </header>
-
-  <div class="verdict" id="verdict"></div>
-
-  <div class="grid">
-    <section class="card wide">
-      <div class="row">
-        <h2><span class="num">1</span>Price and cycle lows</h2>
-        <label class="sub">Cycle <select id="cyclePick"></select></label>
-      </div>
-      <p class="help">Weekly close (log scale). Dots are lows spaced about one cycle apart; the shaded band is where the next low would fall if past spacing holds.</p>
-      <div class="chart" id="c1"></div>
-    </section>
-
-    <section class="card">
-      <h2><span class="num">2</span>Which cycles beat noise?</h2>
-      <p class="help">Cycle strength by length. The grey zone is what 1,000 random walks built from the same weekly moves produce (95th percentile). Only peaks above it count.</p>
-      <div class="chart" id="c2"></div>
-    </section>
-
-    <section class="card">
-      <h2><span class="num">3</span>Cycle status</h2>
-      <p class="help">Hurst's standard cycles. "Strength" is the best peak near that length divided by the noise line; above 1.0 beats noise.</p>
-      <div class="tbl" id="status"></div>
-    </section>
-
-    <section class="card">
-      <h2><span class="num">4</span>Combined projection</h2>
-      <p class="help" id="c4help"></p>
-      <div class="chart" id="c4"></div>
-    </section>
-
-    <section class="card">
-      <h2><span class="num">5</span>Did it work out of sample?</h2>
-      <p class="help" id="c5help"></p>
-      <div class="tiles" id="tiles"></div>
-      <div class="chart" id="c5" style="height:260px"></div>
-    </section>
+  <div class="hero">
+    <h1>Time Cycles</h1>
+    <p>Ten ways the world is said to move in rhythm: economies, credit, money, markets, crowds, sectors, generations, empires and nature.
+       Each one is tested against randomness before it gets credit.</p>
   </div>
-
+  <div class="tally" id="tally"></div>
+  <div class="legend">
+    <span><span class="pill supported">Supported</span> clears the strict noise test</span>
+    <span><span class="pill mixed">Mixed evidence</span> partly passes</span>
+    <span><span class="pill not-supported">Not supported</span> looks like noise</span>
+    <span><span class="pill descriptive">Descriptive only</span> too few repeats to test</span>
+  </div>
+  <div class="areas" id="areas"></div>
   <footer id="foot"></footer>
 </div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js"></script>
-<script src="data.js"></script>
+<script src="assets/render.js"></script>
+<script src="data/hub.js"></script>
 <script>
-const D = window.CYCLE_DATA;
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const pct = v => (v == null ? "–" : Math.round(v * 100) + "%");
-const fmtDate = s => s ? new Date(s + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "–";
-const fmtMonth = s => s ? new Date(s + "T00:00:00").toLocaleDateString("en-GB", { month: "short", year: "numeric" }) : "–";
-const addWeeks = (s, w) => { const d = new Date(s + "T00:00:00"); d.setDate(d.getDate() + Math.round(w * 7)); return d.toISOString().slice(0, 10); };
-
-let marketKey = "nifty", cycleKey = "40w";
-
-function base(extra = {}) {
-  return Object.assign({
-    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
-    font: { family: "-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif", size: 12, color: css("--muted") },
-    margin: { l: 48, r: 12, t: 8, b: 36 }, showlegend: true,
-    legend: { orientation: "h", y: 1.08, x: 0, font: { color: css("--ink") } },
-    xaxis: { gridcolor: css("--line"), zeroline: false, linecolor: css("--line") },
-    yaxis: { gridcolor: css("--line"), zeroline: false, linecolor: css("--line") },
-    hoverlabel: { bgcolor: css("--card"), bordercolor: css("--line"), font: { color: css("--ink") } },
-  }, extra);
+const H = window.HUB;
+if (!H) {
+  document.getElementById("areas").textContent = "No data yet — run: .venv/bin/python run.py";
+} else {
+  const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  document.getElementById("areas").innerHTML = H.areas.map(a => `
+    <a class="area" href="${a.href}">
+      <div class="top"><span class="n">Area ${a.num}</span><span class="pill ${statusClass(a.status)}">${STATUS_LABEL[a.status] || a.status}</span></div>
+      <h2>${esc(a.title)}</h2>
+      <div class="q">${esc(a.question)}</div>
+      <div class="h">${a.headline}</div>
+    </a>`).join("");
+  const count = s => H.areas.filter(a => a.status === s).length;
+  document.getElementById("tally").innerHTML = [
+    ["supported", "Supported", "good"], ["mixed", "Mixed", ""], ["not supported", "Not supported", "bad"], ["descriptive", "Descriptive", ""],
+  ].map(([s, l, t]) => `<div class="tile"><b class="${t}">${count(s)}</b><span>${l}</span></div>`).join("");
+  document.getElementById("foot").textContent = `Built ${H.generated}. Refresh with .venv/bin/python run.py --refresh. Research tool, not trading advice.`;
 }
-const cfg = { displayModeBar: false, responsive: true };
-
-function renderButtons() {
-  const el = document.getElementById("markets");
-  el.innerHTML = "";
-  for (const [k, m] of Object.entries(D.markets)) {
-    const b = document.createElement("button");
-    b.textContent = m.name; b.setAttribute("aria-pressed", k === marketKey);
-    b.onclick = () => { marketKey = k; render(); };
-    el.appendChild(b);
-  }
-  const sel = document.getElementById("cyclePick");
-  if (!sel.options.length) {
-    for (const c of D.markets[marketKey].nominal) sel.add(new Option(c.label, c.key));
-    sel.value = cycleKey;
-    sel.onchange = () => { cycleKey = sel.value; renderPrice(D.markets[marketKey]); };
-  }
-}
-
-function renderVerdict(m) {
-  const sig = m.peaks.filter(p => p.significant);
-  const bt = m.backtest;
-  const cyc = sig.length ? `Cycles above noise: <b>${sig.map(p => Math.round(p.period) + "-week").join(", ")}</b>.`
-                         : `<b>No cycle clears the noise test</b> (strongest: ${m.peaks.map(p => Math.round(p.period) + "w").join(", ")}).`;
-  const test = bt ? ` Out of sample, predicted lows caught <b>${pct(bt.hit_rate)}</b> of actual lows vs <b>${pct(bt.random_hit_rate)}</b> by chance (p = ${bt.p_value.toFixed(2)}): ${bt.p_value < 0.05 ? "<b>better than chance</b>" : "<b>no better than chance</b>"}.` : "";
-  document.getElementById("verdict").innerHTML = `<b>${m.name}</b> · ${cyc}${test}`;
-  document.getElementById("asof").textContent = `${m.name} weekly closes ${fmtDate(m.start)} – ${fmtDate(m.as_of)} · ${m.weeks} weeks`;
-}
-
-function renderPrice(m) {
-  const c = m.nominal.find(n => n.key === cycleKey);
-  const traces = [
-    { x: m.dates, y: m.close, type: "scatter", mode: "lines", name: m.name, line: { color: css("--ink"), width: 1.2 },
-      hovertemplate: "%{x|%d %b %Y}<br>%{y:,.0f}<extra></extra>" },
-    { x: c.low_dates, y: c.low_index.map(i => m.close[i]), type: "scatter", mode: "markers", name: `${c.label} lows`,
-      marker: { color: css("--accent"), size: 8, line: { color: css("--card"), width: 1.5 } },
-      hovertemplate: "Low %{x|%d %b %Y}<extra></extra>" },
-  ];
-  const shapes = [];
-  if (c.next_from) {
-    shapes.push({ type: "rect", xref: "x", yref: "paper", x0: c.next_from, x1: c.next_to, y0: 0, y1: 1,
-                  fillcolor: css("--accent-2"), opacity: .14, line: { width: 0 } });
-    traces.push({ x: [c.next_from], y: [null], type: "scatter", mode: "markers", name: "Next-low window",
-                  marker: { symbol: "square", size: 12, color: css("--accent-2"), opacity: .35 } });
-  }
-  const end = c.next_to && c.next_to > m.as_of ? c.next_to : m.as_of;
-  Plotly.react("c1", traces, base({ shapes, yaxis: { type: "log", gridcolor: css("--line"), tickformat: ",.0f" },
-    xaxis: { gridcolor: css("--line"), range: [m.dates[0], addWeeks(end, 8)] } }), cfg);
-}
-
-function renderSpectrum(m) {
-  const s = m.spectrum;
-  const traces = [
-    { x: s.period, y: s.band95, type: "scatter", mode: "lines", fill: "tozeroy", fillcolor: css("--noise"),
-      line: { color: css("--muted"), width: 1, dash: "dot" }, name: "Noise (95%)",
-      hovertemplate: "%{x:.0f} wks<br>noise %{y:.2e}<extra></extra>" },
-    { x: s.period, y: s.power, type: "scatter", mode: "lines", name: "Actual", line: { color: css("--accent"), width: 1.8 },
-      hovertemplate: "%{x:.0f} wks<br>power %{y:.2e}<extra></extra>" },
-    { x: m.peaks.map(p => p.period), y: m.peaks.map(p => s.power[nearest(s.period, p.period)]), type: "scatter",
-      mode: "markers+text", text: m.peaks.map(p => Math.round(p.period) + "w"), textposition: "top center",
-      marker: { size: 8, color: m.peaks.map(p => p.significant ? css("--good") : css("--bad")) },
-      textfont: { color: css("--ink") }, name: "Strongest", hoverinfo: "skip" },
-  ];
-  const shapes = m.nominal.map(c => ({ type: "line", xref: "x", yref: "paper", x0: c.weeks, x1: c.weeks, y0: 0, y1: 1,
-                                        line: { color: css("--line"), width: 1, dash: "dash" } }));
-  const annotations = m.nominal.map(c => ({ x: Math.log10(c.weeks), y: 0, xref: "x", yref: "paper", text: c.label,
-                                             showarrow: false, yanchor: "bottom", font: { size: 10, color: css("--muted") } }));
-  Plotly.react("c2", traces, base({ shapes, annotations,
-    xaxis: { type: "log", title: { text: "cycle length (weeks)" }, gridcolor: css("--line"), autorange: "reversed",
-             tickvals: [10, 20, 40, 80, 160, 320], ticktext: ["10", "20", "40", "80", "160", "320"] },
-    yaxis: { type: "log", gridcolor: css("--line"), showticklabels: false, title: { text: "strength" } } }), cfg);
-}
-function nearest(arr, v) { let b = 0; for (let i = 1; i < arr.length; i++) if (Math.abs(arr[i] - v) < Math.abs(arr[b] - v)) b = i; return b; }
-
-function renderStatus(m) {
-  const rows = m.nominal.map(c => {
-    const pass = c.strength > 1;
-    const through = c.pct_through == null ? "" : `<div class="bar" title="${pct(c.pct_through)}"><i style="width:${Math.min(100, c.pct_through * 100)}%"></i></div>`;
-    return `<tr>
-      <td>${c.label}</td>
-      <td><span class="pill ${pass ? "ok" : "no"}">${c.strength == null ? "–" : c.strength.toFixed(2)}</span></td>
-      <td>${c.median_gap ? Math.round(c.median_gap) + " ± " + Math.round(c.gap_sd) + "w" : "–"}</td>
-      <td>${fmtMonth(c.last_low)}<br><span class="sub">${c.weeks_since ?? "–"}w ago</span>${through}</td>
-      <td>${c.next_from ? fmtMonth(c.next_from) + " –<br>" + fmtMonth(c.next_to) : "–"}</td>
-    </tr>`;
-  }).join("");
-  document.getElementById("status").innerHTML = `<table>
-    <thead><tr><th>Cycle</th><th>Strength</th><th>Spacing</th><th>Last low</th><th>Next low window</th></tr></thead>
-    <tbody>${rows}</tbody></table>`;
-}
-
-function renderComposite(m) {
-  const c = m.composite;
-  const sigTxt = m.peaks_significant ? "" : " None of them beat noise, so treat this as illustration only.";
-  document.getElementById("c4help").textContent =
-    `Price with its long-term trend removed, plus the ${c.periods.map(p => Math.round(p) + "-week").join(", ")} ${c.periods.length > 1 ? "cycles added together" : "cycle"} and projected 52 weeks ahead. The cycles explain ${(c.r2 * 100).toFixed(1)}% of the movement.${sigTxt}`;
-  const traces = [
-    { x: c.dates, y: c.detrended, type: "scatter", mode: "lines", name: "Price vs trend", line: { color: css("--muted"), width: 1 } },
-    { x: c.dates, y: c.fit, type: "scatter", mode: "lines", name: "Cycle fit", line: { color: css("--accent"), width: 2 } },
-    { x: c.future_dates, y: c.projection, type: "scatter", mode: "lines", name: "Projection", line: { color: css("--accent-2"), width: 2, dash: "dash" } },
-  ];
-  const shapes = [{ type: "rect", xref: "x", yref: "paper", x0: c.future_dates[0], x1: c.future_dates.at(-1), y0: 0, y1: 1,
-                    fillcolor: css("--accent-2"), opacity: .07, line: { width: 0 } }];
-  Plotly.react("c4", traces, base({ shapes, yaxis: { gridcolor: css("--line"), tickformat: "+.0%", zeroline: true, zerolinecolor: css("--line") } }), cfg);
-}
-
-function renderBacktest(m) {
-  const bt = m.backtest;
-  if (!bt) { document.getElementById("c5help").textContent = "Not enough history to test."; return; }
-  const s = bt.split_index;
-  document.getElementById("c5help").textContent =
-    `Cycles (${bt.periods.map(p => Math.round(p) + "w").join(", ")}) fitted on data up to ${fmtDate(m.dates[s])}, then used to predict lows after it. A hit is an actual ${Math.round(bt.main_period)}-week low within ±${bt.tolerance_weeks} weeks of a predicted one. Chance = the same predictions shifted randomly.`;
-  const better = bt.p_value < 0.05;
-  document.getElementById("tiles").innerHTML = `
-    <div class="tile"><b style="color:${better ? css("--good") : css("--ink")}">${pct(bt.hit_rate)}</b><span>lows caught</span></div>
-    <div class="tile"><b>${pct(bt.random_hit_rate)}</b><span>by chance</span></div>
-    <div class="tile"><b style="color:${better ? css("--good") : css("--bad")}">${bt.p_value.toFixed(2)}</b><span>p-value ${better ? "(beats chance)" : "(no edge)"}</span></div>`;
-  const xs = m.dates.slice(s), ys = m.close.slice(s);
-  const shapes = bt.predicted_lows.map(i => ({ type: "rect", xref: "x", yref: "paper",
-    x0: addWeeks(xs[i], -bt.tolerance_weeks), x1: addWeeks(xs[i], bt.tolerance_weeks), y0: 0, y1: 1,
-    fillcolor: css("--accent-2"), opacity: .16, line: { width: 0 } }));
-  const traces = [
-    { x: xs, y: ys, type: "scatter", mode: "lines", name: m.name, line: { color: css("--ink"), width: 1.2 }, hovertemplate: "%{x|%d %b %Y}<br>%{y:,.0f}<extra></extra>" },
-    { x: bt.actual_lows.map(i => xs[i]), y: bt.actual_lows.map(i => ys[i]), type: "scatter", mode: "markers", name: "Actual lows",
-      marker: { color: css("--accent"), size: 8, line: { color: css("--card"), width: 1.5 } } },
-    { x: [xs[0]], y: [null], type: "scatter", mode: "markers", name: "Predicted windows", marker: { symbol: "square", size: 12, color: css("--accent-2"), opacity: .4 } },
-  ];
-  Plotly.react("c5", traces, base({ shapes, yaxis: { type: "log", gridcolor: css("--line"), tickformat: ",.0f" } }), cfg);
-}
-
-function render() {
-  const m = D.markets[marketKey];
-  renderButtons(); renderVerdict(m); renderPrice(m); renderSpectrum(m); renderStatus(m); renderComposite(m); renderBacktest(m);
-  document.getElementById("foot").textContent = `Data: Yahoo Finance index closes (price only, no dividends). Generated ${D.generated}. Research tool, not trading advice. Note: with hundreds of cycle lengths checked, a few will cross the 95% line by luck.`;
-}
-render();
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
 </script>
 </body>
 </html>

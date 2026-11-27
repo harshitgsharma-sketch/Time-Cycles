@@ -19,7 +19,8 @@ CACHE_MAX_AGE = 12 * 3600  # seconds
 def fetch_daily(symbol: str, start: str = "2000-01-01", refresh: bool = False) -> pd.Series:
     """Daily closes for `symbol` since `start`, cached as CSV in data/."""
     DATA_DIR.mkdir(exist_ok=True)
-    cache = DATA_DIR / f"{symbol.strip('^').lower()}_daily.csv"
+    safe = symbol.strip("^").lower().replace("=", "_").replace(".", "_")
+    cache = DATA_DIR / f"{safe}_{start[:4]}_daily.csv"
     if cache.exists() and not refresh and time.time() - cache.stat().st_mtime < CACHE_MAX_AGE:
         return pd.read_csv(cache, parse_dates=["date"], index_col="date")["close"]
 

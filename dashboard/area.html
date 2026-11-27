@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Cycles Area</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="crumbs"><a href="index.html">← All ten areas</a> <span id="nav"></span></div>
+  <header>
+    <div class="sub" id="kicker"></div>
+    <h1 id="title">Loading…</h1>
+    <p class="q" id="question"></p>
+  </header>
+  <div class="verdict" id="verdict"></div>
+  <div class="grid" id="grid"></div>
+  <footer id="foot"></footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js"></script>
+<script src="assets/render.js"></script>
+<script>
+const id = (new URLSearchParams(location.search).get("id") || "a1").replace(/[^a-z0-9]/g, "");
+const s = document.createElement("script");
+s.src = `data/${id}.js`;
+s.onload = draw;
+s.onerror = () => { document.getElementById("title").textContent = "No data yet — run python run.py"; };
+document.head.appendChild(s);
+
+const ORDER = ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10"];
+function link(i) { return ORDER[i] === "a5" ? "market.html" : `area.html?id=${ORDER[i]}`; }
+
+function draw() {
+  const A = window.AREA;
+  document.title = `${A.title} · Time Cycles`;
+  document.getElementById("kicker").textContent = `Area ${A.num} of 10`;
+  document.getElementById("title").textContent = A.title;
+  document.getElementById("question").textContent = A.question;
+  document.getElementById("verdict").innerHTML =
+    `<span class="pill ${statusClass(A.status)}">${STATUS_LABEL[A.status] || A.status}</span> ${A.headline}`;
+  const i = ORDER.indexOf(A.id);
+  document.getElementById("nav").innerHTML =
+    (i > 0 ? ` · <a href="${link(i - 1)}">← Area ${i}</a>` : "") + (i < 9 ? ` · <a href="${link(i + 1)}">Area ${i + 2} →</a>` : "");
+  renderPanels(A.panels, document.getElementById("grid"));
+  document.getElementById("foot").textContent = `Sources: ${A.sources} Research tool, not trading advice.`;
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => window.AREA && renderPanels(window.AREA.panels, document.getElementById("grid")));
+</script>
+</body>
+</html>
