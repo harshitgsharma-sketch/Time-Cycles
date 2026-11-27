@@ -14,9 +14,15 @@ NBER = [
 ]
 NBER_FIRST_TROUGH = "1854-12"
 
-# Systemic banking crises (start year), Laeven & Valencia (2018) database, selected countries.
+# Systemic banking crises (start year), Laeven & Valencia (2018) database, for countries
+# with BIS credit-gap data (BIS 2-letter codes).
 BANKING_CRISES = {
     "US": [1988, 2007], "GB": [2007], "JP": [1997], "IN": [1993], "CN": [1998],
+    "AR": [1980, 1989, 1995, 2001], "AT": [2008], "BE": [2008], "BR": [1990, 1994], "CL": [1976, 1981],
+    "CO": [1982, 1998], "CZ": [1996], "DK": [2008], "FI": [1991], "FR": [2008], "DE": [2008], "GR": [2008],
+    "HU": [1991, 2008], "ID": [1997], "IE": [2008], "IT": [2008], "KR": [1997], "LU": [2008], "MY": [1997],
+    "MX": [1981, 1994], "NL": [2008], "NO": [1991], "PL": [1992], "PT": [2008], "RU": [1998, 2008],
+    "ES": [1977, 2008], "SE": [1991, 2008], "CH": [2008], "TH": [1983, 1997], "TR": [1982, 2000],
 }
 
 # Strauss & Howe "turnings" for the Anglo-American saeculum (as dated by the authors).

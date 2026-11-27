@@ -46,13 +46,25 @@ def run_market(refresh):
         any_sig |= bool(sig)
         bt = res["backtest"]
         beats |= bool(bt and bt["p_value"] < 0.05)
-        parts.append(f"{res['name']}: " + (", ".join(f"{p['period']:.0f}-week" for p in sig) + " cycle beats noise" if sig else "no cycle beats noise")
-                     + (f", out-of-sample p = {bt['p_value']:.2f}" if bt else ""))
-    status = "supported" if beats else ("mixed" if any_sig else "not supported")
+        loose = [p for p in res["peaks"] if p.get("beats_band") and not p["significant"]]
+        txt = (", ".join(f"{p['period']:.0f}-week" for p in sig) + " cycle clears the strict bar" if sig else
+               ("no cycle clears the strict bar (" + ", ".join(f"{p['period']:.0f}w" for p in loose) + " beat the loose band only)" if loose
+                else "no cycle beats noise"))
+        parts.append(f"{res['name']}: {txt}" + (f", out-of-sample p = {bt['p_value']:.2f}" if bt else ""))
+    cal = calendar_summary()
+    status = ("supported" if beats or cal["status"] == "supported"
+              else "mixed" if any_sig or cal["status"] == "mixed" else "not supported")
     return {"id": "a5", "num": 5, "title": "Market price-and-time cycles",
-            "question": "Do stock indices bottom on regular Hurst-style cycles?", "status": status,
-            "headline": "; ".join(parts) + ". Hurst's 40-week, 18-month and 54-month cycles don't clear the noise test.",
+            "question": "Do stock indices bottom on regular Hurst-style cycles, or follow the calendar?", "status": status,
+            "headline": "; ".join(parts) + ". " + cal["text"],
             "href": "market.html"}
+
+
+def calendar_summary():
+    """Run the calendar tests page (presidential cycle, seasonality) and summarise it for the hub."""
+    area = importlib.import_module("areas.a5_calendar").build()
+    page.write_area(area)
+    return {"status": area["status"], "text": area["headline"]}
 
 
 def main():

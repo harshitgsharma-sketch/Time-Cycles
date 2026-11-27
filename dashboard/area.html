@@ -39,7 +39,8 @@ function draw() {
   document.getElementById("question").textContent = A.question;
   document.getElementById("verdict").innerHTML =
     `<span class="pill ${statusClass(A.status)}">${STATUS_LABEL[A.status] || A.status}</span> ${A.headline}`;
-  const i = ORDER.indexOf(A.id);
+  const i = A.id === "a5b" ? 4 : ORDER.indexOf(A.id);
+  if (A.id === "a5b") document.getElementById("kicker").innerHTML = `Area 5 of 10 · <a href="market.html">Hurst cycle dashboard</a>`;
   document.getElementById("nav").innerHTML =
     (i > 0 ? ` · <a href="${link(i - 1)}">← Area ${i}</a>` : "") + (i < 9 ? ` · <a href="${link(i + 1)}">Area ${i + 2} →</a>` : "");
   renderPanels(A.panels, document.getElementById("grid"));

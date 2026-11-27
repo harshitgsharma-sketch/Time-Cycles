@@ -10,7 +10,7 @@ A local dashboard covers ten areas. Each claimed cycle is compared against noise
 | 2 | Economic waves: Kitchin, Juglar, Kuznets, Kondratiev | OECD industrial production, NBER dates, Shiller |
 | 3 | Credit and debt cycles | BIS credit-to-GDP and credit gap, banking crises |
 | 4 | Monetary and liquidity cycles | BIS policy rates, Treasury yields, CPI, dollar index |
-| 5 | Market price-and-time cycles (Hurst) | Nifty 50, S&P 500 |
+| 5 | Market price-and-time cycles (Hurst) plus calendar tests (presidential cycle, seasonality) | Nifty 50, S&P 500, Shiller |
 | 6 | Sentiment and crowd psychology | VIX, India VIX, Shiller CAPE |
 | 7 | Sectors, commodities and property | Sector ETFs, World Bank commodities, Shiller home prices |
 | 8 | Demographic and generational cycles | World Bank age data, Nikkei, Strauss–Howe |
@@ -25,7 +25,16 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 python3 -m http.server 8777 --directory dashboard
 ```
 
-Open http://localhost:8777. Downloads are cached in `data/` (not committed).
+Open http://localhost:8777. Downloads are cached in `data/` (not committed). A full run takes about a minute.
+
+Tests for the statistics:
+
+```bash
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m pytest -q tests
+```
+
+See [IMPROVEMENTS.md](IMPROVEMENTS.md) for the critical review: 10 improvements per area, their priority, status, and how the conclusions changed.
 
 ## Layout
 
@@ -33,9 +42,10 @@ Open http://localhost:8777. Downloads are cached in `data/` (not committed).
 - `cycles/stats.py`: spectral test vs noise, turning points, permutation tests
 - `cycles/page.py`: builds chart/table panels and writes `dashboard/data/*.js`
 - `cycles/analysis.py`, `cycles/data.py`: the market (area 5) analysis
-- `areas/aN_*.py`: one module per area, each returning its page
+- `areas/aN_*.py`: one module per area, each returning its page (`a5_calendar.py` is area 5's calendar-tests page)
 - `run.py`: runs all areas and writes the hub
-- `dashboard/`: `index.html` (hub), `area.html?id=aN` (areas), `market.html` (area 5)
+- `dashboard/`: `index.html` (hub), `area.html?id=aN` (areas), `market.html` (area 5), `area.html?id=a5b` (calendar tests)
+- `tests/`: checks for the statistics
 
 ## Known gaps
 

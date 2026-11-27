@@ -5,6 +5,8 @@ import pandas as pd
 from cycles import page as P
 from cycles import sources as S
 from cycles.reference import NBER
+from scipy.stats import binomtest
+
 from cycles.stats import swings
 
 
@@ -58,10 +60,34 @@ def build():
     rec_after_1962 = [pk for pk, _ in NBER if pk >= "1965"]
     preceded = sum(any(a <= pd.Timestamp(pk) <= a + pd.DateOffset(months=24) for a, _ in inv) for pk in rec_after_1962)
 
+    # Base rates: how often does a recession start within N months of a random month?
+    peaks_ts = [pd.Timestamp(pk) for pk, _ in NBER]
+
+    def base_rate(start, months):
+        idx = pd.date_range(start, curve.index[-1] - pd.DateOffset(months=months), freq="MS")
+        return float(np.mean([any(d <= p <= d + pd.DateOffset(months=months) for p in peaks_ts) for d in idx]))
+
+    base24 = base_rate("1962-01-01", 24)
+    base30 = base_rate(us.index[0], 30)
+    judged = [r for r in inv_rows if r[2]["tone"] != "warn"]
+    inv_hits = sum(r[2]["tone"] == "good" for r in judged)
+    inv_false = len(judged) - inv_hits
+    p_hike = float(binomtest(hikes_then_rec, n_hikes, base30, alternative="greater").pvalue)
+    p_inv = float(binomtest(inv_hits, len(judged), base24, alternative="greater").pvalue)
+
+    # Where are we now?
+    last_inv_end = inv[-1][1] if inv else None
+    months_since_inv = round((curve.index[-1] - last_inv_end).days / 30.44) if last_inv_end is not None else None
+    last_turn = pts[-1]
+    fed_phase = (f"easing from its {last_turn[0]:%b %Y} peak" if last_turn[1] == "peak" else f"tightening from its {last_turn[0]:%b %Y} low")
+    fp = lambda p: "< 0.001" if p < 0.001 else f"{p:.3f}"
+
     sh = S.shiller_monthly()
     infl = sh["cpi"].pct_change(12).mul(100).dropna()
-    high = _runs(infl > 5)
-    high = [(a, b) for a, b in high if (b - a).days > 365]
+    high_all = [(a, b) for a, b in _runs(infl > 5) if (b - a).days >= 90]
+    durations = [round((b - a).days / 30.44) for a, b in high_all]
+    high = [(a, b) for a, b in high_all if (b - a).days > 365]
+    long_share = np.mean([d >= 24 for d in durations]) if durations else float("nan")
 
     dxy = S.yahoo_monthly("DX-Y.NYB")
     dsw = swings(dxy, 0.25)
@@ -69,6 +95,18 @@ def build():
     gaps = [(b[0] - a[0]).days / 365.25 for a, b in zip(dsw, dsw[1:]) if a[1] == "peak" and b[1] == "peak"]
 
     panels = [
+        P.tiles("Where we are now", "Latest readings.",
+                [{"value": f"{curve.iloc[-1]:+.2f}", "label": f"10y − 3m spread · {curve.index[-1]:%b %Y}", "tone": "bad" if curve.iloc[-1] < 0 else None},
+                 {"value": f"{months_since_inv}m" if months_since_inv is not None else "–", "label": f"since the last inversion ended ({last_inv_end:%b %Y})" if last_inv_end is not None else "no inversion",
+                  "tone": "bad" if months_since_inv is not None and months_since_inv <= 24 else None},
+                 {"value": f"{us.iloc[-1]:.2f}%", "label": f"Fed policy rate · {fed_phase}"},
+                 {"value": f"{rates['IN'].iloc[-1]:.2f}%", "label": f"India policy rate · {rates['IN'].index[-1]:%b %Y}"}], wide=True),
+        P.tiles("Better than chance?", "Each signal's hit rate vs how often a recession starts within the same window after a random month (binomial test).",
+                [{"value": f"{inv_hits}/{len(judged)}", "label": f"inversions followed by recession ≤24m (chance {base24:.0%}) · p {fp(p_inv)}",
+                  "tone": "good" if p_inv < 0.05 else None},
+                 {"value": f"{inv_false}", "label": "inversions with no recession (false alarms)", "tone": "bad" if inv_false else None},
+                 {"value": f"{hikes_then_rec}/{n_hikes}", "label": f"hiking cycles followed by recession ≤30m (chance {base30:.0%}) · p {fp(p_hike)}",
+                  "tone": "good" if p_hike < 0.05 else None}]),
         P.chart("Policy rates: US and India", "Central bank policy rates (BIS). US hiking and cutting cycles below are swings of at least 1.5 points.",
                 [P.series_line(us, "US Fed funds target", "--accent"), P.series_line(rates["IN"], "India policy rate", "--accent-2")],
                 {"yaxis": {"title": {"text": "%"}}}, P.recessions("1954-01-01"), wide=True),
@@ -80,7 +118,8 @@ def build():
                 {"yaxis": {"title": {"text": "points"}}}, P.recessions("1962-01-01") + [P.hline(0, "--bad", "dash")]),
         P.table("Inversions and what followed", f"{preceded} of {len(rec_after_1962)} recessions since 1965 came within 24 months of an inversion start. "
                 f"Median lead: {np.median(leads):.0f} months.", ["Inversion start", "End", "Recession", "Lead (months)"], inv_rows[::-1]),
-        P.chart("US inflation since 1872", "Year-on-year CPI (Shiller). Shaded: spells above 5% lasting over a year. High-inflation eras cluster around wars and the 1970s, not on a fixed beat.",
+        P.chart("US inflation since 1872", f"Year-on-year CPI (Shiller). Shaded: spells above 5% lasting over a year. Of {len(durations)} spells above 5% (3+ months), "
+                f"the median lasted {np.median(durations):.0f} months and {long_share:.0%} lasted 2 years or more. High inflation clusters around wars and the 1970s, not on a fixed beat.",
                 [P.series_line(infl, "CPI inflation % y/y", "--accent-2", width=1.2)], {"yaxis": {"title": {"text": "%"}}},
                 [P.vrect(a.strftime("%Y-%m-%d"), b.strftime("%Y-%m-%d"), "--bad@0.12") for a, b in high] + [P.hline(0, "--line", "solid")]),
         P.chart("US dollar index swings", f"Swings of at least 25% in the dollar index since 1971. Peak-to-peak gaps: {', '.join(f'{g:.0f}' for g in gaps)} years "
@@ -89,10 +128,11 @@ def build():
                  P.points([d.strftime("%Y-%m-%d") for d, _, _ in dsw], [v for _, _, v in dsw], "Turning points", "--accent-2")],
                 {"yaxis": {"title": {"text": "index"}}}),
     ]
-    status = "supported" if preceded / len(rec_after_1962) >= 0.7 else "mixed"
-    head = (f"The yield curve inverted before <b>{preceded} of {len(rec_after_1962)}</b> recessions since 1965 (median lead {np.median(leads):.0f} months), and "
-            f"<b>{hikes_then_rec} of {n_hikes}</b> Fed hiking cycles ended in recession within 30 months. These are reliable sequences, not fixed-length cycles: "
-            "the timing between them varies a lot.")
+    status = "supported" if p_inv < 0.05 else ("mixed" if p_hike < 0.05 or preceded / len(rec_after_1962) >= 0.7 else "not supported")
+    head = (f"The yield curve inverted before <b>{preceded} of {len(rec_after_1962)}</b> recessions since 1965 (median lead {np.median(leads):.0f} months); "
+            f"{inv_hits} of {len(judged)} inversions were followed by recession within 2 years vs {base24:.0%} for a random month (p {fp(p_inv)}). "
+            f"Fed hiking cycles: {hikes_then_rec} of {n_hikes} vs {base30:.0%} by chance (p {fp(p_hike)}). "
+            f"Now: spread {curve.iloc[-1]:+.2f}, Fed {fed_phase}. Reliable sequences, not fixed-length cycles.")
     return {"id": "a4", "num": 4, "title": "Monetary and liquidity cycles", "question": "Do interest rates, inflation and the dollar move in repeating cycles?",
             "status": status, "headline": head,
             "sources": "BIS central bank policy rates; Yahoo Finance (^TNX, ^IRX, DXY); Shiller CPI (Yale); NBER recessions. US M2 money supply not included (FRED blocks scripted downloads).",

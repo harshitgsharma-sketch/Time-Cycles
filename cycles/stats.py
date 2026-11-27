@@ -145,3 +145,65 @@ def group_test(values, groups, n=3000, seed=5):
     obs = stat(g)
     rng = np.random.default_rng(seed)
     return float(np.mean([stat(rng.permutation(g)) >= obs for _ in range(n)]))
+
+
+def holm(pvals):
+    """Holm–Bonferroni adjusted p-values (same order as input)."""
+    p = np.asarray(pvals, float)
+    order = np.argsort(p)
+    m = len(p)
+    adj = np.empty(m)
+    running = 0.0
+    for rank, i in enumerate(order):
+        running = max(running, min(1.0, (m - rank) * p[i]))
+        adj[i] = running
+    return adj
+
+
+def regularity_p(times, n=5000, seed=7):
+    """Are these events more evenly spaced than random? Compares the spread (CV) of gaps
+    with events dropped uniformly at random between the first and last event.
+    Returns (cv, p) where small p means 'more regular than chance'."""
+    t = np.sort(np.asarray(times, float))
+    gaps = np.diff(t)
+    cv = float(gaps.std() / gaps.mean())
+    rng = np.random.default_rng(seed)
+    k = len(t) - 2
+    sims = np.empty(n)
+    for i in range(n):
+        inner = np.sort(rng.uniform(t[0], t[-1], k))
+        g = np.diff(np.concatenate([[t[0]], inner, [t[-1]]]))
+        sims[i] = g.std() / g.mean()
+    return cv, float(np.mean(sims <= cv))
+
+
+def bootstrap_corr(x, y, n=5000, seed=9):
+    """Correlation with a 95% bootstrap interval."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    rng = np.random.default_rng(seed)
+    r = float(np.corrcoef(x, y)[0, 1])
+    idx = rng.integers(0, len(x), size=(n, len(x)))
+    bs = np.array([np.corrcoef(x[i], y[i])[0, 1] for i in idx])
+    bs = bs[np.isfinite(bs)]
+    return r, float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))
+
+
+def auroc(scores, labels):
+    """Area under the ROC curve: chance that a random positive scores above a random negative."""
+    s, l = np.asarray(scores, float), np.asarray(labels, bool)
+    pos, neg = s[l], s[~l]
+    if len(pos) == 0 or len(neg) == 0:
+        return float("nan")
+    ranks = pd.Series(np.concatenate([pos, neg])).rank().values
+    return float((ranks[: len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
+
+
+def binom_ci(k, n, z=1.96):
+    """Wilson 95% interval for a proportion."""
+    if n == 0:
+        return float("nan"), float("nan")
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return float(c - h), float(c + h)

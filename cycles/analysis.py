@@ -6,7 +6,7 @@ random walks with the same returns produce.
 """
 import numpy as np
 import pandas as pd
-from scipy.signal import find_peaks, periodogram
+from scipy.signal import find_peaks, lfilter, periodogram
 
 # Hurst's nominal cycle lengths, in weeks.
 NOMINAL = [
@@ -61,27 +61,37 @@ def spectrum(y: np.ndarray, n_surrogates: int = 1000, seed: int = 7):
     keep = (f > 0) & (1 / np.where(f > 0, f, np.inf) >= MIN_PERIOD) & (f >= 3.0 / n)
     f, p = f[keep], p[keep]
 
+    # Random walks that keep the series' own momentum (lag-1 autocorrelation of
+    # weekly changes), with shocks resampled from the data. Same model as cycles/stats.py.
     rng = np.random.default_rng(seed)
     r = np.diff(y)
+    rc = r - r.mean()
+    phi = float(np.clip(np.corrcoef(rc[:-1], rc[1:])[0, 1], -0.95, 0.95))
+    e = rc[1:] - phi * rc[:-1]
     sur = np.empty((n_surrogates, keep.sum()))
     for i in range(n_surrogates):
-        walk = np.concatenate([[0.0], np.cumsum(rng.choice(r, size=len(r), replace=True))])
+        steps = lfilter([1.0], [1.0, -phi], rng.choice(e, size=len(r) + 100, replace=True))[100:] + r.mean()
+        walk = np.concatenate([[0.0], np.cumsum(steps)])
         sur[i] = _power(walk, nfft)[1][keep]
 
+    band95 = np.percentile(sur, 95, axis=0)
     return {
         "period": 1.0 / f,
         "power": p,
         "band50": np.percentile(sur, 50, axis=0),
-        "band95": np.percentile(sur, 95, axis=0),
+        "band95": band95,
+        # Strict bar: how far above the band the single highest random peak reaches 95% of the time.
+        "family": np.full(1, np.percentile((sur / band95).max(axis=1), 95)),
     }
 
 
 def strongest_cycles(spec: dict, max_period: float, k: int = 3):
     """Up to k spectral peaks (period <= max_period), ranked by power / 95% band.
 
-    Returns (list of peaks, whether they beat the noise band).
+    Returns (list of peaks, whether any clears the strict bar).
     """
     period, ratio = spec["period"], spec["power"] / spec["band95"]
+    bar = float(spec["family"][0])
     ok = period <= max_period
     idx, _ = find_peaks(np.where(ok, ratio, 0.0))
     idx = [i for i in idx if ok[i]]
@@ -93,9 +103,9 @@ def strongest_cycles(spec: dict, max_period: float, k: int = 3):
             chosen.append(i)
         if len(chosen) == k:
             break
-    sig = [i for i in chosen if ratio[i] > 1]
-    picked = sig if sig else chosen
-    peaks = [{"period": float(period[i]), "ratio": float(ratio[i]), "significant": bool(ratio[i] > 1)} for i in picked]
+    sig = [i for i in chosen if ratio[i] > bar]
+    peaks = [{"period": float(period[i]), "ratio": float(ratio[i]), "significant": bool(ratio[i] > bar),
+              "beats_band": bool(ratio[i] > 1)} for i in chosen]
     return peaks, bool(sig)
 
 

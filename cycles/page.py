@@ -67,7 +67,7 @@ def bars(x, y, name, color="--accent", text=None, horizontal=False, err=None):
     t = {"type": "bar", "x": y if horizontal else x, "y": x if horizontal else y, "name": name,
          "marker": {"color": color}, "orientation": "h" if horizontal else "v"}
     if text:
-        t["text"], t["textposition"] = text, "outside"
+        t["text"], t["textposition"], t["cliponaxis"] = text, "outside", False
     if err is not None:
         t["error_" + ("x" if horizontal else "y")] = {"type": "data", "array": err, "color": "--muted", "thickness": 1}
     return t

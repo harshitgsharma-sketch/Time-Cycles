@@ -4,7 +4,7 @@ import pandas as pd
 
 from cycles import page as P
 from cycles import sources as S
-from cycles.stats import band_strength, group_test, spectral_test, swings
+from cycles.stats import band_strength, group_test, holm, regularity_p, spectral_test, swings
 
 SECTORS = {"XLB": "Materials", "XLE": "Energy", "XLF": "Financials", "XLI": "Industrials", "XLK": "Technology",
            "XLP": "Staples", "XLU": "Utilities", "XLV": "Health care", "XLY": "Discretionary"}
@@ -19,7 +19,8 @@ def build():
     hsw = swings(home, 0.15)
     hrows = [[k.title(), str(d), round(v, 1)] for d, k, v in hsw]
     h_peaks = [d for d, k, _ in hsw if k == "peak"]
-    h_gaps = np.diff(h_peaks) if len(h_peaks) > 1 else []
+    h_gaps = np.diff(h_peaks) if len(h_peaks) > 1 else np.array([])
+    h_cv, h_preg = regularity_p(h_peaks) if len(h_peaks) >= 4 else (float("nan"), float("nan"))
 
     # ---- commodities: World Bank indices deflated by US CPI
     pk = S.pinksheet_indices()
@@ -32,6 +33,8 @@ def build():
     real = real / real.iloc[0] * 100
     real.columns = list(pick.keys())
     csw = swings(real["Non-energy"], 0.4)
+    res_c = spectral_test(np.log(real["Non-energy"].values), "rw", n_sur=800, min_period=12, seed=72)
+    c_short = band_strength(res_c, 3 * 12, 7 * 12)
     crows = [[k.title(), d.strftime("%b %Y"), round(v, 0)] for d, k, v in csw]
 
     # ---- sector rotation by business-cycle phase (US industrial production)
@@ -45,19 +48,24 @@ def build():
     for t, name in SECTORS.items():
         px = S.yahoo_monthly(t, start="1998-12-01")
         ex = (px.pct_change() - spy.pct_change()).dropna() * 100
-        # Phase known at the start of the month (lag one month for publication delay).
-        ph = phase.shift(1).reindex(ex.index)
+        # Production data for month m is published mid-month m+1, so the phase is usable from month m+2.
+        ph = phase.shift(2).reindex(ex.index)
         df = pd.DataFrame({"ex": ex, "ph": ph}).dropna()
         df = df[df["ph"] != ""]
         means = df.groupby("ph")["ex"].mean().reindex(PHASES) * 12
         heat.append(P.ys(means.values, 1))
         pvals[name] = group_test(df["ex"].values, df["ph"].values, n=2000)
-        rows.append([name] + [round(float(v), 1) for v in means.values] +
-                    [P.pill(f"{pvals[name]:.2f}", "good" if pvals[name] < 0.05 else "none")])
-    n_sig = sum(p < 0.05 for p in pvals.values())
+        rows.append([name] + [round(float(v), 1) for v in means.values] + [round(pvals[name], 3)])
+    adj = dict(zip(pvals, holm(list(pvals.values()))))
+    for r in rows:
+        a = adj[r[0]]
+        r.append(P.pill(f"{a:.2f}", "good" if a < 0.05 else ("warn" if pvals[r[0]] < 0.05 else "none")))
+    n_raw = sum(p < 0.05 for p in pvals.values())
+    n_sig = sum(a < 0.05 for a in adj.values())
 
     panels = [
-        P.chart("Real US home prices since 1890", "Shiller index, inflation-adjusted (log). Dots mark swings of 15% or more.",
+        P.chart("Real US home prices since 1890", f"Shiller index, inflation-adjusted (log). Dots mark swings of 15% or more. Peaks came "
+                f"{np.mean(h_gaps):.0f} ± {np.std(h_gaps):.0f} years apart ({', '.join(str(int(g)) for g in h_gaps)}); more even than random? p = {h_preg:.2f}.",
                 [P.series_line(home, "Real home price", "--ink", width=1.4),
                  P.points([d for d, _, _ in hsw], [v for _, _, v in hsw], "Turning points", "--accent-2")],
                 {"yaxis": {"type": "log"}}),
@@ -76,13 +84,18 @@ def build():
          "traces": [{"type": "heatmap", "z": heat, "x": PHASES, "y": list(SECTORS.values()), "colorscale": [[0, "--bad"], [0.5, "--card"], [1, "--good"]],
                      "zmid": 0, "text": heat, "texttemplate": "%{text}", "showscale": False, "hovertemplate": "%{y} in %{x}: %{z}%/yr<extra></extra>"}],
          "layout": {"yaxis": {"autorange": "reversed"}, "showlegend": False, "margin": {"l": 100}}, "wide": False, "height": 340},
-        P.table("Is sector rotation real?", f"Permutation test per sector: do its excess returns really differ across phases? {n_sig} of 9 sectors pass (p < 0.05).",
-                ["Sector", "Recov.", "Expan.", "Slow.", "Contr.", "p"], rows),
+        P.table("Is sector rotation real?", f"Permutation test per sector: do its excess returns differ across phases? {n_raw} of 9 pass before correction "
+                f"(about 0.45 expected by luck alone); {n_sig} of 9 after Holm correction for testing nine sectors.",
+                ["Sector", "Recov.", "Expan.", "Slow.", "Contr.", "p", "Adj. p"], rows),
+        P.spectrum_panel(res_c, "Short commodity cycles (3–7 years)?", f"Spectrum of real non-energy commodity prices vs random walks with the same momentum. "
+                         f"Strength in the 3–7 year band: {c_short:.2f} (strict bar {res_c['family']:.2f}). Supercycles (20–30 yrs) are too long for 64 years of data.",
+                         scale=12, unit="years", bands=[(3, 7, "3–7 yrs")]),
     ]
-    status = "supported" if h18 > res["family"] or n_sig >= 3 else ("mixed" if h18 > 1 or n_sig >= 1 else "not supported")
+    status = "supported" if h18 > res["family"] or n_sig >= 3 else ("mixed" if h18 > 1 or n_sig >= 1 or c_short > res_c["family"] else "not supported")
     head = (f"The 18-year property cycle scores {h18:.2f} against a strict bar of {res['family']:.2f} in 133 years of US home prices "
             f"({'a genuine rhythm' if h18 > res['family'] else 'not distinguishable from noise' if h18 <= 1 else 'suggestive but not conclusive'}). "
-            f"Commodity supercycles are visible but too few to test. Sector rotation by business-cycle phase holds up in <b>{n_sig} of 9</b> sectors.")
+            f"US home-price peaks came {np.mean(h_gaps):.0f} ± {np.std(h_gaps):.0f} years apart. Commodity supercycles are visible but too few to test. "
+            f"Sector rotation by business-cycle phase: {n_raw} of 9 sectors pass before correction, <b>{n_sig} of 9</b> after correcting for nine tests.")
     return {"id": "a7", "num": 7, "title": "Sectors, commodities and property", "question": "Do sectors, commodities and real estate take turns in a repeating order?",
             "status": status, "headline": head,
             "sources": "Shiller US home prices and CPI (Yale); World Bank Pink Sheet commodity indices; SPDR sector ETFs via Yahoo Finance; OECD industrial production via DBnomics.",

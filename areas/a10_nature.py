@@ -5,7 +5,8 @@ from scipy.signal import find_peaks
 
 from cycles import page as P
 from cycles import sources as S
-from cycles.stats import band_strength, group_test, permutation_gap, spectral_test
+from cycles.reference import NBER
+from cycles.stats import band_strength, group_test, holm, permutation_gap, spectral_test
 
 SYNODIC = 29.530588853
 NEW_MOON_REF = pd.Timestamp("2000-01-06 18:14")
@@ -49,7 +50,59 @@ def build():
     amo = S.noaa_table("https://psl.noaa.gov/data/correlation/amon.us.long.data", "noaa_amo.txt")
     amo_s = amo.rolling(121, center=True).mean().dropna()
 
+    # Moon on the Nifty too (cross-market check).
+    nf = S.yahoo_daily("^NSEI", start="2007-09-01")
+    rn = np.log(nf).diff().dropna() * 100
+    age_n = ((rn.index - NEW_MOON_REF).total_seconds() / 86400) % SYNODIC
+    near_n = np.where((age_n < 3.5) | (age_n > SYNODIC - 3.5), "new", np.where(np.abs(age_n - SYNODIC / 2) < 3.5, "full", "other"))
+    gap_n, p_moon_n = permutation_gap(rn.values, near_n, "new", "full", n=3000)
+
+    # Jevons: do US recessions start at particular solar phases?
+    peaks = pd.DatetimeIndex([pd.Timestamp(p) for p, _ in NBER])
+    def phase_years(dates):
+        lm = pd.Series(min_dates, index=min_dates).reindex(dates, method="ffill")
+        return np.clip(((dates - pd.DatetimeIndex(lm.values)).days / 365.25).astype(int), 0, 10)
+    rec_ph = phase_years(peaks)
+    months = pd.date_range(peaks[0] - pd.DateOffset(years=3), peaks[-1], freq="MS")
+    month_ph = phase_years(months)
+    expected = np.array([(month_ph == k).mean() for k in range(11)]) * len(peaks)
+    observed = np.array([(rec_ph == k).sum() for k in range(11)])
+    stat = float(((observed - expected) ** 2 / np.maximum(expected, 1e-9)).sum())
+    rng = np.random.default_rng(107)
+    sims = []
+    for _ in range(5000):
+        ph = rng.choice(month_ph, size=len(peaks), replace=False)
+        o = np.array([(ph == k).sum() for k in range(11)])
+        sims.append(((o - expected) ** 2 / np.maximum(expected, 1e-9)).sum())
+    p_jev = float(np.mean(np.array(sims) >= stat))
+
+    # ENSO and farm prices: December ONI vs the next calendar year's change in agricultural prices.
+    pk = S.pinksheet_indices()
+    agri_col = next(c for c in pk.columns if c.startswith("Agriculture"))
+    agri = pk[agri_col].dropna()
+    dec = agri[agri.index.month == 12]
+    agri_ret = (dec.shift(-1) / dec - 1).dropna() * 100
+    oni_dec = oni[oni.index.month == 12].reindex(agri_ret.index)
+    state = np.where(oni_dec >= 0.5, "El Niño", np.where(oni_dec <= -0.5, "La Niña", "Neutral"))
+    enso_df = pd.DataFrame({"r": agri_ret.values, "s": state}).dropna()
+    enso_g = enso_df.groupby("s")["r"]
+    p_enso = group_test(enso_df["r"].values, enso_df["s"].values, n=5000)
+    enso_order = ["La Niña", "Neutral", "El Niño"]
+
+    # Solar cycle 25 status.
+    last_min = min_dates[-1]
+    since = smooth[smooth.index > last_min]
+    cur_max_d, cur_max = since.idxmax(), float(since.max())
+    yrs_in = (ss.index[-1] - last_min).days / 365.25
+    nxt_lo = last_min + pd.DateOffset(months=int((lengths.mean() - lengths.std()) * 12))
+    nxt_hi = last_min + pd.DateOffset(months=int((lengths.mean() + lengths.std()) * 12))
+
     panels = [
+        P.tiles("Solar cycle 25: where we are", "Based on the 13-month smoothed sunspot number (SILSO).",
+                [{"value": f"{last_min:%b %Y}", "label": "cycle 25 began (solar minimum)"},
+                 {"value": f"{cur_max:.0f}", "label": f"highest smoothed number so far · {cur_max_d:%b %Y}"},
+                 {"value": f"{yrs_in:.1f} yrs", "label": f"into the cycle (typical length {lengths.mean():.1f} ± {lengths.std():.1f})"},
+                 {"value": f"{nxt_lo:%Y}–{nxt_hi:%Y}", "label": "expected window for the next minimum"}], wide=True),
         P.chart("Sunspots since 1749", f"Monthly sunspot number (SILSO) with the 13-month smoothed line. {len(min_dates)} solar minima found; cycle length "
                 f"{lengths.mean():.1f} ± {lengths.std():.1f} years.",
                 [P.series_line(ss, "Monthly", "--accent-2@0.35", width=0.8), P.series_line(smooth, "13-month smoothed", "--accent-2", width=1.6),
@@ -63,8 +116,8 @@ def build():
                 [P.bars([str(k) + ("+" if k == 10 else "") for k in by_phase.mean().index], P.ys(by_phase.mean().values, 1), "Avg real return %/yr", "--accent-2",
                         err=P.ys(by_phase.sem().values, 1))],
                 {"xaxis": {"title": {"text": "years since solar minimum"}}, "yaxis": {"title": {"text": "% per year"}}, "showlegend": False}),
-        P.chart("Do stocks follow the Moon?", f"Average S&P 500 daily return by Moon phase since 1950. Days within 3.5 days of new moon minus full moon: {gap * 252:+.1f}% a year, "
-                f"p = {p_moon:.2f}{' — a real difference' if p_moon < 0.05 else ' — could be chance'}.",
+        P.chart("Do stocks follow the Moon?", f"Average S&P 500 daily return by Moon phase since 1950. Days within 3.5 days of new moon minus full moon: {gap * 252:+.1f}% a year "
+                f"(p = {p_moon:.2f}). Same test on the Nifty since 2007: {gap_n * 252:+.1f}% a year (p = {p_moon_n:.2f}).",
                 [P.bars(names, P.ys(lunar.mean().values * 252, 1), "Annualised return %", ["--ink" if i in (0, 4) else "--muted" for i in range(8)],
                         err=P.ys(lunar.sem().values * 252, 1))],
                 {"yaxis": {"title": {"text": "% per year"}}, "showlegend": False}),
@@ -73,6 +126,17 @@ def build():
                 [P.series_line(oni.clip(lower=0), "El Niño", "--bad", fill="tozeroy", width=0.8),
                  P.series_line(oni.clip(upper=0), "La Niña", "--accent", fill="tozeroy", width=0.8)],
                 {"yaxis": {"title": {"text": "°C anomaly"}}}),
+        P.chart("Jevons' theory: do recessions start at certain solar phases?", f"US recession starts (NBER peaks since 1857) by years since the last solar minimum, "
+                f"against the count expected if timing were unrelated. p = {p_jev:.2f}{' — a real pattern' if p_jev < 0.05 else ' — no reliable link'}.",
+                [P.bars([str(k) + ("+" if k == 10 else "") for k in range(11)], observed.tolist(), "Recession starts", "--accent-2"),
+                 P.line([str(k) + ("+" if k == 10 else "") for k in range(11)], P.ys(expected, 2), "Expected if unrelated", "--ink", 2, dash="dash")],
+                {"xaxis": {"title": {"text": "years since solar minimum"}}, "yaxis": {"title": {"text": "count"}}}),
+        P.chart("El Niño, La Niña and farm prices", f"Change in the World Bank agriculture price index over the calendar year after each December ENSO reading, 1960–2024. "
+                f"p = {p_enso:.2f}{' — a real difference' if p_enso < 0.05 else ' — could be chance'}.",
+                [P.bars([f"{k} (n={int(enso_g.count().get(k, 0))})" for k in enso_order], P.ys(enso_g.mean().reindex(enso_order).values, 1), "Avg change %", ["--accent", "--muted", "--bad"],
+                        err=P.ys(enso_g.sem().reindex(enso_order).values, 1),
+                        )],
+                {"yaxis": {"title": {"text": "% change next year"}}, "showlegend": False}),
         P.chart("Atlantic Multidecadal Oscillation", "North Atlantic temperature anomaly since 1856, with a 10-year average. Warm and cool phases last decades "
                 "(often quoted as a 60–70 year cycle), but 167 years hold only about 2.5 of them: descriptive.",
                 [P.series_line(amo, "Monthly", "--muted@0.4", width=0.6), P.series_line(amo_s, "10-year average", "--c4", width=2)],
@@ -80,11 +144,15 @@ def build():
     ]
     status = "supported" if solar > res["family"] else "mixed"
     enso_txt = ("clears the strict bar" if enso > r_oni["family"] else "beats the loose band only" if enso > 1 else "does not beat red noise")
-    links = "don't hold" if min(p_solar, p_moon) >= 0.05 else "are mixed"
+    names_p = [("solar phase → stocks", p_solar), ("Moon → S&P", p_moon), ("Moon → Nifty", p_moon_n), ("solar phase → recessions (Jevons)", p_jev), ("ENSO → farm prices", p_enso)]
+    adj = holm([p for _, p in names_p])
+    survivors = [n for (n, _), a in zip(names_p, adj) if a < 0.05]
+    links = "don't hold" if not survivors else "mostly don't hold"
     head = (f"The ~11-year solar cycle {'is the clearest cycle in this whole project' if solar > res['family'] else 'is weaker than expected'} "
             f"(strength <b>{solar:.1f}</b> vs strict bar {res['family']:.1f}); ENSO's 2–7 year band {enso_txt} ({enso:.2f}). "
-            f"The links to markets {links}: solar phase vs stock returns p = {p_solar:.2f}, Moon phase p = {p_moon:.2f}.")
+            f"The claimed links to markets and the economy {links}: of five tests (solar → stocks, Moon → S&P and Nifty, Jevons' solar → recessions, ENSO → farm prices), "
+            + (f"only {', '.join(survivors)} survive" if survivors else "none survive") + " correction for multiple testing.")
     return {"id": "a10", "num": 10, "title": "Natural and astronomical cycles", "question": "Do solar, lunar and climate cycles exist, and do they move markets?",
             "status": status, "headline": head,
-            "sources": "SILSO sunspot numbers (Royal Observatory of Belgium); NOAA PSL ONI and AMO indices; Shiller S&P real returns; S&P 500 daily via Yahoo Finance.",
+            "sources": "SILSO sunspot numbers (Royal Observatory of Belgium); NOAA PSL ONI and AMO indices; Shiller S&P real returns; S&P 500 and Nifty daily via Yahoo Finance; NBER recession dates; World Bank agriculture price index.",
             "panels": panels}

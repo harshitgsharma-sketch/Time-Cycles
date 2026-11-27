@@ -100,7 +100,8 @@ def bis(flow: str, version: str, key: str, name: str) -> pd.DataFrame:
 def worldbank(indicator: str, countries=("USA", "IND", "JPN", "CHN")) -> pd.DataFrame:
     url = (f"https://api.worldbank.org/v2/country/{';'.join(countries)}/indicator/{indicator}"
            "?format=json&per_page=5000&date=1960:2030")
-    data = json.loads(_get(url, f"wb_{indicator}.json"))[1]
+    tag = "" if tuple(countries) == ("USA", "IND", "JPN", "CHN") else "_" + "-".join(countries)
+    data = json.loads(_get(url, f"wb_{indicator}{tag}.json"))[1]
     df = pd.DataFrame([{"country": r["countryiso3code"], "year": int(r["date"]), "value": r["value"]} for r in data])
     return df.dropna().pivot(index="year", columns="country", values="value").sort_index()
 
@@ -132,8 +133,13 @@ def owid(slug: str) -> pd.DataFrame:
 
 def oecd_ip_us() -> pd.Series:
     """US industrial production index, monthly since 1919 (OECD via DBnomics)."""
-    raw = _get("https://api.db.nomics.world/v22/series/OECD/DP_LIVE/USA.INDPROD.TOT.IDX2015.M?observations=1&format=json",
-               "oecd_ip_usa.json")
+    return oecd_ip("USA")
+
+
+def oecd_ip(country: str) -> pd.Series:
+    """Industrial production index, monthly (OECD via DBnomics). country = ISO3, e.g. 'JPN'."""
+    raw = _get(f"https://api.db.nomics.world/v22/series/OECD/DP_LIVE/{country}.INDPROD.TOT.IDX2015.M?observations=1&format=json",
+               f"oecd_ip_{country.lower()}.json")
     doc = json.loads(raw)["series"]["docs"][0]
     s = pd.Series(doc["value"], index=pd.to_datetime(doc["period"]), dtype=float)
     return s.replace("NA", np.nan).dropna()
