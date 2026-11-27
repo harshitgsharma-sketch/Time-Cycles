@@ -72,7 +72,7 @@ def build():
         P.chart("Presidential cycle: real returns by year of the term", f"US real total return (Shiller), January to January, {yr_ret.index[0]}–{yr_ret.index[-1]}. "
                 f"Pre-election years beat the rest by {pre_gap:+.1f} points a year (p = {p_pre:.3f}).",
                 [P.bars(order, P.ys(by_term.mean().reindex(order).values, 1), "Avg real return %",
-                        ["--good" if o == "Pre-election" else "--accent" for o in order], err=P.ys(by_term.sem().reindex(order).values, 1))],
+                        ["--accent-2" if o == "Pre-election" else "--accent" for o in order], err=P.ys(by_term.sem().reindex(order).values, 1))],
                 {"yaxis": {"title": {"text": "% per year (real)"}}, "showlegend": False}),
         P.chart("Seasonality: average real return by month", f"US monthly real total returns since 1871. Months differ: p = {p_month:.3f}.",
                 [P.bars(MONTHS, P.ys(by_month.mean().values, 2), "Avg monthly return %",
@@ -98,7 +98,27 @@ def build():
             (f". Near misses: {'; '.join(near)}" if near else "") +
             f". The presidential cycle is not significant (pre-election years {pre_gap:+.1f} points, p = {p_pre:.2f}), and major lows "
             f"({gaps.mean():.1f} ± {gaps.std():.1f} years apart) are no more regular than random paths (p = {p_reg:.2f}).")
-    return {"id": "a5b", "num": 5, "title": "Calendar cycles in markets",
+    for p_, r_, m_ in zip(panels, ["support", "support", "support", "key", "key"], ["US", "US", "US", None, None]):
+        P.role(p_, r_, m_)
+    A = dict(zip([n for n, _ in tests], adj))
+    cl = lambda cid, text, take, ev, name, panel, period, market: P.claim(
+        cid, text, take, ev, P.verdict_from_p(dict(tests)[name], A[name]), panels[panel]["title"], period, market,
+        {"kind": "p", "value": dict(tests)[name], "adj": A[name]})
+    claims = [
+        cl("a5-presidential", "Stocks follow the 4-year US presidential cycle", "No reliable pattern since 1871.",
+           f"Pre-election years {pre_gap:+.1f} points/yr vs others; {P.fmt_p(p_pre)}.", "Pre-election year vs others", 0, 4, "US"),
+        cl("a5-months", "Some calendar months are reliably better", "Months differ before correction, but not after allowing for seven tests.",
+           f"{P.fmt_p(p_month)} raw, adjusted {P.fmt_p(A['Month-of-year (12 months differ)'])}.", "Month-of-year (12 months differ)", 1, 1, "US"),
+        cl("a5-may-us", "Sell in May (S&P 500 since 1950)", "Close: significant on its own, just misses after correction." if p_may_spx < 0.05 else "No.",
+           f"Winter minus summer {may_spx:+.1f} pts per half-year; {P.fmt_p(p_may_spx)}, adjusted {P.fmt_p(A['Sell in May: S&P 500 1950–now'])}.",
+           "Sell in May: S&P 500 1950–now", 3, 1, "US"),
+        cl("a5-may-old", "Sell in May (US 1871–1949)", "No: the effect is absent in the earlier US data.", f"{may_long:+.1f} pts; {P.fmt_p(p_may_long)}.",
+           "Sell in May: US 1871–1949", 3, 1, "US"),
+        cl("a5-may-in", "Sell in May (Nifty since 2007)", "No.", f"{may_nifty:+.1f} pts; {P.fmt_p(p_may_nifty)}.", "Sell in May: Nifty 2007–now", 3, 1, "India"),
+        cl("a5-4yr", "Market lows come every ~4 years", "No: lows are no more regular than in random price paths.",
+           f"Lows {gaps.mean():.1f} ± {gaps.std():.1f} years apart; {P.fmt_p(p_reg)} vs random paths.", "4-year lows more regular than random paths", 2, 4, "US"),
+    ]
+    return {"id": "a5b", "num": 5, "title": "Calendar cycles in markets", "claims": claims,
             "question": "Do stocks follow the US election calendar, the seasons or a 4-year rhythm?",
             "status": status, "headline": head,
             "sources": "Shiller real total returns and prices (Yale, 1871–2023); S&P 500 and Nifty 50 via Yahoo Finance.",

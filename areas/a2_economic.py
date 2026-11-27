@@ -110,7 +110,28 @@ def build():
             + ("Recession risk barely changes as an expansion ages" if old / young < 1.3 else
                "Recession risk rises only modestly as an expansion ages" if old / young < 2.5 else "Recession risk rises clearly as an expansion ages")
             + f": since 1945 the 12-month chance of ending is {young:.0%} at 0–2 years and {old:.0%} at 6–8 years — no fixed timer. Kondratiev is too long to test.")
+    for p_, r_ in zip(panels, ["support", "support", "key", "method", "support", "support", "support"]):
+        P.role(p_, r_)
+    t_c = panels[2]["title"]
+    claims = []
+    for (lo_, hi_, lab), drv in zip(BANDS, ["inventories", "business investment", "building and migration"]):
+        w = wins[lab]
+        v = "supported" if w >= n_c / 2 else ("mixed" if w >= 1 else "not supported")
+        claims.append(P.claim(f"a2-{lab.lower()}", f"{lab} wave ({lo_}–{hi_} years, driven by {drv})",
+                              f"{'Holds up' if v == 'supported' else 'Shows up in a few economies only' if v == 'mixed' else 'Not found'} in industrial output.",
+                              f"Clears the strict bar in {w} of {n_c} economies.", v, t_c, (lo_, hi_),
+                              metric={"kind": "strength", "value": strength[lab], "bar": res["family"]}))
+    claims.append(P.claim("a2-kondratiev", "Kondratiev long wave (45–60 years)", "Too long to test: about two waves in the available data.",
+                          "Only 2–2.5 repeats since 1871.", "descriptive", panels[6]["title"], (45, 60)))
+    ratio_age = old / young
+    claims.append(P.claim("a2-timer", "Recessions arrive on a timetable", "No: expansions vary hugely in length and don't 'die of old age'.",
+                          f"Since 1945 the chance an expansion ends within a year is {young:.0%} at 0–2 years old and {old:.0%} at 6–8 years.",
+                          "not supported" if ratio_age < 2.5 else "mixed", panels[4]["title"], None))
+    takeaway = "Economies don't run on a fixed clock: none of the classic business-cycle waves stands out from noise across seven economies."
+    evidence = (f"Kitchin, Juglar and Kuznets clear the strict bar in {wins['Kitchin']}, {wins['Juglar']} and {wins['Kuznets']} of {n_c} economies; "
+                f"expansion lengths vary widely (CV {cv:.2f}).")
+    now_items = []
     return {"id": "a2", "num": 2, "title": "Economic waves", "question": "Do economies expand and contract in regular waves?",
             "status": status, "headline": head,
             "sources": "OECD industrial production via DBnomics (7 countries, to 2023); NBER business cycle dates; Shiller long-run data (Yale).",
-            "panels": panels}
+            "panels": panels, "takeaway": takeaway, "evidence": evidence, "claims": claims, "now": now_items}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where We Are Now</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Site"></nav>
+  <div class="main">
+    <button class="menu-btn" type="button">☰ Menu</button>
+    <div class="wrap">
+      <header>
+        <h1>Where we are now</h1>
+        <p class="q">Today's readings from across the site, each labelled with how far the evidence lets you trust it.</p>
+      </header>
+      <div class="toolbar"><label>Market</label><span id="mk"></span></div>
+      <div id="groups"></div>
+      <footer id="foot"></footer>
+    </div>
+  </div>
+</div>
+<script src="assets/glossary.js"></script>
+<script src="assets/render.js"></script>
+<script src="data/hub.js"></script>
+<script>
+shell("now");
+const H = window.HUB;
+const TRUST = {
+  high: ["Backed by evidence", "The signal or pattern behind this reading holds up when tested."],
+  medium: ["Useful context", "Real, but a modest or partial signal. Weigh it with other information."],
+  low: ["Describes, doesn't predict", "Shown for completeness. Tests found no reliable predictive edge."],
+};
+function render() {
+  const sel = getMarket();
+  const items = H.now.filter(n => marketMatch(n.market, sel));
+  document.getElementById("groups").innerHTML = ["high", "medium", "low"].map(t => {
+    const list = items.filter(n => n.trust === t);
+    if (!list.length) return "";
+    return `<div class="group-head"><h2>${TRUST[t][0]}</h2><span class="c">${TRUST[t][1]}</span></div>
+      <div class="now-grid">${list.map(n => `<div class="now-card">
+        <span class="trust ${t}">${t} trust</span>
+        <span class="l">${esc(n.label)}${n.market && n.market !== "Global" ? ` <span class="badge market">${esc(n.market)}</span>` : ""}</span>
+        <span class="v ${n.tone || ""}">${esc(n.value)}</span>
+        <span class="nt">${glossify(n.note)}</span>
+        <a href="${n.href}" class="sub">From ${esc(n.area_title)} →</a></div>`).join("")}</div>`;
+  }).join("");
+}
+marketSwitch(document.getElementById("mk"), render);
+render();
+document.getElementById("foot").innerHTML = `Readings as of the last build (${esc(H.generated)}); some datasets lag — see <a href="changes.html#freshness">data dates</a>. Research tool, not trading advice.`;
+</script>
+</body>
+</html>

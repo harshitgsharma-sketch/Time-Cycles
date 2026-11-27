@@ -6,59 +6,98 @@
 <title>Time Cycles</title>
 <link rel="stylesheet" href="assets/site.css">
 <style>
-  .hero { margin: 8px 0 20px; max-width: 760px; }
-  .hero p { color: var(--muted); margin: 6px 0 0; }
-  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-  .areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
-  a.area { display: flex; flex-direction: column; gap: 8px; background: var(--card); border: 1px solid var(--line);
-           border-radius: 10px; padding: 16px; color: var(--ink); text-decoration: none; transition: border-color .15s; }
-  a.area:hover { border-color: var(--accent); text-decoration: none; }
-  .area .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .area .n { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-  .area h2 { font-size: 16px; margin: 0; }
-  .area .q { font-size: 13px; color: var(--muted); }
-  .area .h { font-size: 13px; line-height: 1.45; }
-  .tally { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-  .tally .tile { min-width: 130px; background: var(--card); }
+  .hero { margin: 8px 0 18px; max-width: 780px; }
+  .hero .lead { font-size: 18px; line-height: 1.5; margin: 8px 0 0; }
+  .tally { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0 8px; }
+  .tally a { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--v); border-radius: 10px; padding: 10px 14px; color: var(--ink); text-decoration: none; }
+  .tally a:hover { border-color: var(--accent); }
+  .tally b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; color: var(--v); }
+  .tally span { font-size: 13px; color: var(--muted); }
+  .start { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 14px 0 6px; }
+  .start a { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; color: var(--ink); text-decoration: none; }
+  .start a:hover { border-color: var(--accent); }
+  .start b { display: block; font-size: 14px; }
+  .start span { font-size: 13px; color: var(--muted); }
+  .more-btn { margin-top: 8px; font: inherit; font-size: 13px; color: var(--accent); background: none; border: 0; cursor: pointer; padding: 4px 0; }
+  .areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+  .areas a { display: grid; gap: 6px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--v); border-radius: 8px;
+             padding: 12px 14px; color: var(--ink); text-decoration: none; font-size: 13px; }
+  .areas a:hover { border-color: var(--accent); }
+  .areas .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .areas b { font-size: 14px; }
+  @media (max-width: 600px) { .tally { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hero">
-    <h1>Time Cycles</h1>
-    <p>Ten ways the world is said to move in rhythm: economies, credit, money, markets, crowds, sectors, generations, empires and nature.
-       Each one is tested against randomness before it gets credit.</p>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Site"></nav>
+  <div class="main">
+    <button class="menu-btn" type="button">☰ Menu</button>
+    <div class="wrap">
+      <div class="hero">
+        <h1>What we found</h1>
+        <p class="lead" id="lead"></p>
+      </div>
+      <div class="tally" id="tally"></div>
+      <div class="start">
+        <a href="now.html"><b>Where we are now →</b><span>Today's readings, with how far to trust each one</span></a>
+        <a href="claims.html"><b>Search all claims →</b><span>Filter by verdict, market and time scale</span></a>
+        <a href="map.html"><b>Cycle map →</b><span>Every cycle on one time scale, from days to centuries</span></a>
+        <a href="area.html?id=a1"><b>How we test →</b><span>Why most chart 'cycles' are noise</span></a>
+      </div>
+      <div class="toolbar" style="margin-top:18px"><label>Market</label><span id="mk"></span></div>
+      <div id="groups"></div>
+      <div class="group-head"><h2>The ten areas</h2></div>
+      <div class="areas" id="areas"></div>
+      <footer id="foot"></footer>
+    </div>
   </div>
-  <div class="tally" id="tally"></div>
-  <div class="legend">
-    <span><span class="pill supported">Supported</span> clears the strict noise test</span>
-    <span><span class="pill mixed">Mixed evidence</span> partly passes</span>
-    <span><span class="pill not-supported">Not supported</span> looks like noise</span>
-    <span><span class="pill descriptive">Descriptive only</span> too few repeats to test</span>
-  </div>
-  <div class="areas" id="areas"></div>
-  <footer id="foot"></footer>
 </div>
+<script src="assets/glossary.js"></script>
 <script src="assets/render.js"></script>
 <script src="data/hub.js"></script>
 <script>
+shell("home");
 const H = window.HUB;
-if (!H) {
-  document.getElementById("areas").textContent = "No data yet — run: .venv/bin/python run.py";
-} else {
-  const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const INTRO = {
+  "supported": "These patterns survive a fair test against randomness.",
+  "mixed": "Some evidence, but not enough to rely on: they beat a loose test only, or fail after correcting for running many tests.",
+  "not supported": "Popular ideas that look no different from chance when tested properly.",
+  "descriptive": "Too few repeats in the data to test. Treat as stories, not evidence.",
+};
+const LIMIT = { "supported": 99, "mixed": 99, "not supported": 6, "descriptive": 5 };
+
+function render() {
+  const sel = getMarket();
+  const claims = H.claims.filter(c => marketMatch(c.market, sel));
+  const by = v => claims.filter(c => c.verdict === v);
+  document.getElementById("lead").innerHTML =
+    `We tested <b>${claims.length} claims</b> about rhythms in markets, economies, history and nature${sel === "all" ? "" : ` (${sel} and global)`}. ` +
+    `<b>${by("supported").length}</b> hold up, ${by("mixed").length} partly hold, ${by("not supported").length} don't, and ${by("descriptive").length} can't be tested. ` +
+    `What holds up: natural cycles like the Sun's, the yield curve as a recession warning, and valuation as a guide to 10-year returns. Market-timing cycles don't.`;
+  document.getElementById("tally").innerHTML = VERDICT_ORDER.map(v =>
+    `<a class="${vcls(v)}" href="#g-${slug(v)}"><b>${by(v).length}</b><span>${VERDICT[v]}</span></a>`).join("");
+  document.getElementById("groups").innerHTML = VERDICT_ORDER.map(v => {
+    const list = by(v);
+    if (!list.length) return "";
+    const lim = LIMIT[v];
+    return `<div class="group-head ${vcls(v)}" id="g-${slug(v)}"><h2 style="color:var(--v)">${VERDICT[v]}</h2><span class="c">${list.length} claims · ${INTRO[v]}</span></div>
+      <div class="claim-list">${list.map((c, i) => `<div ${i >= lim ? 'hidden data-more="' + slug(v) + '"' : ""}>${claimRow(c, { pill: false })}</div>`).join("")}</div>
+      ${list.length > lim ? `<button class="more-btn" data-g="${slug(v)}">Show all ${list.length} →</button>` : ""}`;
+  }).join("");
+  document.querySelectorAll(".more-btn").forEach(b => b.onclick = () => {
+    document.querySelectorAll(`[data-more="${b.dataset.g}"]`).forEach(e => e.hidden = false); b.remove();
+  });
+}
+if (H) {
+  marketSwitch(document.getElementById("mk"), render);
+  render();
   document.getElementById("areas").innerHTML = H.areas.map(a => `
-    <a class="area" href="${a.href}">
-      <div class="top"><span class="n">Area ${a.num}</span><span class="pill ${statusClass(a.status)}">${STATUS_LABEL[a.status] || a.status}</span></div>
-      <h2>${esc(a.title)}</h2>
-      <div class="q">${esc(a.question)}</div>
-      <div class="h">${a.headline}</div>
-    </a>`).join("");
-  const count = s => H.areas.filter(a => a.status === s).length;
-  document.getElementById("tally").innerHTML = [
-    ["supported", "Supported", "good"], ["mixed", "Mixed", ""], ["not supported", "Not supported", "bad"], ["descriptive", "Descriptive", ""],
-  ].map(([s, l, t]) => `<div class="tile"><b class="${t}">${count(s)}</b><span>${l}</span></div>`).join("");
-  document.getElementById("foot").textContent = `Built ${H.generated}. Refresh with .venv/bin/python run.py --refresh. Research tool, not trading advice.`;
+    <a class="${vcls(a.status)}" href="${a.href}"><span class="top"><b>${a.num}. ${esc(a.title)}</b>${vpill(a.status)}</span>
+      <span>${glossify(a.takeaway || "", true)}</span></a>`).join("");
+  document.getElementById("foot").innerHTML = `Built ${esc(H.generated)}. <a href="changes.html">What changed & data dates</a>. Research tool, not trading advice.`;
+} else {
+  document.getElementById("lead").textContent = "No data yet — run: .venv/bin/python run.py";
 }
 </script>
 </body>

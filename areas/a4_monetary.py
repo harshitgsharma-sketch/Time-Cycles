@@ -133,7 +133,29 @@ def build():
             f"{inv_hits} of {len(judged)} inversions were followed by recession within 2 years vs {base24:.0%} for a random month (p {fp(p_inv)}). "
             f"Fed hiking cycles: {hikes_then_rec} of {n_hikes} vs {base30:.0%} by chance (p {fp(p_hike)}). "
             f"Now: spread {curve.iloc[-1]:+.2f}, Fed {fed_phase}. Reliable sequences, not fixed-length cycles.")
+    for p_, r_ in zip(panels, ["now", "key", "support", "support", "key", "support", "support", "support"]):
+        P.role(p_, r_)
+    claims = [
+        P.claim("a4-curve", "An inverted yield curve warns of recession", "Yes: the most reliable warning tested on this site.",
+                f"{inv_hits} of {len(judged)} inversions were followed by recession within 2 years vs {base24:.0%} for a random month; median lead {np.median(leads):.0f} months.",
+                P.verdict_from_p(p_inv), panels[4]["title"], None, "US", {"kind": "p", "value": p_inv}),
+        P.claim("a4-hikes", "Fed hiking cycles end in recession", "Somewhat more often than chance, but far from always.",
+                f"{hikes_then_rec} of {n_hikes} hiking cycles vs {base30:.0%} by chance ({P.fmt_p(p_hike)}).",
+                "supported" if p_hike < 0.01 else ("mixed" if p_hike < 0.05 else "not supported"), panels[3]["title"], None, "US", {"kind": "p", "value": p_hike}),
+        P.claim("a4-dollar", "The dollar moves in ~15-year swings", "Can't be tested: only two or three swings since 1971.",
+                f"Peak-to-peak gaps: {', '.join(f'{g:.0f}' for g in gaps)} years.", "descriptive", panels[7]["title"], (14, 17), "US"),
+        P.claim("a4-inflation", "High inflation comes in regular waves", "No fixed beat: high-inflation spells cluster around wars and the 1970s.",
+                f"{len(durations)} spells above 5% since 1872; median length {np.median(durations):.0f} months.", "descriptive", panels[6]["title"], None, "US"),
+    ]
+    now_items = [
+        P.now_item("US yield curve (10y − 3m)", f"{curve.iloc[-1]:+.2f}", ("Inverted: a recession warning." if curve.iloc[-1] < 0 else "Not inverted.") +
+                   (f" Last inversion ended {last_inv_end:%b %Y}." if last_inv_end is not None else ""), "high", "US", "bad" if curve.iloc[-1] < 0 else None),
+        P.now_item("Fed policy rate", f"{us.iloc[-1]:.2f}%", f"{fed_phase[0].upper() + fed_phase[1:]}.", "medium", "US"),
+        P.now_item("India policy rate", f"{rates['IN'].iloc[-1]:.2f}%", f"As of {rates['IN'].index[-1]:%b %Y}.", "medium", "India"),
+    ]
+    takeaway = "The yield curve is the most reliable recession warning tested here; rates, inflation and the dollar don't follow fixed-length cycles."
+    evidence = f"{inv_hits} of {len(judged)} inversions were followed by recession within 2 years, vs {base24:.0%} for a random month ({P.fmt_p(p_inv)})."
     return {"id": "a4", "num": 4, "title": "Monetary and liquidity cycles", "question": "Do interest rates, inflation and the dollar move in repeating cycles?",
             "status": status, "headline": head,
             "sources": "BIS central bank policy rates; Yahoo Finance (^TNX, ^IRX, DXY); Shiller CPI (Yale); NBER recessions. US M2 money supply not included (FRED blocks scripted downloads).",
-            "panels": panels}
+            "panels": panels, "takeaway": takeaway, "evidence": evidence, "claims": claims, "now": now_items}

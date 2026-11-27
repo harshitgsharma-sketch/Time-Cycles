@@ -82,7 +82,21 @@ def build():
             f"the result holds when the world wars are tamed (ranks: {rob['Ranks only'][0]:.2f}, capped: {rob['Top 10% capped'][0]:.2f}). "
             f"Leading powers held the top spot about {np.mean(durations):.0f} years on average and Modelski's global wars came about {np.mean(mgaps):.0f} years apart; "
             f"their spacing is {'more even than random' if min(h_p, m_p) < 0.05 else 'not distinguishable from random'} ({fp(h_p)} and {fp(m_p)}), but those dates were picked by theorists looking for a cycle, so the evenness is partly built in.")
+    for p_, r_ in zip(panels, ["support", "support", "key", "method", "support", "support"]):
+        P.role(p_, r_)
+    claims = [
+        P.claim("a9-war", "Wars come in ~50-year waves (Goldstein, Turchin)", "Not found in 212 years of war-death data, even with the world wars tamed.",
+                f"Strength {war50:.2f} vs strict bar {res['family']:.2f}.", P.verdict_from_strength(war50, res["family"]), panels[2]["title"], (40, 60), "Global",
+                {"kind": "strength", "value": war50, "bar": res["family"]}),
+        P.claim("a9-hegemony", "Leading powers rise and fall every ~100 years", "Can't be tested: five eras, dated by people looking for a cycle.",
+                f"Completed eras lasted {', '.join(map(str, durations))} years.", "descriptive", panels[4]["title"], (80, 110), "Global"),
+        P.claim("a9-modelski", "Global wars open a new ~100-year leadership cycle (Modelski)", "Can't be tested: five events, chosen by the theory's author.",
+                f"Gaps {', '.join(map(str, mgaps))} years.", "descriptive", panels[5]["title"], (86, 122), "Global"),
+    ]
+    now_items = []
+    takeaway = "Wars and empires don't follow a measurable clock; the long 'cycles' are stories built from a handful of dates."
+    evidence = f"~50-year war wave: strength {war50:.2f} vs strict bar {res['family']:.2f}. Leadership eras: only {len(HEGEMONS)} cases."
     return {"id": "a9", "num": 9, "title": "Geopolitics, empires and unrest", "question": "Do empires rise and fall, and wars recur, on a long rhythm?",
             "status": status, "headline": head,
             "sources": "Maddison Project GDP and MARS war deaths via Our World in Data; HYDE/UN world population via OWID; hegemon and Modelski dating from the literature.",
-            "panels": panels}
+            "panels": panels, "takeaway": takeaway, "evidence": evidence, "claims": claims, "now": now_items}

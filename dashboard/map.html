@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycle Map</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Site"></nav>
+  <div class="main">
+    <button class="menu-btn" type="button">☰ Menu</button>
+    <div class="wrap">
+      <header>
+        <h1>Cycle map</h1>
+        <p class="q">Every claimed cycle on one time scale, from the Moon's 29 days to century-long empires. Colour shows the verdict; click a dot to see its evidence.</p>
+      </header>
+      <div class="toolbar"><label>Market</label><span id="mk"></span><span class="sub" id="note"></span></div>
+      <section class="card"><div class="chart" id="map" style="height:520px"></div></section>
+      <div class="group-head"><h2>Signals that aren't cycle lengths</h2><span class="c">Tested claims about warnings and predictors rather than a fixed rhythm.</span></div>
+      <div class="claim-list" id="signals"></div>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js"></script>
+<script src="assets/glossary.js"></script>
+<script src="assets/render.js"></script>
+<script src="data/hub.js"></script>
+<script>
+shell("map");
+const H = window.HUB;
+const COLOR = { "supported": "--good", "mixed": "--warn", "not supported": "--bad", "descriptive": "--muted" };
+const mid = p => Array.isArray(p) ? Math.sqrt(p[0] * p[1]) : p;
+
+function render() {
+  const sel = getMarket();
+  const claims = H.claims.filter(c => marketMatch(c.market, sel));
+  const cyc = claims.filter(c => c.period != null);
+  const rows = H.areas.filter(a => cyc.some(c => c.area === a.id)).map(a => `${a.num}. ${a.title}`);
+  const rowOf = c => `${H.areas.find(a => a.id === c.area).num}. ${c.area_title}`;
+  const traces = VERDICT_ORDER.map(v => {
+    const list = cyc.filter(c => c.verdict === v);
+    // Small vertical jitter so claims of the same area and length don't hide each other.
+    return {
+      type: "scatter", mode: "markers", name: VERDICT[v],
+      x: list.map(c => mid(c.period)), y: list.map(c => rowOf(c)),
+      error_x: { type: "data", symmetric: false, array: list.map(c => Array.isArray(c.period) ? c.period[1] - mid(c.period) : 0),
+                 arrayminus: list.map(c => Array.isArray(c.period) ? mid(c.period) - c.period[0] : 0), color: COLOR[v], thickness: 3, width: 0 },
+      marker: { size: 13, color: COLOR[v], line: { color: "--card", width: 1.5 } },
+      customdata: list.map(c => [c.claim, VERDICT[c.verdict], c.evidence, c.href, c.market]),
+      hovertemplate: "<b>%{customdata[0]}</b><br>%{customdata[1]} · %{customdata[4]}<br>%{customdata[2]}<extra></extra>",
+    };
+  });
+  const ticks = [[1 / 12, "1 month"], [0.25, "3 months"], [1, "1 year"], [4, "4 years"], [11, "11 years"], [20, "20 years"], [50, "50 years"], [100, "100 years"]];
+  const layout = mergeLayout(baseLayout(), resolveColors({
+    margin: { l: 220, r: 20, t: 10, b: 50 },
+    xaxis: { type: "log", tickvals: ticks.map(t => t[0]), ticktext: ticks.map(t => t[1]), title: { text: "cycle length" }, range: [Math.log10(0.05), Math.log10(160)] },
+    yaxis: { type: "category", categoryorder: "array", categoryarray: rows.slice().reverse(), automargin: true },
+    legend: { orientation: "h", y: 1.06, x: 0 },
+    hoverlabel: { align: "left" },
+  }));
+  const div = document.getElementById("map");
+  Plotly.react(div, resolveColors(traces), layout, { displayModeBar: false, responsive: true });
+  div.removeAllListeners && div.removeAllListeners("plotly_click");
+  div.on("plotly_click", e => { const pt = e.points[0]; if (pt && pt.customdata) location.href = pt.customdata[3]; });
+  document.getElementById("note").textContent = `${cyc.length} cycle claims · bars show a range of lengths`;
+  document.getElementById("signals").innerHTML = claims.filter(c => c.period == null).map(c => claimRow(c)).join("");
+}
+marketSwitch(document.getElementById("mk"), render);
+render();
+</script>
+</body>
+</html>

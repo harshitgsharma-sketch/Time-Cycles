@@ -7,46 +7,53 @@
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div class="wrap">
-  <div class="crumbs"><a href="index.html">← All ten areas</a> <span id="nav"></span></div>
-  <header>
-    <div class="sub" id="kicker"></div>
-    <h1 id="title">Loading…</h1>
-    <p class="q" id="question"></p>
-  </header>
-  <div class="verdict" id="verdict"></div>
-  <div class="grid" id="grid"></div>
-  <footer id="foot"></footer>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Site"></nav>
+  <div class="main">
+    <button class="menu-btn" type="button">☰ Menu</button>
+    <div class="wrap">
+      <div class="crumbs" id="crumbs"></div>
+      <header>
+        <div class="sub" id="kicker"></div>
+        <h1 id="title">Loading…</h1>
+        <p class="q" id="question"></p>
+      </header>
+      <div id="area"></div>
+      <footer id="foot"></footer>
+    </div>
+  </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js"></script>
+<script src="assets/glossary.js"></script>
 <script src="assets/render.js"></script>
+<script src="data/hub.js"></script>
 <script>
 const id = (new URLSearchParams(location.search).get("id") || "a1").replace(/[^a-z0-9]/g, "");
+shell(id);
 const s = document.createElement("script");
 s.src = `data/${id}.js`;
 s.onload = draw;
 s.onerror = () => { document.getElementById("title").textContent = "No data yet — run python run.py"; };
 document.head.appendChild(s);
 
-const ORDER = ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10"];
-function link(i) { return ORDER[i] === "a5" ? "market.html" : `area.html?id=${ORDER[i]}`; }
-
+let redraw = null;
 function draw() {
   const A = window.AREA;
+  const areas = (window.HUB && HUB.areas) || [];
+  const i = areas.findIndex(a => a.id === A.id);
   document.title = `${A.title} · Time Cycles`;
   document.getElementById("kicker").textContent = `Area ${A.num} of 10`;
   document.getElementById("title").textContent = A.title;
   document.getElementById("question").textContent = A.question;
-  document.getElementById("verdict").innerHTML =
-    `<span class="pill ${statusClass(A.status)}">${STATUS_LABEL[A.status] || A.status}</span> ${A.headline}`;
-  const i = A.id === "a5b" ? 4 : ORDER.indexOf(A.id);
-  if (A.id === "a5b") document.getElementById("kicker").innerHTML = `Area 5 of 10 · <a href="market.html">Hurst cycle dashboard</a>`;
-  document.getElementById("nav").innerHTML =
-    (i > 0 ? ` · <a href="${link(i - 1)}">← Area ${i}</a>` : "") + (i < 9 ? ` · <a href="${link(i + 1)}">Area ${i + 2} →</a>` : "");
-  renderPanels(A.panels, document.getElementById("grid"));
-  document.getElementById("foot").textContent = `Sources: ${A.sources} Research tool, not trading advice.`;
+  document.getElementById("crumbs").innerHTML = `<a href="index.html">Findings</a>` +
+    (i > 0 ? ` · <a href="${areas[i - 1].href}">← ${esc(areas[i - 1].title)}</a>` : "") +
+    (i >= 0 && i < areas.length - 1 ? ` · <a href="${areas[i + 1].href}">${esc(areas[i + 1].title)} →</a>` : "");
+  redraw = renderArea(A, document.getElementById("area"));
+  const ds = (A.datasets || []).map(d => `${esc(d.name)} to ${fmtMonth(d.end)}${isStale(d.end) ? " ⚠" : ""}`).join(" · ");
+  document.getElementById("foot").innerHTML = `<b>Sources:</b> ${esc(A.sources)}<br><b>Data coverage:</b> ${ds || "–"} ` +
+    `(<a href="changes.html#freshness">all data dates</a>). Research tool, not trading advice.`;
 }
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => window.AREA && renderPanels(window.AREA.panels, document.getElementById("grid")));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => location.reload());
 </script>
 </body>
 </html>

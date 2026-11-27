@@ -152,7 +152,35 @@ def build():
             f"(strength <b>{solar:.1f}</b> vs strict bar {res['family']:.1f}); ENSO's 2–7 year band {enso_txt} ({enso:.2f}). "
             f"The claimed links to markets and the economy {links}: of five tests (solar → stocks, Moon → S&P and Nifty, Jevons' solar → recessions, ENSO → farm prices), "
             + (f"only {', '.join(survivors)} survive" if survivors else "none survive") + " correction for multiple testing.")
+    for p_, r_, m_ in zip(panels, ["now", "support", "key", "support", "support", "support", "support", "support", "support"],
+                          [None, None, None, "US", None, None, "US", None, None]):
+        P.role(p_, r_, m_)
+    adj_d = {n: a for (n, _), a in zip(names_p, adj)}
+    claims = [
+        P.claim("a10-solar", "The Sun has an ~11-year cycle", "Yes: the clearest cycle on this site.", f"Strength {solar:.1f} vs strict bar {res['family']:.1f}.",
+                P.verdict_from_strength(solar, res["family"]), panels[2]["title"], 11, "Global", {"kind": "strength", "value": solar, "bar": res["family"]}),
+        P.claim("a10-enso", "El Niño / La Niña recur every 2–7 years", "Yes, irregularly.", f"Strength {enso:.2f} vs strict bar {r_oni['family']:.2f}.",
+                P.verdict_from_strength(enso, r_oni["family"]), panels[5]["title"], (2, 7), "Global", {"kind": "strength", "value": enso, "bar": r_oni["family"]}),
+        P.claim("a10-amo", "Atlantic temperatures swing on a 60–70 year cycle", "Can't be tested: about 2.5 swings in 167 years.", "Warm and cool phases visible since 1856.",
+                "descriptive", panels[8]["title"], (60, 70), "Global"),
+        P.claim("a10-solar-stocks", "Stocks follow the solar cycle", "No.", f"{P.fmt_p(p_solar)} (adjusted {P.fmt_p(adj_d['solar phase → stocks'])}).",
+                P.verdict_from_p(p_solar, adj_d["solar phase → stocks"]), panels[3]["title"], 11, "US", {"kind": "p", "value": p_solar, "adj": adj_d["solar phase → stocks"]}),
+        P.claim("a10-moon-us", "Stocks do better around the new moon (S&P 500)", "No.", f"New minus full moon {gap * 252:+.1f}%/yr, {P.fmt_p(p_moon)}.",
+                P.verdict_from_p(p_moon, adj_d["Moon → S&P"]), panels[4]["title"], 29.53 / 365.25, "US", {"kind": "p", "value": p_moon, "adj": adj_d["Moon → S&P"]}),
+        P.claim("a10-moon-in", "Stocks do better around the new moon (Nifty)", "No.", f"New minus full moon {gap_n * 252:+.1f}%/yr, {P.fmt_p(p_moon_n)}.",
+                P.verdict_from_p(p_moon_n, adj_d["Moon → Nifty"]), panels[4]["title"], 29.53 / 365.25, "India", {"kind": "p", "value": p_moon_n, "adj": adj_d["Moon → Nifty"]}),
+        P.claim("a10-jevons", "Recessions follow the sunspot cycle (Jevons)", "No.", f"{P.fmt_p(p_jev)}.",
+                P.verdict_from_p(p_jev, adj_d["solar phase → recessions (Jevons)"]), panels[6]["title"], 11, "US",
+                {"kind": "p", "value": p_jev, "adj": adj_d["solar phase → recessions (Jevons)"]}),
+        P.claim("a10-enso-farm", "El Niño moves farm prices", "Not reliably: El Niño years show bigger rises, but the difference could be chance.",
+                f"{P.fmt_p(p_enso)} (adjusted {P.fmt_p(adj_d['ENSO → farm prices'])}).", P.verdict_from_p(p_enso, adj_d["ENSO → farm prices"]), panels[7]["title"],
+                None, "Global", {"kind": "p", "value": p_enso, "adj": adj_d["ENSO → farm prices"]}),
+    ]
+    now_items = [P.now_item("Solar cycle 25", f"{yrs_in:.1f} yrs in", f"Began {last_min:%b %Y}; peak so far {cur_max:.0f} ({cur_max_d:%b %Y}); next minimum expected "
+                            f"{nxt_lo:%Y}–{nxt_hi:%Y}. Real cycle, but no proven market effect.", "high", "Global")]
+    takeaway = "Natural cycles are real (the Sun's 11-year cycle is the clearest on the site), but none of the claimed links to markets or the economy holds up."
+    evidence = f"Solar cycle strength {solar:.1f} vs bar {res['family']:.1f}. Five market/economy links tested; {len(survivors)} survive correction."
     return {"id": "a10", "num": 10, "title": "Natural and astronomical cycles", "question": "Do solar, lunar and climate cycles exist, and do they move markets?",
             "status": status, "headline": head,
             "sources": "SILSO sunspot numbers (Royal Observatory of Belgium); NOAA PSL ONI and AMO indices; Shiller S&P real returns; S&P 500 and Nifty daily via Yahoo Finance; NBER recession dates; World Bank agriculture price index.",
-            "panels": panels}
+            "panels": panels, "takeaway": takeaway, "evidence": evidence, "claims": claims, "now": now_items}

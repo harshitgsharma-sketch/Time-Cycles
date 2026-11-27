@@ -112,6 +112,11 @@ def build():
                "<li><b>Test out of sample.</b> Fit on the past, predict the later period, compare with chance.</li>"
                "<li><b>Don't smooth first.</b> Moving averages and annual sums create cycles out of nothing (panel 4).</li></ol>", wide=True),
     ]
+    for p_, r_ in zip(panels, ["support", "support", "support", "support", "support", "key", "key"]):
+        P.role(p_, r_)
+    takeaway = "Most 'cycles' people see in charts are noise. This page shows how every other page separates real cycles from patterns the eye invents."
+    evidence = (f"A naive test finds a cycle in {per_band / trials:.0%} of pure random walks; the strict bar used across this site lets through "
+                f"{strict / trials:.0%}, as a fair test should.")
     return {
         "id": "a1", "num": 1, "title": "Cycle lab",
         "question": "How do we tell a real cycle from a pattern our eyes invent?",
@@ -120,5 +125,5 @@ def build():
                     f"({st_lo:.0%}–{st_hi:.0%}). The flip side: a cycle has to be fairly large to be found"
                     + (f" (about {need}× a week's typical move for 80% detection)" if need else "") + f"; {drift_txt}.",
         "sources": "Synthetic data generated in code (seeded, reproducible).",
-        "panels": panels,
+        "panels": panels, "takeaway": takeaway, "evidence": evidence, "claims": [], "now": [],
     }

@@ -96,7 +96,25 @@ def build():
             + ("Both intervals exclude zero, so the link is real, though modest and slow-moving. " if strong else
                "The 95% interval includes zero, so the striking Japan 1990 story doesn't generalise. ")
             + "Generational turnings remain a narrative: their dates were set after the events.")
+    for p_, r_ in zip(panels, ["support", "support", "key", "support", "support"]):
+        P.role(p_, r_)
+    claims = [
+        P.claim("a8-spending", "A rising share of 45–49-year-olds lifts stock markets (Dent)", "A weak, uncertain link: Japan's 1990 story doesn't generalise."
+                if not strong else "A modest real link.", f"Correlation {r:.2f} (95% interval {lo:.2f} to {hi:.2f}) across 8 countries, {len(pts)} five-year periods.",
+                "mixed" if strong else ("not supported" if lo <= 0 else "mixed"), panels[2]["title"], None, "Global",
+                {"kind": "corr", "value": r, "lo": lo, "hi": hi}),
+        P.claim("a8-turnings", "Generational 'turnings' repeat every 80–90 years (Strauss–Howe)", "Can't be tested: the dates were chosen after the events.",
+                f"Crisis starts {', '.join(map(str, crises))}.", "descriptive", panels[4]["title"], (80, 90), "US"),
+    ]
+    now_items = []
+    if "IND" in work:
+        w_in = work["IND"].dropna()
+        now_items.append(P.now_item("India working-age share (15–64)", f"{w_in.iloc[-1]:.1f}%",
+                                    f"{w_in.index[-1]}; {'still rising' if w_in.iloc[-1] >= w_in.iloc[-5:].max() else 'past its peak'}. Slow-moving tailwind for growth, not a market timer.",
+                                    "high", "India"))
+    takeaway = "Population ageing is slow and predictable, but it doesn't reliably time stock markets; generational 'turnings' can't be tested."
+    evidence = f"Spending-wave correlation {r:.2f} (95% interval {lo:.2f} to {hi:.2f}) across 8 countries."
     return {"id": "a8", "num": 8, "title": "Demographic and generational cycles", "question": "Do population waves and generations set the rhythm of markets and politics?",
             "status": "mixed" if strong else "descriptive", "headline": head,
             "sources": "World Bank population by age and CPI (1960–2024); stock indices via Yahoo Finance (8 countries); Strauss & Howe, 'The Fourth Turning' (1997).",
-            "panels": panels}
+            "panels": panels, "takeaway": takeaway, "evidence": evidence, "claims": claims, "now": now_items}

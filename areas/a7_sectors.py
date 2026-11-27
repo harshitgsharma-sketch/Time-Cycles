@@ -80,8 +80,8 @@ def build():
                 ["Turn", "Month", "Real index"], crows),
         {"kind": "chart", "title": "Sector returns by business-cycle phase",
          "help": "Average yearly return vs the S&P 500 (SPY) for each sector ETF, 1999–2023, by phase of US industrial production "
-                 "(growth above/below zero, rising/falling). Green = beat the market in that phase.",
-         "traces": [{"type": "heatmap", "z": heat, "x": PHASES, "y": list(SECTORS.values()), "colorscale": [[0, "--bad"], [0.5, "--card"], [1, "--good"]],
+                 "(growth above/below zero, rising/falling). Blue = beat the market in that phase, orange = lagged.",
+         "traces": [{"type": "heatmap", "z": heat, "x": PHASES, "y": list(SECTORS.values()), "colorscale": [[0, "--accent-2"], [0.5, "--card"], [1, "--accent"]],
                      "zmid": 0, "text": heat, "texttemplate": "%{text}", "showscale": False, "hovertemplate": "%{y} in %{x}: %{z}%/yr<extra></extra>"}],
          "layout": {"yaxis": {"autorange": "reversed"}, "showlegend": False, "margin": {"l": 100}}, "wide": False, "height": 340},
         P.table("Is sector rotation real?", f"Permutation test per sector: do its excess returns differ across phases? {n_raw} of 9 pass before correction "
@@ -96,7 +96,28 @@ def build():
             f"({'a genuine rhythm' if h18 > res['family'] else 'not distinguishable from noise' if h18 <= 1 else 'suggestive but not conclusive'}). "
             f"US home-price peaks came {np.mean(h_gaps):.0f} ± {np.std(h_gaps):.0f} years apart. Commodity supercycles are visible but too few to test. "
             f"Sector rotation by business-cycle phase: {n_raw} of 9 sectors pass before correction, <b>{n_sig} of 9</b> after correcting for nine tests.")
+    for p_, r_ in zip(panels, ["support", "key", "support", "support", "support", "key", "support"]):
+        P.role(p_, r_)
+    min_p, min_adj = min(pvals.values()), min(adj.values())
+    claims = [
+        P.claim("a7-property", "An 18-year property cycle", "Not found in 133 years of US home prices.", f"Strength {h18:.2f} vs strict bar {res['family']:.2f}; "
+                f"price peaks {np.mean(h_gaps):.0f} ± {np.std(h_gaps):.0f} years apart.", P.verdict_from_strength(h18, res["family"]), panels[1]["title"], (15, 21), "US",
+                {"kind": "strength", "value": h18, "bar": res["family"]}),
+        P.claim("a7-rotation", "Sectors rotate with the business cycle", "Not reliably: no sector passes after correcting for nine tests." if n_sig == 0
+                else f"{n_sig} of 9 sectors pass.", f"{n_raw} of 9 sectors pass before correction, {n_sig} after (best adjusted {P.fmt_p(min_adj)}).",
+                "supported" if n_sig >= 3 else ("mixed" if n_sig >= 1 else "not supported"), panels[5]["title"], None, "US", {"kind": "p", "value": min_p, "adj": min_adj}),
+        P.claim("a7-commodity-short", "Commodity prices cycle every 3–7 years", "Not distinguishable from noise." if c_short <= 1 else
+                ("Holds up." if c_short > res_c["family"] else "Hinted at, but below the strict bar."), f"Strength {c_short:.2f} vs strict bar {res_c['family']:.2f}.",
+                P.verdict_from_strength(c_short, res_c["family"]), panels[6]["title"], (3, 7), "Global",
+                {"kind": "strength", "value": c_short, "bar": res_c["family"]}),
+        P.claim("a7-supercycle", "Commodity supercycles (20–30 years)", "Visible in charts, but only two or three since 1960: can't be tested.",
+                "Real non-energy prices peaked in the 1970s and 2008–11.", "descriptive", panels[2]["title"], (20, 30), "Global"),
+    ]
+    now_items = []
+    takeaway = "No 18-year property clock, no reliable sector rotation, and commodity supercycles are too few to test."
+    evidence = (f"18-year cycle strength {h18:.2f} vs bar {res['family']:.2f}; sector rotation passes in {n_sig} of 9 sectors after correction; "
+                f"3–7 year commodity cycle {c_short:.2f} vs bar {res_c['family']:.2f}.")
     return {"id": "a7", "num": 7, "title": "Sectors, commodities and property", "question": "Do sectors, commodities and real estate take turns in a repeating order?",
             "status": status, "headline": head,
             "sources": "Shiller US home prices and CPI (Yale); World Bank Pink Sheet commodity indices; SPDR sector ETFs via Yahoo Finance; OECD industrial production via DBnomics.",
-            "panels": panels}
+            "panels": panels, "takeaway": takeaway, "evidence": evidence, "claims": claims, "now": now_items}

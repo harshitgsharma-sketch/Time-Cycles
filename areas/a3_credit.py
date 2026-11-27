@@ -4,7 +4,7 @@ import pandas as pd
 
 from cycles import page as P
 from cycles import sources as S
-from cycles.reference import BANKING_CRISES
+from cycles.reference import BANKING_CRISES, BIS_NAMES
 from cycles.stats import auroc, band_strength, spectral_test
 
 NAMES = {"US": "United States", "JP": "Japan", "GB": "United Kingdom", "CN": "China", "IN": "India"}
@@ -63,7 +63,7 @@ def build():
             if len(w) < 4:
                 continue
             m = float(w.max())
-            crisis_rows.append([c, y, round(m, 1), P.pill("> +10", "good") if m > 10 else (P.pill("+2 to +10", "warn") if m > 2 else P.pill("< +2", "bad"))])
+            crisis_rows.append([BIS_NAMES.get(c, c), y, round(m, 1), P.pill("> +10", "good") if m > 10 else (P.pill("+2 to +10", "warn") if m > 2 else P.pill("< +2", "bad"))])
 
     us = ratio["US"]
     res = spectral_test(np.log(us.values), "rw", n_sur=800, min_period=6, seed=31)
@@ -71,7 +71,7 @@ def build():
 
     latest = sorted(((c, g.index[-1], float(g.iloc[-1])) for c, g in gaps.items() if g.index[-1] >= pd.Timestamp("2024-01-01")),
                     key=lambda x: -x[2])
-    rank_rows = [[c, d.strftime("%b %Y"), round(v, 1), P.pill("warning", "bad") if v > 10 else (P.pill("elevated", "warn") if v > 2 else P.pill("normal", "none"))]
+    rank_rows = [[BIS_NAMES.get(c, c), d.strftime("%b %Y"), round(v, 1), P.pill("warning", "bad") if v > 10 else (P.pill("elevated", "warn") if v > 2 else P.pill("normal", "none"))]
                  for c, d, v in latest]
 
     focus = ["US", "JP", "GB", "CN", "IN"]
@@ -103,7 +103,29 @@ def build():
     head = (f"Across 44 countries and {n_crises} banking crises, the credit gap warns better than chance: AUROC <b>{a3:.2f}</b> for a crisis within 3 years "
             f"({'useful' if a3 >= 0.7 else 'modest' if a3 >= 0.6 else 'weak'}). It is a warning light, not a clock: thresholds that catch most crises also flag many calm periods. "
             f"The 15–20 year financial cycle in US credit {fin_txt} ({fin:.2f} vs strict bar {res['family']:.2f}).")
+    for p_, r_ in zip(panels, ["support", "support", "key", "method", "support", "support", "now"]):
+        P.role(p_, r_)
+    claims = [
+        P.claim("a3-gap", "Credit booms (credit gap above trend) predict banking crises",
+                "Partly: a real but modest warning light, not a timer." if a3 < 0.7 else "Yes: a useful early-warning signal.",
+                f"AUROC {a3:.2f} for a crisis within 3 years (0.5 = coin flip), {len(df):,} country-quarters, {n_crises} crises.",
+                "supported" if a3 >= 0.7 else ("mixed" if a3 >= 0.6 else "not supported"), panels[2]["title"], None,
+                metric={"kind": "auroc", "value": a3}),
+        P.claim("a3-fincycle", "A 15–20 year financial cycle in credit (BIS)", "Hinted at in US credit, but not strong enough to clear the strict bar."
+                if fin <= res["family"] else "Holds up in US credit.",
+                f"Strength {fin:.2f} vs strict bar {res['family']:.2f}.", P.verdict_from_strength(fin, res["family"]), panels[5]["title"], (15, 20),
+                metric={"kind": "strength", "value": fin, "bar": res["family"]}),
+    ]
+    top = latest[:3]
+    now_items = [P.now_item(f"Credit gap · {BIS_NAMES.get(c, c)} (highest now)", f"{v:+.1f}", f"points above trend, {d:%b %Y}. Above +10 is the Basel warning level.", "medium",
+                            "India" if c == "IN" else ("US" if c == "US" else "Global"), "bad" if v > 10 else None) for c, d, v in top]
+    if "IN" in gaps:
+        g_in = gaps["IN"]
+        now_items.append(P.now_item("Credit gap · India", f"{g_in.iloc[-1]:+.1f}", f"points above trend, {g_in.index[-1]:%b %Y}.", "medium", "India",
+                                    "bad" if g_in.iloc[-1] > 10 else None))
+    takeaway = "Credit booms are a real but modest warning sign for banking crises; they don't keep time."
+    evidence = f"Across 44 countries and {n_crises} crises the credit gap scores AUROC {a3:.2f} (0.5 = coin flip, 0.7 = useful)."
     return {"id": "a3", "num": 3, "title": "Credit and debt cycles", "question": "Do debt booms build and bust in a repeating pattern?",
             "status": status, "headline": head,
             "sources": "BIS total credit and credit-to-GDP gap statistics (44 economies); Laeven & Valencia (2018) systemic banking crises; NBER recessions.",
-            "panels": panels}
+            "panels": panels, "takeaway": takeaway, "evidence": evidence, "claims": claims, "now": now_items}

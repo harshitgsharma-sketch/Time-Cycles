@@ -160,9 +160,14 @@ def spectrum_panel(res, title, help, scale=1.0, unit="years", bands=(), marks=()
              "yanchor": "bottom", "font": {"size": 10, "color": "--muted"}} for m, lab in marks]
     nice = [v for v in (0.25, 0.5, 1, 2, 3, 5, 7, 10, 15, 20, 30, 40, 60, 80, 100, 150, 250, 400, 600, 1000)
             if per.min() <= v <= per.max()]
+    # Label the lines directly at the short-cycle (right-hand) end instead of using a legend.
+    for val, lab, col in ((band[0], "noise band", "--muted"), (band[0] * fam, "strict bar", "--bad")):
+        if val > 0:
+            ann.append({"x": math.log10(per[0]), "y": math.log10(val), "xref": "x", "yref": "y", "text": lab, "showarrow": False,
+                        "xanchor": "right", "yanchor": "bottom", "font": {"size": 10, "color": col}})
     layout = {"xaxis": {"type": "log", "title": {"text": f"cycle length ({unit})"}, "autorange": "reversed",
                         "tickvals": nice, "ticktext": [f"{v:g}" for v in nice]},
-              "yaxis": {"type": "log", "showticklabels": False, "title": {"text": "strength"}}}
+              "yaxis": {"type": "log", "showticklabels": False, "title": {"text": "strength"}}, "showlegend": False}
     return chart(title, help, traces, layout, shapes, wide=wide, annotations=ann)
 
 
@@ -176,6 +181,60 @@ def peak_text(res, scale=1.0, unit="years"):
     if ok:
         parts.append("only beats the looser per-length band: " + ", ".join(f(p) for p in ok))
     return "; ".join(parts) if parts else "nothing beats noise"
+
+
+# ----------------------------------------------------- roles, claims, now
+
+def role(panel, r, market=None):
+    """Tag a panel's place in the page: 'now', 'key' (the chart that settles it), 'support', 'method'.
+    market: 'India' / 'US' / None (global) for the market switch."""
+    panel["role"] = r
+    if market:
+        panel["market"] = market
+    return panel
+
+
+def key(p, market=None): return role(p, "key", market)
+def support(p, market=None): return role(p, "support", market)
+def method(p, market=None): return role(p, "method", market)
+def current(p, market=None): return role(p, "now", market)
+
+
+def fmt_p(p):
+    if p is None or not np.isfinite(p):
+        return "p n/a"
+    return "p < 0.001" if p < 0.001 else (f"p = {p:.3f}" if p < 0.01 else f"p = {p:.2f}")
+
+
+def verdict_from_strength(v, bar):
+    if not np.isfinite(v):
+        return "descriptive"
+    return "supported" if v > bar else ("mixed" if v > 1 else "not supported")
+
+
+def verdict_from_p(p, adj=None):
+    a = adj if adj is not None else p
+    return "supported" if a < 0.05 else ("mixed" if p < 0.05 else "not supported")
+
+
+def claim(cid, claim_text, takeaway, evidence, verdict, panel=None, period=None, market="Global", metric=None):
+    """One tested (or untestable) claim.
+
+    period: typical cycle length in years (number or (lo, hi)); None if the claim isn't about a cycle length.
+    metric: {"kind": "strength", "value", "bar"} | {"kind": "p", "value", "adj"} | {"kind": "auroc", "value"} |
+            {"kind": "corr", "value", "lo", "hi"} — drives the evidence meter.
+    """
+    return {"id": cid, "claim": claim_text, "takeaway": takeaway, "evidence": evidence, "verdict": verdict,
+            "panel": panel, "period": period, "market": market, "metric": metric}
+
+
+def now_item(label, value, note, trust, market="Global", tone=None):
+    """A current reading for the Now page. trust: 'high' | 'medium' | 'low' (how much the evidence backs acting on it)."""
+    return {"label": label, "value": value, "note": note, "trust": trust, "market": market, "tone": tone}
+
+
+def slug(text):
+    return "".join(c if c.isalnum() else "-" for c in text.lower()).strip("-")[:60]
 
 
 # ------------------------------------------------------------------- write
@@ -201,6 +260,8 @@ def write_area(area: dict):
     (OUT_DIR / f"{area['id']}.js").write_text("window.AREA = " + json.dumps(_clean(area), separators=(",", ":")) + ";\n")
 
 
-def write_hub(cards: list, generated: str):
+def write_hub(cards: list, generated: str, claims=(), now=(), history=()):
+    """Site-wide index: area cards, every claim, current readings and the findings history (loaded on every page)."""
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "hub.js").write_text("window.HUB = " + json.dumps(_clean({"generated": generated, "areas": cards}), separators=(",", ":")) + ";\n")
+    data = {"generated": generated, "areas": cards, "claims": list(claims), "now": list(now), "history": list(history)}
+    (OUT_DIR / "hub.js").write_text("window.HUB = " + json.dumps(_clean(data), separators=(",", ":")) + ";\n")

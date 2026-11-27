@@ -36,15 +36,25 @@ Tests for the statistics:
 
 See [IMPROVEMENTS.md](IMPROVEMENTS.md) for the critical review: 10 improvements per area, their priority, status, and how the conclusions changed.
 
+## Site structure
+
+- **Findings** (`index.html`): every claim grouped by verdict (holds up / partly / doesn't / can't be tested), one plain sentence each
+- **Where we are now** (`now.html`): today's readings with a trust label
+- **All claims** (`claims.html`): search and filter by verdict, market, time scale and area; filters live in the URL so views can be shared
+- **Cycle map** (`map.html`): every cycle on one log time scale, coloured by verdict
+- **Area pages** (`area.html?id=aN`): verdict → now → the evidence that settles it → supporting detail → method (collapsed); India/US switch; link to any chart with `#`
+- **Glossary** and **What changed & data dates** (findings history, dataset freshness)
+
 ## Layout
 
 - `cycles/sources.py`: fetchers for every dataset, with caching
 - `cycles/stats.py`: spectral test vs noise, turning points, permutation tests
 - `cycles/page.py`: builds chart/table panels and writes `dashboard/data/*.js`
-- `cycles/analysis.py`, `cycles/data.py`: the market (area 5) analysis
-- `areas/aN_*.py`: one module per area, each returning its page (`a5_calendar.py` is area 5's calendar-tests page)
+- `cycles/analysis.py`, `cycles/data.py`: the Hurst-cycle analysis used by area 5
+- `cycles/history.py`: findings that changed after reviews
+- `areas/aN_*.py`: one module per area, each returning its page, plain-language takeaway, claims and current readings
 - `run.py`: runs all areas and writes the hub
-- `dashboard/`: `index.html` (hub), `area.html?id=aN` (areas), `market.html` (area 5), `area.html?id=a5b` (calendar tests)
+- `dashboard/`: the static site; `assets/render.js` (shared template, meters, glossary, freshness), `assets/glossary.js`, `data/hub.js` (all claims and readings)
 - `tests/`: checks for the statistics
 
 ## Known gaps

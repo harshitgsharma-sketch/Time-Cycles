@@ -20,6 +20,14 @@ from .data import DATA_DIR, fetch_daily
 UA = {"User-Agent": "Mozilla/5.0"}
 DAY = 86400
 REFRESH = False  # set by run.py --refresh
+LOG = {}  # dataset label -> last date covered; run.py snapshots this per area for freshness badges
+
+
+def _log(label, end):
+    """end: a date, or a year number (annual data, logged as 31 Dec of that year)."""
+    if isinstance(end, (int, np.integer, float, np.floating)):
+        end = pd.Timestamp(int(end), 12, 31)
+    LOG[label] = pd.Timestamp(end).strftime("%Y-%m-%d")
 
 
 def _get(url: str, name: str, max_age: float = 7 * DAY) -> bytes:
@@ -43,9 +51,9 @@ def _get(url: str, name: str, max_age: float = 7 * DAY) -> bytes:
 # ------------------------------------------------------------------ Yahoo
 
 def yahoo_daily(symbol: str, start: str = "2000-01-01") -> pd.Series:
-    if REFRESH:
-        return fetch_daily(symbol, start=start, refresh=True)
-    return fetch_daily(symbol, start=start)
+    s = fetch_daily(symbol, start=start, refresh=REFRESH)
+    _log(f"Yahoo {symbol}", s.index[-1])
+    return s
 
 
 def yahoo_monthly(symbol: str, start: str = "1950-01-01") -> pd.Series:
@@ -71,6 +79,7 @@ def shiller_monthly() -> pd.DataFrame:
     # CAPE: real price / 10-year average real earnings
     real_e = d["earn"] * d["cpi"].iloc[-1] / d["cpi"]
     d["cape"] = d["real_price"] / real_e.rolling(120).mean()
+    _log("Shiller US stocks, CPI, rates", d["price"].dropna().index[-1])
     return d
 
 
@@ -80,7 +89,9 @@ def shiller_home_annual() -> pd.DataFrame:
     d = pd.read_excel(DATA_DIR / "shiller_home.xls", header=None, skiprows=7)
     s = pd.DataFrame({"t": pd.to_numeric(d[0], errors="coerce"), "real_home": pd.to_numeric(d[1], errors="coerce")}).dropna()
     s["year"] = np.floor(s["t"]).astype(int)
-    return s.groupby("year")["real_home"].mean().to_frame()
+    out = s.groupby("year")["real_home"].mean().to_frame()
+    _log("Shiller US home prices", int(np.floor(s["t"].max())))
+    return out
 
 
 # -------------------------------------------------------------------- BIS
@@ -92,6 +103,7 @@ def bis(flow: str, version: str, key: str, name: str) -> pd.DataFrame:
     df["value"] = pd.to_numeric(df["OBS_VALUE"], errors="coerce")
     tp = df["TIME_PERIOD"].str.replace(r"-Q(\d)", lambda m: f"-{(int(m.group(1)) - 1) * 3 + 1:02d}", regex=True)
     df["date"] = pd.to_datetime(tp, format="mixed")
+    _log(f"BIS {flow}", df.loc[df["value"].notna(), "date"].max())
     return df
 
 
@@ -103,7 +115,9 @@ def worldbank(indicator: str, countries=("USA", "IND", "JPN", "CHN")) -> pd.Data
     tag = "" if tuple(countries) == ("USA", "IND", "JPN", "CHN") else "_" + "-".join(countries)
     data = json.loads(_get(url, f"wb_{indicator}{tag}.json"))[1]
     df = pd.DataFrame([{"country": r["countryiso3code"], "year": int(r["date"]), "value": r["value"]} for r in data])
-    return df.dropna().pivot(index="year", columns="country", values="value").sort_index()
+    out = df.dropna().pivot(index="year", columns="country", values="value").sort_index()
+    _log(f"World Bank {indicator}", int(out.index.max()))
+    return out
 
 
 def pinksheet_indices() -> pd.DataFrame:
@@ -119,6 +133,7 @@ def pinksheet_indices() -> pd.DataFrame:
     body = d[d[0].astype(str).str.match(r"^\d{4}M\d{2}$")]
     out = pd.DataFrame({labels[c]: pd.to_numeric(body[c], errors="coerce") for c in labels})
     out.index = pd.to_datetime(body[0].str.replace("M", "-") + "-01")
+    _log("World Bank commodity prices", out.dropna(how="all").index[-1])
     return out
 
 
@@ -126,7 +141,9 @@ def pinksheet_indices() -> pd.DataFrame:
 
 def owid(slug: str) -> pd.DataFrame:
     raw = _get(f"https://ourworldindata.org/grapher/{slug}.csv?v=1&csvType=full&useColumnShortNames=true", f"owid_{slug}.csv")
-    return pd.read_csv(io.BytesIO(raw))
+    df = pd.read_csv(io.BytesIO(raw))
+    _log(f"Our World in Data: {slug}", int(df["year"].max()))
+    return df
 
 
 # --------------------------------------------------------------- DBnomics
@@ -142,7 +159,9 @@ def oecd_ip(country: str) -> pd.Series:
                f"oecd_ip_{country.lower()}.json")
     doc = json.loads(raw)["series"]["docs"][0]
     s = pd.Series(doc["value"], index=pd.to_datetime(doc["period"]), dtype=float)
-    return s.replace("NA", np.nan).dropna()
+    s = s.replace("NA", np.nan).dropna()
+    _log(f"OECD industrial production {country}", s.index[-1])
+    return s
 
 
 # ----------------------------------------------------------------- nature
@@ -152,7 +171,9 @@ def sunspots_monthly() -> pd.Series:
     rows = [r.split(";") for r in raw.decode().strip().splitlines()]
     idx = pd.to_datetime([f"{int(r[0])}-{int(r[1]):02d}-01" for r in rows])
     s = pd.Series([float(r[3]) for r in rows], index=idx)
-    return s[s >= 0]
+    s = s[s >= 0]
+    _log("SILSO sunspots", s.index[-1])
+    return s
 
 
 def noaa_table(url: str, name: str) -> pd.Series:
@@ -169,4 +190,6 @@ def noaa_table(url: str, name: str) -> pd.Series:
             if v > -90:
                 idx.append(pd.Timestamp(y, m, 1))
                 vals.append(v)
-    return pd.Series(vals, index=pd.DatetimeIndex(idx))
+    out = pd.Series(vals, index=pd.DatetimeIndex(idx))
+    _log(f"NOAA {name.replace('noaa_', '').replace('.txt', '').upper()}", out.index[-1])
+    return out

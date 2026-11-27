@@ -71,7 +71,7 @@ def build():
         return P.chart(name, f"Average next-quarter return by percentile bucket at quarter-end ({n} non-overlapping quarters; percentiles use only past data). "
                        f"Permutation p = {p:.3f}{' — differences are real' if p < 0.05 else ' — could be chance'}.",
                        [P.bars(labels, P.ys(m.values, 2), "Avg next-quarter return %",
-                               ["--good" if v > np.nanmean(m.values) else "--muted" for v in m.values], err=P.ys(e.values, 2))],
+                               ["--accent" if v > np.nanmean(m.values) else "--muted" for v in m.values], err=P.ys(e.values, 2))],
                        {"yaxis": {"title": {"text": "% next quarter"}}, "showlegend": False})
 
     panels = [
@@ -105,7 +105,28 @@ def build():
             f"({latest_cape.iloc[-1]:.0f}) implies about {implied:+.1f}% a year real. Short-term fear gauges, tested without look-ahead on non-overlapping quarters, "
             + (f"show real differences for: {', '.join(sig_short)}" if sig_short else "show no reliable edge (pendulum, US VIX and India VIX all p ≥ 0.05)")
             + f". The pendulum now reads <b>{now:.0f}</b> ({mood}).")
+    for p_, r_, m_ in zip(panels, ["support", "support", "support", "support", "key", "now"], [None, "US", "US", "India", "US", None]):
+        P.role(p_, r_, m_)
+    claims = [
+        P.claim("a6-cape", "Expensive markets (high CAPE) deliver lower 10-year returns", "Yes: the strongest market signal tested on this site, but only over a decade.",
+                f"Correlation {r:.2f} since 1881 ({r_sparse:.2f} using one point per decade).", "supported" if r < -0.4 else "mixed", panels[4]["title"], None, "US",
+                {"kind": "corr", "value": r}),
+        P.claim("a6-vix-us", "Buy when the VIX is high (US)", "No reliable edge once tested without hindsight.", f"Next-quarter returns by VIX level: {P.fmt_p(us_p)}.",
+                P.verdict_from_p(us_p), panels[2]["title"], None, "US", {"kind": "p", "value": us_p}),
+        P.claim("a6-vix-in", "Buy when India VIX is high", "No reliable edge.", f"Next-quarter Nifty returns by India VIX level: {P.fmt_p(in_p)}.",
+                P.verdict_from_p(in_p), panels[3]["title"], None, "India", {"kind": "p", "value": in_p}),
+        P.claim("a6-pendulum", "A fear–greed gauge times the market", "No reliable edge.", f"Next-quarter S&P returns by pendulum reading: {P.fmt_p(pg_p)}.",
+                P.verdict_from_p(pg_p), panels[1]["title"], None, "US", {"kind": "p", "value": pg_p}),
+    ]
+    now_items = [
+        P.now_item("S&P fear–greed pendulum", f"{now:.0f}", f"{mood.title()} (0 fear, 100 greed). Describes the mood; doesn't predict returns.", "low", "US",
+                   "bad" if now > 70 else ("good" if now < 30 else None)),
+        P.now_item("CAPE-implied US real return", f"{implied:+.1f}%/yr", f"Next 10 years, ± {resid_sd:.1f}. From CAPE {latest_cape.iloc[-1]:.0f} ({latest_cape.index[-1]:%b %Y}, latest in dataset).",
+                   "high", "US"),
+    ]
+    takeaway = "Expensive markets reliably deliver lower 10-year returns, but short-term fear and greed gauges don't time the market."
+    evidence = f"CAPE vs next-10-year real return: correlation {r:.2f}. VIX and fear–greed tests: {P.fmt_p(us_p)} (US), {P.fmt_p(in_p)} (India), {P.fmt_p(pg_p)} (pendulum)."
     return {"id": "a6", "num": 6, "title": "Sentiment and crowd psychology", "question": "Do fear and greed swing like a pendulum, and does it pay to lean against them?",
             "status": status, "headline": head,
             "sources": "Yahoo Finance (^VIX, ^INDIAVIX, ^GSPC, ^NSEI); Shiller CAPE and total returns (Yale, data to 2023).",
-            "panels": panels}
+            "panels": panels, "takeaway": takeaway, "evidence": evidence, "claims": claims, "now": now_items}
