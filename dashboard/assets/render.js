@@ -117,7 +117,7 @@
     return max;
   }
   window.dataBadge = end => end ? `<span class="badge ${isStale(end) ? "stale" : ""}" title="${isStale(end) ? "This data is more than 15 months old" : "Latest data point"}">` +
-    `${isStale(end) ? "⚠ " : ""}Data to ${fmtMonth(end)}</span>` : "";
+    `${isStale(end) ? "Stale · " : ""}Data to ${fmtMonth(end)}</span>` : "";
 
   // ------------------------------------------------------------ market switch
   const MKEY = "tc-market";
@@ -141,7 +141,7 @@
     const side = document.getElementById("side");
     if (!side) return;
     const link = (href, label, key) => `<a class="nav" href="${href}" ${key === active ? 'aria-current="page"' : ""}><span>${label}</span></a>`;
-    side.innerHTML = `<a class="brand" href="index.html">Time Cycles</a>
+    side.innerHTML = `<a class="brand" href="index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M1 11c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4 5-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Time Cycles</a>
       ${link("index.html", "Findings", "home")}
       ${link("now.html", "Where we are now", "now")}
       ${link("claims.html", "All claims", "claims")}
@@ -238,7 +238,7 @@
     for (const [r, label] of groups) {
       const ps = A.panels.filter(p => roleOf(p) === r);
       if (!ps.length) continue;
-      sec.insertAdjacentHTML("beforeend", `<div class="section-title">${label}</div>`);
+      sec.insertAdjacentHTML("beforeend", `<h2 class="section-title">${label}</h2>`);
       const grid = document.createElement("div"); grid.className = "grid"; sec.appendChild(grid);
       for (const p of ps) { const m = makeCard(p, ++n); grid.appendChild(m.card); draws.push(m); }
     }

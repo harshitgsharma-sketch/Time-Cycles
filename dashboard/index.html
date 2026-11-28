@@ -4,48 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Time Cycles</title>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <style>
-  .hero { margin: 8px 0 18px; max-width: 780px; }
-  .hero .lead { font-size: 18px; line-height: 1.5; margin: 8px 0 0; }
-  .tally { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0 8px; }
-  .tally a { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--v); border-radius: 10px; padding: 10px 14px; color: var(--ink); text-decoration: none; }
-  .tally a:hover { border-color: var(--accent); }
-  .tally b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; color: var(--v); }
-  .tally span { font-size: 13px; color: var(--muted); }
-  .start { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 14px 0 6px; }
-  .start a { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; color: var(--ink); text-decoration: none; }
-  .start a:hover { border-color: var(--accent); }
-  .start b { display: block; font-size: 14px; }
-  .start span { font-size: 13px; color: var(--muted); }
-  .more-btn { margin-top: 8px; font: inherit; font-size: 13px; color: var(--accent); background: none; border: 0; cursor: pointer; padding: 4px 0; }
-  .areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
-  .areas a { display: grid; gap: 6px; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--v); border-radius: 8px;
-             padding: 12px 14px; color: var(--ink); text-decoration: none; font-size: 13px; }
-  .areas a:hover { border-color: var(--accent); }
-  .areas .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-  .areas b { font-size: 14px; }
-  @media (max-width: 600px) { .tally { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hero { margin: 4px 0 8px; }
+  .hero h1 { font-size: clamp(30px, 4vw, 42px); }
+  .hero .lead { font-size: 18px; line-height: 1.55; margin: 10px 0 0; max-width: 68ch; }
+  .start { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 28px; margin: 28px 0 8px; border-top: 1px solid var(--line); }
+  .start a { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .start a:hover b { color: var(--accent); }
+  .start b { display: block; font-size: 15px; font-weight: 650; }
+  .start span { font-size: 13.5px; color: var(--muted); }
+  .more-btn { margin-top: 10px; font: inherit; font-size: 14px; font-weight: 500; color: var(--accent); background: none; border: 0; cursor: pointer; padding: 6px 0; }
+  .more-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .areas a { display: grid; gap: 8px; align-content: start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+             padding: 14px 16px; color: var(--ink); text-decoration: none; font-size: 14px; transition: border-color .15s, box-shadow .15s; }
+  .areas a:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); box-shadow: 0 2px 10px rgba(16, 24, 40, .06); text-decoration: none; }
+  .areas .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .areas b { font-size: 15px; font-weight: 650; }
+  .areas .n { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 6px; font-weight: 500; }
+  .areas .tk { color: var(--muted); }
+  .group-head.v-supported h2, .group-head.v-mixed h2, .group-head.v-not-supported h2 { color: var(--v); }
 </style>
 </head>
 <body>
 <div class="layout">
   <nav class="side" id="side" aria-label="Site"></nav>
   <div class="main">
-    <button class="menu-btn" type="button">☰ Menu</button>
+    <button class="menu-btn" type="button" aria-label="Open menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Menu</button>
     <div class="wrap">
       <div class="hero">
         <h1>What we found</h1>
         <p class="lead" id="lead"></p>
       </div>
-      <div class="tally" id="tally"></div>
+      <div class="strip" id="tally" aria-label="Claims by verdict"></div>
       <div class="start">
-        <a href="now.html"><b>Where we are now →</b><span>Today's readings, with how far to trust each one</span></a>
-        <a href="claims.html"><b>Search all claims →</b><span>Filter by verdict, market and time scale</span></a>
-        <a href="map.html"><b>Cycle map →</b><span>Every cycle on one time scale, from days to centuries</span></a>
-        <a href="area.html?id=a1"><b>How we test →</b><span>Why most chart 'cycles' are noise</span></a>
+        <a href="now.html"><b>Where we are now</b><span>Today's readings, with how far to trust each one</span></a>
+        <a href="claims.html"><b>Search all claims</b><span>Filter by verdict, market and time scale</span></a>
+        <a href="map.html"><b>Cycle map</b><span>Every cycle on one time scale, from days to centuries</span></a>
+        <a href="area.html?id=a1"><b>How we test</b><span>Why most chart 'cycles' are noise</span></a>
       </div>
-      <div class="toolbar" style="margin-top:18px"><label>Market</label><span id="mk"></span></div>
+      <div class="toolbar" style="margin-top:28px"><label>Market</label><span id="mk"></span></div>
       <div id="groups"></div>
       <div class="group-head"><h2>The ten areas</h2></div>
       <div class="areas" id="areas"></div>
@@ -54,7 +53,7 @@
   </div>
 </div>
 <script src="assets/glossary.js"></script>
-<script src="assets/render.js"></script>
+<script src="assets/render.js?v=2"></script>
 <script src="data/hub.js"></script>
 <script>
 shell("home");
@@ -75,15 +74,17 @@ function render() {
     `We tested <b>${claims.length} claims</b> about rhythms in markets, economies, history and nature${sel === "all" ? "" : ` (${sel} and global)`}. ` +
     `<b>${by("supported").length}</b> hold up, ${by("mixed").length} partly hold, ${by("not supported").length} don't, and ${by("descriptive").length} can't be tested. ` +
     `What holds up: natural cycles like the Sun's, the yield curve as a recession warning, and valuation as a guide to 10-year returns. Market-timing cycles don't.`;
-  document.getElementById("tally").innerHTML = VERDICT_ORDER.map(v =>
-    `<a class="${vcls(v)}" href="#g-${slug(v)}"><b>${by(v).length}</b><span>${VERDICT[v]}</span></a>`).join("");
+  const present = VERDICT_ORDER.filter(v => by(v).length);
+  document.getElementById("tally").innerHTML =
+    `<div class="bar">${present.map(v => `<a class="${vcls(v)}" href="#g-${slug(v)}" style="flex:${by(v).length}" title="${by(v).length} ${VERDICT[v]}" aria-label="${by(v).length} claims: ${VERDICT[v]}"></a>`).join("")}</div>` +
+    `<div class="legend">${VERDICT_ORDER.map(v => `<a class="${vcls(v)}" href="#g-${slug(v)}"><b>${by(v).length}</b><span>${VERDICT[v]}</span></a>`).join("")}</div>`;
   document.getElementById("groups").innerHTML = VERDICT_ORDER.map(v => {
     const list = by(v);
     if (!list.length) return "";
     const lim = LIMIT[v];
-    return `<div class="group-head ${vcls(v)}" id="g-${slug(v)}"><h2 style="color:var(--v)">${VERDICT[v]}</h2><span class="c">${list.length} claims · ${INTRO[v]}</span></div>
+    return `<div class="group-head ${vcls(v)}" id="g-${slug(v)}"><h2>${VERDICT[v]}</h2><span class="c">${list.length} claims · ${INTRO[v]}</span></div>
       <div class="claim-list">${list.map((c, i) => `<div ${i >= lim ? 'hidden data-more="' + slug(v) + '"' : ""}>${claimRow(c, { pill: false })}</div>`).join("")}</div>
-      ${list.length > lim ? `<button class="more-btn" data-g="${slug(v)}">Show all ${list.length} →</button>` : ""}`;
+      ${list.length > lim ? `<button class="more-btn" data-g="${slug(v)}">Show all ${list.length}</button>` : ""}`;
   }).join("");
   document.querySelectorAll(".more-btn").forEach(b => b.onclick = () => {
     document.querySelectorAll(`[data-more="${b.dataset.g}"]`).forEach(e => e.hidden = false); b.remove();
@@ -93,8 +94,8 @@ if (H) {
   marketSwitch(document.getElementById("mk"), render);
   render();
   document.getElementById("areas").innerHTML = H.areas.map(a => `
-    <a class="${vcls(a.status)}" href="${a.href}"><span class="top"><b>${a.num}. ${esc(a.title)}</b>${vpill(a.status)}</span>
-      <span>${glossify(a.takeaway || "", true)}</span></a>`).join("");
+    <a class="${vcls(a.status)}" href="${a.href}"><span class="top"><b><span class="n">${a.num}</span>${esc(a.title)}</b>${vpill(a.status)}</span>
+      <span class="tk">${glossify(a.takeaway || "", true)}</span></a>`).join("");
   document.getElementById("foot").innerHTML = `Built ${esc(H.generated)}. <a href="changes.html">What changed & data dates</a>. Research tool, not trading advice.`;
 } else {
   document.getElementById("lead").textContent = "No data yet — run: .venv/bin/python run.py";

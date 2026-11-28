@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where We Are Now</title>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 </head>
 <body>
 <div class="layout">
   <nav class="side" id="side" aria-label="Site"></nav>
   <div class="main">
-    <button class="menu-btn" type="button">☰ Menu</button>
+    <button class="menu-btn" type="button" aria-label="Open menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Menu</button>
     <div class="wrap">
       <header>
         <h1>Where we are now</h1>
@@ -23,7 +23,7 @@
   </div>
 </div>
 <script src="assets/glossary.js"></script>
-<script src="assets/render.js"></script>
+<script src="assets/render.js?v=2"></script>
 <script src="data/hub.js"></script>
 <script>
 shell("now");
@@ -39,13 +39,12 @@ function render() {
   document.getElementById("groups").innerHTML = ["high", "medium", "low"].map(t => {
     const list = items.filter(n => n.trust === t);
     if (!list.length) return "";
-    return `<div class="group-head"><h2>${TRUST[t][0]}</h2><span class="c">${TRUST[t][1]}</span></div>
+    return `<div class="group-head"><h2 class="trust-h ${t}">${TRUST[t][0]}</h2><span class="c">${TRUST[t][1]}</span></div>
       <div class="now-grid">${list.map(n => `<div class="now-card">
-        <span class="trust ${t}">${t} trust</span>
         <span class="l">${esc(n.label)}${n.market && n.market !== "Global" ? ` <span class="badge market">${esc(n.market)}</span>` : ""}</span>
         <span class="v ${n.tone || ""}">${esc(n.value)}</span>
         <span class="nt">${glossify(n.note)}</span>
-        <a href="${n.href}" class="sub">From ${esc(n.area_title)} →</a></div>`).join("")}</div>`;
+        <a href="${n.href}" class="sub">From ${esc(n.area_title)}</a></div>`).join("")}</div>`;
   }).join("");
 }
 marketSwitch(document.getElementById("mk"), render);

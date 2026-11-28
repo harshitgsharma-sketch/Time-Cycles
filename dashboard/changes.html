@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Changed</title>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <style>
   .hist { display: grid; gap: 10px; }
   .hist .card { display: grid; gap: 6px; }
@@ -19,7 +19,7 @@
 <div class="layout">
   <nav class="side" id="side" aria-label="Site"></nav>
   <div class="main">
-    <button class="menu-btn" type="button">☰ Menu</button>
+    <button class="menu-btn" type="button" aria-label="Open menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Menu</button>
     <div class="wrap">
       <header>
         <h1>What changed & data dates</h1>
@@ -27,13 +27,13 @@
       </header>
       <div class="group-head"><h2>Findings that changed</h2><span class="c" id="hc"></span></div>
       <div class="hist" id="hist"></div>
-      <div class="group-head" id="freshness"><h2>Data dates</h2><span class="c">⚠ marks data more than 15 months old. Stale data mostly affects long-history tests, not today's readings.</span></div>
+      <div class="group-head" id="freshness"><h2>Data dates</h2><span class="c">“Stale” marks data more than 15 months old. Stale data mostly affects long-history tests, not today's readings.</span></div>
       <section class="card"><div class="tbl" style="max-height:none"><table id="fresh"></table></div></section>
     </div>
   </div>
 </div>
 <script src="assets/glossary.js"></script>
-<script src="assets/render.js"></script>
+<script src="assets/render.js?v=2"></script>
 <script src="data/hub.js"></script>
 <script>
 shell("changes");
@@ -50,7 +50,7 @@ for (const a of H.areas) for (const d of a.datasets || []) rows.push({ a, d });
 rows.sort((x, y) => x.d.end.localeCompare(y.d.end));
 document.getElementById("fresh").innerHTML = `<thead><tr><th>Dataset</th><th>Used in</th><th>Data to</th><th>Age</th></tr></thead><tbody>` +
   rows.map(({ a, d }) => `<tr><td>${esc(d.name)}</td><td><a href="${a.href}">${esc(a.title)}</a></td>
-    <td>${isStale(d.end) ? "⚠ " : ""}${fmtMonth(d.end)}</td><td>${monthsOld(d.end)} months</td></tr>`).join("") + `</tbody>`;
+    <td>${fmtMonth(d.end)}${isStale(d.end) ? ' <span class="stale-mark">Stale</span>' : ""}</td><td>${monthsOld(d.end)} months</td></tr>`).join("") + `</tbody>`;
 if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 50); }
 </script>
 </body>

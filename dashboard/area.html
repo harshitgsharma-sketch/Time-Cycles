@@ -4,17 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Time Cycles Area</title>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=2">
 </head>
 <body>
 <div class="layout">
   <nav class="side" id="side" aria-label="Site"></nav>
   <div class="main">
-    <button class="menu-btn" type="button">☰ Menu</button>
+    <button class="menu-btn" type="button" aria-label="Open menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Menu</button>
     <div class="wrap">
       <div class="crumbs" id="crumbs"></div>
       <header>
-        <div class="sub" id="kicker"></div>
         <h1 id="title">Loading…</h1>
         <p class="q" id="question"></p>
       </header>
@@ -25,7 +24,7 @@
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js"></script>
 <script src="assets/glossary.js"></script>
-<script src="assets/render.js"></script>
+<script src="assets/render.js?v=2"></script>
 <script src="data/hub.js"></script>
 <script>
 const id = (new URLSearchParams(location.search).get("id") || "a1").replace(/[^a-z0-9]/g, "");
@@ -42,14 +41,14 @@ function draw() {
   const areas = (window.HUB && HUB.areas) || [];
   const i = areas.findIndex(a => a.id === A.id);
   document.title = `${A.title} · Time Cycles`;
-  document.getElementById("kicker").textContent = `Area ${A.num} of 10`;
   document.getElementById("title").textContent = A.title;
   document.getElementById("question").textContent = A.question;
-  document.getElementById("crumbs").innerHTML = `<a href="index.html">Findings</a>` +
-    (i > 0 ? ` · <a href="${areas[i - 1].href}">← ${esc(areas[i - 1].title)}</a>` : "") +
-    (i >= 0 && i < areas.length - 1 ? ` · <a href="${areas[i + 1].href}">${esc(areas[i + 1].title)} →</a>` : "");
+  document.getElementById("crumbs").innerHTML = `<a href="index.html">Findings</a><span aria-hidden="true">/</span><span class="pos">Area ${A.num} of ${areas.length || 10}</span>` +
+    `<span class="nextprev">` +
+    (i > 0 ? `<a href="${areas[i - 1].href}" rel="prev">← ${esc(areas[i - 1].title)}</a>` : "") +
+    (i >= 0 && i < areas.length - 1 ? `<a href="${areas[i + 1].href}" rel="next">${esc(areas[i + 1].title)} →</a>` : "") + `</span>`;
   redraw = renderArea(A, document.getElementById("area"));
-  const ds = (A.datasets || []).map(d => `${esc(d.name)} to ${fmtMonth(d.end)}${isStale(d.end) ? " ⚠" : ""}`).join(" · ");
+  const ds = (A.datasets || []).map(d => `${esc(d.name)} to ${fmtMonth(d.end)}${isStale(d.end) ? ' <span class="stale-mark">(stale)</span>' : ""}`).join(" · ");
   document.getElementById("foot").innerHTML = `<b>Sources:</b> ${esc(A.sources)}<br><b>Data coverage:</b> ${ds || "–"} ` +
     `(<a href="changes.html#freshness">all data dates</a>). Research tool, not trading advice.`;
 }
