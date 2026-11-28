@@ -34,6 +34,18 @@ Tests for the statistics:
 .venv/bin/python -m pytest -q tests
 ```
 
+## Publish it
+
+`dashboard/` is a complete static site (data files included; Plotly loads from cdnjs), so any static host can serve it as-is.
+
+GitHub Pages, using the included workflow `.github/workflows/pages.yml`:
+
+1. One time: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Push to `main` or `feat/market-cycle-dashboard` (or run **Actions → Publish dashboard → Run workflow**).
+3. The site appears at https://harshitgsharma-sketch.github.io/Time-Cycles/
+
+To refresh the numbers before publishing: `.venv/bin/python run.py --refresh`, check locally, commit `dashboard/data/`, push.
+
 See [IMPROVEMENTS.md](IMPROVEMENTS.md) for the critical review: 10 improvements per area, their priority, status, and how the conclusions changed.
 
 ## Site structure
