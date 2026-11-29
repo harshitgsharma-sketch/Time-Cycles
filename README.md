@@ -44,6 +44,8 @@ GitHub Pages, using the included workflow `.github/workflows/pages.yml`:
 2. Push to `main` or `feat/market-cycle-dashboard` (or run **Actions → Publish dashboard → Run workflow**).
 3. The site appears at https://harshitgsharma-sketch.github.io/Time-Cycles/
 
+The same workflow also publishes **Period Patterns** (`period-patterns/`), a separate dashboard of week-to-week, month-to-month, quarter-to-quarter and year-to-year patterns in the Nifty 50 and five stocks. It appears at https://harshitgsharma-sketch.github.io/Time-Cycles/period-patterns/, with no links to or from Time Cycles. To refresh it, run `research/period_patterns.py`, then `research/build_period_dashboard.py`, and commit `period-patterns/data.js` (see [period-patterns/README.md](period-patterns/README.md)).
+
 To refresh the numbers before publishing: `.venv/bin/python run.py --refresh`, check locally, commit `dashboard/data/`, push.
 
 See [IMPROVEMENTS.md](IMPROVEMENTS.md) for the critical review: 10 improvements per area, their priority, status, and how the conclusions changed.

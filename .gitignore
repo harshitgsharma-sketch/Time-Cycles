@@ -3,3 +3,5 @@ __pycache__/
 data/*
 !data/.gitkeep
 .DS_Store
+research/out/*.log
+_site/

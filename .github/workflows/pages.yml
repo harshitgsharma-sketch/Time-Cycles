@@ -1,4 +1,6 @@
-# Publish the static dashboard/ folder to GitHub Pages.
+# Publish the static sites to GitHub Pages:
+#   dashboard/        -> /            (Time Cycles)
+#   period-patterns/  -> /period-patterns/   (separate dashboard, not linked from Time Cycles)
 # One-time setup: repo Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
 name: Publish dashboard
 
@@ -25,8 +27,14 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
+      - name: Assemble the site
+        run: |
+          mkdir _site
+          cp -R dashboard/. _site/
+          mkdir _site/period-patterns
+          cp period-patterns/index.html period-patterns/data.js _site/period-patterns/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dashboard
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
