@@ -149,6 +149,9 @@
       <h3>Ten areas</h3>
       ${H.areas.map(a => `<a class="nav ${vcls(a.status)}" href="${a.href}" ${a.id === active ? 'aria-current="page"' : ""} title="${esc(VERDICT[a.status] || a.status)}">
         <span><span class="n">${a.num}</span>${esc(a.title)}</span><span class="dot"></span></a>`).join("")}
+      <h3>Deep dives</h3>
+      <a class="nav v-mixed" href="nifty.html" ${active === "nifty" ? 'aria-current="page"' : ""} title="Partly holds">
+        <span><span class="n">◆</span>Nifty 50: 36 years</span><span class="dot"></span></a>
       <h3>Reference</h3>
       ${link("glossary.html", "Glossary", "glossary")}
       ${link("changes.html", "What changed & data dates", "changes")}`;
