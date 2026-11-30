@@ -1,6 +1,8 @@
 # Publish the static sites to GitHub Pages:
 #   dashboard/        -> /            (Time Cycles)
 #   period-patterns/  -> /period-patterns/   (separate dashboard, not linked from Time Cycles)
+#   nifty-horizons/   -> /nifty-horizons/    (separate dashboard)
+#   seasons-turns/    -> /seasons-turns/     (separate dashboard)
 # One-time setup: repo Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
 name: Publish dashboard
 
@@ -33,6 +35,10 @@ jobs:
           cp -R dashboard/. _site/
           mkdir _site/period-patterns
           cp period-patterns/index.html period-patterns/data.js _site/period-patterns/
+          for d in nifty-horizons seasons-turns; do
+            mkdir _site/$d
+            cp $d/index.html $d/data.js _site/$d/
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

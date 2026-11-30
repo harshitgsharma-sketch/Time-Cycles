@@ -1,0 +1,543 @@
+{
+ "stocks": [
+  "BATAINDIA.NS",
+  "BERGEPAINT.NS",
+  "CUMMINSIND.NS",
+  "EXIDEIND.NS",
+  "FINCABLES.NS",
+  "KANSAINER.NS",
+  "PAGEIND.NS",
+  "RELAXO.NS",
+  "SUPREMEIND.NS",
+  "THERMAX.NS",
+  "VOLTAS.NS",
+  "WHIRLPOOL.NS",
+  "BLUESTARCO.NS",
+  "FEDERALBNK.NS",
+  "KARURVYSYA.NS",
+  "CUB.NS",
+  "SOUTHBANK.NS",
+  "GILLETTE.NS",
+  "HAVELLS.NS"
+ ],
+ "start": "2008-01-01",
+ "cleaning_dropped_days": {
+  "BATAINDIA.NS": 14,
+  "BERGEPAINT.NS": 14,
+  "CUMMINSIND.NS": 14,
+  "EXIDEIND.NS": 14,
+  "FINCABLES.NS": 14,
+  "KANSAINER.NS": 19,
+  "PAGEIND.NS": 46,
+  "RELAXO.NS": 10,
+  "SUPREMEIND.NS": 14,
+  "THERMAX.NS": 12,
+  "VOLTAS.NS": 14,
+  "WHIRLPOOL.NS": 504,
+  "BLUESTARCO.NS": 14,
+  "FEDERALBNK.NS": 14,
+  "KARURVYSYA.NS": 14,
+  "CUB.NS": 16,
+  "SOUTHBANK.NS": 14,
+  "GILLETTE.NS": 18,
+  "HAVELLS.NS": 14
+ },
+ "april_vs_march": [
+  {
+   "label": "All years",
+   "apr_minus_mar": 4.93,
+   "march": 0.03,
+   "april": 4.96,
+   "p_one_sided": 0.0136,
+   "stocks_april_above_march": 17,
+   "stocks": 19,
+   "per_stock": [
+    [
+     "BATAINDIA.NS",
+     7.31
+    ],
+    [
+     "BERGEPAINT.NS",
+     3.5
+    ],
+    [
+     "CUMMINSIND.NS",
+     -0.87
+    ],
+    [
+     "EXIDEIND.NS",
+     6.63
+    ],
+    [
+     "FINCABLES.NS",
+     6.36
+    ],
+    [
+     "KANSAINER.NS",
+     -0.76
+    ],
+    [
+     "PAGEIND.NS",
+     2.19
+    ],
+    [
+     "RELAXO.NS",
+     10.73
+    ],
+    [
+     "SUPREMEIND.NS",
+     6.72
+    ],
+    [
+     "THERMAX.NS",
+     0.51
+    ],
+    [
+     "VOLTAS.NS",
+     1.04
+    ],
+    [
+     "WHIRLPOOL.NS",
+     2.3
+    ],
+    [
+     "BLUESTARCO.NS",
+     3.01
+    ],
+    [
+     "FEDERALBNK.NS",
+     8.92
+    ],
+    [
+     "KARURVYSYA.NS",
+     9.42
+    ],
+    [
+     "CUB.NS",
+     12.39
+    ],
+    [
+     "SOUTHBANK.NS",
+     11.81
+    ],
+    [
+     "GILLETTE.NS",
+     1.67
+    ],
+    [
+     "HAVELLS.NS",
+     0.81
+    ]
+   ]
+  },
+  {
+   "label": "Without 2008 and 2020",
+   "apr_minus_mar": 1.58,
+   "march": 2.87,
+   "april": 4.45,
+   "p_one_sided": 0.2068,
+   "stocks_april_above_march": 13,
+   "stocks": 19,
+   "per_stock": [
+    [
+     "BATAINDIA.NS",
+     3.41
+    ],
+    [
+     "BERGEPAINT.NS",
+     0.94
+    ],
+    [
+     "CUMMINSIND.NS",
+     -4.68
+    ],
+    [
+     "EXIDEIND.NS",
+     3.95
+    ],
+    [
+     "FINCABLES.NS",
+     2.02
+    ],
+    [
+     "KANSAINER.NS",
+     -1.85
+    ],
+    [
+     "PAGEIND.NS",
+     -1.23
+    ],
+    [
+     "RELAXO.NS",
+     9.99
+    ],
+    [
+     "SUPREMEIND.NS",
+     4.05
+    ],
+    [
+     "THERMAX.NS",
+     0.04
+    ],
+    [
+     "VOLTAS.NS",
+     -2.37
+    ],
+    [
+     "WHIRLPOOL.NS",
+     0.54
+    ],
+    [
+     "BLUESTARCO.NS",
+     -1.62
+    ],
+    [
+     "FEDERALBNK.NS",
+     2.13
+    ],
+    [
+     "KARURVYSYA.NS",
+     1.9
+    ],
+    [
+     "CUB.NS",
+     7.37
+    ],
+    [
+     "SOUTHBANK.NS",
+     7.83
+    ],
+    [
+     "GILLETTE.NS",
+     0.65
+    ],
+    [
+     "HAVELLS.NS",
+     -3.03
+    ]
+   ]
+  },
+  {
+   "label": "2008\u20132016",
+   "apr_minus_mar": 0.27,
+   "march": 4.31,
+   "april": 4.58,
+   "p_one_sided": 0.4671,
+   "stocks_april_above_march": 10,
+   "stocks": 19,
+   "per_stock": [
+    [
+     "BATAINDIA.NS",
+     6.59
+    ],
+    [
+     "BERGEPAINT.NS",
+     4.24
+    ],
+    [
+     "CUMMINSIND.NS",
+     -4.87
+    ],
+    [
+     "EXIDEIND.NS",
+     -1.19
+    ],
+    [
+     "FINCABLES.NS",
+     4.8
+    ],
+    [
+     "KANSAINER.NS",
+     -9.76
+    ],
+    [
+     "PAGEIND.NS",
+     0.17
+    ],
+    [
+     "RELAXO.NS",
+     12.7
+    ],
+    [
+     "SUPREMEIND.NS",
+     1.68
+    ],
+    [
+     "THERMAX.NS",
+     -0.7
+    ],
+    [
+     "VOLTAS.NS",
+     -4.72
+    ],
+    [
+     "WHIRLPOOL.NS",
+     -8.05
+    ],
+    [
+     "BLUESTARCO.NS",
+     -1.74
+    ],
+    [
+     "FEDERALBNK.NS",
+     2.12
+    ],
+    [
+     "KARURVYSYA.NS",
+     2.9
+    ],
+    [
+     "CUB.NS",
+     8.93
+    ],
+    [
+     "SOUTHBANK.NS",
+     2.79
+    ],
+    [
+     "GILLETTE.NS",
+     -1.87
+    ],
+    [
+     "HAVELLS.NS",
+     -8.85
+    ]
+   ]
+  },
+  {
+   "label": "2017\u20132026",
+   "apr_minus_mar": 9.06,
+   "march": -3.72,
+   "april": 5.33,
+   "p_one_sided": 0.0008,
+   "stocks_april_above_march": 19,
+   "stocks": 19,
+   "per_stock": [
+    [
+     "BATAINDIA.NS",
+     7.96
+    ],
+    [
+     "BERGEPAINT.NS",
+     2.84
+    ],
+    [
+     "CUMMINSIND.NS",
+     2.73
+    ],
+    [
+     "EXIDEIND.NS",
+     13.67
+    ],
+    [
+     "FINCABLES.NS",
+     7.77
+    ],
+    [
+     "KANSAINER.NS",
+     7.35
+    ],
+    [
+     "PAGEIND.NS",
+     4.0
+    ],
+    [
+     "RELAXO.NS",
+     9.75
+    ],
+    [
+     "SUPREMEIND.NS",
+     11.26
+    ],
+    [
+     "THERMAX.NS",
+     1.59
+    ],
+    [
+     "VOLTAS.NS",
+     6.22
+    ],
+    [
+     "WHIRLPOOL.NS",
+     9.55
+    ],
+    [
+     "BLUESTARCO.NS",
+     7.28
+    ],
+    [
+     "FEDERALBNK.NS",
+     15.04
+    ],
+    [
+     "KARURVYSYA.NS",
+     15.28
+    ],
+    [
+     "CUB.NS",
+     15.5
+    ],
+    [
+     "SOUTHBANK.NS",
+     19.94
+    ],
+    [
+     "GILLETTE.NS",
+     4.86
+    ],
+    [
+     "HAVELLS.NS",
+     9.5
+    ]
+   ]
+  },
+  {
+   "label": "Minus the Nifty (stock's own)",
+   "apr_minus_mar": 2.24,
+   "march": -0.26,
+   "april": 1.98,
+   "p_one_sided": 0.0282,
+   "stocks_april_above_march": 12,
+   "stocks": 19,
+   "per_stock": [
+    [
+     "BATAINDIA.NS",
+     4.58
+    ],
+    [
+     "BERGEPAINT.NS",
+     0.77
+    ],
+    [
+     "CUMMINSIND.NS",
+     -3.61
+    ],
+    [
+     "EXIDEIND.NS",
+     3.89
+    ],
+    [
+     "FINCABLES.NS",
+     3.63
+    ],
+    [
+     "KANSAINER.NS",
+     -3.49
+    ],
+    [
+     "PAGEIND.NS",
+     -0.55
+    ],
+    [
+     "RELAXO.NS",
+     7.75
+    ],
+    [
+     "SUPREMEIND.NS",
+     3.99
+    ],
+    [
+     "THERMAX.NS",
+     -2.23
+    ],
+    [
+     "VOLTAS.NS",
+     -1.7
+    ],
+    [
+     "WHIRLPOOL.NS",
+     0.63
+    ],
+    [
+     "BLUESTARCO.NS",
+     0.27
+    ],
+    [
+     "FEDERALBNK.NS",
+     6.18
+    ],
+    [
+     "KARURVYSYA.NS",
+     6.68
+    ],
+    [
+     "CUB.NS",
+     9.65
+    ],
+    [
+     "SOUTHBANK.NS",
+     9.08
+    ],
+    [
+     "GILLETTE.NS",
+     -1.07
+    ],
+    [
+     "HAVELLS.NS",
+     -1.93
+    ]
+   ]
+  }
+ ],
+ "nifty_same_period": {
+  "march": 0.33,
+  "april": 3.07
+ },
+ "mid_march_weeks": [
+  {
+   "label": "All years",
+   "w11_12_minus_rest": -1.19,
+   "p_one_sided": 0.006
+  },
+  {
+   "label": "Without 2008 and 2020",
+   "w11_12_minus_rest": -0.34,
+   "p_one_sided": 0.21
+  }
+ ],
+ "yearly_low_in_march": {
+  "stock_years": 318,
+  "march_lows": 51,
+  "expected": 24.3,
+  "p_one_sided_if_independent": 0.0033
+ },
+ "by_year": {
+  "2008": 21.0,
+  "2009": 8.0,
+  "2010": -1.1,
+  "2011": -8.1,
+  "2012": 0.2,
+  "2013": 4.0,
+  "2014": -13.9,
+  "2015": -2.8,
+  "2016": -4.0,
+  "2017": -5.0,
+  "2018": 8.5,
+  "2019": -6.3,
+  "2020": 47.2,
+  "2021": -2.2,
+  "2022": 3.7,
+  "2023": 4.3,
+  "2024": 11.8,
+  "2025": -0.0,
+  "2026": 28.6
+ },
+ "by_year_median": 0.2,
+ "march_lows_by_year": {
+  "2009": 10,
+  "2010": 2,
+  "2011": 2,
+  "2012": 1,
+  "2013": 2,
+  "2014": 1,
+  "2015": 2,
+  "2016": 2,
+  "2018": 2,
+  "2020": 10,
+  "2021": 1,
+  "2022": 1,
+  "2023": 5,
+  "2024": 6,
+  "2025": 4
+ }
+}
