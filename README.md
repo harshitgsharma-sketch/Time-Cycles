@@ -46,9 +46,10 @@ GitHub Pages, using the included workflow `.github/workflows/pages.yml`:
 
 The same workflow also publishes **Period Patterns** (`period-patterns/`), a separate dashboard of week-to-week, month-to-month, quarter-to-quarter and year-to-year patterns in the Nifty 50 and five stocks. It appears at https://harshitgsharma-sketch.github.io/Time-Cycles/period-patterns/, with no links to or from Time Cycles. To refresh it, run `research/period_patterns.py`, then `research/build_period_dashboard.py`, and commit `period-patterns/data.js` (see [period-patterns/README.md](period-patterns/README.md)).
 
-Two more separate dashboards are published the same way:
+Three more separate dashboards are published the same way:
 - **Nifty Horizons** (`nifty-horizons/`) at https://harshitgsharma-sketch.github.io/Time-Cycles/nifty-horizons/. It covers how one week, month, quarter or year relates to the next, and holding-period odds. Refresh with `research/broad_lens.py`, then `research/build_horizons_dashboard.py` (see [nifty-horizons/README.md](nifty-horizons/README.md)).
 - **Seasons and Turns** (`seasons-turns/`) at https://harshitgsharma-sketch.github.io/Time-Cycles/seasons-turns/. It covers best and worst months, weeks, quarters and years, and turning-point timing. Refresh with `research/seasons_turns.py`, `research/march_oos.py`, then `research/build_seasons_dashboard.py` (see [seasons-turns/README.md](seasons-turns/README.md)).
+- **Nifty Long Run** (`nifty-long-run/`) at https://harshitgsharma-sketch.github.io/Time-Cycles/nifty-long-run/. It tests 29 signals against the next 3–5 years; only valuation (dividend yield and P/B) survives, as a walk-forward valuation gate. Refresh with `research/fetch_nifty_ohlc.py`, `research/multi_year.py`, then `research/build_longrun_dashboard.py` (see [nifty-long-run/README.md](nifty-long-run/README.md)).
 
 To refresh the numbers before publishing: `.venv/bin/python run.py --refresh`, check locally, commit `dashboard/data/`, push.
 

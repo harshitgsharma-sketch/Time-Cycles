@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nifty Long Run</title>
+<meta name="description" content="Thirty ideas tested on whether anything known today says something about the Nifty 50 over the next 3 to 5 years.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23166534'/%3E%3Cpath d='M6 23l6-5 5 3 9-11' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #f4f7f8; --card: #ffffff; --ink: #14191c; --muted: #58646b; --line: #dfe6e9;
+  --brand: #0e7490; --s1: #3b6fd8; --s2: #e07a3f; --pos: #1f9d6b; --neg: #d24b4b;
+  --holds: #1f9d6b; --near: #b7791f; --no: #8e979c;
+  --radius: 12px; --shadow: 0 1px 2px rgba(20, 30, 35, .04), 0 4px 16px rgba(20, 30, 35, .04);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101416; --card: #182024; --ink: #eaf0f2; --muted: #98a5ab; --line: #26313a;
+    --brand: #38bdd8; --s1: #7c9ef0; --s2: #f0955c; --pos: #3cc28a; --neg: #ef6b6b;
+    --holds: #3cc28a; --near: #e0a43c; --no: #76818a; --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101416; --card: #182024; --ink: #eaf0f2; --muted: #98a5ab; --line: #26313a;
+  --brand: #38bdd8; --s1: #7c9ef0; --s2: #f0955c; --pos: #3cc28a; --neg: #ef6b6b;
+  --holds: #3cc28a; --near: #e0a43c; --no: #76818a; --shadow: none; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 16px 64px; }
+header .eyebrow { color: var(--brand); font-weight: 650; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+header h1 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.1; letter-spacing: -.02em; margin: 10px 0 8px; }
+header p { margin: 0; color: var(--muted); max-width: 74ch; font-size: 16px; }
+.meta { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.theme { float: right; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 99px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.summary { margin: 26px 0 6px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.find { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+.find h3 { margin: 6px 0 4px; font-size: 16px; }
+.find p { margin: 0; color: var(--muted); font-size: 14px; }
+.pill { display: inline-block; font-size: 11.5px; font-weight: 650; letter-spacing: .02em; padding: 2px 8px; border-radius: 99px;
+        color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); white-space: nowrap; }
+.v-holds { --c: var(--holds); } .v-near, .v-hint, .v-era { --c: var(--near); } .v-trap { --c: var(--neg); } .v-no { --c: var(--no); }
+td.wrap { white-space: normal; min-width: 260px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+.card h2 { font-size: 16.5px; margin: 6px 0 4px; letter-spacing: -.005em; }
+.card .help { color: var(--muted); font-size: 13.5px; margin: 0 0 10px; max-width: 110ch; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+td { font-variant-numeric: tabular-nums; }
+.toggle { margin: 26px 0 4px; font: inherit; font-size: 14px; font-weight: 600; color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, transparent);
+          border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent); border-radius: 10px; padding: 9px 14px; cursor: pointer; }
+.toggle:focus-visible, .theme:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+#hidden[hidden] { display: none; }
+footer { margin-top: 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+footer p { margin: 0 0 8px; max-width: 95ch; }
+@media (max-width: 820px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button class="theme" type="button" id="theme" aria-label="Switch colour theme">Theme</button>
+    <div class="eyebrow">Nifty 50 · 3 to 5 years</div>
+    <h1>Does anything today say something about the next 3–5 years?</h1>
+    <p>Thirty ideas, from pattern twins and sine cycles to sunspots and the overnight gap, each turned into a monthly reading and checked against what the next 3 and 5 years delivered.
+      Each one is compared with random price paths that have no memory. Only valuation survives, and it gives a simple, walk-forward way to size a long-term position.
+      Weak and failed ideas are behind the button at the bottom.</p>
+    <div class="meta" id="meta"></div>
+  </header>
+  <div class="summary" id="summary"></div>
+  <div class="grid" id="visible"></div>
+  <button class="toggle" type="button" id="tog" aria-expanded="false"></button>
+  <div class="grid" id="hidden" hidden></div>
+  <footer>
+    <p><b>Data.</b> NSE Nifty 50 daily closes (Jul 1990 – 27 Nov 2026) and month-end P/E, P/B and dividend yield (from 1999); Yahoo Finance daily opens (from Sep 2007) for the overnight split;
+      SILSO sunspot numbers; planet positions from PyEphem. Price index only; dividends add roughly 1–1.5% a year.</p>
+    <p><b>Tests.</b> Score = rank correlation with the next 3- and 5-year return (average of the two). Price-based signals are recomputed on 500 random price paths built from one-year blocks of real daily moves,
+      which keep volatility clustering but have no multi-year memory. Other signals are compared with 2,000 copies that keep their own slow rhythm but are shuffled in time.
+      A circular-shift check must also agree. Holm correction across the 24 wild signals; valuation is a separate reference group. Both halves of the start dates must agree in sign.
+      With 5-year windows, 36 years hold only about 7 separate periods (valuation, from 1999: under 5), so treat every result as thin.</p>
+    <p><b>The gate</b> uses no hindsight: each month the reading is ranked against its own past only, and its direction is learned only from outcomes already known.
+      Which signals go into the gate (dividend yield and P/B) was decided with the full history, so it is not a clean out-of-sample test.</p>
+    <p>Research tool, not trading advice. Rebuild: <code>research/fetch_nifty_ohlc.py</code> → <code>research/multi_year.py</code> → <code>research/build_longrun_dashboard.py</code>.</p>
+  </footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  const D = window.NL;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const pill = v => `<span class="pill v-${v}">${esc(D.labels[v])}</span>`;
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("nl-theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  $("#theme").onclick = () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("nl-theme", root.dataset.theme); } catch (e) {}
+    redraw();
+  };
+  function rgba(hex, a) { const n = parseInt(hex.replace("#", ""), 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; }
+  function resolve(o) {
+    if (typeof o === "string" && o.startsWith("--")) { const [t, a] = o.split("@"); const c = css(t); return a ? rgba(c, +a) : c; }
+    if (Array.isArray(o)) return o.map(resolve);
+    if (o && typeof o === "object") { const r = {}; for (const k in o) r[k] = resolve(o[k]); return r; }
+    return o;
+  }
+  function base() {
+    const g = css("--line");
+    return { paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", margin: { l: 60, r: 14, t: 10, b: 46 },
+      font: { family: "ui-sans-serif, -apple-system, Segoe UI, Inter, sans-serif", size: 12, color: css("--muted") },
+      legend: { orientation: "h", x: 0, y: 1.16, font: { color: css("--ink") } },
+      xaxis: { gridcolor: g, linecolor: g, zeroline: false, automargin: true },
+      yaxis: { gridcolor: g, linecolor: g, zeroline: true, zerolinecolor: g, automargin: true },
+      hoverlabel: { bgcolor: css("--card"), bordercolor: g, font: { color: css("--ink") } } };
+  }
+  function merge(a, b) { const o = Object.assign({}, a); for (const k in b) o[k] = (b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k]) ? merge(a[k], b[k]) : b[k]; return o; }
+
+  $("#meta").textContent = `${D.months} month-ends · data to ${D.asof} · ${D.paths} random paths per price signal`;
+  $("#summary").innerHTML = D.summary.map(f => `<div class="find v-${f.v}">${pill(f.v)}<h3>${esc(f.t)}</h3><p>${esc(f.d)}</p></div>`).join("");
+
+  const draws = { visible: [], hidden: [] };
+  function card(p, where) {
+    const el = document.createElement("div");
+    el.className = "card" + (p.wide ? " wide" : "");
+    el.innerHTML = (p.verdict ? pill(p.verdict) : "") + `<h2>${esc(p.title)}</h2><p class="help">${esc(p.help)}</p>`;
+    if (p.kind === "table") {
+      el.insertAdjacentHTML("beforeend", `<div class="tbl"><table><thead><tr>${p.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
+        p.rows.map(r => `<tr>${r.map((c, i) => `<td${p.wrap && i === r.length - 1 ? ' class="wrap"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("") + `</tbody></table></div>`);
+      return { el, draw: () => {} };
+    }
+    const div = document.createElement("div"); div.style.height = (p.height || 300) + "px"; el.appendChild(div);
+    const draw = () => {
+      if (p.kind === "heatmap") {
+        const z = p.diag_blank ? p.z.map((r, i) => r.map((v, j) => i === j ? null : v)) : p.z;
+        Plotly.react(div, [{ type: "heatmap", z, x: p.x, y: p.y, text: p.text, texttemplate: "%{text}", textfont: { size: 11 }, zmin: p.zmin, zmax: p.zmax, zmid: 0,
+          xgap: 2, ygap: 2, hoverongaps: false, showscale: false, colorscale: [[0, css("--neg")], [0.5, css("--card")], [1, css("--s1")]],
+          hovertemplate: "%{y} · %{x}: %{z:+.2f}<extra></extra>" }],
+          merge(base(), { margin: { l: 80, r: 8, t: 8, b: 40 }, xaxis: { side: "bottom", gridcolor: "rgba(0,0,0,0)" }, yaxis: { autorange: "reversed", gridcolor: "rgba(0,0,0,0)" } }),
+          { displayModeBar: false, responsive: true });
+      } else {
+        Plotly.react(div, resolve(p.traces), merge(base(), resolve(p.layout || {})), { displayModeBar: false, responsive: true });
+      }
+    };
+    return { el, draw };
+  }
+  D.visible.forEach(p => { const c = card(p); $("#visible").appendChild(c.el); draws.visible.push(c.draw); });
+  D.hidden.forEach(p => { const c = card(p); $("#hidden").appendChild(c.el); draws.hidden.push(c.draw); });
+  const tog = $("#tog");
+  const label = open => `${open ? "Hide" : "Show"} weak hints, the fractal-echo test and the full table of 24 wild signals`;
+  tog.textContent = label(false);
+  tog.onclick = () => {
+    const open = $("#hidden").hidden;
+    $("#hidden").hidden = !open;
+    tog.setAttribute("aria-expanded", open);
+    tog.textContent = label(open);
+    if (open) requestAnimationFrame(() => draws.hidden.forEach(d => d()));
+  };
+  function redraw() { draws.visible.forEach(d => d()); if (!$("#hidden").hidden) draws.hidden.forEach(d => d()); }
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+  requestAnimationFrame(() => draws.visible.forEach(d => d()));
+})();
+</script>
+</body>
+</html>

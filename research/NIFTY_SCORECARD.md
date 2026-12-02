@@ -25,7 +25,7 @@ About 165 tests in all.
 | # | Pattern | Key number | Notes |
 |---|---|---|---|
 | 1 | **Turn of the month** (last trading day + first 3) | +0.17% a day vs +0.02% on other days; adjusted p = 0.02 | Both eras. These 20% of days earned ~65% of the Nifty's gain since 1990. Survives with expiry days removed. Most likely month-end money flows (salaries, SIPs, fund inflows) |
-| 2 | **Valuation → next 3–5 years** (P/B and dividend yield) | P/B vs next 5-yr return r = −0.65 (95% range −0.82 to −0.48); dividend yield vs next 3-yr r = +0.79 | Weakening: for start dates 2012–2023, P/B −0.26 and dividend yield +0.38. Without look-ahead: cheapest third of P/B earned 18.2%/yr over 3 years vs 12.2% for the dearest. Now (27 Nov 2026): P/B 3.14 (27th percentile), P/E 20.9 (50th) |
+| 2 | **Valuation → next 3–5 years** (P/B and dividend yield) | P/B vs next 5-yr return r = −0.65 (95% range −0.82 to −0.48); dividend yield vs next 3-yr r = +0.79 | Weakening: for start dates 2012–2023, P/B −0.26 and dividend yield +0.38. Without look-ahead: cheapest third of P/B earned 18.2%/yr over 3 years vs 12.2% for the dearest. Now (27 Nov 2026): P/B 3.14 (27th percentile), P/E 20.9 (50th). **The only survivor of 29 multi-year signals** (`nifty-long-run/`): walk-forward valuation gate (yield + P/B) green → next 3 yrs median +20.6%/yr, all starts up, worst +12.0%/yr; red → +8.4%/yr, 9% of starts lost money. Gate was green May–Oct 2026, neutral now (0.63) |
 | 3 | **Volatility clusters** | Today's move size predicts tomorrow's (correlation 0.29), still visible a year later (0.08) | Tells you *risk*, not direction. Storms bunch together, calm returns |
 | 4 | **Mondays move more** | Average Monday move 1.16% vs 1.00% on other days; adjusted p = 0.001 | Both eras. A Monday return covers the weekend's news. Risk, not direction |
 | 5 | **Below the 200-day average = rougher ride** | Daily moves 1.77% below vs 1.36% above | Clear risk difference. The return gap (14.5% vs 9.6% a year) is *not* significant (p = 0.62) |
@@ -61,6 +61,7 @@ About 165 tests in all.
 |---|---|---|
 | **March low, April rebound** (`seasons-turns/`) | Nifty: 13 of 71 swing lows in March vs 5.7 expected; 6 yearly lows vs 2.9. Weeks 11–12 −1.25% and −0.82%, then week 13 +1.55%. Replicated in 19 stocks chosen in advance: April − March +4.9 points (p = 0.014) | Episodic: carried by sell-offs that ended in March (2008–09, 2020, 2024, 2026); without 2008 and 2020 p = 0.21, median year +0.2 points |
 | **Big 12-month rallies partly given back** (`nifty-horizons/`) | After the best fifth of 12-month runs (+33% or more) the next 12 months averaged −1% a year (54% up); after the worst fifth +21% (71% up). Same in both eras | p = 0.03, adjusted 0.06; likely the valuation effect seen through prices |
+| Crash-heavy year → better next 3–5 years (`nifty-long-run/`) | Negative skew of last year's daily moves: lowest fifth +13.7%/yr over the next 5 vs +9.6% for the highest | p = 0.07 vs random paths; first half only |
 | Volatility cycles of ~2.4 and ~3.9 years | Strength 3.06 and 2.85 vs bar 3.19 | Just below the bar |
 | Week containing the turn of the month is the best week | Week 1 +0.79% vs ~0% for weeks 2–4; raw p = 0.009 | The daily turn-of-month effect seen again, not a new cycle |
 | Last 5 days of a quarter | +0.18%/day vs +0.04%; raw p = 0.03 | Adjusted p = 0.13; only 1990–2007 |
@@ -153,6 +154,22 @@ None of the following predicts the next period at any scale (all adjusted p ≥ 
 | Part of the month holding each month's low / high | p = 0.09 / 0.18; adjusted 1.0 |
 | Month of 10% swing highs | p = 0.24 |
 
+### 3–5 year signals (`nifty-long-run/`, 24 wild ideas, none survive)
+Scored on the next 3- and 5-year return; price signals checked against 500 random paths with no multi-year memory, others against rhythm-keeping shuffles; Holm across 24.
+| Idea | Key number |
+|---|---|
+| 10-year return, distance from the 5-year average (mean reversion) | Look strong (−0.62, −0.34) but random paths give −0.29 and −0.16; p = 0.24 and 0.46 |
+| Distance below the all-time high | Green months did +28.9%/yr over 5 yrs, but from 5 episodes; score equals random paths (p = 0.98) |
+| Last 12 months (fractal echo at 5×), shape echo tests | p = 0.10; shape echo p = 0.92 |
+| Pattern twins (3-year shape matched to history, with stretching) | p = 0.89; if anything anti-predictive |
+| Best-fitting 2–8 year sine cycle, projected | p = 0.75 |
+| Three-year "market words" (Down / Modest / Up) | p = 0.61 |
+| Volatility, crash days, two-state panic model | p = 0.32, 0.24, 0.46 |
+| Overnight minus daytime (2007 on) | 3-yr r = +0.59 but p = 0.11, under 3 separate periods |
+| Trend efficiency, movement since high, breakout, round-number ladder, visibility graph | p = 0.45–0.75 |
+| Election cycle, Jupiter–Saturn, lunar node (18.6 yr), sunspots (11 yr) | p = 0.53–0.78 |
+| P/E, CAPE-5, earnings growth | P/E near miss (p = 0.02, corrected 0.06, gone for starts after Jun 2010); CAPE-5 p = 0.09; growth p = 0.68 |
+
 ### Sentiment and trend
 | Idea | Key number |
 |---|---|
@@ -167,7 +184,7 @@ Proposed, ranked by how promising and how cheap each is:
 
 | Idea | Data | Why it might work |
 |---|---|---|
-| Overnight vs daytime returns, with the US close | NSE open prices (re-pull) + S&P (cached) | In many markets most gains come overnight; the US closes after India |
+| Overnight vs daytime returns, with the US close (daily/weekly) | Yahoo opens (have, 2007 on) + S&P (cached) | Tried only at 3–5 years (no). In many markets most gains come overnight |
 | Hindu calendar: Pitru Paksha, Navratri, Dhanteras, Akshaya Tritiya, tithis | Planet calculator (have) | Many investors act on these dates |
 | Round numbers (24,000, 25,000) and expiry-day pinning to strikes | Have | Psychological levels and options hedging |
 | Bubble signatures (LPPL) before 1992, 2000, 2008, 2020 | Have | Physics-style model of accelerating bubbles |
@@ -177,12 +194,14 @@ Proposed, ranked by how promising and how cheap each is:
 | RBI policy days, GDP and inflation releases | Public calendars | Scheduled news we haven't tested |
 | Cricket results, monsoon rainfall, air pollution, Google searches | Public sources | Behavioural and macro shocks |
 | Distance from the 52-week high; time to recover after 10/20/30% falls | Have | Anchoring; turns crash history into odds |
-| Wavelets (cycles that come and go), regime models, rolling Hurst and entropy | Have | Our earlier tests assumed a cycle lasts forever |
-| Historical analogues; chart-image models; one combined model with 2022–2026 locked away | Have | Pattern matching with a strict holdout |
+| Wavelets (cycles that come and go), rolling Hurst and entropy at short horizons | Have | Regime model and fitted cycles tried at 3–5 years (no) |
+| Chart-image models; one combined model with 2022–2026 locked away | Have | Analogues tried at 3–5 years (no) |
 
 ---
 
 ## Assumptions corrected along the way
+
+- **Multi-year mean reversion is partly arithmetic.** With overlapping 3–5 year windows, a trending random walk already shows a 10-year-return vs next-5-years correlation of about −0.29. Test against random paths, not against zero.
 - **Data span.** The old Nifty tests said "2000–now" but Yahoo's data starts Sep 2007. Replaced with NSE data from 1990.
 - **The bar.** A fairer bar for named cycles was added. Nothing passed either way.
 - **Era checks.** Each result is now checked in both eras; that removed the Wednesday, daily-momentum and Budget effects.
