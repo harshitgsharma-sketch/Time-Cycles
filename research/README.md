@@ -19,6 +19,7 @@ Findings: [NIFTY_FINDINGS.md](NIFTY_FINDINGS.md).
 .venv/bin/python research/flows_calendar.py        # F&O expiry, quarter-end, advance tax, MSCI, Budget, SIP windows (~1 min) ([FLOW_CYCLES.md](FLOW_CYCLES.md))
 .venv/bin/python research/monsoon_chain.py         # El Nino -> drought -> farm output -> stocks (~10 s)
 .venv/bin/python research/retail_waves.py          # Google Trends retail interest vs next 6-24 months (~35 s)
+.venv/bin/python research/wild_ideas.py           # credit/dollar, lead-lag, Hindu calendar, cricket, geomagnetic storms, frozen cycles, Nifty birth chart (~2 min) ([WILD_IDEAS.md](WILD_IDEAS.md))
 ```
 
 ## Data
