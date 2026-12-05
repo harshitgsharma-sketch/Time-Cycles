@@ -20,6 +20,8 @@ Findings: [NIFTY_FINDINGS.md](NIFTY_FINDINGS.md).
 .venv/bin/python research/monsoon_chain.py         # El Nino -> drought -> farm output -> stocks (~10 s)
 .venv/bin/python research/retail_waves.py          # Google Trends retail interest vs next 6-24 months (~35 s)
 .venv/bin/python research/wild_ideas.py           # credit/dollar, lead-lag, Hindu calendar, cricket, geomagnetic storms, frozen cycles, Nifty birth chart (~2 min) ([WILD_IDEAS.md](WILD_IDEAS.md))
+.venv/bin/python research/cycle_strength.py        # relaxed 5-method cycle scan, 5 markets (~5 min); add --calibrate for the fake-market check (~15 min) ([CYCLE_STRENGTH.md](CYCLE_STRENGTH.md))
+.venv/bin/python research/effect_leaderboard.py    # every p-value in research/out, uncorrected, on one leaderboard
 ```
 
 ## Data

@@ -1,0 +1,1986 @@
+{
+ "series": {
+  "Sensex": [
+   "1997-07",
+   "2026-12",
+   1536,
+   "weeks"
+  ],
+  "Nifty": [
+   "2007-09",
+   "2026-12",
+   1003,
+   "weeks"
+  ],
+  "S&P 500": [
+   "1950-01",
+   "2026-12",
+   4014,
+   "weeks"
+  ],
+  "Gold": [
+   "2000-09",
+   "2026-12",
+   1371,
+   "weeks"
+  ],
+  "US real stocks 1871-2023": [
+   "1871-01",
+   "2023-09",
+   1833,
+   "months"
+  ]
+ },
+ "scan": {
+  "Sensex": {
+   "periodogram": {
+    "family_bar": 2.21,
+    "peaks": [
+     {
+      "period": 191.0,
+      "ratio": 1.41,
+      "p": 0.0133,
+      "beats_family": false
+     },
+     {
+      "period": 76.0,
+      "ratio": 1.091,
+      "p": 0.0465,
+      "beats_family": false
+     },
+     {
+      "period": 18.0,
+      "ratio": 1.028,
+      "p": 0.0532,
+      "beats_family": false
+     },
+     {
+      "period": 120.0,
+      "ratio": 0.954,
+      "p": 0.0731,
+      "beats_family": false
+     },
+     {
+      "period": 14.0,
+      "ratio": 0.819,
+      "p": 0.0797,
+      "beats_family": false
+     }
+    ]
+   },
+   "wavelet": {
+    "family_bar": 1.698,
+    "peaks": [
+     {
+      "period": 179.0,
+      "ratio": 1.131,
+      "p": 0.0266,
+      "beats_family": false
+     },
+     {
+      "period": 99.0,
+      "ratio": 1.098,
+      "p": 0.0233,
+      "beats_family": false
+     },
+     {
+      "period": 8.0,
+      "ratio": 0.991,
+      "p": 0.0698,
+      "beats_family": false
+     },
+     {
+      "period": 13.0,
+      "ratio": 0.961,
+      "p": 0.1096,
+      "beats_family": false
+     },
+     {
+      "period": 10.0,
+      "ratio": 0.933,
+      "p": 0.1595,
+      "beats_family": false
+     }
+    ]
+   },
+   "phase consistency": {
+    "family_bar": 1.253,
+    "peaks": [
+     {
+      "period": 179.0,
+      "ratio": 1.072,
+      "p": 0.0365,
+      "beats_family": false
+     },
+     {
+      "period": 113.0,
+      "ratio": 1.054,
+      "p": 0.0332,
+      "beats_family": false
+     },
+     {
+      "period": 32.0,
+      "ratio": 1.014,
+      "p": 0.0532,
+      "beats_family": false
+     },
+     {
+      "period": 45.0,
+      "ratio": 0.948,
+      "p": 0.0664,
+      "beats_family": false
+     },
+     {
+      "period": 20.0,
+      "ratio": 0.897,
+      "p": 0.1163,
+      "beats_family": false
+     }
+    ]
+   },
+   "autocorrelation": {
+    "family_bar": 3.028,
+    "peaks": [
+     {
+      "period": 8.0,
+      "ratio": 0.939,
+      "p": 0.8073,
+      "beats_family": false
+     },
+     {
+      "period": 10.0,
+      "ratio": 0.923,
+      "p": 0.8173,
+      "beats_family": false
+     },
+     {
+      "period": 13.0,
+      "ratio": 0.898,
+      "p": 0.8206,
+      "beats_family": false
+     },
+     {
+      "period": 17.0,
+      "ratio": 0.862,
+      "p": 0.8405,
+      "beats_family": false
+     },
+     {
+      "period": 22.0,
+      "ratio": 0.817,
+      "p": 0.8571,
+      "beats_family": false
+     }
+    ]
+   },
+   "trough spacing": {
+    "family_bar": 1.196,
+    "peaks": [
+     {
+      "period": 12.0,
+      "ratio": 0.953,
+      "p": 0.1296,
+      "beats_family": false
+     },
+     {
+      "period": 23.0,
+      "ratio": 0.915,
+      "p": 0.1794,
+      "beats_family": false
+     },
+     {
+      "period": 18.0,
+      "ratio": 0.881,
+      "p": 0.2691,
+      "beats_family": false
+     },
+     {
+      "period": 39.0,
+      "ratio": 0.876,
+      "p": 0.2159,
+      "beats_family": false
+     },
+     {
+      "period": 8.0,
+      "ratio": 0.834,
+      "p": 0.6478,
+      "beats_family": false
+     }
+    ]
+   }
+  },
+  "Nifty": {
+   "periodogram": {
+    "family_bar": 2.438,
+    "peaks": [
+     {
+      "period": 36.0,
+      "ratio": 0.861,
+      "p": 0.1096,
+      "beats_family": false
+     },
+     {
+      "period": 11.0,
+      "ratio": 0.735,
+      "p": 0.093,
+      "beats_family": false
+     },
+     {
+      "period": 112.0,
+      "ratio": 0.666,
+      "p": 0.1595,
+      "beats_family": false
+     },
+     {
+      "period": 16.0,
+      "ratio": 0.66,
+      "p": 0.1462,
+      "beats_family": false
+     },
+     {
+      "period": 181.0,
+      "ratio": 0.612,
+      "p": 0.2027,
+      "beats_family": false
+     }
+    ]
+   },
+   "wavelet": {
+    "family_bar": 1.743,
+    "peaks": [
+     {
+      "period": 16.0,
+      "ratio": 1.178,
+      "p": 0.0066,
+      "beats_family": false
+     },
+     {
+      "period": 20.0,
+      "ratio": 0.866,
+      "p": 0.1661,
+      "beats_family": false
+     },
+     {
+      "period": 8.0,
+      "ratio": 0.857,
+      "p": 0.299,
+      "beats_family": false
+     },
+     {
+      "period": 12.0,
+      "ratio": 0.808,
+      "p": 0.4352,
+      "beats_family": false
+     },
+     {
+      "period": 36.0,
+      "ratio": 0.799,
+      "p": 0.2924,
+      "beats_family": false
+     }
+    ]
+   },
+   "phase consistency": {
+    "family_bar": 1.215,
+    "peaks": [
+     {
+      "period": 46.0,
+      "ratio": 1.091,
+      "p": 0.0332,
+      "beats_family": false
+     },
+     {
+      "period": 11.0,
+      "ratio": 1.086,
+      "p": 0.0166,
+      "beats_family": false
+     },
+     {
+      "period": 112.0,
+      "ratio": 0.963,
+      "p": 0.0764,
+      "beats_family": false
+     },
+     {
+      "period": 22.0,
+      "ratio": 0.962,
+      "p": 0.0598,
+      "beats_family": false
+     },
+     {
+      "period": 83.0,
+      "ratio": 0.951,
+      "p": 0.0664,
+      "beats_family": false
+     }
+    ]
+   },
+   "autocorrelation": {
+    "family_bar": 12.463,
+    "peaks": [
+     {
+      "period": 350.0,
+      "ratio": 1.38,
+      "p": 0.0432,
+      "beats_family": false
+     },
+     {
+      "period": 181.0,
+      "ratio": 0.902,
+      "p": 0.0731,
+      "beats_family": false
+     },
+     {
+      "period": 8.0,
+      "ratio": 0.822,
+      "p": 0.9934,
+      "beats_family": false
+     },
+     {
+      "period": 10.0,
+      "ratio": 0.771,
+      "p": 1.0,
+      "beats_family": false
+     },
+     {
+      "period": 13.0,
+      "ratio": 0.703,
+      "p": 1.0,
+      "beats_family": false
+     }
+    ]
+   },
+   "trough spacing": {
+    "family_bar": 1.196,
+    "peaks": [
+     {
+      "period": 12.0,
+      "ratio": 1.001,
+      "p": 0.0498,
+      "beats_family": false
+     },
+     {
+      "period": 15.0,
+      "ratio": 0.977,
+      "p": 0.0831,
+      "beats_family": false
+     },
+     {
+      "period": 19.0,
+      "ratio": 0.88,
+      "p": 0.2724,
+      "beats_family": false
+     },
+     {
+      "period": 8.0,
+      "ratio": 0.872,
+      "p": 0.3422,
+      "beats_family": false
+     },
+     {
+      "period": 99.0,
+      "ratio": 0.84,
+      "p": 0.1794,
+      "beats_family": false
+     }
+    ]
+   }
+  },
+  "S&P 500": {
+   "periodogram": {
+    "family_bar": 2.392,
+    "peaks": [
+     {
+      "period": 182.0,
+      "ratio": 1.587,
+      "p": 0.0133,
+      "beats_family": false
+     },
+     {
+      "period": 40.0,
+      "ratio": 1.098,
+      "p": 0.0432,
+      "beats_family": false
+     },
+     {
+      "period": 104.0,
+      "ratio": 0.958,
+      "p": 0.0565,
+      "beats_family": false
+     },
+     {
+      "period": 70.0,
+      "ratio": 0.952,
+      "p": 0.0598,
+      "beats_family": false
+     },
+     {
+      "period": 345.0,
+      "ratio": 0.879,
+      "p": 0.1096,
+      "beats_family": false
+     }
+    ]
+   },
+   "wavelet": {
+    "family_bar": 1.75,
+    "peaks": [
+     {
+      "period": 182.0,
+      "ratio": 1.16,
+      "p": 0.0199,
+      "beats_family": false
+     },
+     {
+      "period": 18.0,
+      "ratio": 1.017,
+      "p": 0.0365,
+      "beats_family": false
+     },
+     {
+      "period": 14.0,
+      "ratio": 0.862,
+      "p": 0.4585,
+      "beats_family": false
+     },
+     {
+      "period": 11.0,
+      "ratio": 0.858,
+      "p": 0.5781,
+      "beats_family": false
+     },
+     {
+      "period": 1710.0,
+      "ratio": 0.849,
+      "p": 0.1096,
+      "beats_family": false
+     }
+    ]
+   },
+   "phase consistency": {
+    "family_bar": 1.246,
+    "peaks": [
+     {
+      "period": 112.0,
+      "ratio": 1.278,
+      "p": 0.01,
+      "beats_family": true
+     },
+     {
+      "period": 182.0,
+      "ratio": 1.16,
+      "p": 0.0066,
+      "beats_family": false
+     },
+     {
+      "period": 70.0,
+      "ratio": 1.056,
+      "p": 0.0432,
+      "beats_family": false
+     },
+     {
+      "period": 373.0,
+      "ratio": 0.984,
+      "p": 0.0698,
+      "beats_family": false
+     },
+     {
+      "period": 29.0,
+      "ratio": 0.944,
+      "p": 0.0963,
+      "beats_family": false
+     }
+    ]
+   },
+   "autocorrelation": {
+    "family_bar": 2.856,
+    "peaks": [
+     {
+      "period": 1853.0,
+      "ratio": 1.146,
+      "p": 0.0399,
+      "beats_family": false
+     },
+     {
+      "period": 8.0,
+      "ratio": 0.985,
+      "p": 0.6179,
+      "beats_family": false
+     },
+     {
+      "period": 10.0,
+      "ratio": 0.981,
+      "p": 0.6146,
+      "beats_family": false
+     },
+     {
+      "period": 13.0,
+      "ratio": 0.976,
+      "p": 0.6013,
+      "beats_family": false
+     },
+     {
+      "period": 18.0,
+      "ratio": 0.967,
+      "p": 0.598,
+      "beats_family": false
+     }
+    ]
+   },
+   "trough spacing": {
+    "family_bar": 1.243,
+    "peaks": [
+     {
+      "period": 27.0,
+      "ratio": 0.925,
+      "p": 0.2326,
+      "beats_family": false
+     },
+     {
+      "period": 11.0,
+      "ratio": 0.893,
+      "p": 0.5581,
+      "beats_family": false
+     },
+     {
+      "period": 96.0,
+      "ratio": 0.87,
+      "p": 0.2226,
+      "beats_family": false
+     },
+     {
+      "period": 8.0,
+      "ratio": 0.867,
+      "p": 0.7475,
+      "beats_family": false
+     },
+     {
+      "period": 182.0,
+      "ratio": 0.863,
+      "p": 0.1561,
+      "beats_family": false
+     }
+    ]
+   }
+  },
+  "Gold": {
+   "periodogram": {
+    "family_bar": 2.242,
+    "peaks": [
+     {
+      "period": 9.0,
+      "ratio": 1.107,
+      "p": 0.0465,
+      "beats_family": false
+     },
+     {
+      "period": 22.0,
+      "ratio": 1.099,
+      "p": 0.0365,
+      "beats_family": false
+     },
+     {
+      "period": 686.0,
+      "ratio": 0.844,
+      "p": 0.0698,
+      "beats_family": false
+     },
+     {
+      "period": 13.0,
+      "ratio": 0.702,
+      "p": 0.1395,
+      "beats_family": false
+     },
+     {
+      "period": 87.0,
+      "ratio": 0.683,
+      "p": 0.1329,
+      "beats_family": false
+     }
+    ]
+   },
+   "wavelet": {
+    "family_bar": 1.675,
+    "peaks": [
+     {
+      "period": 12.0,
+      "ratio": 0.846,
+      "p": 0.3754,
+      "beats_family": false
+     },
+     {
+      "period": 9.0,
+      "ratio": 0.794,
+      "p": 0.598,
+      "beats_family": false
+     },
+     {
+      "period": 686.0,
+      "ratio": 0.774,
+      "p": 0.0963,
+      "beats_family": false
+     },
+     {
+      "period": 15.0,
+      "ratio": 0.765,
+      "p": 0.485,
+      "beats_family": false
+     },
+     {
+      "period": 22.0,
+      "ratio": 0.682,
+      "p": 0.6578,
+      "beats_family": false
+     }
+    ]
+   },
+   "phase consistency": {
+    "family_bar": 1.223,
+    "peaks": [
+     {
+      "period": 146.0,
+      "ratio": 1.185,
+      "p": 0.0066,
+      "beats_family": false
+     },
+     {
+      "period": 10.0,
+      "ratio": 1.145,
+      "p": 0.0166,
+      "beats_family": false
+     },
+     {
+      "period": 14.0,
+      "ratio": 1.12,
+      "p": 0.0133,
+      "beats_family": false
+     },
+     {
+      "period": 59.0,
+      "ratio": 1.019,
+      "p": 0.0432,
+      "beats_family": false
+     },
+     {
+      "period": 87.0,
+      "ratio": 0.941,
+      "p": 0.0797,
+      "beats_family": false
+     }
+    ]
+   },
+   "autocorrelation": {
+    "family_bar": 3.165,
+    "peaks": [
+     {
+      "period": 15.0,
+      "ratio": 1.002,
+      "p": 0.0432,
+      "beats_family": false
+     },
+     {
+      "period": 19.0,
+      "ratio": 1.002,
+      "p": 0.0432,
+      "beats_family": false
+     },
+     {
+      "period": 10.0,
+      "ratio": 1.001,
+      "p": 0.0498,
+      "beats_family": false
+     },
+     {
+      "period": 8.0,
+      "ratio": 1.001,
+      "p": 0.0532,
+      "beats_family": false
+     },
+     {
+      "period": 24.0,
+      "ratio": 1.001,
+      "p": 0.0498,
+      "beats_family": false
+     }
+    ]
+   },
+   "trough spacing": {
+    "family_bar": 1.199,
+    "peaks": [
+     {
+      "period": 19.0,
+      "ratio": 0.935,
+      "p": 0.1661,
+      "beats_family": false
+     },
+     {
+      "period": 11.0,
+      "ratio": 0.926,
+      "p": 0.2259,
+      "beats_family": false
+     },
+     {
+      "period": 8.0,
+      "ratio": 0.831,
+      "p": 0.5814,
+      "beats_family": false
+     },
+     {
+      "period": 15.0,
+      "ratio": 0.778,
+      "p": 0.6246,
+      "beats_family": false
+     },
+     {
+      "period": 27.0,
+      "ratio": 0.72,
+      "p": 0.6711,
+      "beats_family": false
+     }
+    ]
+   }
+  },
+  "US real stocks 1871-2023": {
+   "periodogram": {
+    "family_bar": 2.541,
+    "peaks": [
+     {
+      "period": 6.0,
+      "ratio": 2.713,
+      "p": 0.0066,
+      "beats_family": true
+     },
+     {
+      "period": 24.0,
+      "ratio": 2.619,
+      "p": 0.01,
+      "beats_family": true
+     },
+     {
+      "period": 30.0,
+      "ratio": 2.294,
+      "p": 0.0066,
+      "beats_family": false
+     },
+     {
+      "period": 40.0,
+      "ratio": 2.181,
+      "p": 0.0066,
+      "beats_family": false
+     },
+     {
+      "period": 66.0,
+      "ratio": 1.808,
+      "p": 0.0066,
+      "beats_family": false
+     }
+    ]
+   },
+   "wavelet": {
+    "family_bar": 1.677,
+    "peaks": [
+     {
+      "period": 37.0,
+      "ratio": 2.054,
+      "p": 0.0033,
+      "beats_family": true
+     },
+     {
+      "period": 89.0,
+      "ratio": 1.541,
+      "p": 0.0033,
+      "beats_family": false
+     },
+     {
+      "period": 28.0,
+      "ratio": 1.483,
+      "p": 0.0033,
+      "beats_family": false
+     },
+     {
+      "period": 355.0,
+      "ratio": 1.448,
+      "p": 0.0066,
+      "beats_family": false
+     },
+     {
+      "period": 66.0,
+      "ratio": 1.294,
+      "p": 0.01,
+      "beats_family": false
+     }
+    ]
+   },
+   "phase consistency": {
+    "family_bar": 1.259,
+    "peaks": [
+     {
+      "period": 66.0,
+      "ratio": 1.103,
+      "p": 0.0266,
+      "beats_family": false
+     },
+     {
+      "period": 111.0,
+      "ratio": 1.0,
+      "p": 0.0565,
+      "beats_family": false
+     },
+     {
+      "period": 11.0,
+      "ratio": 0.892,
+      "p": 0.1096,
+      "beats_family": false
+     },
+     {
+      "period": 83.0,
+      "ratio": 0.858,
+      "p": 0.1395,
+      "beats_family": false
+     },
+     {
+      "period": 24.0,
+      "ratio": 0.856,
+      "p": 0.103,
+      "beats_family": false
+     }
+    ]
+   },
+   "autocorrelation": {
+    "family_bar": 4.378,
+    "peaks": [
+     {
+      "period": 6.0,
+      "ratio": 0.969,
+      "p": 0.7209,
+      "beats_family": false
+     },
+     {
+      "period": 8.0,
+      "ratio": 0.955,
+      "p": 0.7608,
+      "beats_family": false
+     },
+     {
+      "period": 10.0,
+      "ratio": 0.94,
+      "p": 0.7874,
+      "beats_family": false
+     },
+     {
+      "period": 13.0,
+      "ratio": 0.917,
+      "p": 0.8106,
+      "beats_family": false
+     },
+     {
+      "period": 17.0,
+      "ratio": 0.892,
+      "p": 0.814,
+      "beats_family": false
+     }
+    ]
+   },
+   "trough spacing": {
+    "family_bar": 1.202,
+    "peaks": [
+     {
+      "period": 32.0,
+      "ratio": 0.99,
+      "p": 0.0631,
+      "beats_family": false
+     },
+     {
+      "period": 43.0,
+      "ratio": 0.963,
+      "p": 0.093,
+      "beats_family": false
+     },
+     {
+      "period": 111.0,
+      "ratio": 0.853,
+      "p": 0.1362,
+      "beats_family": false
+     },
+     {
+      "period": 14.0,
+      "ratio": 0.843,
+      "p": 0.4452,
+      "beats_family": false
+     },
+     {
+      "period": 83.0,
+      "ratio": 0.792,
+      "p": 0.309,
+      "beats_family": false
+     }
+    ]
+   }
+  }
+ },
+ "consensus": [
+  {
+   "cycle_years": 3.35,
+   "cycle_weeks": 175.0,
+   "markets": [
+    "Gold",
+    "S&P 500",
+    "Sensex",
+    "US real stocks 1871-2023"
+   ],
+   "methods": [
+    "periodogram",
+    "phase consistency",
+    "wavelet"
+   ],
+   "support": 9,
+   "n_markets": 4,
+   "n_methods": 3,
+   "best_p": 0.0033,
+   "any_beats_family_bar": true,
+   "members": [
+    {
+     "years": 2.798,
+     "market": "Gold",
+     "method": "phase consistency",
+     "ratio": 1.185,
+     "p": 0.007,
+     "family": false
+    },
+    {
+     "years": 3.083,
+     "market": "US real stocks 1871-2023",
+     "method": "wavelet",
+     "ratio": 2.054,
+     "p": 0.003,
+     "family": true
+    },
+    {
+     "years": 3.333,
+     "market": "US real stocks 1871-2023",
+     "method": "periodogram",
+     "ratio": 2.181,
+     "p": 0.007,
+     "family": false
+    },
+    {
+     "years": 3.43,
+     "market": "Sensex",
+     "method": "wavelet",
+     "ratio": 1.131,
+     "p": 0.027,
+     "family": false
+    },
+    {
+     "years": 3.43,
+     "market": "Sensex",
+     "method": "phase consistency",
+     "ratio": 1.072,
+     "p": 0.036,
+     "family": false
+    },
+    {
+     "years": 3.488,
+     "market": "S&P 500",
+     "method": "periodogram",
+     "ratio": 1.587,
+     "p": 0.013,
+     "family": false
+    },
+    {
+     "years": 3.488,
+     "market": "S&P 500",
+     "method": "wavelet",
+     "ratio": 1.16,
+     "p": 0.02,
+     "family": false
+    },
+    {
+     "years": 3.488,
+     "market": "S&P 500",
+     "method": "phase consistency",
+     "ratio": 1.16,
+     "p": 0.007,
+     "family": false
+    },
+    {
+     "years": 3.66,
+     "market": "Sensex",
+     "method": "periodogram",
+     "ratio": 1.41,
+     "p": 0.013,
+     "family": false
+    }
+   ],
+   "ladder": {
+    "Gold": {
+     "relaxed (shuffled noise, own period only)": 0.6312,
+     "momentum noise": 0.5714,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      0.19,
+      2.79
+     ],
+     "first half p": 0.7711,
+     "second half p": 0.2388,
+     "out of sample direction hit": 0.486,
+     "out of sample p vs random phase": 0.747,
+     "always-up hit": 0.655
+    },
+    "S&P 500": {
+     "relaxed (shuffled noise, own period only)": 0.402,
+     "momentum noise": 0.3123,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      1.77,
+      2.37
+     ],
+     "first half p": 0.0199,
+     "second half p": 0.1045,
+     "out of sample direction hit": 0.43,
+     "out of sample p vs random phase": 0.719,
+     "always-up hit": 0.688
+    },
+    "Sensex": {
+     "relaxed (shuffled noise, own period only)": 0.0764,
+     "momentum noise": 0.0864,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      1.36,
+      2.55
+     ],
+     "first half p": 0.4826,
+     "second half p": 0.3433,
+     "out of sample direction hit": 0.507,
+     "out of sample p vs random phase": 0.441,
+     "always-up hit": 0.677
+    },
+    "US real stocks 1871-2023": {
+     "relaxed (shuffled noise, own period only)": 0.0066,
+     "momentum noise": 0.0432,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      1.42,
+      2.4
+     ],
+     "first half p": 0.1045,
+     "second half p": 0.2488,
+     "out of sample direction hit": 0.52,
+     "out of sample p vs random phase": 0.287,
+     "always-up hit": 0.6
+    }
+   }
+  },
+  {
+   "cycle_years": 2.16,
+   "cycle_weeks": 113.0,
+   "markets": [
+    "S&P 500",
+    "Sensex",
+    "US real stocks 1871-2023"
+   ],
+   "methods": [
+    "periodogram",
+    "phase consistency",
+    "wavelet"
+   ],
+   "support": 6,
+   "n_markets": 3,
+   "n_methods": 3,
+   "best_p": 0.0033,
+   "any_beats_family_bar": true,
+   "members": [
+    {
+     "years": 1.897,
+     "market": "Sensex",
+     "method": "wavelet",
+     "ratio": 1.098,
+     "p": 0.023,
+     "family": false
+    },
+    {
+     "years": 2.0,
+     "market": "US real stocks 1871-2023",
+     "method": "periodogram",
+     "ratio": 2.619,
+     "p": 0.01,
+     "family": true
+    },
+    {
+     "years": 2.146,
+     "market": "S&P 500",
+     "method": "phase consistency",
+     "ratio": 1.278,
+     "p": 0.01,
+     "family": true
+    },
+    {
+     "years": 2.166,
+     "market": "Sensex",
+     "method": "phase consistency",
+     "ratio": 1.054,
+     "p": 0.033,
+     "family": false
+    },
+    {
+     "years": 2.333,
+     "market": "US real stocks 1871-2023",
+     "method": "wavelet",
+     "ratio": 1.483,
+     "p": 0.003,
+     "family": false
+    },
+    {
+     "years": 2.5,
+     "market": "US real stocks 1871-2023",
+     "method": "periodogram",
+     "ratio": 2.294,
+     "p": 0.007,
+     "family": false
+    }
+   ],
+   "ladder": {
+    "S&P 500": {
+     "relaxed (shuffled noise, own period only)": 0.1362,
+     "momentum noise": 0.1196,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      0.87,
+      2.38
+     ],
+     "first half p": 0.0995,
+     "second half p": 0.7761,
+     "out of sample direction hit": 0.513,
+     "out of sample p vs random phase": 0.275,
+     "always-up hit": 0.688
+    },
+    "Sensex": {
+     "relaxed (shuffled noise, own period only)": 0.2226,
+     "momentum noise": 0.2757,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      0.91,
+      2.46
+     ],
+     "first half p": 0.3134,
+     "second half p": 0.4279,
+     "out of sample direction hit": 0.525,
+     "out of sample p vs random phase": 0.383,
+     "always-up hit": 0.677
+    },
+    "US real stocks 1871-2023": {
+     "relaxed (shuffled noise, own period only)": 0.0664,
+     "momentum noise": 0.3555,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      1.63,
+      2.44
+     ],
+     "first half p": 0.8856,
+     "second half p": 0.1393,
+     "out of sample direction hit": 0.558,
+     "out of sample p vs random phase": 0.208,
+     "always-up hit": 0.6
+    }
+   }
+  },
+  {
+   "cycle_years": 0.27,
+   "cycle_weeks": 14.0,
+   "markets": [
+    "Gold",
+    "Nifty"
+   ],
+   "methods": [
+    "autocorrelation",
+    "phase consistency",
+    "trough spacing",
+    "wavelet"
+   ],
+   "support": 4,
+   "n_markets": 2,
+   "n_methods": 4,
+   "best_p": 0.0066,
+   "any_beats_family_bar": false,
+   "members": [
+    {
+     "years": 0.23,
+     "market": "Nifty",
+     "method": "trough spacing",
+     "ratio": 1.001,
+     "p": 0.05,
+     "family": false
+    },
+    {
+     "years": 0.268,
+     "market": "Gold",
+     "method": "phase consistency",
+     "ratio": 1.12,
+     "p": 0.013,
+     "family": false
+    },
+    {
+     "years": 0.287,
+     "market": "Gold",
+     "method": "autocorrelation",
+     "ratio": 1.002,
+     "p": 0.043,
+     "family": false
+    },
+    {
+     "years": 0.307,
+     "market": "Nifty",
+     "method": "wavelet",
+     "ratio": 1.178,
+     "p": 0.007,
+     "family": false
+    }
+   ],
+   "ladder": {
+    "Gold": {
+     "relaxed (shuffled noise, own period only)": 0.6346,
+     "momentum noise": 0.5615,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      0.8,
+      2.35
+     ],
+     "first half p": 0.0896,
+     "second half p": 0.2836,
+     "out of sample direction hit": 0.471,
+     "out of sample p vs random phase": 0.892,
+     "always-up hit": 0.655
+    },
+    "Nifty": {
+     "relaxed (shuffled noise, own period only)": 0.7841,
+     "momentum noise": 0.8173,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      0.57,
+      2.32
+     ],
+     "first half p": 0.4179,
+     "second half p": 0.4428,
+     "out of sample direction hit": 0.469,
+     "out of sample p vs random phase": 0.806,
+     "always-up hit": 0.665
+    }
+   }
+  },
+  {
+   "cycle_years": 0.19,
+   "cycle_weeks": 10.0,
+   "markets": [
+    "Gold",
+    "Nifty"
+   ],
+   "methods": [
+    "autocorrelation",
+    "periodogram",
+    "phase consistency"
+   ],
+   "support": 4,
+   "n_markets": 2,
+   "n_methods": 3,
+   "best_p": 0.0166,
+   "any_beats_family_bar": false,
+   "members": [
+    {
+     "years": 0.172,
+     "market": "Gold",
+     "method": "periodogram",
+     "ratio": 1.107,
+     "p": 0.046,
+     "family": false
+    },
+    {
+     "years": 0.192,
+     "market": "Gold",
+     "method": "phase consistency",
+     "ratio": 1.145,
+     "p": 0.017,
+     "family": false
+    },
+    {
+     "years": 0.192,
+     "market": "Gold",
+     "method": "autocorrelation",
+     "ratio": 1.001,
+     "p": 0.05,
+     "family": false
+    },
+    {
+     "years": 0.211,
+     "market": "Nifty",
+     "method": "phase consistency",
+     "ratio": 1.086,
+     "p": 0.017,
+     "family": false
+    }
+   ],
+   "ladder": {
+    "Gold": {
+     "relaxed (shuffled noise, own period only)": 0.4917,
+     "momentum noise": 0.505,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      1.3,
+      2.25
+     ],
+     "first half p": 0.209,
+     "second half p": 0.9602,
+     "out of sample direction hit": 0.5,
+     "out of sample p vs random phase": 0.525,
+     "always-up hit": 0.655
+    },
+    "Nifty": {
+     "relaxed (shuffled noise, own period only)": 0.2259,
+     "momentum noise": 0.1993,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      0.9,
+      2.26
+     ],
+     "first half p": 0.6368,
+     "second half p": 0.1244,
+     "out of sample direction hit": 0.497,
+     "out of sample p vs random phase": 0.563,
+     "always-up hit": 0.665
+    }
+   }
+  },
+  {
+   "cycle_years": 0.38,
+   "cycle_weeks": 20.0,
+   "markets": [
+    "Gold",
+    "S&P 500"
+   ],
+   "methods": [
+    "autocorrelation",
+    "periodogram",
+    "wavelet"
+   ],
+   "support": 3,
+   "n_markets": 2,
+   "n_methods": 3,
+   "best_p": 0.0365,
+   "any_beats_family_bar": false,
+   "members": [
+    {
+     "years": 0.345,
+     "market": "S&P 500",
+     "method": "wavelet",
+     "ratio": 1.017,
+     "p": 0.036,
+     "family": false
+    },
+    {
+     "years": 0.364,
+     "market": "Gold",
+     "method": "autocorrelation",
+     "ratio": 1.002,
+     "p": 0.043,
+     "family": false
+    },
+    {
+     "years": 0.422,
+     "market": "Gold",
+     "method": "periodogram",
+     "ratio": 1.099,
+     "p": 0.036,
+     "family": false
+    }
+   ],
+   "ladder": {
+    "Gold": {
+     "relaxed (shuffled noise, own period only)": 0.2359,
+     "momentum noise": 0.2126,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      0.98,
+      2.24
+     ],
+     "first half p": 0.2736,
+     "second half p": 0.8209,
+     "out of sample direction hit": 0.516,
+     "out of sample p vs random phase": 0.359,
+     "always-up hit": 0.655
+    },
+    "S&P 500": {
+     "relaxed (shuffled noise, own period only)": 0.2425,
+     "momentum noise": 0.2159,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      0.62,
+      2.39
+     ],
+     "first half p": 0.1194,
+     "second half p": 0.1244,
+     "out of sample direction hit": 0.507,
+     "out of sample p vs random phase": 0.385,
+     "always-up hit": 0.688
+    }
+   }
+  },
+  {
+   "cycle_years": 1.3,
+   "cycle_weeks": 68.0,
+   "markets": [
+    "Gold",
+    "S&P 500",
+    "Sensex"
+   ],
+   "methods": [
+    "periodogram",
+    "phase consistency"
+   ],
+   "support": 3,
+   "n_markets": 3,
+   "n_methods": 2,
+   "best_p": 0.0432,
+   "any_beats_family_bar": false,
+   "members": [
+    {
+     "years": 1.131,
+     "market": "Gold",
+     "method": "phase consistency",
+     "ratio": 1.019,
+     "p": 0.043,
+     "family": false
+    },
+    {
+     "years": 1.342,
+     "market": "S&P 500",
+     "method": "phase consistency",
+     "ratio": 1.056,
+     "p": 0.043,
+     "family": false
+    },
+    {
+     "years": 1.456,
+     "market": "Sensex",
+     "method": "periodogram",
+     "ratio": 1.091,
+     "p": 0.046,
+     "family": false
+    }
+   ],
+   "ladder": {
+    "Gold": {
+     "relaxed (shuffled noise, own period only)": 0.6611,
+     "momentum noise": 0.6445,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      0.63,
+      2.49
+     ],
+     "first half p": 0.403,
+     "second half p": 0.408,
+     "out of sample direction hit": 0.579,
+     "out of sample p vs random phase": 0.397,
+     "always-up hit": 0.655
+    },
+    "S&P 500": {
+     "relaxed (shuffled noise, own period only)": 0.5316,
+     "momentum noise": 0.4086,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      0.93,
+      2.35
+     ],
+     "first half p": 0.1791,
+     "second half p": 0.3134,
+     "out of sample direction hit": 0.549,
+     "out of sample p vs random phase": 0.052,
+     "always-up hit": 0.688
+    },
+    "Sensex": {
+     "relaxed (shuffled noise, own period only)": 0.2326,
+     "momentum noise": 0.289,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      1.12,
+      2.51
+     ],
+     "first half p": 0.2985,
+     "second half p": 0.3881,
+     "out of sample direction hit": 0.405,
+     "out of sample p vs random phase": 0.998,
+     "always-up hit": 0.677
+    }
+   }
+  },
+  {
+   "cycle_years": 7.05,
+   "cycle_weeks": 368.0,
+   "markets": [
+    "Nifty",
+    "US real stocks 1871-2023"
+   ],
+   "methods": [
+    "autocorrelation",
+    "wavelet"
+   ],
+   "support": 2,
+   "n_markets": 2,
+   "n_methods": 2,
+   "best_p": 0.0033,
+   "any_beats_family_bar": false,
+   "members": [
+    {
+     "years": 6.708,
+     "market": "Nifty",
+     "method": "autocorrelation",
+     "ratio": 1.38,
+     "p": 0.043,
+     "family": false
+    },
+    {
+     "years": 7.417,
+     "market": "US real stocks 1871-2023",
+     "method": "wavelet",
+     "ratio": 1.541,
+     "p": 0.003,
+     "family": false
+    }
+   ],
+   "ladder": {
+    "Nifty": {
+     "relaxed (shuffled noise, own period only)": 0.9668,
+     "momentum noise": 0.9934,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      0.04,
+      2.23
+     ],
+     "first half p": null,
+     "second half p": null
+    },
+    "US real stocks 1871-2023": {
+     "relaxed (shuffled noise, own period only)": 0.0432,
+     "momentum noise": 0.2027,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      0.83,
+      2.59
+     ],
+     "first half p": 0.8408,
+     "second half p": 0.4627,
+     "out of sample direction hit": 0.546,
+     "out of sample p vs random phase": 0.072,
+     "always-up hit": 0.6
+    }
+   }
+  },
+  {
+   "cycle_years": 0.48,
+   "cycle_weeks": 25.0,
+   "markets": [
+    "Gold",
+    "US real stocks 1871-2023"
+   ],
+   "methods": [
+    "autocorrelation",
+    "periodogram"
+   ],
+   "support": 2,
+   "n_markets": 2,
+   "n_methods": 2,
+   "best_p": 0.0066,
+   "any_beats_family_bar": true,
+   "members": [
+    {
+     "years": 0.46,
+     "market": "Gold",
+     "method": "autocorrelation",
+     "ratio": 1.001,
+     "p": 0.05,
+     "family": false
+    },
+    {
+     "years": 0.5,
+     "market": "US real stocks 1871-2023",
+     "method": "periodogram",
+     "ratio": 2.713,
+     "p": 0.007,
+     "family": true
+    }
+   ],
+   "ladder": {
+    "Gold": {
+     "relaxed (shuffled noise, own period only)": 0.402,
+     "momentum noise": 0.3754,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      1.18,
+      2.28
+     ],
+     "first half p": 0.7612,
+     "second half p": 0.796,
+     "out of sample direction hit": 0.516,
+     "out of sample p vs random phase": 0.391,
+     "always-up hit": 0.655
+    },
+    "US real stocks 1871-2023": {
+     "relaxed (shuffled noise, own period only)": 0.2857,
+     "momentum noise": 0.4385,
+     "strict bar (beats best random peak anywhere)": false,
+     "strict bar ratio / needed": [
+      1.84,
+      2.37
+     ],
+     "first half p": 0.9204,
+     "second half p": 0.4328,
+     "out of sample direction hit": 0.502,
+     "out of sample p vs random phase": 0.487,
+     "always-up hit": 0.6
+    }
+   }
+  },
+  {
+   "cycle_years": 0.82,
+   "cycle_weeks": 43.0,
+   "markets": [
+    "Nifty",
+    "S&P 500"
+   ],
+   "methods": [
+    "periodogram",
+    "phase consistency"
+   ],
+   "support": 2,
+   "n_markets": 2,
+   "n_methods": 2,
+   "best_p": 0.0332,
+   "any_beats_family_bar": false,
+   "members": [
+    {
+     "years": 0.767,
+     "market": "S&P 500",
+     "method": "periodogram",
+     "ratio": 1.098,
+     "p": 0.043,
+     "family": false
+    },
+    {
+     "years": 0.882,
+     "market": "Nifty",
+     "method": "phase consistency",
+     "ratio": 1.091,
+     "p": 0.033,
+     "family": false
+    }
+   ]
+  },
+  {
+   "cycle_years": 5.5,
+   "cycle_weeks": 287.0,
+   "markets": [
+    "US real stocks 1871-2023"
+   ],
+   "methods": [
+    "periodogram",
+    "phase consistency",
+    "wavelet"
+   ],
+   "support": 3,
+   "n_markets": 1,
+   "n_methods": 3,
+   "best_p": 0.0066,
+   "any_beats_family_bar": false,
+   "members": [
+    {
+     "years": 5.5,
+     "market": "US real stocks 1871-2023",
+     "method": "periodogram",
+     "ratio": 1.808,
+     "p": 0.007,
+     "family": false
+    },
+    {
+     "years": 5.5,
+     "market": "US real stocks 1871-2023",
+     "method": "wavelet",
+     "ratio": 1.294,
+     "p": 0.01,
+     "family": false
+    },
+    {
+     "years": 5.5,
+     "market": "US real stocks 1871-2023",
+     "method": "phase consistency",
+     "ratio": 1.103,
+     "p": 0.027,
+     "family": false
+    }
+   ]
+  },
+  {
+   "cycle_years": 29.58,
+   "cycle_weeks": 1544.0,
+   "markets": [
+    "US real stocks 1871-2023"
+   ],
+   "methods": [
+    "wavelet"
+   ],
+   "support": 1,
+   "n_markets": 1,
+   "n_methods": 1,
+   "best_p": 0.0066,
+   "any_beats_family_bar": false,
+   "members": [
+    {
+     "years": 29.583,
+     "market": "US real stocks 1871-2023",
+     "method": "wavelet",
+     "ratio": 1.448,
+     "p": 0.007,
+     "family": false
+    }
+   ]
+  },
+  {
+   "cycle_years": 35.51,
+   "cycle_weeks": 1853.0,
+   "markets": [
+    "S&P 500"
+   ],
+   "methods": [
+    "autocorrelation"
+   ],
+   "support": 1,
+   "n_markets": 1,
+   "n_methods": 1,
+   "best_p": 0.0399,
+   "any_beats_family_bar": false,
+   "members": [
+    {
+     "years": 35.512,
+     "market": "S&P 500",
+     "method": "autocorrelation",
+     "ratio": 1.146,
+     "p": 0.04,
+     "family": false
+    }
+   ]
+  }
+ ],
+ "calibration": {
+  "runs": 10,
+  "top_agreement_markets_x_methods": [
+   15,
+   25,
+   16,
+   16,
+   12,
+   16,
+   16,
+   12,
+   12,
+   16
+  ],
+  "groups_3plus_markets_3plus_methods": [
+   1,
+   3,
+   1,
+   4,
+   3,
+   2,
+   2,
+   3,
+   3,
+   1
+  ],
+  "relaxed_hits": [
+   35,
+   38,
+   42,
+   33,
+   37,
+   35,
+   28,
+   34,
+   36,
+   28
+  ],
+  "real_relaxed_hits": 40,
+  "real_top_agreement": 12,
+  "real_groups_3plus_3plus": 2
+ },
+ "band_power": {
+  "3.35y": {
+   "Gold": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 0.35,
+     "p": 0.8922
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 0.35,
+     "p": 0.8922
+    }
+   },
+   "S&P 500": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 1.76,
+     "p": 0.0898
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 2.05,
+     "p": 0.0639
+    }
+   },
+   "Sensex": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 2.82,
+     "p": 0.0519
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 2.62,
+     "p": 0.0699
+    }
+   },
+   "US real stocks 1871-2023": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 3.57,
+     "p": 0.002
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 2.14,
+     "p": 0.014
+    }
+   }
+  },
+  "2.16y": {
+   "S&P 500": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 1.26,
+     "p": 0.2894
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 1.39,
+     "p": 0.2216
+    }
+   },
+   "Sensex": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 2.12,
+     "p": 0.0838
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 2.02,
+     "p": 0.1018
+    }
+   },
+   "US real stocks 1871-2023": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 2.42,
+     "p": 0.002
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 1.51,
+     "p": 0.0898
+    }
+   }
+  },
+  "0.27y": {
+   "Gold": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 1.08,
+     "p": 0.3812
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 1.11,
+     "p": 0.3253
+    }
+   },
+   "Nifty": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 0.81,
+     "p": 0.7565
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 0.77,
+     "p": 0.7844
+    }
+   }
+  },
+  "0.19y": {
+   "Gold": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 1.4,
+     "p": 0.1098
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 1.47,
+     "p": 0.0699
+    }
+   },
+   "Nifty": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 1.1,
+     "p": 0.3533
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 1.07,
+     "p": 0.4172
+    }
+   }
+  },
+  "0.38y": {
+   "Gold": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 1.0,
+     "p": 0.509
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 1.05,
+     "p": 0.4551
+    }
+   },
+   "S&P 500": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 1.32,
+     "p": 0.1437
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 1.47,
+     "p": 0.0659
+    }
+   }
+  },
+  "1.3y": {
+   "Gold": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 0.81,
+     "p": 0.6687
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 0.91,
+     "p": 0.6008
+    }
+   },
+   "S&P 500": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 1.11,
+     "p": 0.3653
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 1.18,
+     "p": 0.2874
+    }
+   },
+   "Sensex": {
+    "shuffled noise": {
+     "ratio_to_noise_median": 1.64,
+     "p": 0.1317
+    },
+    "momentum noise": {
+     "ratio_to_noise_median": 1.56,
+     "p": 0.1537
+    }
+   }
+  }
+ }
+}

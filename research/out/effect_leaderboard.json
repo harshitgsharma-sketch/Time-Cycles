@@ -1,0 +1,457 @@
+{
+ "summary": {
+  "tests": 1990,
+  "p<0.05": 234,
+  "expected_by_luck_0.05": 99.5,
+  "p<0.01": 109,
+  "expected_by_luck_0.01": 19.9,
+  "p<0.001": 21,
+  "expected_by_luck_0.001": 2.0,
+  "survive_fdr_10pct_across_everything": 50
+ },
+ "by_source": {
+  "astro_claims": "0/6",
+  "astro_long": "17/244",
+  "broad_lens": "11/146",
+  "calendar": "30/100",
+  "creator_cycles": "2/9",
+  "creator_ideas": "2/14",
+  "dashboard claims": "6/20",
+  "david_hickson_calls_scored": "0/6",
+  "flows_calendar": "9/44",
+  "march_oos": "5/8",
+  "monsoon_chain": "2/6",
+  "multi_year": "13/89",
+  "nifty_deep (1990-2026)": "7/61",
+  "period_patterns": "14/203",
+  "retail_waves": "1/15",
+  "seasons_turns": "25/154",
+  "sector_tests": "40/522",
+  "sharad_jhunjhunwala_calls_scored": "0/6",
+  "stocks_calendar": "49/288",
+  "wild_ideas": "1/49"
+ },
+ "top50": [
+  {
+   "source": "sector_tests",
+   "test": "Bank relative: autocorrelation daily",
+   "p": 0.0,
+   "q_all": 0.00015
+  },
+  {
+   "source": "astro_long",
+   "test": "rules / Rahu in Dhanishta nakshatra / Sensex (1997-) [p6m]",
+   "p": 0.0,
+   "q_all": 0.00015
+  },
+  {
+   "source": "sector_tests",
+   "test": "Bank absolute: Rahu in Dhanishta nakshatra (6m return)",
+   "p": 0.0,
+   "q_all": 0.00015
+  },
+  {
+   "source": "astro_long",
+   "test": "rules / Rahu in Dhanishta nakshatra / Sensex (1997-) [p_crash]",
+   "p": 0.0,
+   "q_all": 0.00015
+  },
+  {
+   "source": "astro_long",
+   "test": "rules / Rahu in Dhanishta nakshatra / Nifty (2007-) [p1m]",
+   "p": 0.0,
+   "q_all": 0.00015
+  },
+  {
+   "source": "astro_long",
+   "test": "rules / Rahu in Dhanishta nakshatra / Nifty (2007-) [p3m]",
+   "p": 0.0,
+   "q_all": 0.00015
+  },
+  {
+   "source": "astro_long",
+   "test": "rules / Rahu in Dhanishta nakshatra / Nifty (2007-) [p6m]",
+   "p": 0.0,
+   "q_all": 0.00015
+  },
+  {
+   "source": "sector_tests",
+   "test": "IT absolute: Rahu in Dhanishta nakshatra (6m return)",
+   "p": 0.0,
+   "q_all": 0.00015
+  },
+  {
+   "source": "astro_long",
+   "test": "rules / Rahu in Dhanishta nakshatra / Nifty (2007-) [p12m]",
+   "p": 0.0,
+   "q_all": 0.00015
+  },
+  {
+   "source": "sector_tests",
+   "test": "Bank absolute: autocorrelation daily",
+   "p": 0.0,
+   "q_all": 0.00015
+  },
+  {
+   "source": "sector_tests",
+   "test": "IT relative: autocorrelation daily",
+   "p": 0.0,
+   "q_all": 0.00015
+  },
+  {
+   "source": "monsoon_chain",
+   "test": "drought_to_agri_output [p_lower]",
+   "p": 0.0,
+   "q_all": 0.00015
+  },
+  {
+   "source": "astro_long",
+   "test": "rules / Rahu in Dhanishta nakshatra / Nifty (2007-) [p_crash]",
+   "p": 0.0,
+   "q_all": 0.00015
+  },
+  {
+   "source": "flows_calendar",
+   "test": "sensex / events / 5 days after expiry [p]",
+   "p": 0.0004,
+   "q_all": 0.04975
+  },
+  {
+   "source": "monsoon_chain",
+   "test": "enso_to_drought [fisher_p]",
+   "p": 0.0004,
+   "q_all": 0.04975
+  },
+  {
+   "source": "dashboard claims",
+   "test": "a4-curve: An inverted yield curve warns of recession",
+   "p": 0.00049,
+   "q_all": 0.04975
+  },
+  {
+   "source": "multi_year",
+   "test": "signals / 26 [p_surr]",
+   "p": 0.0005,
+   "q_all": 0.04975
+  },
+  {
+   "source": "multi_year",
+   "test": "signals / 26 [p]",
+   "p": 0.0005,
+   "q_all": 0.04975
+  },
+  {
+   "source": "calendar",
+   "test": "week / 1 / volatility [p]",
+   "p": 0.0005,
+   "q_all": 0.04975
+  },
+  {
+   "source": "calendar",
+   "test": "shapes / week / volatility [p]",
+   "p": 0.0005,
+   "q_all": 0.04975
+  },
+  {
+   "source": "march_oos",
+   "test": "april_vs_march / 3 [p_one_sided]",
+   "p": 0.0008,
+   "q_all": 0.05528
+  },
+  {
+   "source": "stocks_calendar",
+   "test": "1 / volatility / 2015\u20132026 [p]",
+   "p": 0.001,
+   "q_all": 0.05528
+  },
+  {
+   "source": "stocks_calendar",
+   "test": "week / volatility / 2015\u20132026 [p]",
+   "p": 0.001,
+   "q_all": 0.05528
+  },
+  {
+   "source": "stocks_calendar",
+   "test": "1 / volatility / 2021\u20132026 [p]",
+   "p": 0.001,
+   "q_all": 0.05528
+  },
+  {
+   "source": "stocks_calendar",
+   "test": "week / volatility / 2021\u20132026 [p]",
+   "p": 0.001,
+   "q_all": 0.05528
+  },
+  {
+   "source": "stocks_calendar",
+   "test": "4 / returns / 2015\u20132026 [p]",
+   "p": 0.001,
+   "q_all": 0.05528
+  },
+  {
+   "source": "stocks_calendar",
+   "test": "5 / returns / 2015\u20132026 [p]",
+   "p": 0.001,
+   "q_all": 0.05528
+  },
+  {
+   "source": "stocks_calendar",
+   "test": "1 / volatility / 2017\u20132026 [p]",
+   "p": 0.001,
+   "q_all": 0.05528
+  },
+  {
+   "source": "nifty_deep (1990-2026)",
+   "test": "patterns / calendar / turn_of_month [p]",
+   "p": 0.001,
+   "q_all": 0.05528
+  },
+  {
+   "source": "calendar",
+   "test": "week / volatility / 1990\u20132007 [p]",
+   "p": 0.001,
+   "q_all": 0.05528
+  },
+  {
+   "source": "calendar",
+   "test": "week / volatility / 2008\u20132026 [p]",
+   "p": 0.001,
+   "q_all": 0.05528
+  },
+  {
+   "source": "calendar",
+   "test": "1 / volatility / 1990\u20132007 [p]",
+   "p": 0.001,
+   "q_all": 0.05528
+  },
+  {
+   "source": "calendar",
+   "test": "1 / volatility / 2008\u20132026 [p]",
+   "p": 0.001,
+   "q_all": 0.05528
+  },
+  {
+   "source": "calendar",
+   "test": "month / 4 / volatility [p]",
+   "p": 0.001,
+   "q_all": 0.05528
+  },
+  {
+   "source": "seasons_turns",
+   "test": "GULFOILLUB.NS / week / persistence [p]",
+   "p": 0.001,
+   "q_all": 0.05528
+  },
+  {
+   "source": "seasons_turns",
+   "test": "GULFOILLUB.NS / tests / 4 [p]",
+   "p": 0.001,
+   "q_all": 0.05528
+  },
+  {
+   "source": "calendar",
+   "test": "month / 4 / returns [p]",
+   "p": 0.0015,
+   "q_all": 0.08068
+  },
+  {
+   "source": "period_patterns",
+   "test": "tests / 11 / 1990\u20132007 [p]",
+   "p": 0.00187,
+   "q_all": 0.08122
+  },
+  {
+   "source": "calendar",
+   "test": "week / returns / 1990\u20132007 [p]",
+   "p": 0.002,
+   "q_all": 0.08122
+  },
+  {
+   "source": "stocks_calendar",
+   "test": "1 / volatility / 2002\u20132014 [p]",
+   "p": 0.002,
+   "q_all": 0.08122
+  },
+  {
+   "source": "seasons_turns",
+   "test": "ARE&M.NS / tests / 3 [p]",
+   "p": 0.002,
+   "q_all": 0.08122
+  },
+  {
+   "source": "stocks_calendar",
+   "test": "3 / volatility / 2015\u20132026 [p]",
+   "p": 0.002,
+   "q_all": 0.08122
+  },
+  {
+   "source": "stocks_calendar",
+   "test": "month / 4 / returns [p]",
+   "p": 0.002,
+   "q_all": 0.08122
+  },
+  {
+   "source": "calendar",
+   "test": "6 / volatility / 1990\u20132007 [p]",
+   "p": 0.002,
+   "q_all": 0.08122
+  },
+  {
+   "source": "astro_long",
+   "test": "rules / Rahu in Dhanishta nakshatra / Sensex (1997-) [p12m]",
+   "p": 0.002,
+   "q_all": 0.08122
+  },
+  {
+   "source": "seasons_turns",
+   "test": "CASTROLIND.NS / tests / 5 [p]",
+   "p": 0.002,
+   "q_all": 0.08122
+  },
+  {
+   "source": "astro_long",
+   "test": "rules / Rahu in Dhanishta nakshatra / Sensex (1997-) [p3m]",
+   "p": 0.002,
+   "q_all": 0.08122
+  },
+  {
+   "source": "seasons_turns",
+   "test": "ARE&M.NS / month / persistence [p]",
+   "p": 0.002,
+   "q_all": 0.08122
+  },
+  {
+   "source": "seasons_turns",
+   "test": "low / eras / 2017\u20132026 [p]",
+   "p": 0.002,
+   "q_all": 0.08122
+  },
+  {
+   "source": "calendar",
+   "test": "shapes / week / returns [p]",
+   "p": 0.0025,
+   "q_all": 0.0995
+  }
+ ],
+ "dashboard_cycle_strengths": [
+  {
+   "claim": "Kitchin wave (3\u20135 years, driven by inventories)",
+   "strength": 0.65,
+   "strict_bar": 2.78,
+   "relaxed_pass (beats its own period's band)": false,
+   "strict_pass": false
+  },
+  {
+   "claim": "Juglar wave (7\u201311 years, driven by business investment)",
+   "strength": 0.32,
+   "strict_bar": 2.78,
+   "relaxed_pass (beats its own period's band)": false,
+   "strict_pass": false
+  },
+  {
+   "claim": "Kuznets wave (15\u201325 years, driven by building and migration)",
+   "strength": 0.13,
+   "strict_bar": 2.78,
+   "relaxed_pass (beats its own period's band)": false,
+   "strict_pass": false
+  },
+  {
+   "claim": "A 15\u201320 year financial cycle in credit (BIS)",
+   "strength": 1.59,
+   "strict_bar": 2.41,
+   "relaxed_pass (beats its own period's band)": true,
+   "strict_pass": false
+  },
+  {
+   "claim": "Hurst 20-week cycle (Nifty 50)",
+   "strength": 0.69,
+   "strict_bar": 2.74,
+   "relaxed_pass (beats its own period's band)": false,
+   "strict_pass": false
+  },
+  {
+   "claim": "Hurst 40-week cycle (Nifty 50)",
+   "strength": 0.95,
+   "strict_bar": 2.74,
+   "relaxed_pass (beats its own period's band)": false,
+   "strict_pass": false
+  },
+  {
+   "claim": "Hurst 18-month cycle (Nifty 50)",
+   "strength": 0.37,
+   "strict_bar": 2.74,
+   "relaxed_pass (beats its own period's band)": false,
+   "strict_pass": false
+  },
+  {
+   "claim": "Hurst 54-month cycle (Nifty 50)",
+   "strength": 0.51,
+   "strict_bar": 2.74,
+   "relaxed_pass (beats its own period's band)": false,
+   "strict_pass": false
+  },
+  {
+   "claim": "Hurst 20-week cycle (S&P 500)",
+   "strength": 2.2,
+   "strict_bar": 2.87,
+   "relaxed_pass (beats its own period's band)": true,
+   "strict_pass": false
+  },
+  {
+   "claim": "Hurst 40-week cycle (S&P 500)",
+   "strength": 0.58,
+   "strict_bar": 2.87,
+   "relaxed_pass (beats its own period's band)": false,
+   "strict_pass": false
+  },
+  {
+   "claim": "Hurst 18-month cycle (S&P 500)",
+   "strength": 0.84,
+   "strict_bar": 2.87,
+   "relaxed_pass (beats its own period's band)": false,
+   "strict_pass": false
+  },
+  {
+   "claim": "Hurst 54-month cycle (S&P 500)",
+   "strength": 1.01,
+   "strict_bar": 2.87,
+   "relaxed_pass (beats its own period's band)": true,
+   "strict_pass": false
+  },
+  {
+   "claim": "An 18-year property cycle",
+   "strength": 0.24,
+   "strict_bar": 2.34,
+   "relaxed_pass (beats its own period's band)": false,
+   "strict_pass": false
+  },
+  {
+   "claim": "Commodity prices cycle every 3\u20137 years",
+   "strength": 1.13,
+   "strict_bar": 2.6,
+   "relaxed_pass (beats its own period's band)": true,
+   "strict_pass": false
+  },
+  {
+   "claim": "Wars come in ~50-year waves (Goldstein, Turchin)",
+   "strength": 0.2,
+   "strict_bar": 2.38,
+   "relaxed_pass (beats its own period's band)": false,
+   "strict_pass": false
+  },
+  {
+   "claim": "The Sun has an ~11-year cycle",
+   "strength": 10.27,
+   "strict_bar": 2.71,
+   "relaxed_pass (beats its own period's band)": true,
+   "strict_pass": true
+  },
+  {
+   "claim": "El Ni\u00f1o / La Ni\u00f1a recur every 2\u20137 years",
+   "strength": 9.2,
+   "strict_bar": 2.85,
+   "relaxed_pass (beats its own period's band)": true,
+   "strict_pass": true
+  }
+ ]
+}
