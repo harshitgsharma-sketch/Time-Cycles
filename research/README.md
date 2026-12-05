@@ -9,6 +9,8 @@ Findings: [NIFTY_FINDINGS.md](NIFTY_FINDINGS.md).
 .venv/bin/python research/ephemeris.py             # planet positions + events, 1990–2032 (~2 s)
 .venv/bin/python research/nifty_deep.py            # all tests (~30 s) -> research/out/results.json
 .venv/bin/python research/nifty_deep.py gann       # rerun one section, keep the rest
+.venv/bin/python research/creator_calls.py research/creator_calls/sharad_jhunjhunwala_calls.csv   # score a YouTuber's calls ([CREATOR_CALLS.md](CREATOR_CALLS.md))
+.venv/bin/python research/creator_ideas.py         # RSI regimes, volatility squeeze, analogs, banks lead (~25 s) ([CREATOR_IDEAS.md](CREATOR_IDEAS.md))
 ```
 
 ## Data
