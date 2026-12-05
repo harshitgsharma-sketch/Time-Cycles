@@ -1,0 +1,330 @@
+{
+ "nifty": {
+  "market": "Nifty 2007-",
+  "from": "2007-09-18",
+  "events": {
+   "F&O expiry week": {
+    "windows": 232,
+    "claim": "either way",
+    "excess_bp_per_day": -2.4,
+    "all_days_bp": 3.7,
+    "p": 0.5171,
+    "abs_move_vs_random": 0.986,
+    "p_volatility": 0.7069,
+    "halves_excess_bp_vs_all_days": {
+     "2007-2016": 0.1,
+     "2017-2026": -5.3
+    },
+    "p_holm": 1.0
+   },
+   "5 days after expiry": {
+    "windows": 231,
+    "claim": "either way",
+    "excess_bp_per_day": 9.5,
+    "all_days_bp": 3.7,
+    "p": 0.0092,
+    "abs_move_vs_random": 1.036,
+    "p_volatility": 0.3307,
+    "halves_excess_bp_vs_all_days": {
+     "2007-2016": 9.4,
+     "2017-2026": 9.0
+    },
+    "p_holm": 0.101
+   },
+   "MSCI rebalance (5 days to effective close)": {
+    "windows": 77,
+    "claim": "either way",
+    "excess_bp_per_day": 5.2,
+    "all_days_bp": 3.7,
+    "p": 0.4267,
+    "abs_move_vs_random": 0.983,
+    "p_volatility": 0.8,
+    "halves_excess_bp_vs_all_days": {
+     "2007-2016": 11.0,
+     "2017-2026": -1.2
+    },
+    "p_holm": 1.0
+   },
+   "Advance-tax drain (5 days to the 15th)": {
+    "windows": 76,
+    "claim": "down",
+    "excess_bp_per_day": -5.0,
+    "all_days_bp": 3.7,
+    "p": 0.208,
+    "abs_move_vs_random": 0.954,
+    "p_volatility": 0.4893,
+    "halves_excess_bp_vs_all_days": {
+     "2007-2016": -2.5,
+     "2017-2026": -8.2
+    },
+    "p_holm": 1.0
+   },
+   "Quarter-end (last 5 days)": {
+    "windows": 78,
+    "claim": "up",
+    "excess_bp_per_day": 8.7,
+    "all_days_bp": 3.7,
+    "p": 0.0896,
+    "abs_move_vs_random": 0.974,
+    "p_volatility": 0.6821,
+    "halves_excess_bp_vs_all_days": {
+     "2007-2016": 15.2,
+     "2017-2026": 1.9
+    },
+    "p_holm": 0.82
+   },
+   "New quarter (first 5 days)": {
+    "windows": 77,
+    "claim": "down",
+    "excess_bp_per_day": 5.2,
+    "all_days_bp": 3.7,
+    "p": 0.786,
+    "abs_move_vs_random": 0.997,
+    "p_volatility": 0.9536,
+    "halves_excess_bp_vs_all_days": {
+     "2007-2016": -1.6,
+     "2017-2026": 11.3
+    },
+    "p_holm": 1.0
+   },
+   "March tax-loss window (last 10 days)": {
+    "windows": 19,
+    "claim": "down",
+    "excess_bp_per_day": 8.3,
+    "all_days_bp": 3.7,
+    "p": 0.82,
+    "abs_move_vs_random": 1.326,
+    "p_volatility": 0.0128,
+    "halves_excess_bp_vs_all_days": {
+     "2007-2016": 17.0,
+     "2017-2026": -2.9
+    },
+    "p_holm": 1.0
+   },
+   "April rebound (first 10 days)": {
+    "windows": 19,
+    "claim": "up",
+    "excess_bp_per_day": 12.2,
+    "all_days_bp": 3.7,
+    "p": 0.082,
+    "abs_move_vs_random": 1.104,
+    "p_volatility": 0.3451,
+    "halves_excess_bp_vs_all_days": {
+     "2007-2016": 7.2,
+     "2017-2026": 16.2
+    },
+    "p_holm": 0.82
+   },
+   "December FII year-end (last 10 days)": {
+    "windows": 20,
+    "claim": "either way",
+    "excess_bp_per_day": 4.6,
+    "all_days_bp": 3.7,
+    "p": 0.5851,
+    "abs_move_vs_random": 0.856,
+    "p_volatility": 0.1722,
+    "halves_excess_bp_vs_all_days": {
+     "2007-2016": 7.7,
+     "2017-2026": 3.4
+    },
+    "p_holm": 1.0
+   },
+   "Union Budget (+-2 days)": {
+    "windows": 19,
+    "claim": "either way",
+    "excess_bp_per_day": -8.5,
+    "all_days_bp": 3.7,
+    "p": 0.5085,
+    "abs_move_vs_random": 1.308,
+    "p_volatility": 0.0278,
+    "halves_excess_bp_vs_all_days": {
+     "2007-2016": -23.7,
+     "2017-2026": 6.1
+    },
+    "p_holm": 1.0
+   },
+   "Early-month SIP window (first 10 days)": {
+    "windows": 232,
+    "claim": "up",
+    "excess_bp_per_day": 0.8,
+    "all_days_bp": 3.7,
+    "p": 0.3581,
+    "abs_move_vs_random": 0.991,
+    "p_volatility": 0.7702,
+    "halves_excess_bp_vs_all_days": {
+     "2007-2016": -0.2,
+     "2017-2026": 1.4
+    },
+    "p_holm": 1.0
+   },
+   "_sip_era_check_excess_bp": {
+    "before Apr 2016": 0.2,
+    "Apr 2016 on": 1.0
+   }
+  }
+ },
+ "sensex": {
+  "market": "Sensex 1997-",
+  "from": "1997-07-02",
+  "events": {
+   "F&O expiry week": {
+    "windows": 319,
+    "claim": "either way",
+    "excess_bp_per_day": -0.8,
+    "all_days_bp": 4.1,
+    "p": 0.8152,
+    "abs_move_vs_random": 0.976,
+    "p_volatility": 0.4485,
+    "halves_excess_bp_vs_all_days": {
+     "1997-2011": 4.6,
+     "2012-2026": -5.1
+    },
+    "p_holm": 1.0
+   },
+   "5 days after expiry": {
+    "windows": 318,
+    "claim": "either way",
+    "excess_bp_per_day": 12.0,
+    "all_days_bp": 4.1,
+    "p": 0.0004,
+    "abs_move_vs_random": 1.017,
+    "p_volatility": 0.5823,
+    "halves_excess_bp_vs_all_days": {
+     "1997-2011": 18.0,
+     "2012-2026": 7.0
+    },
+    "p_holm": 0.004
+   },
+   "MSCI rebalance (5 days to effective close)": {
+    "windows": 118,
+    "claim": "either way",
+    "excess_bp_per_day": 4.0,
+    "all_days_bp": 4.1,
+    "p": 0.5015,
+    "abs_move_vs_random": 1.0,
+    "p_volatility": 0.9962,
+    "halves_excess_bp_vs_all_days": {
+     "1997-2011": 5.0,
+     "2012-2026": 2.2
+    },
+    "p_holm": 1.0
+   },
+   "Advance-tax drain (5 days to the 15th)": {
+    "windows": 117,
+    "claim": "down",
+    "excess_bp_per_day": -14.6,
+    "all_days_bp": 4.1,
+    "p": 0.0062,
+    "abs_move_vs_random": 0.993,
+    "p_volatility": 0.8944,
+    "halves_excess_bp_vs_all_days": {
+     "1997-2011": -22.8,
+     "2012-2026": -7.4
+    },
+    "p_holm": 0.062
+   },
+   "Quarter-end (last 5 days)": {
+    "windows": 118,
+    "claim": "up",
+    "excess_bp_per_day": 13.7,
+    "all_days_bp": 4.1,
+    "p": 0.0092,
+    "abs_move_vs_random": 0.967,
+    "p_volatility": 0.5285,
+    "halves_excess_bp_vs_all_days": {
+     "1997-2011": 23.6,
+     "2012-2026": 3.1
+    },
+    "p_holm": 0.083
+   },
+   "New quarter (first 5 days)": {
+    "windows": 117,
+    "claim": "down",
+    "excess_bp_per_day": 11.3,
+    "all_days_bp": 4.1,
+    "p": 0.977,
+    "abs_move_vs_random": 1.038,
+    "p_volatility": 0.4687,
+    "halves_excess_bp_vs_all_days": {
+     "1997-2011": 16.0,
+     "2012-2026": 5.8
+    },
+    "p_holm": 1.0
+   },
+   "March tax-loss window (last 10 days)": {
+    "windows": 29,
+    "claim": "down",
+    "excess_bp_per_day": 1.4,
+    "all_days_bp": 4.1,
+    "p": 0.5575,
+    "abs_move_vs_random": 1.177,
+    "p_volatility": 0.0434,
+    "halves_excess_bp_vs_all_days": {
+     "1997-2011": 6.0,
+     "2012-2026": -3.2
+    },
+    "p_holm": 1.0
+   },
+   "April rebound (first 10 days)": {
+    "windows": 29,
+    "claim": "up",
+    "excess_bp_per_day": 6.4,
+    "all_days_bp": 4.1,
+    "p": 0.218,
+    "abs_move_vs_random": 1.234,
+    "p_volatility": 0.01,
+    "halves_excess_bp_vs_all_days": {
+     "1997-2011": 7.7,
+     "2012-2026": 5.3
+    },
+    "p_holm": 1.0
+   },
+   "December FII year-end (last 10 days)": {
+    "windows": 30,
+    "claim": "either way",
+    "excess_bp_per_day": 9.6,
+    "all_days_bp": 4.1,
+    "p": 0.2306,
+    "abs_move_vs_random": 0.882,
+    "p_volatility": 0.1662,
+    "halves_excess_bp_vs_all_days": {
+     "1997-2011": 13.1,
+     "2012-2026": 4.4
+    },
+    "p_holm": 1.0
+   },
+   "Union Budget (+-2 days)": {
+    "windows": 29,
+    "claim": "either way",
+    "excess_bp_per_day": -7.0,
+    "all_days_bp": 4.1,
+    "p": 0.5477,
+    "abs_move_vs_random": 1.341,
+    "p_volatility": 0.0036,
+    "halves_excess_bp_vs_all_days": {
+     "1997-2011": -16.5,
+     "2012-2026": 1.2
+    },
+    "p_holm": 1.0
+   },
+   "Early-month SIP window (first 10 days)": {
+    "windows": 354,
+    "claim": "up",
+    "excess_bp_per_day": 2.3,
+    "all_days_bp": 4.1,
+    "p": 0.1298,
+    "abs_move_vs_random": 0.997,
+    "p_volatility": 0.9066,
+    "halves_excess_bp_vs_all_days": {
+     "1997-2011": 3.4,
+     "2012-2026": -0.0
+    },
+    "p_holm": 1.0
+   },
+   "_sip_era_check_excess_bp": {
+    "before Apr 2016": 2.2,
+    "Apr 2016 on": 0.9
+   }
+  }
+ }
+}

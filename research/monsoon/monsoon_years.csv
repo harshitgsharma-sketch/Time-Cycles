@@ -1,0 +1,57 @@
+year,category,pct_lpa,source
+1873,drought,,IITM AISMR (anomaly below -10%)
+1874,flood,,IITM AISMR (anomaly above +10%)
+1877,drought,,IITM
+1878,flood,,IITM
+1892,flood,,IITM
+1893,flood,,IITM
+1894,flood,,IITM
+1899,drought,,IITM
+1901,drought,,IITM
+1904,drought,,IITM
+1905,drought,,IITM
+1910,flood,,IITM
+1911,drought,,IITM
+1916,flood,,IITM
+1917,flood,,IITM
+1918,drought,,IITM
+1920,drought,,IITM
+1933,flood,,IITM
+1941,drought,,IITM
+1942,flood,,IITM
+1947,flood,,IITM
+1951,drought,,IITM
+1956,flood,,IITM
+1959,flood,,IITM
+1961,flood,,IITM
+1965,drought,,IITM
+1966,drought,,IITM
+1968,drought,,IITM
+1970,flood,,IITM
+1972,drought,,IITM
+1974,drought,,IITM
+1975,flood,,IITM
+1979,drought,,IITM
+1982,drought,,IITM
+1983,flood,,IITM
+1985,drought,,IITM
+1986,drought,,IITM
+1987,drought,,IITM
+1988,flood,,IITM
+1994,flood,,IITM
+2002,drought,,IITM
+2004,drought,,IITM
+2009,drought,,IITM
+2014,drought,88,IITM; MOSPI Statistical Year Book (88% of LPA)
+2015,drought,,IITM
+2016,normal,,IMD end-of-season (no drought or excess)
+2017,normal,,IMD end-of-season
+2018,normal,,IMD end-of-season (deficient-side but above the -10% line)
+2019,normal,,IMD end-of-season (about +10%; at the line)
+2020,normal,,IMD end-of-season
+2021,normal,99,IndianAgri / IMD
+2022,normal,106,IMD salient features 2022
+2023,normal,94,IndianAgri / IMD
+2024,normal,108,PIB / IMD
+2025,normal,108,IMD monsoon report 2025
+2026,drought,87,IMD salient features SW monsoon 2026 (30 Sep)

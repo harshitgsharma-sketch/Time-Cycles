@@ -16,6 +16,9 @@ Findings: [NIFTY_FINDINGS.md](NIFTY_FINDINGS.md).
 .venv/bin/python research/astro_claims.py          # Moon nakshatra, Bayer's Venus rule, dated astrology calls (~10 s) ([ASTRO_CREATORS.md](ASTRO_CREATORS.md))
 .venv/bin/python research/astro_long.py            # 13 slow-planet rules on S&P 1871-, Sensex, Nifty; long dated calls (~20 s) ([ASTRO_LONG.md](ASTRO_LONG.md))
 .venv/bin/python research/sector_deep.py          # all the above on Bank, IT, Energy, FMCG, Auto, absolute and vs Nifty (~5 min) ([SECTOR_FINDINGS.md](SECTOR_FINDINGS.md))
+.venv/bin/python research/flows_calendar.py        # F&O expiry, quarter-end, advance tax, MSCI, Budget, SIP windows (~1 min) ([FLOW_CYCLES.md](FLOW_CYCLES.md))
+.venv/bin/python research/monsoon_chain.py         # El Nino -> drought -> farm output -> stocks (~10 s)
+.venv/bin/python research/retail_waves.py          # Google Trends retail interest vs next 6-24 months (~35 s)
 ```
 
 ## Data
