@@ -15,6 +15,10 @@ Goal: turn a creator's videos into (1) a clear map of their methods, (2) a list 
 - Some Hindi videos only have garbled auto-captions (Devanagari phonetics of English words). Skip them and say so.
 - Many Indian creators' transcripts come back in **Devanagari Hindi/Hinglish**. The `method`/`calls` keyword filters are English-only and will return almost nothing. Use `MODE = 'full'` with a slice (e.g. segments 0–70, about 5,000 characters) and read the Hindi directly.
 - Channels with 500+ videos overflow the tool output if you print every title. Filter titles **inside the page** (regex on `window.__IT`) and print only the matches, or read the saved overflow file with `jq`/Python.
+- **Very large channels (1,000+ videos, e.g. Benjamin Cowen's ~3,200):** don't scroll the grid. Fetch the channel's own search page per topic inside the page (`fetch('/@<handle>/search?query=midterm')`, then regex `ytInitialData` for videoId, title, publishedTimeText and viewCountText). Ten topic queries cover the method videos in one call.
+- **Check you have the right channel.** Search by name can return a namesake (`@DrThomasMcClellan` is a surgeon, not the market analyst). Some creators have no channel of their own: find them as guests on hub channels (Foundation for the Study of Cycles `@FSCtv` hosts Howell, Williams, Patel and Anderson) or read their site.
+- On the newer channel grid, views and age are in each card's `innerText` lines, not in `#metadata-line`.
+- Instagram and LinkedIn can't be browsed signed out; cover them by web search, and expect the same people plus viral charts (e.g. Benner) that may already be tested.
 - Keep context small: use the extract modes in `scripts/transcript_extract.js`, not full transcripts, unless a video is central.
 - Faster bulk option: a local `yt-dlp --write-auto-subs` or `youtube-transcript-api` install, **only with the user's OK** (it downloads software).
 
@@ -34,6 +38,7 @@ Write down each **model** the creator uses as one line: what it claims, the time
 
 Read these before proposing anything, so you don't re-propose something already tested:
 - `research/NIFTY_FINDINGS.md` (Gann counts, anniversaries, Fibonacci time, Square of Nine, Moon, eclipses, planets, Diwali, month-of-year, turn-of-month, valuation)
+- `research/CREATOR_IDEAS.md`, `research/CREATOR_CALLS.md`, `research/CREATOR_CYCLES.md`, `research/HICKSON_CALLS.md`, `research/ASTRO_CREATORS.md` (creators already studied: ~20 financial astrologers incl. Merriman, AstroKapoor, Astro Naresh, KP/Astro Learn, Kaalabiravaa, Groww More, Bramesh; Malkan, Kyal, Sharad; Hickson, Cowen, Williams, McClellan, Armstrong, Howell, Pal, Dalio, Anderson/Patel, FSC, Nenner)
 - `research/NIFTY_SCORECARD.md`, `IMPROVEMENTS.md` (each area's backlog; ⏳ items are open)
 - `README.md` (the ten areas and the dashboards: period-patterns, nifty-horizons, seasons-turns, nifty-long-run, nifty-calendar)
 - `grep -ril <keyword> research areas` for anything specific (e.g. saros, shemitah, analog, FII, decennial)

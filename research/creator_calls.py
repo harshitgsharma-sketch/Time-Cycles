@@ -38,7 +38,7 @@ rng = np.random.default_rng(7)
 
 
 def load_prices(indices):
-    return {k: yahoo_daily(SYMBOLS[k], start="2019-01-01").dropna() for k in indices}
+    return {k: yahoo_daily(SYMBOLS[k], start="2017-01-01").dropna() for k in indices}
 
 
 def entry_pos(px: pd.Series, date: pd.Timestamp) -> int:

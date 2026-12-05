@@ -10,7 +10,11 @@ Findings: [NIFTY_FINDINGS.md](NIFTY_FINDINGS.md).
 .venv/bin/python research/nifty_deep.py            # all tests (~30 s) -> research/out/results.json
 .venv/bin/python research/nifty_deep.py gann       # rerun one section, keep the rest
 .venv/bin/python research/creator_calls.py research/creator_calls/sharad_jhunjhunwala_calls.csv   # score a YouTuber's calls ([CREATOR_CALLS.md](CREATOR_CALLS.md))
+.venv/bin/python research/creator_calls.py research/creator_calls/david_hickson_calls.csv      # Hurst forecaster on the S&P 500 ([HICKSON_CALLS.md](HICKSON_CALLS.md))
 .venv/bin/python research/creator_ideas.py         # RSI regimes, volatility squeeze, analogs, banks lead (~25 s) ([CREATOR_IDEAS.md](CREATOR_IDEAS.md))
+.venv/bin/python research/creator_cycles.py        # oil 10-year lead, Armstrong ECM dates, midterm-year low (~30 s) ([CREATOR_CYCLES.md](CREATOR_CYCLES.md))
+.venv/bin/python research/astro_claims.py          # Moon nakshatra, Bayer's Venus rule, dated astrology calls (~10 s) ([ASTRO_CREATORS.md](ASTRO_CREATORS.md))
+.venv/bin/python research/astro_long.py            # 13 slow-planet rules on S&P 1871-, Sensex, Nifty; long dated calls (~20 s) ([ASTRO_LONG.md](ASTRO_LONG.md))
 ```
 
 ## Data
