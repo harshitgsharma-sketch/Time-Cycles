@@ -60,7 +60,27 @@ def build():
     nifty = S.yahoo_monthly("^NSEI", start="2007-09-01").pct_change().dropna() * 100
     may_nifty, p_may_nifty = _sell_in_may(nifty)
 
-    tests = [("Presidential cycle (4 term years differ)", p_term), ("Pre-election year vs others", p_pre),
+    # Midterm-year window: 12 months from September of a US midterm year (Stock Trader's Almanac, published 1968).
+    sep = tr[tr.index.month == 9]
+    mt = (sep.shift(-1) / sep - 1).dropna() * 100
+    mt.index = mt.index.year
+    is_mid = (mt.index % 4 == 2)
+    mt_lab = np.where(is_mid, "mid", "other")
+    eras_mt = {"1872–1949": mt.index < 1950, "1950–1967": (mt.index >= 1950) & (mt.index < 1968), "1968–now": mt.index >= 1968}
+    mt_era = {k: (float(mt[m & is_mid].mean()), float(mt[m & ~is_mid].mean()), int((m & is_mid).sum()), float((mt[m & is_mid] > 0).mean()))
+              for k, m in eras_mt.items()}
+    oos = eras_mt["1968–now"]
+    mid_gap, p_mid = permutation_gap(mt.values[oos], mt_lab[oos], "mid", "other", n=10000)
+    mid_all_gap, p_mid_all = permutation_gap(mt.values, mt_lab, "mid", "other", n=10000)
+    # live window: S&P 500 since the end of September 2026 (or the latest midterm September)
+    spx_d = S.yahoo_daily("^GSPC", start="2018-01-01").dropna()
+    last_mid = max(y for y in range(2018, spx_d.index[-1].year + 1) if y % 4 == 2 and spx_d.index[-1] >= pd.Timestamp(y, 9, 30))
+    s0 = spx_d[:f"{last_mid}-09-30"].iloc[-1]
+    live = float(spx_d.iloc[-1] / s0 - 1) * 100
+    live_end = pd.Timestamp(last_mid + 1, 9, 30)
+
+    tests = [("Midterm year: Sep–Sep after midterms, 1968–now (out of sample)", p_mid),
+             ("Presidential cycle (4 term years differ)", p_term), ("Pre-election year vs others", p_pre),
              ("Month-of-year (12 months differ)", p_month), ("Sell in May: US 1871–1949", p_may_long),
              ("Sell in May: S&P 500 1950–now", p_may_spx), ("Sell in May: Nifty 2007–now", p_may_nifty),
              ("4-year lows more regular than random paths", p_reg)]
@@ -68,7 +88,16 @@ def build():
     rows = [[n, round(p, 3), P.pill(f"{a:.3f}", "good" if a < 0.05 else ("warn" if p < 0.05 else "none"))] for (n, p), a in zip(tests, adj)]
     passed = [n for (n, _), a in zip(tests, adj) if a < 0.05]
 
+    era_names = list(mt_era)
     panels = [
+        P.chart("Midterm-year window: 12 months from September after a US midterm",
+                f"US real total return (Shiller) from September of each year to the next September, midterm years vs all others, by era. The pattern was published in 1968 "
+                f"(Stock Trader's Almanac), so 1968–now is an out-of-sample check: midterm years {mt_era['1968–now'][0]:+.1f}% vs {mt_era['1968–now'][1]:+.1f}% "
+                f"({mt_era['1968–now'][2]} midterms, {mt_era['1968–now'][3] * 100:.0f}% up; p = {p_mid:.3f}). Before 1950 there was no effect. "
+                f"It is a US pattern; the Nifty showed nothing after the 2010–2022 midterms.",
+                [P.bars(era_names, P.ys([mt_era[e][0] for e in era_names], 1), "Midterm years", "--accent-2"),
+                 P.bars(era_names, P.ys([mt_era[e][1] for e in era_names], 1), "Other years", "--muted")],
+                {"barmode": "group", "yaxis": {"title": {"text": "% real, Sep to Sep"}}}),
         P.chart("Presidential cycle: real returns by year of the term", f"US real total return (Shiller), January to January, {yr_ret.index[0]}–{yr_ret.index[-1]}. "
                 f"Pre-election years beat the rest by {pre_gap:+.1f} points a year (p = {p_pre:.3f}).",
                 [P.bars(order, P.ys(by_term.mean().reindex(order).values, 1), "Avg real return %",
@@ -87,7 +116,7 @@ def build():
                 [{"value": f"{may_long:+.1f}", "label": f"US 1871–1949 · p {p_may_long:.2f}", "tone": "good" if p_may_long < 0.05 else None},
                  {"value": f"{may_spx:+.1f}", "label": f"S&P 500 1950–now · p {p_may_spx:.2f}", "tone": "good" if p_may_spx < 0.05 else None},
                  {"value": f"{may_nifty:+.1f}", "label": f"Nifty 2007–now · p {p_may_nifty:.2f}", "tone": "good" if p_may_nifty < 0.05 else None}]),
-        P.table("All calendar tests, corrected for multiple testing", "Seven tests run on this page. Holm-adjusted p-values allow for that; "
+        P.table("All calendar tests, corrected for multiple testing", "Eight tests run on this page. Holm-adjusted p-values allow for that; "
                 "green = still significant after correction, amber = significant only before correction.",
                 ["Test", "Raw p", "Adjusted p"], rows),
     ]
@@ -98,27 +127,36 @@ def build():
             (f". Near misses: {'; '.join(near)}" if near else "") +
             f". The presidential cycle is not significant (pre-election years {pre_gap:+.1f} points, p = {p_pre:.2f}), and major lows "
             f"({gaps.mean():.1f} ± {gaps.std():.1f} years apart) are no more regular than random paths (p = {p_reg:.2f}).")
-    for p_, r_, m_ in zip(panels, ["support", "support", "support", "key", "key"], ["US", "US", "US", None, None]):
+    for p_, r_, m_ in zip(panels, ["key", "support", "support", "support", "key", "key"], ["US", "US", "US", "US", None, None]):
         P.role(p_, r_, m_)
     A = dict(zip([n for n, _ in tests], adj))
     cl = lambda cid, text, take, ev, name, panel, period, market: P.claim(
         cid, text, take, ev, P.verdict_from_p(dict(tests)[name], A[name]), panels[panel]["title"], period, market,
         {"kind": "p", "value": dict(tests)[name], "adj": A[name]})
     claims = [
+        cl("a5-midterm", "Stocks do well in the 12 months after a US midterm September",
+           "Yes in the US since 1950, and it kept working after it was published in 1968; absent before 1950 and not seen in India.",
+           f"1968–now: midterm years {mt_era['1968–now'][0]:+.1f}% vs {mt_era['1968–now'][1]:+.1f}% real ({mt_era['1968–now'][2]} cases); {P.fmt_p(p_mid)}. "
+           f"1872–1949: {mt_era['1872–1949'][0]:+.1f}% vs {mt_era['1872–1949'][1]:+.1f}%.",
+           "Midterm year: Sep–Sep after midterms, 1968–now (out of sample)", 0, 4, "US"),
         cl("a5-presidential", "Stocks follow the 4-year US presidential cycle", "No reliable pattern since 1871.",
-           f"Pre-election years {pre_gap:+.1f} points/yr vs others; {P.fmt_p(p_pre)}.", "Pre-election year vs others", 0, 4, "US"),
-        cl("a5-months", "Some calendar months are reliably better", "Months differ before correction, but not after allowing for seven tests.",
-           f"{P.fmt_p(p_month)} raw, adjusted {P.fmt_p(A['Month-of-year (12 months differ)'])}.", "Month-of-year (12 months differ)", 1, 1, "US"),
+           f"Pre-election years {pre_gap:+.1f} points/yr vs others; {P.fmt_p(p_pre)}.", "Pre-election year vs others", 1, 4, "US"),
+        cl("a5-months", "Some calendar months are reliably better", "Months differ before correction, but not after allowing for eight tests.",
+           f"{P.fmt_p(p_month)} raw, adjusted {P.fmt_p(A['Month-of-year (12 months differ)'])}.", "Month-of-year (12 months differ)", 2, 1, "US"),
         cl("a5-may-us", "Sell in May (S&P 500 since 1950)", "Close: significant on its own, just misses after correction." if p_may_spx < 0.05 else "No.",
            f"Winter minus summer {may_spx:+.1f} pts per half-year; {P.fmt_p(p_may_spx)}, adjusted {P.fmt_p(A['Sell in May: S&P 500 1950–now'])}.",
-           "Sell in May: S&P 500 1950–now", 3, 1, "US"),
+           "Sell in May: S&P 500 1950–now", 4, 1, "US"),
         cl("a5-may-old", "Sell in May (US 1871–1949)", "No: the effect is absent in the earlier US data.", f"{may_long:+.1f} pts; {P.fmt_p(p_may_long)}.",
-           "Sell in May: US 1871–1949", 3, 1, "US"),
-        cl("a5-may-in", "Sell in May (Nifty since 2007)", "No.", f"{may_nifty:+.1f} pts; {P.fmt_p(p_may_nifty)}.", "Sell in May: Nifty 2007–now", 3, 1, "India"),
+           "Sell in May: US 1871–1949", 4, 1, "US"),
+        cl("a5-may-in", "Sell in May (Nifty since 2007)", "No.", f"{may_nifty:+.1f} pts; {P.fmt_p(p_may_nifty)}.", "Sell in May: Nifty 2007–now", 4, 1, "India"),
         cl("a5-4yr", "Market lows come every ~4 years", "No: lows are no more regular than in random price paths.",
-           f"Lows {gaps.mean():.1f} ± {gaps.std():.1f} years apart; {P.fmt_p(p_reg)} vs random paths.", "4-year lows more regular than random paths", 2, 4, "US"),
+           f"Lows {gaps.mean():.1f} ± {gaps.std():.1f} years apart; {P.fmt_p(p_reg)} vs random paths.", "4-year lows more regular than random paths", 3, 4, "US"),
     ]
-    return {"id": "a5b", "num": 5, "title": "Calendar cycles in markets", "claims": claims,
+    now = [P.now_item("US midterm window (Sep 2026 – Sep 2027)" if last_mid == 2026 else f"US midterm window ({last_mid}–{last_mid + 1})",
+                      f"{live:+.1f}%", f"S&P 500 since 30 Sep {last_mid}, window runs to {live_end:%d %b %Y}. Since 1968 the 12 months after a midterm September "
+                      f"averaged {mt_era['1968–now'][0]:+.1f}% real vs {mt_era['1968–now'][1]:+.1f}% in other years ({mt_era['1968–now'][3] * 100:.0f}% of cases up). US only.",
+                      "medium", "US", "good" if live > 0 else None)]
+    return {"id": "a5b", "num": 5, "title": "Calendar cycles in markets", "claims": claims, "now": now,
             "question": "Do stocks follow the US election calendar, the seasons or a 4-year rhythm?",
             "status": status, "headline": head,
             "sources": "Shiller real total returns and prices (Yale, 1871–2023); S&P 500 and Nifty 50 via Yahoo Finance.",

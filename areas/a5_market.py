@@ -125,6 +125,7 @@ def build():
     cal = a5_calendar.build()
     panels += cal["panels"]
     claims += cal["claims"]
+    now += cal.get("now", [])
 
     hurst = [c for c in claims if c["id"].startswith("a5-") and ("w-" in c["id"] or "m-" in c["id"])]
     n_pass = sum(c["verdict"] == "supported" for c in hurst)
@@ -133,7 +134,7 @@ def build():
     status = "supported" if n_pass or cal_v == "supported" else ("mixed" if n_loose or cal_v == "mixed" else "not supported")
     oos = [c for c in claims if c["id"].startswith("a5-oos")]
     takeaway = ("Stock markets don't bottom on a reliable clock: Hurst-style cycles don't clear the noise test in the Nifty or the S&P 500, "
-                "and calendar patterns (presidential cycle, Sell in May) don't survive correction.")
+                "and most calendar patterns (presidential cycle, Sell in May) don't survive correction. The closest to an exception is the US midterm-year window: strong since 1950 and after its 1968 publication, but a near miss once all eight calendar tests are corrected for.")
     evidence = (f"{n_pass} of {len(hurst)} Hurst cycle tests clear the strict bar ({n_loose} beat only the loose band); out-of-sample projections: "
                 + "; ".join(c["evidence"] for c in oos) + ".")
     return {"id": "a5", "num": 5, "title": "Market cycles", "question": "Do stock indices bottom on regular Hurst-style cycles, or follow the calendar?",

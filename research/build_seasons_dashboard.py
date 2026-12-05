@@ -2,6 +2,7 @@
 
     .venv/bin/python research/seasons_turns.py
     .venv/bin/python research/march_oos.py
+    .venv/bin/python research/expiry_window.py
     .venv/bin/python research/build_seasons_dashboard.py
 """
 import json
@@ -140,9 +141,67 @@ def march_section():
     return [ins, oos, by_chart]
 
 
+def expiry_section():
+    """Cards for the expiry-to-month-start window (research/expiry_window.py)."""
+    path = ROOT / "research" / "out" / "expiry_window.json"
+    if not path.exists():
+        return [], None
+    E = json.loads(path.read_text())
+    nf, sx = E["nifty"], E["sensex"]
+    era_rows = []
+    for mk in (nf, sx):
+        for era, v in mk["eras"].items():
+            share = "–" if v["share_of_gains"] is None else (f"{v['share_of_gains'] * 100:.0f}%" if v["share_of_gains"] <= 1 else "all of it (rest lost money)")
+            era_rows.append([mk["name"], era, f"{v['windows']}", f"{v['share_of_days'] * 100:.0f}%", f"{v['in_pct_yr']:+.1f}%", f"{v['out_pct_yr']:+.1f}%", share])
+    table = {"kind": "table", "wide": True, "verdict": "holds", "title": "Return inside the window vs every other day",
+             "help": "The window runs from the trading day after the monthly index F&O expiry (last Thursday until Aug 2025, last Tuesday since) to the 3rd trading day of the next "
+                     "month: about 5 trading days, a quarter of the month. Returns are annualised averages of daily moves. 'Share of gains' is how much of the total rise came "
+                     "inside the window. It is weaker since 2016, when more money chased it, and has kept working since the switch to Tuesday expiry (16 windows so far).",
+             "columns": ["Index", "Period", "Windows", "Share of days", "In the window", "All other days", "Share of gains"], "rows": era_rows}
+    ks = [int(k) for k in nf["by_day_vs_expiry"]]
+    vals = [nf["by_day_vs_expiry"][str(k)] for k in ks]
+    by_day = {"kind": "chart", "title": "Nifty: average return on each trading day around expiry",
+              "help": f"Day 0 = monthly expiry day. Bars in the window colour (days 1–5) are the window on most months; the dashed line is an average day "
+                      f"({nf['all_days_avg_pct']:+.3f}%). {nf['start'][:4]}–{nf['end'][:4]}, {nf['eras']['All']['windows']} expiries.",
+              "height": 280,
+              "traces": [{"type": "bar", "x": ks, "y": vals, "marker": {"color": ["--brand" if 1 <= k <= 5 else "--muted@0.45" for k in ks]},
+                          "hovertemplate": "day %{x}: %{y:+.3f}%<extra></extra>", "showlegend": False},
+                         {"type": "scatter", "mode": "lines", "x": [ks[0], ks[-1]], "y": [nf["all_days_avg_pct"]] * 2, "name": "average day",
+                          "line": {"color": "--ink", "dash": "dash", "width": 1.5}}],
+              "layout": {"xaxis": {"title": {"text": "trading days from expiry"}, "dtick": 2, "tickangle": 0}, "yaxis": {"ticksuffix": "%"}, "legend": {"y": 1.18}}}
+    sk = [int(k) for k in nf["shifted"]]
+    shifted = {"kind": "chart", "title": "The same window slid earlier or later in the month",
+               "help": "Annualised return of a window of the same shape moved k trading days. Only the real placement (0) earns this much; "
+                       f"the best slid version reaches {max(v for k, v in nf['shifted'].items() if abs(int(k)) >= 3):.0f}%/yr on the Nifty "
+                       f"and {max(v for k, v in sx['shifted'].items() if abs(int(k)) >= 3):.0f}% on the Sensex.",
+               "height": 280,
+               "traces": [{"type": "scatter", "mode": "lines+markers", "name": "Nifty", "x": sk, "y": [nf["shifted"][str(k)] for k in sk],
+                           "line": {"color": "--brand", "width": 2}, "marker": {"size": 5}},
+                          {"type": "scatter", "mode": "lines+markers", "name": "Sensex", "x": sk, "y": [sx["shifted"][str(k)] for k in sk],
+                           "line": {"color": "--s1", "width": 2}, "marker": {"size": 5}}],
+               "layout": {"xaxis": {"title": {"text": "shift (trading days)"}, "zeroline": True}, "yaxis": {"ticksuffix": "%", "title": {"text": "per year"}}, "legend": {"y": 1.18}}}
+    yrs = sorted(nf["by_year"], key=int)
+    by_year = {"kind": "chart", "wide": True, "title": f"Nifty, year by year · the window beat the rest in {nf['years_window_beat_rest']} years (Sensex {sx['years_window_beat_rest']})",
+               "help": "Annualised average daily return inside the window and on all other days, each calendar year. 2026 runs to the latest close.",
+               "height": 270,
+               "traces": [{"type": "bar", "name": "In the window", "x": yrs, "y": [nf["by_year"][y][0] for y in yrs], "marker": {"color": "--brand"}},
+                          {"type": "bar", "name": "All other days", "x": yrs, "y": [nf["by_year"][y][1] for y in yrs], "marker": {"color": "--muted@0.5"}}],
+               "layout": {"barmode": "group", "xaxis": {"type": "category"}, "yaxis": {"ticksuffix": "%"}, "legend": {"y": 1.18}}}
+    up = {"kind": "table", "title": "Next windows",
+          "help": "Projected from the last-Tuesday rule. An NSE holiday on expiry day moves expiry to the previous trading day, and holidays inside the window lengthen it by a day.",
+          "columns": ["Monthly expiry", "Window", "Weekdays"], "rows": [[u["expiry"], u["window"], str(u["trading_days"])] for u in E["upcoming"]]}
+    a, s16 = nf["eras"]["All"], nf["eras"]["Apr 2016 on"]
+    summary = {"v": "holds", "t": "The month-end flow window",
+               "d": f"From the day after monthly F&O expiry to the 3rd trading day of the next month ({a['share_of_days'] * 100:.0f}% of days) the Nifty earned "
+                    f"{a['share_of_gains'] * 100:.0f}% of all its gains since 2007 ({a['in_pct_yr']:+.0f}%/yr in the window, {a['out_pct_yr']:+.1f}% outside). "
+                    f"Weaker since 2016 ({s16['share_of_gains'] * 100:.0f}% of gains) but still working after the move to Tuesday expiry."}
+    return [table, by_day, shifted, by_year, up], summary
+
+
 def main():
     assets = [asset_page(a) for a in S]
     ma = O["april_vs_march"]
+    expiry_cards, expiry_summary = expiry_section()
     summary = [
         {"v": "episodic", "t": "March low, April rebound",
          "d": f"Found in the Nifty and 4 of the 5 stocks (yearly and swing lows bunch in March; April strong), and it shows up again in {len(O['stocks'])} fresh stocks "
@@ -156,7 +215,9 @@ def main():
          "d": "The Nifty's best months (Dec, Jul, Feb) and worst (Oct, Mar, May) don't repeat across eras (rank correlation −0.34). Yearly highs and lows, quarter turns "
               "and month turns fall where random paths put them."},
     ]
-    data = {"labels": LABELS, "summary": summary, "march": march_section(), "assets": assets}
+    if expiry_summary:
+        summary.insert(0, expiry_summary)
+    data = {"labels": LABELS, "summary": summary, "expiry": expiry_cards, "march": march_section(), "assets": assets}
     OUT.mkdir(exist_ok=True)
     (OUT / "data.js").write_text("window.ST = " + json.dumps(data, separators=(",", ":"), allow_nan=False) + ";\n")
     print(f"→ {OUT / 'data.js'} ({(OUT / 'data.js').stat().st_size // 1024} KB)")

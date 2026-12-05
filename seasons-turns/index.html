@@ -80,7 +80,11 @@ footer p { margin: 0 0 8px; max-width: 95ch; }
   </header>
   <div class="summary" id="summary"></div>
 
-  <h2 class="block">The one pattern that kept coming back: March low, April rebound</h2>
+  <h2 class="block">The strongest calendar effect: the expiry-to-month-start window</h2>
+  <p class="blockhelp">Not a season but a monthly flow cycle: derivatives roll-over after expiry and month-end money arriving. It holds in both indices, both eras and against the same window placed anywhere else in the month.</p>
+  <div class="grid" id="expiry"></div>
+
+  <h2 class="block">The other pattern that kept coming back: March low, April rebound</h2>
   <p class="blockhelp">Spotted across most assets here, then checked on stocks chosen in advance that were never part of the search.</p>
   <div class="grid" id="march"></div>
 
@@ -96,15 +100,16 @@ footer p { margin: 0 0 8px; max-width: 95ch; }
   <footer>
     <p><b>Data.</b> Nifty 50: NSE daily closes from Jul 1990. Stocks: Yahoo Finance closes adjusted for splits and bonuses (not dividends), stale and corporate-action days removed
       (Castrol from Aug 2007, Gulf Oil from Jul 2014, Symphony from Jun 2011, Amara Raja from Jul 2002, DCB Bank from Oct 2006). Fresh-test stocks: Bata, Berger Paints, Cummins, Exide,
-      Finolex Cables, Kansai Nerolac, Page, Relaxo, Supreme, Thermax, Voltas, Whirlpool, Blue Star, Federal Bank, Karur Vysya, City Union, South Indian Bank, Gillette, Havells (2008 on).</p>
+      Finolex Cables, Kansai Nerolac, Page, Relaxo, Supreme, Thermax, Voltas, Whirlpool, Blue Star, Federal Bank, Karur Vysya, City Union, South Indian Bank, Gillette, Havells (2008 on).
+      Expiry window: Yahoo Finance daily closes for the Nifty 50 (Sep 2007 on) and Sensex (Jul 2000 on); expiry dates from NSE's monthly rule on actual trading days.</p>
     <p><b>Tests.</b> Spread between months, weeks or quarters: half-year blocks of returns reshuffled. Persistence: rank correlation of each half's averages vs shuffled labels.
       Turn timing: 500 random price paths from each asset's own daily moves (20-day blocks) on the real calendar. Holm correction within each asset.
       <b>Holds up</b> = passes and both halves agree; <b>One era only</b> = passes, one half; <b>Episodic</b> = real on average but carried by a few years.</p>
-    <p>Research tool, not trading advice. Rebuild: <code>research/seasons_turns.py</code>, <code>research/march_oos.py</code>, then <code>research/build_seasons_dashboard.py</code>.</p>
+    <p>Research tool, not trading advice. Rebuild: <code>research/seasons_turns.py</code>, <code>research/march_oos.py</code>, <code>research/expiry_window.py</code>, then <code>research/build_seasons_dashboard.py</code>.</p>
   </footer>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js"></script>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script>
 (function () {
   const D = window.ST;
@@ -151,6 +156,7 @@ footer p { margin: 0 0 8px; max-width: 95ch; }
   }
   $("#summary").innerHTML = D.summary.map(f => `<div class="find v-${f.v}">${pill(f.v)}<h3>${esc(f.t)}</h3><p>${esc(f.d)}</p></div>`).join("");
   const marchDraws = D.march.map(p => { const c = card(p); $("#march").appendChild(c.el); return c.draw; });
+  const expiryDraws = (D.expiry || []).map(p => { const c = card(p); $("#expiry").appendChild(c.el); return c.draw; });
 
   let cur = D.assets[0].id, draws = [], hiddenDraws = [];
   $("#picker").innerHTML = D.assets.map(a => `<button type="button" data-a="${esc(a.id)}">${esc(a.short)}</button>`).join("");
@@ -181,12 +187,12 @@ footer p { margin: 0 0 8px; max-width: 95ch; }
     $("#tog").textContent = `${open ? "Hide" : "Show"} ${A.timing_hidden.length} timing results with no pattern`;
     if (open) requestAnimationFrame(() => hiddenDraws.forEach(d => d()));
   };
-  function redraw() { marchDraws.forEach(d => d()); draws.forEach(d => d()); if (!$("#hidden").hidden) hiddenDraws.forEach(d => d()); }
+  function redraw() { expiryDraws.forEach(d => d()); marchDraws.forEach(d => d()); draws.forEach(d => d()); if (!$("#hidden").hidden) hiddenDraws.forEach(d => d()); }
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
   addEventListener("hashchange", () => { const h = decodeURIComponent(location.hash.slice(1)); if (D.assets.some(a => a.id === h)) { cur = h; render(); } });
   const h0 = decodeURIComponent(location.hash.slice(1));
   if (D.assets.some(a => a.id === h0)) cur = h0;
-  requestAnimationFrame(() => marchDraws.forEach(d => d()));
+  requestAnimationFrame(() => { expiryDraws.forEach(d => d()); marchDraws.forEach(d => d()); });
   render();
 })();
 </script>
