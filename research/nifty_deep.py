@@ -214,7 +214,13 @@ def diwali_dates(eph_events, eph=None):
 ELECTION_RESULTS = ["1991-06-16", "1996-05-10", "1998-03-02", "1999-10-06", "2004-05-13", "2009-05-16", "2014-05-16", "2019-05-23", "2024-06-04"]
 
 
-def patterns(px, eph_events):
+def _halves(index, split="2008-01-01"):
+    """Two eras split at `split`, labelled by their years (default gives '1990–2007' and '2008–2026' for the Nifty)."""
+    sp = pd.Timestamp(split)
+    return {f"{index[0].year}–{sp.year - 1}": index < sp, f"{sp.year}–{index[-1].year}": index >= sp}
+
+
+def patterns(px, eph_events, split="2008-01-01"):
     close = px["close"]
     r = np.log(close).diff().dropna() * 100
     res = {}
@@ -277,8 +283,8 @@ def patterns(px, eph_events):
     for d in dws:
         i = r.index.searchsorted(d)
         near[max(0, i - 5):i + 6] = 1
-    halves = {"1990–2007": r.index < "2008-01-01", "2008–2026": r.index >= "2008-01-01"}
-    mhalves = {"1990–2007": mret.index < "2008-01-01", "2008–2026": mret.index >= "2008-01-01"}
+    halves = _halves(r.index, split)
+    mhalves = _halves(mret.index, split)
 
     def run(vals, lab, stat, hv):
         _, p = perm_test(vals, lab, stat)
@@ -419,7 +425,7 @@ def gann(px):
 
 # ------------------------------------------------- 4. planetary tests
 
-def planets(px, eph, ev):
+def planets(px, eph, ev, split="2008-01-01"):
     close = px["close"]
     r = (np.log(close).diff().dropna() * 100)
     e = eph.reindex(r.index)
@@ -472,7 +478,7 @@ def planets(px, eph, ev):
                 st = states[k]
                 lab = np.asarray(st[1] if isinstance(st, tuple) else st)
                 stat = spread_stat if isinstance(st, tuple) else diff_stat
-                for h, msk in (("1990–2007", r.index < "2008-01-01"), ("2008–2026", r.index >= "2008-01-01")):
+                for h, msk in _halves(r.index, split).items():
                     mm = msk & (lab >= 0)
                     o, p_h, _ = shift_test(vals[mm], lab[mm], stat, n=1000)
                     v[h] = {"stat": round(float(o * (250 if kind == "returns" and stat is diff_stat else 1)), 3), "p": round(p_h, 3)}

@@ -15,6 +15,7 @@ Findings: [NIFTY_FINDINGS.md](NIFTY_FINDINGS.md).
 .venv/bin/python research/creator_cycles.py        # oil 10-year lead, Armstrong ECM dates, midterm-year low (~30 s) ([CREATOR_CYCLES.md](CREATOR_CYCLES.md))
 .venv/bin/python research/astro_claims.py          # Moon nakshatra, Bayer's Venus rule, dated astrology calls (~10 s) ([ASTRO_CREATORS.md](ASTRO_CREATORS.md))
 .venv/bin/python research/astro_long.py            # 13 slow-planet rules on S&P 1871-, Sensex, Nifty; long dated calls (~20 s) ([ASTRO_LONG.md](ASTRO_LONG.md))
+.venv/bin/python research/sector_deep.py          # all the above on Bank, IT, Energy, FMCG, Auto, absolute and vs Nifty (~5 min) ([SECTOR_FINDINGS.md](SECTOR_FINDINGS.md))
 ```
 
 ## Data

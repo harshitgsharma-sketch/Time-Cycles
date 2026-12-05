@@ -1,0 +1,8222 @@
+{
+ "data": {
+  "Bank": [
+   "2007-09-17",
+   "2026-12-04",
+   4729
+  ],
+  "IT": [
+   "2007-09-17",
+   "2026-12-04",
+   4729
+  ],
+  "Energy": [
+   "2011-01-31",
+   "2026-12-04",
+   3887
+  ],
+  "FMCG": [
+   "2011-01-31",
+   "2026-12-04",
+   3886
+  ],
+  "Auto": [
+   "2011-07-12",
+   "2026-12-04",
+   3775
+  ]
+ },
+ "sectors": {
+  "Bank": {
+   "patterns_absolute": {
+    "basics": {
+     "start": "2007-09-17",
+     "end": "2026-12-04",
+     "days": 4728,
+     "cagr_price_pct": 12.31,
+     "daily_vol_pct": 1.71,
+     "skew": -0.19,
+     "kurtosis": 9.5,
+     "share_days_up": 0.526
+    },
+    "autocorrelation": {
+     "daily": {
+      "autocorr": 0.086,
+      "n": 4728,
+      "se": 0.015
+     },
+     "weekly": {
+      "autocorr": -0.022,
+      "n": 1003,
+      "se": 0.032
+     },
+     "monthly": {
+      "autocorr": 0.017,
+      "n": 232,
+      "se": 0.066
+     },
+     "quarterly": {
+      "autocorr": -0.116,
+      "n": 78,
+      "se": 0.113
+     },
+     "yearly": {
+      "autocorr": -0.626,
+      "n": 20,
+      "se": 0.224
+     }
+    },
+    "vol_clustering": {
+     "lag 1": 0.272,
+     "lag 5": 0.283,
+     "lag 20": 0.221,
+     "lag 60": 0.169,
+     "lag 250": 0.11
+    },
+    "trend_filter": {
+     "next_month_after_up_trend_pct_yr": 7.1,
+     "after_down_trend_pct_yr": 29.5,
+     "months": 220,
+     "share_up_trend": 0.75,
+     "p": 0.105
+    },
+    "ma200": {
+     "above_pct_yr": 14.8,
+     "below_pct_yr": 5.7,
+     "vol_above": 1.29,
+     "vol_below": 2.34,
+     "p": 0.499
+    },
+    "calendar": {
+     "day_of_week": {
+      "p": 0.608,
+      "stat": 8.0433,
+      "2007\u20132016": {
+       "stat": 10.3461,
+       "p": 0.6247
+      },
+      "2017\u20132026": {
+       "stat": 12.8594,
+       "p": 0.1504
+      },
+      "means_pct": {
+       "Mon": 0.0,
+       "Tue": 0.049,
+       "Wed": 0.099,
+       "Thu": 0.001,
+       "Fri": 0.086
+      },
+      "means_by_half": {
+       "2007\u20132016": {
+        "Mon": 0.065,
+        "Tue": -0.041,
+        "Wed": 0.087,
+        "Thu": -0.006,
+        "Fri": 0.145
+       },
+       "2017\u20132026": {
+        "Mon": -0.065,
+        "Tue": 0.14,
+        "Wed": 0.111,
+        "Thu": 0.008,
+        "Fri": 0.028
+       }
+      },
+      "p_adj": 1.0
+     },
+     "month_of_year": {
+      "p": 0.391,
+      "stat": 842.8649,
+      "2007\u20132016": {
+       "stat": 827.4759,
+       "p": 0.6477
+      },
+      "2017\u20132026": {
+       "stat": 808.7011,
+       "p": 0.1339
+      },
+      "means_pct": {
+       "1": -1.08,
+       "2": -2.09,
+       "3": -1.01,
+       "4": 5.09,
+       "5": 1.92,
+       "6": -0.3,
+       "7": 1.51,
+       "8": -0.68,
+       "9": 1.31,
+       "10": 2.18,
+       "11": 2.58,
+       "12": 1.17
+      },
+      "p_adj": 1.0
+     },
+     "sell_in_may": {
+      "p": 0.843,
+      "stat": -0.206,
+      "2007\u20132016": {
+       "stat": -0.2204,
+       "p": 0.8986
+      },
+      "2017\u20132026": {
+       "stat": -0.191,
+       "p": 0.8906
+      },
+      "note": "stat = winter minus summer, % per month",
+      "p_adj": 1.0
+     },
+     "turn_of_month": {
+      "p": 0.014,
+      "stat": 0.1536,
+      "2007\u20132016": {
+       "stat": 0.2521,
+       "p": 0.0125
+      },
+      "2017\u20132026": {
+       "stat": 0.0552,
+       "p": 0.4413
+      },
+      "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
+      "p_adj": 0.07
+     },
+     "diwali_window": {
+      "p": 0.077,
+      "stat": 0.2097,
+      "2007\u20132016": {
+       "stat": 0.0832,
+       "p": 0.6582
+      },
+      "2017\u20132026": {
+       "stat": 0.3372,
+       "p": 0.012
+      },
+      "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
+      "p_adj": 0.308
+     },
+     "election_results": {
+      "elections": 9,
+      "avg_20d_before_pct": 3.3,
+      "avg_20d_after_pct": 15.0,
+      "after_each": [
+       20.3,
+       20.3,
+       20.3,
+       20.3,
+       20.3,
+       21.8,
+       8.3,
+       0.8,
+       2.3
+      ],
+      "note": "9 events: descriptive only"
+     }
+    },
+    "bull_bear_legs": [
+     {
+      "from": "2007-09-17",
+      "to": "2008-01-14",
+      "type": "bull",
+      "move_pct": 55.1,
+      "months": 3.9
+     },
+     {
+      "from": "2008-01-14",
+      "to": "2008-07-16",
+      "type": "bear",
+      "move_pct": -55.8,
+      "months": 6.0
+     },
+     {
+      "from": "2008-07-16",
+      "to": "2008-08-11",
+      "type": "bull",
+      "move_pct": 42.2,
+      "months": 0.9
+     },
+     {
+      "from": "2008-08-11",
+      "to": "2008-10-27",
+      "type": "bear",
+      "move_pct": -39.1,
+      "months": 2.5
+     },
+     {
+      "from": "2008-10-27",
+      "to": "2008-11-10",
+      "type": "bull",
+      "move_pct": 28.5,
+      "months": 0.5
+     },
+     {
+      "from": "2008-11-10",
+      "to": "2008-11-25",
+      "type": "bear",
+      "move_pct": -23.0,
+      "months": 0.5
+     },
+     {
+      "from": "2008-11-25",
+      "to": "2009-01-06",
+      "type": "bull",
+      "move_pct": 33.1,
+      "months": 1.4
+     },
+     {
+      "from": "2009-01-06",
+      "to": "2009-03-09",
+      "type": "bear",
+      "move_pct": -38.1,
+      "months": 2.0
+     },
+     {
+      "from": "2009-03-09",
+      "to": "2010-11-04",
+      "type": "bull",
+      "move_pct": 294.7,
+      "months": 19.9
+     },
+     {
+      "from": "2010-11-04",
+      "to": "2011-12-20",
+      "type": "bear",
+      "move_pct": -40.8,
+      "months": 13.5
+     },
+     {
+      "from": "2011-12-20",
+      "to": "2013-05-17",
+      "type": "bull",
+      "move_pct": 70.8,
+      "months": 16.9
+     },
+     {
+      "from": "2013-05-17",
+      "to": "2013-09-03",
+      "type": "bear",
+      "move_pct": -34.9,
+      "months": 3.6
+     },
+     {
+      "from": "2013-09-03",
+      "to": "2015-01-27",
+      "type": "bull",
+      "move_pct": 137.2,
+      "months": 16.8
+     },
+     {
+      "from": "2015-01-27",
+      "to": "2016-02-25",
+      "type": "bear",
+      "move_pct": -34.1,
+      "months": 12.9
+     },
+     {
+      "from": "2016-02-25",
+      "to": "2020-01-02",
+      "type": "bull",
+      "move_pct": 139.3,
+      "months": 46.2
+     },
+     {
+      "from": "2020-01-02",
+      "to": "2020-03-23",
+      "type": "bear",
+      "move_pct": -47.9,
+      "months": 2.7
+     },
+     {
+      "from": "2020-03-23",
+      "to": "2020-04-30",
+      "type": "bull",
+      "move_pct": 27.3,
+      "months": 1.2
+     },
+     {
+      "from": "2020-04-30",
+      "to": "2020-05-22",
+      "type": "bear",
+      "move_pct": -19.8,
+      "months": 0.7
+     },
+     {
+      "from": "2020-05-22",
+      "to": "2021-10-26",
+      "type": "bull",
+      "move_pct": 138.7,
+      "months": 17.1
+     },
+     {
+      "from": "2021-10-26",
+      "to": "2022-06-16",
+      "type": "bear",
+      "move_pct": -20.9,
+      "months": 7.7
+     },
+     {
+      "from": "2022-06-16",
+      "to": "2026-02-18",
+      "type": "bull",
+      "move_pct": 88.7,
+      "months": 44.1
+     },
+     {
+      "from": "2026-02-18",
+      "to": "2026-03-30",
+      "type": "bear",
+      "move_pct": -18.3,
+      "months": 1.3
+     }
+    ],
+    "bull_bear_summary": {
+     "bulls": 11,
+     "median_bull_months": 16.8,
+     "median_bull_gain": 70.8,
+     "bears": 11,
+     "median_bear_months": 2.7,
+     "median_bear_loss": -34.9
+    }
+   },
+   "patterns_relative": {
+    "basics": {
+     "start": "2007-09-17",
+     "end": "2026-12-04",
+     "days": 4728,
+     "cagr_price_pct": 2.56,
+     "daily_vol_pct": 0.82,
+     "skew": 0.26,
+     "kurtosis": 5.3,
+     "share_days_up": 0.497
+    },
+    "autocorrelation": {
+     "daily": {
+      "autocorr": 0.104,
+      "n": 4728,
+      "se": 0.015
+     },
+     "weekly": {
+      "autocorr": -0.03,
+      "n": 1003,
+      "se": 0.032
+     },
+     "monthly": {
+      "autocorr": -0.001,
+      "n": 232,
+      "se": 0.066
+     },
+     "quarterly": {
+      "autocorr": -0.241,
+      "n": 78,
+      "se": 0.113
+     },
+     "yearly": {
+      "autocorr": -0.555,
+      "n": 20,
+      "se": 0.224
+     }
+    },
+    "vol_clustering": {
+     "lag 1": 0.269,
+     "lag 5": 0.222,
+     "lag 20": 0.239,
+     "lag 60": 0.166,
+     "lag 250": 0.052
+    },
+    "trend_filter": {
+     "next_month_after_up_trend_pct_yr": 3.0,
+     "after_down_trend_pct_yr": 3.4,
+     "months": 220,
+     "share_up_trend": 0.62,
+     "p": 0.945
+    },
+    "ma200": {
+     "above_pct_yr": 1.3,
+     "below_pct_yr": 4.7,
+     "vol_above": 0.69,
+     "vol_below": 1.0,
+     "p": 0.566
+    },
+    "calendar": {
+     "day_of_week": {
+      "p": 0.774,
+      "stat": 1.2113,
+      "2007\u20132016": {
+       "stat": 5.2771,
+       "p": 0.2144
+      },
+      "2017\u20132026": {
+       "stat": 0.9415,
+       "p": 0.6942
+      },
+      "means_pct": {
+       "Mon": 0.006,
+       "Tue": -0.009,
+       "Wed": -0.003,
+       "Thu": 0.025,
+       "Fri": 0.033
+      },
+      "means_by_half": {
+       "2007\u20132016": {
+        "Mon": 0.034,
+        "Tue": -0.035,
+        "Wed": -0.034,
+        "Thu": 0.046,
+        "Fri": 0.086
+       },
+       "2017\u20132026": {
+        "Mon": -0.022,
+        "Tue": 0.017,
+        "Wed": 0.029,
+        "Thu": 0.003,
+        "Fri": -0.019
+       }
+      },
+      "p_adj": 1.0
+     },
+     "month_of_year": {
+      "p": 0.149,
+      "stat": 272.0512,
+      "2007\u20132016": {
+       "stat": 282.3174,
+       "p": 0.3378
+      },
+      "2017\u20132026": {
+       "stat": 171.0168,
+       "p": 0.2259
+      },
+      "means_pct": {
+       "1": 0.39,
+       "2": -0.83,
+       "3": -1.34,
+       "4": 2.0,
+       "5": 0.52,
+       "6": -0.86,
+       "7": -0.86,
+       "8": -0.53,
+       "9": 0.73,
+       "10": 1.73,
+       "11": 1.49,
+       "12": -0.27
+      },
+      "p_adj": 0.747
+     },
+     "sell_in_may": {
+      "p": 0.86,
+      "stat": 0.1075,
+      "2007\u20132016": {
+       "stat": 0.0274,
+       "p": 0.9765
+      },
+      "2017\u20132026": {
+       "stat": 0.1623,
+       "p": 0.8111
+      },
+      "note": "stat = winter minus summer, % per month",
+      "p_adj": 1.0
+     },
+     "turn_of_month": {
+      "p": 0.45,
+      "stat": 0.0232,
+      "2007\u20132016": {
+       "stat": 0.0662,
+       "p": 0.1614
+      },
+      "2017\u20132026": {
+       "stat": -0.0199,
+       "p": 0.5322
+      },
+      "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
+      "p_adj": 1.0
+     },
+     "diwali_window": {
+      "p": 0.268,
+      "stat": 0.063,
+      "2007\u20132016": {
+       "stat": 0.077,
+       "p": 0.3923
+      },
+      "2017\u20132026": {
+       "stat": 0.0488,
+       "p": 0.4333
+      },
+      "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
+      "p_adj": 1.0
+     },
+     "election_results": {
+      "elections": 9,
+      "avg_20d_before_pct": 1.6,
+      "avg_20d_after_pct": -1.6,
+      "after_each": [
+       -2.9,
+       -2.9,
+       -2.9,
+       -2.9,
+       -2.9,
+       -0.4,
+       1.1,
+       0.0,
+       -1.3
+      ],
+      "note": "9 events: descriptive only"
+     }
+    },
+    "bull_bear_legs": [
+     {
+      "from": "2007-10-18",
+      "to": "2008-01-28",
+      "type": "bull",
+      "move_pct": 32.0,
+      "months": 3.4
+     },
+     {
+      "from": "2008-01-28",
+      "to": "2008-07-01",
+      "type": "bear",
+      "move_pct": -35.3,
+      "months": 5.1
+     },
+     {
+      "from": "2008-07-01",
+      "to": "2009-01-06",
+      "type": "bull",
+      "move_pct": 42.7,
+      "months": 6.2
+     },
+     {
+      "from": "2009-01-06",
+      "to": "2009-03-09",
+      "type": "bear",
+      "move_pct": -25.1,
+      "months": 2.0
+     },
+     {
+      "from": "2009-03-09",
+      "to": "2010-11-04",
+      "type": "bull",
+      "move_pct": 61.7,
+      "months": 19.9
+     },
+     {
+      "from": "2010-11-04",
+      "to": "2011-12-20",
+      "type": "bear",
+      "move_pct": -18.2,
+      "months": 13.5
+     },
+     {
+      "from": "2011-12-20",
+      "to": "2013-04-22",
+      "type": "bull",
+      "move_pct": 25.6,
+      "months": 16.1
+     },
+     {
+      "from": "2013-04-22",
+      "to": "2013-09-03",
+      "type": "bear",
+      "move_pct": -24.7,
+      "months": 4.4
+     },
+     {
+      "from": "2013-09-03",
+      "to": "2019-07-05",
+      "type": "bull",
+      "move_pct": 64.3,
+      "months": 70.0
+     },
+     {
+      "from": "2019-07-05",
+      "to": "2020-09-24",
+      "type": "bear",
+      "move_pct": -29.0,
+      "months": 14.7
+     }
+    ],
+    "bull_bear_summary": {
+     "bulls": 5,
+     "median_bull_months": 16.1,
+     "median_bull_gain": 42.7,
+     "bears": 5,
+     "median_bear_months": 5.1,
+     "median_bear_loss": -25.1
+    }
+   },
+   "cycles": {
+    "hurst": {
+     "weeks": 1003,
+     "rows": [
+      {
+       "cycle": "20-week",
+       "strength": 1.01,
+       "global_bar": 2.83,
+       "local_bar": 2.19,
+       "beats_local": false,
+       "beats_global": false
+      },
+      {
+       "cycle": "40-week",
+       "strength": 1.02,
+       "global_bar": 2.83,
+       "local_bar": 1.88,
+       "beats_local": false,
+       "beats_global": false
+      },
+      {
+       "cycle": "18-month",
+       "strength": 0.61,
+       "global_bar": 2.83,
+       "local_bar": 1.68,
+       "beats_local": false,
+       "beats_global": false
+      },
+      {
+       "cycle": "54-month",
+       "strength": 0.38,
+       "global_bar": 2.83,
+       "local_bar": 1.38,
+       "beats_local": false,
+       "beats_global": false
+      }
+     ]
+    },
+    "volatility_cycles": {
+     "strict_bar": 2.98,
+     "peaks": [
+      {
+       "weeks": 114.6,
+       "ratio": 1.3,
+       "beats_strict": false
+      },
+      {
+       "weeks": 5.5,
+       "ratio": 1.1,
+       "beats_strict": false
+      },
+      {
+       "weeks": 8.7,
+       "ratio": 0.84,
+       "beats_strict": false
+      },
+      {
+       "weeks": 44.6,
+       "ratio": 0.84,
+       "beats_strict": false
+      }
+     ],
+     "hurst_windows": {
+      "20-week": 0.37,
+      "40-week": 0.84,
+      "18-month": 0.69,
+      "54-month": 3.07
+     }
+    },
+    "regular_lows": {
+     "10% lows": {
+      "count": 45,
+      "median_gap_weeks": 15.2,
+      "cv": 0.97,
+      "random_cv": 0.72,
+      "p_more_regular": 0.98
+     },
+     "20% lows": {
+      "count": 12,
+      "median_gap_weeks": 89.0,
+      "cv": 0.83,
+      "random_cv": 0.59,
+      "p_more_regular": 0.937
+     }
+    }
+   },
+   "gann": {
+    "gann_time_counts": {
+     "observed": 0.2407,
+     "random_median": 0.2054,
+     "p_one_sided": 0.037,
+     "p_adj": 0.185
+    },
+    "anniversaries": {
+     "observed": 0.0467,
+     "random_median": 0.0419,
+     "p_one_sided": 0.092,
+     "p_adj": 0.368
+    },
+    "equinox_solstice": {
+     "observed": 0.1011,
+     "random_median": 0.0989,
+     "p_one_sided": 0.479,
+     "p_adj": 1.0
+    },
+    "fibonacci_time": {
+     "observed": 0.1149,
+     "random_median": 0.1176,
+     "p_one_sided": 0.529,
+     "p_adj": 1.0
+    },
+    "square_of_nine": {
+     "observed": 0.2689,
+     "random_median": 0.2499,
+     "p_one_sided": 0.875,
+     "p_adj": 1.0
+    },
+    "_turns": 89
+   },
+   "planets": {
+    "returns": {
+     "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
+      "p": 0.8,
+      "in_minus_out": 5.22,
+      "share_of_days": 0.503,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Moon phase (8 parts)": {
+      "p": 0.911,
+      "groups": {
+       "0": 24.4,
+       "1": 7.67,
+       "2": -2.64,
+       "3": 5.51,
+       "4": 18.87,
+       "5": 28.47,
+       "6": 10.03,
+       "7": 1.4
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Mercury retrograde": {
+      "p": 0.585,
+      "in_minus_out": 9.9,
+      "share_of_days": 0.194,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Venus retrograde": {
+      "p": 0.266,
+      "in_minus_out": 33.66,
+      "share_of_days": 0.072,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Mars retrograde": {
+      "p": 0.216,
+      "in_minus_out": 33.28,
+      "share_of_days": 0.097,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Jupiter retrograde": {
+      "p": 0.569,
+      "in_minus_out": 9.33,
+      "share_of_days": 0.291,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Saturn retrograde": {
+      "p": 0.828,
+      "in_minus_out": 3.33,
+      "share_of_days": 0.379,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Jupiter sidereal sign (12)": {
+      "p": 0.406,
+      "groups": {
+       "0": -1.8,
+       "1": 21.45,
+       "2": 6.0,
+       "3": 17.04,
+       "4": 12.55,
+       "5": 26.35,
+       "6": 0.42,
+       "7": 41.24,
+       "8": -43.34,
+       "9": 33.8,
+       "10": 37.43,
+       "11": 13.85
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Saturn sidereal sign (12)": {
+      "p": 0.955,
+      "groups": {
+       "4": 6.2,
+       "5": 11.69,
+       "6": 18.92,
+       "7": 7.36,
+       "8": 15.85,
+       "9": 12.53,
+       "10": 6.91,
+       "11": 13.16
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Rahu sidereal sign (12)": {
+      "p": 0.58,
+      "groups": {
+       "0": 8.56,
+       "1": 37.63,
+       "2": -17.48,
+       "3": 8.54,
+       "4": 29.16,
+       "5": 4.76,
+       "6": 10.4,
+       "7": 8.3,
+       "8": 10.01,
+       "9": 13.24,
+       "10": 11.54,
+       "11": 16.64
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Jupiter\u2013Saturn angle (8 parts)": {
+      "p": 0.23,
+      "groups": {
+       "0": 8.41,
+       "1": 22.15,
+       "2": -9.82,
+       "3": 35.43,
+       "4": 10.06,
+       "5": 20.59,
+       "6": 12.32,
+       "7": 1.04
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Eclipse window (\u00b13 days)": {
+      "p": 0.367,
+      "in_minus_out": -20.11,
+      "share_of_days": 0.101,
+      "unit": "% per year",
+      "p_adj": 1.0
+     }
+    },
+    "volatility": {
+     "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
+      "p": 0.565,
+      "in_minus_out": -0.02,
+      "share_of_days": 0.503,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Moon phase (8 parts)": {
+      "p": 0.983,
+      "groups": {
+       "0": 1.12,
+       "1": 1.16,
+       "2": 1.14,
+       "3": 1.16,
+       "4": 1.15,
+       "5": 1.14,
+       "6": 1.19,
+       "7": 1.14
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Mercury retrograde": {
+      "p": 0.769,
+      "in_minus_out": 0.01,
+      "share_of_days": 0.194,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Venus retrograde": {
+      "p": 0.437,
+      "in_minus_out": 0.1,
+      "share_of_days": 0.072,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Mars retrograde": {
+      "p": 0.754,
+      "in_minus_out": -0.04,
+      "share_of_days": 0.097,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Jupiter retrograde": {
+      "p": 0.264,
+      "in_minus_out": -0.08,
+      "share_of_days": 0.291,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Saturn retrograde": {
+      "p": 0.207,
+      "in_minus_out": -0.12,
+      "share_of_days": 0.379,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Jupiter sidereal sign (12)": {
+      "p": 0.53,
+      "groups": {
+       "0": 0.99,
+       "1": 0.86,
+       "2": 1.08,
+       "3": 0.85,
+       "4": 1.04,
+       "5": 0.68,
+       "6": 0.7,
+       "7": 1.15,
+       "8": 2.09,
+       "9": 1.8,
+       "10": 1.27,
+       "11": 1.0
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Saturn sidereal sign (12)": {
+      "p": 0.007,
+      "groups": {
+       "4": 2.49,
+       "5": 1.2,
+       "6": 1.21,
+       "7": 0.92,
+       "8": 0.77,
+       "9": 1.32,
+       "10": 0.7,
+       "11": 0.73
+      },
+      "type": "groups",
+      "p_adj": 0.09,
+      "2007\u20132016": {
+       "stat": 761.054,
+       "p": 0.001
+      },
+      "2017\u20132026": {
+       "stat": 171.107,
+       "p": 0.493
+      },
+      "year_month_adjusted": {
+       "stat": 0.0427,
+       "p": 0.906
+      }
+     },
+     "Rahu sidereal sign (12)": {
+      "p": 0.649,
+      "groups": {
+       "0": 0.73,
+       "1": 1.15,
+       "2": 1.47,
+       "3": 0.7,
+       "4": 0.78,
+       "5": 1.02,
+       "6": 1.25,
+       "7": 1.22,
+       "8": 1.15,
+       "9": 2.52,
+       "10": 1.12,
+       "11": 0.74
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Jupiter\u2013Saturn angle (8 parts)": {
+      "p": 0.987,
+      "groups": {
+       "0": 1.0,
+       "1": 0.68,
+       "2": 1.47,
+       "3": 1.61,
+       "4": 1.16,
+       "5": 1.15,
+       "6": 0.77,
+       "7": 1.28
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Eclipse window (\u00b13 days)": {
+      "p": 0.208,
+      "in_minus_out": -0.12,
+      "share_of_days": 0.101,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     }
+    },
+    "turns": {
+     "Eclipses": {
+      "events": 69,
+      "share_turns_within_5d": 0.124,
+      "random_share": 0.107,
+      "p_one_sided": 0.342,
+      "p_adj": 1.0
+     },
+     "Mercury stations": {
+      "events": 122,
+      "share_turns_within_5d": 0.124,
+      "random_share": 0.192,
+      "p_one_sided": 0.983,
+      "p_adj": 1.0
+     },
+     "Mars stations": {
+      "events": 18,
+      "share_turns_within_5d": 0.011,
+      "random_share": 0.028,
+      "p_one_sided": 0.954,
+      "p_adj": 1.0
+     },
+     "Jupiter & Saturn stations": {
+      "events": 73,
+      "share_turns_within_5d": 0.079,
+      "random_share": 0.11,
+      "p_one_sided": 0.885,
+      "p_adj": 1.0
+     },
+     "Slow-planet aspects (Jup/Sat/Ura/Nep/Plu)": {
+      "events": 101,
+      "share_turns_within_5d": 0.213,
+      "random_share": 0.144,
+      "p_one_sided": 0.046,
+      "p_adj": 0.322
+     },
+     "Sun\u2013Saturn aspects": {
+      "events": 114,
+      "share_turns_within_5d": 0.169,
+      "random_share": 0.177,
+      "p_one_sided": 0.658,
+      "p_adj": 1.0
+     },
+     "New and full moons": {
+      "events": 479,
+      "share_turns_within_5d": 0.753,
+      "random_share": 0.745,
+      "p_one_sided": 0.584,
+      "p_adj": 1.0
+     }
+    },
+    "_turns": 89
+   },
+   "creator_ideas": {
+    "rsi": {
+     "gfs_bull_21d": {
+      "share_of_days": 0.201,
+      "edge_pct": -0.12,
+      "boot_mean_edge_pct": -0.03,
+      "p": 0.564,
+      "halves_edge_pct": {
+       "2007-2016": 1.39,
+       "2017-2026": -1.05
+      }
+     },
+     "gfs_bear_21d": {
+      "share_of_days": 0.007,
+      "edge_pct": 7.51,
+      "boot_mean_edge_pct": 0.79,
+      "p": 0.9827213822894169,
+      "halves_edge_pct": {
+       "2007-2016": null,
+       "2017-2026": 5.67
+      }
+     },
+     "range_bull_21d": {
+      "share_of_days": 0.301,
+      "edge_pct": -0.24,
+      "boot_mean_edge_pct": -0.02,
+      "p": 0.636,
+      "halves_edge_pct": {
+       "2007-2016": -0.19,
+       "2017-2026": -0.3
+      }
+     },
+     "range_bear_21d": {
+      "share_of_days": 0.155,
+      "edge_pct": 2.88,
+      "boot_mean_edge_pct": 0.0,
+      "p": 0.994,
+      "halves_edge_pct": {
+       "2007-2016": 3.46,
+       "2017-2026": 2.12
+      }
+     },
+     "value_buy_21d": {
+      "share_of_days": 0.015,
+      "edge_pct": 5.35,
+      "boot_mean_edge_pct": 0.25,
+      "p": 0.008032128514056224,
+      "halves_edge_pct": {
+       "2007-2016": 5.69,
+       "2017-2026": null
+      }
+     },
+     "gfs_bull_63d": {
+      "share_of_days": 0.201,
+      "edge_pct": -1.94,
+      "boot_mean_edge_pct": -0.42,
+      "p": 0.754,
+      "halves_edge_pct": {
+       "2007-2016": -0.15,
+       "2017-2026": -3.09
+      }
+     },
+     "gfs_bear_63d": {
+      "share_of_days": 0.007,
+      "edge_pct": 14.77,
+      "boot_mean_edge_pct": 2.56,
+      "p": 0.975609756097561,
+      "halves_edge_pct": {
+       "2007-2016": null,
+       "2017-2026": 12.31
+      }
+     },
+     "range_bull_63d": {
+      "share_of_days": 0.301,
+      "edge_pct": -2.08,
+      "boot_mean_edge_pct": -0.24,
+      "p": 0.85,
+      "halves_edge_pct": {
+       "2007-2016": -2.83,
+       "2017-2026": -1.61
+      }
+     },
+     "range_bear_63d": {
+      "share_of_days": 0.155,
+      "edge_pct": 3.26,
+      "boot_mean_edge_pct": 0.44,
+      "p": 0.886,
+      "halves_edge_pct": {
+       "2007-2016": 1.83,
+       "2017-2026": 5.65
+      }
+     },
+     "value_buy_63d": {
+      "share_of_days": 0.015,
+      "edge_pct": 7.29,
+      "boot_mean_edge_pct": 0.84,
+      "p": 0.0642570281124498,
+      "halves_edge_pct": {
+       "2007-2016": 8.73,
+       "2017-2026": null
+      }
+     },
+     "fwd_vol_21d": {
+      "gfs_bull": 17.3,
+      "gfs_bear": 57.7,
+      "range_bull": 19.1,
+      "range_bear": 29.8,
+      "all": 23.1
+     }
+    },
+    "squeeze": {
+     "squeeze_days": 370,
+     "episodes": 46,
+     "next20_vol_vs_normal": 0.69,
+     "boot_mean": 0.84,
+     "p_vol": 0.986,
+     "next20_move_size_vs_normal": 0.71,
+     "boot_mean_move": 0.85,
+     "p_move": 0.894,
+     "next20_mean_return_pct": 1.8,
+     "all_days_mean_20d_pct": 0.89,
+     "share_up_after": 0.63,
+     "share_up_all": 0.58
+    },
+    "analogs": {
+     "L40_H21": {
+      "rank_corr": 0.094,
+      "boot_mean": -0.007,
+      "p": 0.01,
+      "hit_rate": 0.535,
+      "always_long_hit": 0.591,
+      "mean_fwd_when_analogs_up_pct": 0.9,
+      "mean_fwd_all_pct": 0.85,
+      "n_forecasts": 792
+     },
+     "L60_H63": {
+      "rank_corr": 0.042,
+      "boot_mean": -0.025,
+      "p": 0.185,
+      "hit_rate": 0.515,
+      "always_long_hit": 0.634,
+      "mean_fwd_when_analogs_up_pct": 2.61,
+      "mean_fwd_all_pct": 2.55,
+      "n_forecasts": 784
+     }
+    }
+   },
+   "astrology": {
+    "nakshatra": {
+     "market": "Bank",
+     "days": 4728,
+     "from": "2007-09-18",
+     "F": 0.661,
+     "p_F": 0.873,
+     "oos_best9_minus_rest_bp_per_day": -2.73,
+     "p_oos": 0.677,
+     "best_nak_mean_bp": 30.0,
+     "worst_nak_mean_bp": -16.4,
+     "all_days_mean_bp": 4.72
+    },
+    "venus": {
+     "market": "Bank",
+     "event_days": 707,
+     "share_of_days": 0.15,
+     "move_ratio_event_vs_other": 0.996,
+     "p": 0.56
+    },
+    "slow_rules": {
+     "Jupiter in a Ketu nakshatra (Ashwini, Magha, Mula)": {
+      "all_months": {
+       "n_on_months": 21,
+       "share_on": 0.091,
+       "episodes": 9,
+       "ret1m_on": -1.68,
+       "ret1m_off": 1.15,
+       "p1m": 0.127,
+       "ret3m_on": -6.48,
+       "ret3m_off": 3.43,
+       "p3m": 0.039,
+       "ret6m_on": -12.18,
+       "ret6m_off": 6.85,
+       "p6m": 0.026,
+       "ret12m_on": -1.63,
+       "ret12m_off": 13.1,
+       "p12m": 0.205,
+       "crash6m_on": 42.1,
+       "crash6m_off": 9.7,
+       "p_crash": 0.025,
+       "gap6m_first_half": -22.83,
+       "gap6m_second_half": -14.69
+      },
+      "episodes": {
+       "episodes": 8,
+       "share_right": 0.5,
+       "base_rate": 0.32,
+       "mean_ret": -17.0,
+       "all_months_mean": 5.1,
+       "p_binom": 0.238
+      }
+     },
+     "Rahu in Dhanishta nakshatra": {
+      "all_months": {
+       "n_on_months": 13,
+       "share_on": 0.056,
+       "episodes": 2,
+       "ret1m_on": -2.99,
+       "ret1m_off": 1.12,
+       "p1m": 0.006,
+       "ret3m_on": -12.06,
+       "ret3m_off": 3.29,
+       "p3m": 0.0,
+       "ret6m_on": -27.96,
+       "ret6m_off": 6.57,
+       "p6m": 0.0,
+       "ret12m_on": -16.41,
+       "ret12m_off": 12.97,
+       "p12m": 0.0,
+       "crash6m_on": 87.5,
+       "crash6m_off": 9.6,
+       "p_crash": 0.0,
+       "gap6m_first_half": -40.71,
+       "gap6m_second_half": null
+      },
+      "episodes": {
+       "episodes": 1,
+       "note": "too few"
+      }
+     },
+     "Jupiter and Saturn in 6/8 signs (shadashtak)": {
+      "all_months": {
+       "n_on_months": 30,
+       "share_on": 0.129,
+       "episodes": 7,
+       "ret1m_on": 1.55,
+       "ret1m_off": 0.81,
+       "p1m": 0.659,
+       "ret3m_on": 4.19,
+       "ret3m_off": 2.35,
+       "p3m": 0.692,
+       "ret6m_on": 10.12,
+       "ret6m_off": 4.41,
+       "p6m": 0.87,
+       "ret12m_on": 16.79,
+       "ret12m_off": 11.03,
+       "p12m": 0.753,
+       "crash6m_on": 35.7,
+       "crash6m_off": 9.1,
+       "p_crash": 0.0,
+       "gap6m_first_half": 5.98,
+       "gap6m_second_half": null
+      },
+      "episodes": {
+       "episodes": 6,
+       "share_right": 0.33,
+       "base_rate": 0.32,
+       "mean_ret": 8.9,
+       "all_months_mean": 5.1,
+       "p_binom": 0.628
+      }
+     },
+     "Saturn and Ketu in 6/8 signs": {
+      "all_months": {
+       "n_on_months": 50,
+       "share_on": 0.216,
+       "episodes": 5,
+       "ret1m_on": 2.06,
+       "ret1m_off": 0.59,
+       "p1m": 0.921,
+       "ret3m_on": 4.24,
+       "ret3m_off": 2.13,
+       "p3m": 0.717,
+       "ret6m_on": 6.55,
+       "ret6m_off": 4.75,
+       "p6m": 0.5,
+       "ret12m_on": 8.76,
+       "ret12m_off": 12.4,
+       "p12m": 0.275,
+       "crash6m_on": 0.0,
+       "crash6m_off": 15.5,
+       "p_crash": 0.743,
+       "gap6m_first_half": 6.5,
+       "gap6m_second_half": -0.98
+      },
+      "episodes": {
+       "episodes": 5,
+       "share_right": 0.0,
+       "base_rate": 0.32,
+       "mean_ret": 17.3,
+       "all_months_mean": 5.1,
+       "p_binom": 1.0
+      }
+     },
+     "Mars and Saturn in 6/8 signs": {
+      "all_months": {
+       "n_on_months": 28,
+       "share_on": 0.121,
+       "episodes": 19,
+       "ret1m_on": 1.35,
+       "ret1m_off": 0.84,
+       "p1m": 0.562,
+       "ret3m_on": 4.19,
+       "ret3m_off": 2.36,
+       "p3m": 0.705,
+       "ret6m_on": 5.15,
+       "ret6m_off": 5.1,
+       "p6m": 0.438,
+       "ret12m_on": 9.83,
+       "ret12m_off": 12.0,
+       "p12m": 0.325,
+       "crash6m_on": 11.5,
+       "crash6m_off": 12.5,
+       "p_crash": 0.481,
+       "gap6m_first_half": 0.56,
+       "gap6m_second_half": -0.22
+      },
+      "episodes": {
+       "episodes": 18,
+       "share_right": 0.44,
+       "base_rate": 0.32,
+       "mean_ret": 3.9,
+       "all_months_mean": 5.1,
+       "p_binom": 0.196
+      }
+     },
+     "Saturn in a kendra to the Rahu-Ketu axis": {
+      "all_months": {
+       "n_on_months": 79,
+       "share_on": 0.341,
+       "episodes": 9,
+       "ret1m_on": 0.76,
+       "ret1m_off": 0.97,
+       "p1m": 0.464,
+       "ret3m_on": 0.54,
+       "ret3m_off": 3.65,
+       "p3m": 0.166,
+       "ret6m_on": 0.28,
+       "ret6m_off": 7.79,
+       "p6m": 0.138,
+       "ret12m_on": 2.71,
+       "ret12m_off": 17.14,
+       "p12m": 0.078,
+       "crash6m_on": 24.1,
+       "crash6m_off": 6.1,
+       "p_crash": 0.038,
+       "gap6m_first_half": -5.19,
+       "gap6m_second_half": -12.36
+      },
+      "episodes": {
+       "episodes": 9,
+       "share_right": 0.33,
+       "base_rate": 0.32,
+       "mean_ret": 3.1,
+       "all_months_mean": 5.1,
+       "p_binom": 0.597
+      }
+     },
+     "Mars with Rahu (same sign, Angarak yog)": {
+      "all_months": {
+       "n_on_months": 13,
+       "share_on": 0.056,
+       "episodes": 10,
+       "ret1m_on": 1.57,
+       "ret1m_off": 0.86,
+       "p1m": 0.625,
+       "ret3m_on": 8.88,
+       "ret3m_off": 2.2,
+       "p3m": 0.921,
+       "ret6m_on": 14.31,
+       "ret6m_off": 4.57,
+       "p6m": 0.882,
+       "ret12m_on": 9.17,
+       "ret12m_off": 11.89,
+       "p12m": 0.397,
+       "crash6m_on": 0.0,
+       "crash6m_off": 13.1,
+       "p_crash": 1.0,
+       "gap6m_first_half": 15.03,
+       "gap6m_second_half": 1.8
+      },
+      "episodes": {
+       "episodes": 10,
+       "share_right": 0.1,
+       "base_rate": 0.32,
+       "mean_ret": 15.7,
+       "all_months_mean": 5.1,
+       "p_binom": 0.98
+      }
+     },
+     "Jupiter-Saturn conjunction (within 15 deg)": {
+      "all_months": {
+       "n_on_months": 16,
+       "share_on": 0.069,
+       "episodes": 1,
+       "ret1m_on": 0.89,
+       "ret1m_off": 0.9,
+       "p1m": 0.482,
+       "ret3m_on": 5.85,
+       "ret3m_off": 2.33,
+       "p3m": 0.825,
+       "ret6m_on": 18.4,
+       "ret6m_off": 4.15,
+       "p6m": 0.887,
+       "ret12m_on": 36.17,
+       "ret12m_off": 10.02,
+       "p12m": 0.881,
+       "crash6m_on": 12.5,
+       "crash6m_off": 12.4,
+       "p_crash": 0.342,
+       "gap6m_first_half": null,
+       "gap6m_second_half": 14.09
+      },
+      "episodes": {
+       "episodes": 1,
+       "note": "too few"
+      }
+     },
+     "Saturn-Neptune conjunction or hard aspect (8 deg)": {
+      "all_months": {
+       "n_on_months": 40,
+       "share_on": 0.172,
+       "episodes": 6,
+       "ret1m_on": 0.03,
+       "ret1m_off": 1.08,
+       "p1m": 0.157,
+       "ret3m_on": 0.87,
+       "ret3m_off": 2.9,
+       "p3m": 0.159,
+       "ret6m_on": 2.91,
+       "ret6m_off": 5.54,
+       "p6m": 0.217,
+       "ret12m_on": 8.91,
+       "ret12m_off": 12.23,
+       "p12m": 0.275,
+       "crash6m_on": 2.7,
+       "crash6m_off": 14.3,
+       "p_crash": 0.844,
+       "gap6m_first_half": -2.01,
+       "gap6m_second_half": -3.2
+      },
+      "episodes": {
+       "episodes": 5,
+       "share_right": 0.6,
+       "base_rate": 0.32,
+       "mean_ret": -7.6,
+       "all_months_mean": 5.1,
+       "p_binom": 0.195
+      }
+     },
+     "Saturn-Uranus hard aspect (8 deg)": {
+      "all_months": {
+       "n_on_months": 48,
+       "share_on": 0.207,
+       "episodes": 8,
+       "ret1m_on": 0.08,
+       "ret1m_off": 1.12,
+       "p1m": 0.157,
+       "ret3m_on": 2.48,
+       "ret3m_off": 2.6,
+       "p3m": 0.464,
+       "ret6m_on": 6.53,
+       "ret6m_off": 4.72,
+       "p6m": 0.647,
+       "ret12m_on": 16.66,
+       "ret12m_off": 10.41,
+       "p12m": 0.865,
+       "crash6m_on": 18.8,
+       "crash6m_off": 10.7,
+       "p_crash": 0.275,
+       "gap6m_first_half": 3.17,
+       "gap6m_second_half": 0.35
+      },
+      "episodes": {
+       "episodes": 8,
+       "share_right": 0.5,
+       "base_rate": 0.32,
+       "mean_ret": -6.5,
+       "all_months_mean": 5.1,
+       "p_binom": 0.238
+      }
+     },
+     "Jupiter-Uranus hard aspect (8 deg)": {
+      "all_months": {
+       "n_on_months": 37,
+       "share_on": 0.159,
+       "episodes": 10,
+       "ret1m_on": 4.09,
+       "ret1m_off": 0.32,
+       "p1m": 1.0,
+       "ret3m_on": 9.49,
+       "ret3m_off": 1.33,
+       "p3m": 0.996,
+       "ret6m_on": 9.9,
+       "ret6m_off": 4.22,
+       "p6m": 0.862,
+       "ret12m_on": 8.68,
+       "ret12m_off": 12.35,
+       "p12m": 0.321,
+       "crash6m_on": 5.6,
+       "crash6m_off": 13.7,
+       "p_crash": 0.743,
+       "gap6m_first_half": 7.05,
+       "gap6m_second_half": 1.14
+      },
+      "episodes": {
+       "episodes": 9,
+       "share_right": 0.11,
+       "base_rate": 0.32,
+       "mean_ret": 13.5,
+       "all_months_mean": 5.1,
+       "p_binom": 0.97
+      }
+     },
+     "Saturn retrograde": {
+      "all_months": {
+       "n_on_months": 87,
+       "share_on": 0.375,
+       "episodes": 19,
+       "ret1m_on": 1.37,
+       "ret1m_off": 0.62,
+       "p1m": 0.758,
+       "ret3m_on": 3.67,
+       "ret3m_off": 1.93,
+       "p3m": 0.778,
+       "ret6m_on": 6.94,
+       "ret6m_off": 4.05,
+       "p6m": 0.808,
+       "ret12m_on": 11.28,
+       "ret12m_off": 12.03,
+       "p12m": 0.325,
+       "crash6m_on": 12.0,
+       "crash6m_off": 12.6,
+       "p_crash": 0.552,
+       "gap6m_first_half": 2.61,
+       "gap6m_second_half": 2.89
+      },
+      "episodes": {
+       "episodes": 18,
+       "share_right": 0.39,
+       "base_rate": 0.32,
+       "mean_ret": 6.0,
+       "all_months_mean": 5.1,
+       "p_binom": 0.355
+      }
+     },
+     "Saturn's 15-year 'rally half' (sidereal Libra to Aries)": {
+      "all_months": {
+       "n_on_months": 181,
+       "share_on": 0.78,
+       "episodes": 1,
+       "ret1m_on": 1.17,
+       "ret1m_off": -0.02,
+       "p1m": 0.044,
+       "ret3m_on": 3.21,
+       "ret3m_off": 0.38,
+       "p3m": 0.081,
+       "ret6m_on": 6.38,
+       "ret6m_off": 0.82,
+       "p6m": 0.093,
+       "ret12m_on": 13.0,
+       "ret12m_off": 7.68,
+       "p12m": 0.107,
+       "crash6m_on": 6.9,
+       "crash6m_off": 31.4,
+       "p_crash": 0.0,
+       "gap6m_first_half": 7.64,
+       "gap6m_second_half": NaN
+      },
+      "episodes": {
+       "episodes": 1,
+       "note": "too few"
+      }
+     }
+    },
+    "ecm": {
+     "market": "Bank",
+     "dates": [
+      "2009-04-21",
+      "2011-06-14",
+      "2013-08-08",
+      "2015-10-02",
+      "2017-11-26",
+      "2020-01-19",
+      "2022-03-15",
+      "2024-05-08",
+      "2026-07-03"
+     ],
+     "n": 9,
+     "turn_within_1m": 0.556,
+     "base_rate": 0.418,
+     "p_turn": 0.337,
+     "next_3m_abs_move": 0.1533,
+     "all_days_abs_move": 0.1032,
+     "p_move": 0.085,
+     "major_only": {
+      "2011-06-14": 0,
+      "2015-10-02": 1,
+      "2020-01-19": 1,
+      "2024-05-08": 0
+     }
+    }
+   }
+  },
+  "IT": {
+   "patterns_absolute": {
+    "basics": {
+     "start": "2007-09-17",
+     "end": "2026-12-04",
+     "days": 4728,
+     "cagr_price_pct": 10.82,
+     "daily_vol_pct": 1.55,
+     "skew": -0.19,
+     "kurtosis": 5.8,
+     "share_days_up": 0.513
+    },
+    "autocorrelation": {
+     "daily": {
+      "autocorr": 0.017,
+      "n": 4728,
+      "se": 0.015
+     },
+     "weekly": {
+      "autocorr": 0.023,
+      "n": 1003,
+      "se": 0.032
+     },
+     "monthly": {
+      "autocorr": 0.035,
+      "n": 232,
+      "se": 0.066
+     },
+     "quarterly": {
+      "autocorr": 0.241,
+      "n": 78,
+      "se": 0.113
+     },
+     "yearly": {
+      "autocorr": -0.275,
+      "n": 20,
+      "se": 0.224
+     }
+    },
+    "vol_clustering": {
+     "lag 1": 0.236,
+     "lag 5": 0.191,
+     "lag 20": 0.135,
+     "lag 60": 0.085,
+     "lag 250": 0.048
+    },
+    "trend_filter": {
+     "next_month_after_up_trend_pct_yr": 13.3,
+     "after_down_trend_pct_yr": 8.3,
+     "months": 220,
+     "share_up_trend": 0.65,
+     "p": 0.772
+    },
+    "ma200": {
+     "above_pct_yr": 16.3,
+     "below_pct_yr": 1.9,
+     "vol_above": 1.33,
+     "vol_below": 1.83,
+     "p": 0.307
+    },
+    "calendar": {
+     "day_of_week": {
+      "p": 0.134,
+      "stat": 17.0541,
+      "2007\u20132016": {
+       "stat": 21.527,
+       "p": 0.1129
+      },
+      "2017\u20132026": {
+       "stat": 4.5096,
+       "p": 0.6847
+      },
+      "means_pct": {
+       "Mon": 0.044,
+       "Tue": 0.057,
+       "Wed": 0.138,
+       "Thu": -0.046,
+       "Fri": 0.014
+      },
+      "means_by_half": {
+       "2007\u20132016": {
+        "Mon": 0.023,
+        "Tue": 0.0,
+        "Wed": 0.208,
+        "Thu": -0.081,
+        "Fri": 0.011
+       },
+       "2017\u20132026": {
+        "Mon": 0.065,
+        "Tue": 0.114,
+        "Wed": 0.068,
+        "Thu": -0.012,
+        "Fri": 0.018
+       }
+      },
+      "p_adj": 0.536
+     },
+     "month_of_year": {
+      "p": 0.45,
+      "stat": 563.9158,
+      "2007\u20132016": {
+       "stat": 264.369,
+       "p": 0.9515
+      },
+      "2017\u20132026": {
+       "stat": 830.5344,
+       "p": 0.0545
+      },
+      "means_pct": {
+       "1": 0.16,
+       "2": -1.38,
+       "3": -0.96,
+       "4": -0.52,
+       "5": 1.56,
+       "6": 0.75,
+       "7": 4.46,
+       "8": 1.89,
+       "9": -0.2,
+       "10": 0.65,
+       "11": 0.87,
+       "12": 2.62
+      },
+      "p_adj": 0.901
+     },
+     "sell_in_may": {
+      "p": 0.152,
+      "stat": -1.3519,
+      "2007\u20132016": {
+       "stat": -1.1189,
+       "p": 0.4528
+      },
+      "2017\u20132026": {
+       "stat": -1.5558,
+       "p": 0.2219
+      },
+      "note": "stat = winter minus summer, % per month",
+      "p_adj": 0.536
+     },
+     "turn_of_month": {
+      "p": 0.011,
+      "stat": 0.142,
+      "2007\u20132016": {
+       "stat": 0.196,
+       "p": 0.0285
+      },
+      "2017\u20132026": {
+       "stat": 0.0881,
+       "p": 0.2124
+      },
+      "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
+      "p_adj": 0.053
+     },
+     "diwali_window": {
+      "p": 0.967,
+      "stat": -0.0045,
+      "2007\u20132016": {
+       "stat": -0.1068,
+       "p": 0.4963
+      },
+      "2017\u20132026": {
+       "stat": 0.0987,
+       "p": 0.4538
+      },
+      "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
+      "p_adj": 0.967
+     },
+     "election_results": {
+      "elections": 9,
+      "avg_20d_before_pct": 1.4,
+      "avg_20d_after_pct": 7.0,
+      "after_each": [
+       5.6,
+       5.6,
+       5.6,
+       5.6,
+       5.6,
+       16.0,
+       1.4,
+       4.1,
+       13.7
+      ],
+      "note": "9 events: descriptive only"
+     }
+    },
+    "bull_bear_legs": [
+     {
+      "from": "2007-10-10",
+      "to": "2008-03-17",
+      "type": "bear",
+      "move_pct": -34.1,
+      "months": 5.2
+     },
+     {
+      "from": "2008-03-17",
+      "to": "2008-05-30",
+      "type": "bull",
+      "move_pct": 37.7,
+      "months": 2.4
+     },
+     {
+      "from": "2008-05-30",
+      "to": "2009-03-03",
+      "type": "bear",
+      "move_pct": -57.3,
+      "months": 9.1
+     },
+     {
+      "from": "2009-03-03",
+      "to": "2011-01-06",
+      "type": "bull",
+      "move_pct": 276.9,
+      "months": 22.1
+     },
+     {
+      "from": "2011-01-06",
+      "to": "2011-08-22",
+      "type": "bear",
+      "move_pct": -32.6,
+      "months": 7.5
+     },
+     {
+      "from": "2011-08-22",
+      "to": "2012-02-24",
+      "type": "bull",
+      "move_pct": 32.6,
+      "months": 6.1
+     },
+     {
+      "from": "2012-02-24",
+      "to": "2012-07-26",
+      "type": "bear",
+      "move_pct": -18.6,
+      "months": 5.0
+     },
+     {
+      "from": "2012-07-26",
+      "to": "2013-03-07",
+      "type": "bull",
+      "move_pct": 35.0,
+      "months": 7.4
+     },
+     {
+      "from": "2013-03-07",
+      "to": "2013-04-26",
+      "type": "bear",
+      "move_pct": -19.4,
+      "months": 1.6
+     },
+     {
+      "from": "2013-04-26",
+      "to": "2015-03-03",
+      "type": "bull",
+      "move_pct": 115.2,
+      "months": 22.2
+     },
+     {
+      "from": "2015-03-03",
+      "to": "2016-11-11",
+      "type": "bear",
+      "move_pct": -26.6,
+      "months": 20.3
+     },
+     {
+      "from": "2016-11-11",
+      "to": "2020-02-19",
+      "type": "bull",
+      "move_pct": 77.8,
+      "months": 39.3
+     },
+     {
+      "from": "2020-02-19",
+      "to": "2020-03-23",
+      "type": "bear",
+      "move_pct": -33.3,
+      "months": 1.1
+     },
+     {
+      "from": "2020-03-23",
+      "to": "2022-01-04",
+      "type": "bull",
+      "move_pct": 252.2,
+      "months": 21.4
+     },
+     {
+      "from": "2022-01-04",
+      "to": "2022-07-15",
+      "type": "bear",
+      "move_pct": -32.7,
+      "months": 6.3
+     },
+     {
+      "from": "2022-07-15",
+      "to": "2024-12-13",
+      "type": "bull",
+      "move_pct": 73.7,
+      "months": 29.0
+     },
+     {
+      "from": "2024-12-13",
+      "to": "2026-07-01",
+      "type": "bear",
+      "move_pct": -44.0,
+      "months": 18.6
+     }
+    ],
+    "bull_bear_summary": {
+     "bulls": 8,
+     "median_bull_months": 21.75,
+     "median_bull_gain": 75.75,
+     "bears": 9,
+     "median_bear_months": 6.3,
+     "median_bear_loss": -32.7
+    }
+   },
+   "patterns_relative": {
+    "basics": {
+     "start": "2007-09-17",
+     "end": "2026-12-04",
+     "days": 4728,
+     "cagr_price_pct": 1.21,
+     "daily_vol_pct": 1.22,
+     "skew": -0.36,
+     "kurtosis": 6.1,
+     "share_days_up": 0.5
+    },
+    "autocorrelation": {
+     "daily": {
+      "autocorr": 0.086,
+      "n": 4728,
+      "se": 0.015
+     },
+     "weekly": {
+      "autocorr": 0.028,
+      "n": 1003,
+      "se": 0.032
+     },
+     "monthly": {
+      "autocorr": -0.074,
+      "n": 232,
+      "se": 0.066
+     },
+     "quarterly": {
+      "autocorr": -0.115,
+      "n": 78,
+      "se": 0.113
+     },
+     "yearly": {
+      "autocorr": -0.226,
+      "n": 20,
+      "se": 0.224
+     }
+    },
+    "vol_clustering": {
+     "lag 1": 0.158,
+     "lag 5": 0.084,
+     "lag 20": 0.057,
+     "lag 60": 0.038,
+     "lag 250": 0.008
+    },
+    "trend_filter": {
+     "next_month_after_up_trend_pct_yr": -3.7,
+     "after_down_trend_pct_yr": 9.8,
+     "months": 220,
+     "share_up_trend": 0.58,
+     "p": 0.065
+    },
+    "ma200": {
+     "above_pct_yr": -1.0,
+     "below_pct_yr": 3.5,
+     "vol_above": 1.2,
+     "vol_below": 1.24,
+     "p": 0.599
+    },
+    "calendar": {
+     "day_of_week": {
+      "p": 0.48,
+      "stat": 5.3916,
+      "2007\u20132016": {
+       "stat": 5.1601,
+       "p": 0.5387
+      },
+      "2017\u20132026": {
+       "stat": 6.0642,
+       "p": 0.3243
+      },
+      "means_pct": {
+       "Mon": 0.049,
+       "Tue": -0.001,
+       "Wed": 0.037,
+       "Thu": -0.023,
+       "Fri": -0.039
+      },
+      "means_by_half": {
+       "2007\u20132016": {
+        "Mon": -0.009,
+        "Tue": 0.006,
+        "Wed": 0.088,
+        "Thu": -0.029,
+        "Fri": -0.048
+       },
+       "2017\u20132026": {
+        "Mon": 0.108,
+        "Tue": -0.008,
+        "Wed": -0.014,
+        "Thu": -0.017,
+        "Fri": -0.03
+       }
+      },
+      "p_adj": 0.96
+     },
+     "month_of_year": {
+      "p": 0.248,
+      "stat": 530.9628,
+      "2007\u20132016": {
+       "stat": 345.2317,
+       "p": 0.7716
+      },
+      "2017\u20132026": {
+       "stat": 418.0462,
+       "p": 0.2754
+      },
+      "means_pct": {
+       "1": 1.63,
+       "2": -0.11,
+       "3": -1.3,
+       "4": -3.61,
+       "5": 0.16,
+       "6": 0.19,
+       "7": 2.09,
+       "8": 2.04,
+       "9": -0.78,
+       "10": 0.21,
+       "11": -0.22,
+       "12": 1.18
+      },
+      "p_adj": 0.866
+     },
+     "sell_in_may": {
+      "p": 0.216,
+      "stat": -1.0383,
+      "2007\u20132016": {
+       "stat": -0.871,
+       "p": 0.4978
+      },
+      "2017\u20132026": {
+       "stat": -1.2025,
+       "p": 0.2619
+      },
+      "note": "stat = winter minus summer, % per month",
+      "p_adj": 0.866
+     },
+     "turn_of_month": {
+      "p": 0.796,
+      "stat": 0.0116,
+      "2007\u20132016": {
+       "stat": 0.0102,
+       "p": 0.8841
+      },
+      "2017\u20132026": {
+       "stat": 0.0131,
+       "p": 0.8221
+      },
+      "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
+      "p_adj": 0.96
+     },
+     "diwali_window": {
+      "p": 0.067,
+      "stat": -0.1512,
+      "2007\u20132016": {
+       "stat": -0.113,
+       "p": 0.3648
+      },
+      "2017\u20132026": {
+       "stat": -0.1897,
+       "p": 0.0865
+      },
+      "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
+      "p_adj": 0.335
+     },
+     "election_results": {
+      "elections": 9,
+      "avg_20d_before_pct": -0.3,
+      "avg_20d_after_pct": -9.6,
+      "after_each": [
+       -17.6,
+       -17.6,
+       -17.6,
+       -17.6,
+       -17.6,
+       -6.2,
+       -5.7,
+       3.3,
+       10.1
+      ],
+      "note": "9 events: descriptive only"
+     }
+    },
+    "bull_bear_legs": [
+     {
+      "from": "2007-09-17",
+      "to": "2008-01-14",
+      "type": "bear",
+      "move_pct": -32.4,
+      "months": 3.9
+     },
+     {
+      "from": "2008-01-14",
+      "to": "2008-07-07",
+      "type": "bull",
+      "move_pct": 47.7,
+      "months": 5.7
+     },
+     {
+      "from": "2008-07-07",
+      "to": "2008-10-08",
+      "type": "bear",
+      "move_pct": -25.8,
+      "months": 3.1
+     },
+     {
+      "from": "2008-10-08",
+      "to": "2008-10-29",
+      "type": "bull",
+      "move_pct": 25.5,
+      "months": 0.7
+     },
+     {
+      "from": "2008-10-29",
+      "to": "2009-05-19",
+      "type": "bear",
+      "move_pct": -25.8,
+      "months": 6.6
+     },
+     {
+      "from": "2009-05-19",
+      "to": "2011-02-09",
+      "type": "bull",
+      "move_pct": 85.4,
+      "months": 20.7
+     },
+     {
+      "from": "2011-02-09",
+      "to": "2011-08-22",
+      "type": "bear",
+      "move_pct": -20.1,
+      "months": 6.4
+     },
+     {
+      "from": "2011-08-22",
+      "to": "2012-01-02",
+      "type": "bull",
+      "move_pct": 29.5,
+      "months": 4.4
+     },
+     {
+      "from": "2012-01-02",
+      "to": "2012-12-18",
+      "type": "bear",
+      "move_pct": -25.6,
+      "months": 11.5
+     },
+     {
+      "from": "2012-12-18",
+      "to": "2013-04-11",
+      "type": "bull",
+      "move_pct": 28.6,
+      "months": 3.7
+     },
+     {
+      "from": "2013-04-11",
+      "to": "2013-04-26",
+      "type": "bear",
+      "move_pct": -21.0,
+      "months": 0.5
+     },
+     {
+      "from": "2013-04-26",
+      "to": "2014-02-28",
+      "type": "bull",
+      "move_pct": 61.9,
+      "months": 10.1
+     },
+     {
+      "from": "2014-02-28",
+      "to": "2014-06-09",
+      "type": "bear",
+      "move_pct": -28.5,
+      "months": 3.3
+     },
+     {
+      "from": "2014-06-09",
+      "to": "2015-09-24",
+      "type": "bull",
+      "move_pct": 29.0,
+      "months": 15.5
+     },
+     {
+      "from": "2015-09-24",
+      "to": "2017-11-01",
+      "type": "bear",
+      "move_pct": -31.8,
+      "months": 25.3
+     },
+     {
+      "from": "2017-11-01",
+      "to": "2018-10-05",
+      "type": "bull",
+      "move_pct": 45.9,
+      "months": 11.1
+     },
+     {
+      "from": "2018-10-05",
+      "to": "2019-12-02",
+      "type": "bear",
+      "move_pct": -18.4,
+      "months": 13.9
+     },
+     {
+      "from": "2019-12-02",
+      "to": "2021-12-30",
+      "type": "bull",
+      "move_pct": 82.3,
+      "months": 24.9
+     },
+     {
+      "from": "2021-12-30",
+      "to": "2024-06-03",
+      "type": "bear",
+      "move_pct": -37.8,
+      "months": 29.1
+     },
+     {
+      "from": "2024-06-03",
+      "to": "2025-01-13",
+      "type": "bull",
+      "move_pct": 36.4,
+      "months": 7.4
+     },
+     {
+      "from": "2025-01-13",
+      "to": "2026-07-01",
+      "type": "bear",
+      "move_pct": -43.7,
+      "months": 17.5
+     }
+    ],
+    "bull_bear_summary": {
+     "bulls": 10,
+     "median_bull_months": 8.75,
+     "median_bull_gain": 41.15,
+     "bears": 11,
+     "median_bear_months": 6.6,
+     "median_bear_loss": -25.8
+    }
+   },
+   "cycles": {
+    "hurst": {
+     "weeks": 1003,
+     "rows": [
+      {
+       "cycle": "20-week",
+       "strength": 0.62,
+       "global_bar": 2.87,
+       "local_bar": 2.14,
+       "beats_local": false,
+       "beats_global": false
+      },
+      {
+       "cycle": "40-week",
+       "strength": 0.41,
+       "global_bar": 2.87,
+       "local_bar": 1.79,
+       "beats_local": false,
+       "beats_global": false
+      },
+      {
+       "cycle": "18-month",
+       "strength": 0.4,
+       "global_bar": 2.87,
+       "local_bar": 1.67,
+       "beats_local": false,
+       "beats_global": false
+      },
+      {
+       "cycle": "54-month",
+       "strength": 0.78,
+       "global_bar": 2.87,
+       "local_bar": 1.39,
+       "beats_local": false,
+       "beats_global": false
+      }
+     ]
+    },
+    "volatility_cycles": {
+     "strict_bar": 2.98,
+     "peaks": [
+      {
+       "weeks": 4.3,
+       "ratio": 1.55,
+       "beats_strict": false
+      },
+      {
+       "weeks": 90.2,
+       "ratio": 1.5,
+       "beats_strict": false
+      },
+      {
+       "weeks": 6.5,
+       "ratio": 1.44,
+       "beats_strict": false
+      },
+      {
+       "weeks": 24.8,
+       "ratio": 1.29,
+       "beats_strict": false
+      }
+     ],
+     "hurst_windows": {
+      "20-week": 1.29,
+      "40-week": 0.91,
+      "18-month": 1.5,
+      "54-month": 1.38
+     }
+    },
+    "regular_lows": {
+     "10% lows": {
+      "count": 39,
+      "median_gap_weeks": 20.4,
+      "cv": 0.78,
+      "random_cv": 0.68,
+      "p_more_regular": 0.853
+     },
+     "20% lows": {
+      "count": 9,
+      "median_gap_weeks": 124.7,
+      "cv": 0.53,
+      "random_cv": 0.55,
+      "p_more_regular": 0.42
+     }
+    }
+   },
+   "gann": {
+    "gann_time_counts": {
+     "observed": 0.2244,
+     "random_median": 0.2075,
+     "p_one_sided": 0.259,
+     "p_adj": 0.856
+    },
+    "anniversaries": {
+     "observed": 0.0458,
+     "random_median": 0.042,
+     "p_one_sided": 0.214,
+     "p_adj": 0.856
+    },
+    "equinox_solstice": {
+     "observed": 0.1558,
+     "random_median": 0.1039,
+     "p_one_sided": 0.087,
+     "p_adj": 0.435
+    },
+    "fibonacci_time": {
+     "observed": 0.1067,
+     "random_median": 0.1304,
+     "p_one_sided": 0.753,
+     "p_adj": 1.0
+    },
+    "square_of_nine": {
+     "observed": 0.2705,
+     "random_median": 0.2506,
+     "p_one_sided": 0.888,
+     "p_adj": 1.0
+    },
+    "_turns": 77
+   },
+   "planets": {
+    "returns": {
+     "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
+      "p": 0.14,
+      "in_minus_out": 27.28,
+      "share_of_days": 0.503,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Moon phase (8 parts)": {
+      "p": 0.577,
+      "groups": {
+       "0": 12.67,
+       "1": -3.97,
+       "2": 5.34,
+       "3": -7.48,
+       "4": 9.4,
+       "5": 13.37,
+       "6": 9.52,
+       "7": 44.23
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Mercury retrograde": {
+      "p": 0.812,
+      "in_minus_out": -5.45,
+      "share_of_days": 0.194,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Venus retrograde": {
+      "p": 0.892,
+      "in_minus_out": -2.37,
+      "share_of_days": 0.072,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Mars retrograde": {
+      "p": 0.371,
+      "in_minus_out": -19.96,
+      "share_of_days": 0.097,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Jupiter retrograde": {
+      "p": 0.082,
+      "in_minus_out": 22.67,
+      "share_of_days": 0.291,
+      "unit": "% per year",
+      "p_adj": 0.907,
+      "2007\u20132016": {
+       "stat": 27.017,
+       "p": 0.296
+      },
+      "2017\u20132026": {
+       "stat": 18.36,
+       "p": 0.51
+      },
+      "year_month_adjusted": {
+       "stat": 0.0194,
+       "p": 0.246
+      }
+     },
+     "Saturn retrograde": {
+      "p": 0.746,
+      "in_minus_out": 7.38,
+      "share_of_days": 0.379,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Jupiter sidereal sign (12)": {
+      "p": 0.462,
+      "groups": {
+       "0": 4.57,
+       "1": 10.57,
+       "2": 3.07,
+       "3": 21.06,
+       "4": 2.57,
+       "5": -6.61,
+       "6": 31.52,
+       "7": -5.37,
+       "8": -21.61,
+       "9": 56.27,
+       "10": 49.81,
+       "11": -8.92
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Saturn sidereal sign (12)": {
+      "p": 0.698,
+      "groups": {
+       "4": 1.81,
+       "5": 9.53,
+       "6": 24.13,
+       "7": -2.1,
+       "8": 16.47,
+       "9": 27.12,
+       "10": 2.48,
+       "11": -6.86
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Rahu sidereal sign (12)": {
+      "p": 0.735,
+      "groups": {
+       "0": -7.51,
+       "1": 35.9,
+       "2": 15.14,
+       "3": 24.58,
+       "4": -2.6,
+       "5": 8.17,
+       "6": 33.03,
+       "7": -6.58,
+       "8": 12.21,
+       "9": 15.25,
+       "10": -8.89,
+       "11": 14.19
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Jupiter\u2013Saturn angle (8 parts)": {
+      "p": 0.019,
+      "groups": {
+       "0": 12.75,
+       "1": 10.01,
+       "2": -36.76,
+       "3": 56.29,
+       "4": -3.37,
+       "5": 26.15,
+       "6": 7.51,
+       "7": 19.42
+      },
+      "type": "groups",
+      "p_adj": 0.228,
+      "2007\u20132016": {
+       "stat": 65.593,
+       "p": 0.003
+      },
+      "2017\u20132026": {
+       "stat": 4.534,
+       "p": 0.808
+      },
+      "year_month_adjusted": {
+       "stat": 0.3974,
+       "p": 0.598
+      }
+     },
+     "Eclipse window (\u00b13 days)": {
+      "p": 0.658,
+      "in_minus_out": -8.37,
+      "share_of_days": 0.101,
+      "unit": "% per year",
+      "p_adj": 1.0
+     }
+    },
+    "volatility": {
+     "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
+      "p": 0.221,
+      "in_minus_out": -0.06,
+      "share_of_days": 0.503,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Moon phase (8 parts)": {
+      "p": 0.393,
+      "groups": {
+       "0": 1.07,
+       "1": 1.03,
+       "2": 1.02,
+       "3": 1.11,
+       "4": 1.14,
+       "5": 1.04,
+       "6": 1.11,
+       "7": 1.06
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Mercury retrograde": {
+      "p": 0.386,
+      "in_minus_out": 0.06,
+      "share_of_days": 0.194,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Venus retrograde": {
+      "p": 0.883,
+      "in_minus_out": 0.01,
+      "share_of_days": 0.072,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Mars retrograde": {
+      "p": 0.742,
+      "in_minus_out": -0.03,
+      "share_of_days": 0.097,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Jupiter retrograde": {
+      "p": 0.034,
+      "in_minus_out": -0.11,
+      "share_of_days": 0.291,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 0.374,
+      "2007\u20132016": {
+       "stat": -0.126,
+       "p": 0.041
+      },
+      "2017\u20132026": {
+       "stat": -0.106,
+       "p": 0.405
+      },
+      "year_month_adjusted": {
+       "stat": -0.0075,
+       "p": 0.47
+      }
+     },
+     "Saturn retrograde": {
+      "p": 0.215,
+      "in_minus_out": -0.08,
+      "share_of_days": 0.379,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Jupiter sidereal sign (12)": {
+      "p": 0.422,
+      "groups": {
+       "0": 0.99,
+       "1": 0.91,
+       "2": 0.99,
+       "3": 0.99,
+       "4": 0.84,
+       "5": 0.75,
+       "6": 0.73,
+       "7": 0.94,
+       "8": 1.75,
+       "9": 1.45,
+       "10": 1.12,
+       "11": 1.07
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Saturn sidereal sign (12)": {
+      "p": 0.012,
+      "groups": {
+       "4": 2.04,
+       "5": 1.04,
+       "6": 0.94,
+       "7": 0.78,
+       "8": 0.79,
+       "9": 1.16,
+       "10": 0.94,
+       "11": 1.13
+      },
+      "type": "groups",
+      "p_adj": 0.15,
+      "2007\u20132016": {
+       "stat": 491.912,
+       "p": 0.001
+      },
+      "2017\u20132026": {
+       "stat": 68.342,
+       "p": 0.039
+      },
+      "year_month_adjusted": {
+       "stat": 0.1484,
+       "p": 0.396
+      }
+     },
+     "Rahu sidereal sign (12)": {
+      "p": 0.75,
+      "groups": {
+       "0": 0.98,
+       "1": 1.05,
+       "2": 1.08,
+       "3": 0.79,
+       "4": 0.77,
+       "5": 0.84,
+       "6": 0.94,
+       "7": 1.04,
+       "8": 0.95,
+       "9": 2.04,
+       "10": 1.31,
+       "11": 0.98
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Jupiter\u2013Saturn angle (8 parts)": {
+      "p": 0.974,
+      "groups": {
+       "0": 1.06,
+       "1": 0.95,
+       "2": 1.5,
+       "3": 1.34,
+       "4": 1.02,
+       "5": 0.9,
+       "6": 0.74,
+       "7": 1.04
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Eclipse window (\u00b13 days)": {
+      "p": 0.18,
+      "in_minus_out": -0.11,
+      "share_of_days": 0.101,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     }
+    },
+    "turns": {
+     "Eclipses": {
+      "events": 69,
+      "share_turns_within_5d": 0.065,
+      "random_share": 0.107,
+      "p_one_sided": 0.941,
+      "p_adj": 1.0
+     },
+     "Mercury stations": {
+      "events": 122,
+      "share_turns_within_5d": 0.208,
+      "random_share": 0.191,
+      "p_one_sided": 0.403,
+      "p_adj": 1.0
+     },
+     "Mars stations": {
+      "events": 18,
+      "share_turns_within_5d": 0.052,
+      "random_share": 0.028,
+      "p_one_sided": 0.175,
+      "p_adj": 1.0
+     },
+     "Jupiter & Saturn stations": {
+      "events": 73,
+      "share_turns_within_5d": 0.091,
+      "random_share": 0.109,
+      "p_one_sided": 0.76,
+      "p_adj": 1.0
+     },
+     "Slow-planet aspects (Jup/Sat/Ura/Nep/Plu)": {
+      "events": 101,
+      "share_turns_within_5d": 0.182,
+      "random_share": 0.142,
+      "p_one_sided": 0.2,
+      "p_adj": 1.0
+     },
+     "Sun\u2013Saturn aspects": {
+      "events": 114,
+      "share_turns_within_5d": 0.221,
+      "random_share": 0.179,
+      "p_one_sided": 0.214,
+      "p_adj": 1.0
+     },
+     "New and full moons": {
+      "events": 479,
+      "share_turns_within_5d": 0.779,
+      "random_share": 0.746,
+      "p_one_sided": 0.331,
+      "p_adj": 1.0
+     }
+    },
+    "_turns": 77
+   },
+   "creator_ideas": {
+    "rsi": {
+     "gfs_bull_21d": {
+      "share_of_days": 0.177,
+      "edge_pct": 0.21,
+      "boot_mean_edge_pct": 0.03,
+      "p": 0.412,
+      "halves_edge_pct": {
+       "2007-2016": 0.12,
+       "2017-2026": 0.26
+      }
+     },
+     "gfs_bear_21d": {
+      "share_of_days": 0.016,
+      "edge_pct": 5.19,
+      "boot_mean_edge_pct": 0.38,
+      "p": 0.9598214285714286,
+      "halves_edge_pct": {
+       "2007-2016": 6.99,
+       "2017-2026": 4.48
+      }
+     },
+     "range_bull_21d": {
+      "share_of_days": 0.356,
+      "edge_pct": 0.8,
+      "boot_mean_edge_pct": 0.03,
+      "p": 0.114,
+      "halves_edge_pct": {
+       "2007-2016": 1.26,
+       "2017-2026": 0.45
+      }
+     },
+     "range_bear_21d": {
+      "share_of_days": 0.152,
+      "edge_pct": 0.57,
+      "boot_mean_edge_pct": -0.04,
+      "p": 0.728,
+      "halves_edge_pct": {
+       "2007-2016": 0.97,
+       "2017-2026": 0.11
+      }
+     },
+     "value_buy_21d": {
+      "share_of_days": 0.031,
+      "edge_pct": 1.98,
+      "boot_mean_edge_pct": 0.22,
+      "p": 0.16532258064516128,
+      "halves_edge_pct": {
+       "2007-2016": 2.49,
+       "2017-2026": 1.63
+      }
+     },
+     "gfs_bull_63d": {
+      "share_of_days": 0.177,
+      "edge_pct": 1.32,
+      "boot_mean_edge_pct": -0.29,
+      "p": 0.224,
+      "halves_edge_pct": {
+       "2007-2016": 1.04,
+       "2017-2026": 1.5
+      }
+     },
+     "gfs_bear_63d": {
+      "share_of_days": 0.016,
+      "edge_pct": 7.08,
+      "boot_mean_edge_pct": 1.81,
+      "p": 0.8669623059866962,
+      "halves_edge_pct": {
+       "2007-2016": 19.68,
+       "2017-2026": 2.15
+      }
+     },
+     "range_bull_63d": {
+      "share_of_days": 0.356,
+      "edge_pct": 2.53,
+      "boot_mean_edge_pct": -0.14,
+      "p": 0.036,
+      "halves_edge_pct": {
+       "2007-2016": 3.9,
+       "2017-2026": 1.53
+      }
+     },
+     "range_bear_63d": {
+      "share_of_days": 0.152,
+      "edge_pct": 1.49,
+      "boot_mean_edge_pct": 0.39,
+      "p": 0.686,
+      "halves_edge_pct": {
+       "2007-2016": 1.72,
+       "2017-2026": 1.3
+      }
+     },
+     "value_buy_63d": {
+      "share_of_days": 0.031,
+      "edge_pct": 3.94,
+      "boot_mean_edge_pct": 0.71,
+      "p": 0.1710261569416499,
+      "halves_edge_pct": {
+       "2007-2016": 2.54,
+       "2017-2026": 4.79
+      }
+     },
+     "fwd_vol_21d": {
+      "gfs_bull": 19.9,
+      "gfs_bear": 35.0,
+      "range_bull": 20.6,
+      "range_bear": 25.3,
+      "all": 22.1
+     }
+    },
+    "squeeze": {
+     "squeeze_days": 302,
+     "episodes": 50,
+     "next20_vol_vs_normal": 0.85,
+     "boot_mean": 0.92,
+     "p_vol": 0.882,
+     "next20_move_size_vs_normal": 0.98,
+     "boot_mean_move": 0.95,
+     "p_move": 0.378,
+     "next20_mean_return_pct": 0.67,
+     "all_days_mean_20d_pct": 0.81,
+     "share_up_after": 0.58,
+     "share_up_all": 0.57
+    },
+    "analogs": {
+     "L40_H21": {
+      "rank_corr": -0.028,
+      "boot_mean": -0.004,
+      "p": 0.665,
+      "hit_rate": 0.515,
+      "always_long_hit": 0.574,
+      "mean_fwd_when_analogs_up_pct": 0.73,
+      "mean_fwd_all_pct": 0.82,
+      "n_forecasts": 792
+     },
+     "L60_H63": {
+      "rank_corr": -0.062,
+      "boot_mean": -0.019,
+      "p": 0.745,
+      "hit_rate": 0.506,
+      "always_long_hit": 0.598,
+      "mean_fwd_when_analogs_up_pct": 1.83,
+      "mean_fwd_all_pct": 2.4,
+      "n_forecasts": 784
+     }
+    }
+   },
+   "astrology": {
+    "nakshatra": {
+     "market": "IT",
+     "days": 4728,
+     "from": "2007-09-18",
+     "F": 1.017,
+     "p_F": 0.394,
+     "oos_best9_minus_rest_bp_per_day": -1.03,
+     "p_oos": 0.553,
+     "best_nak_mean_bp": 26.0,
+     "worst_nak_mean_bp": -23.6,
+     "all_days_mean_bp": 4.17
+    },
+    "venus": {
+     "market": "IT",
+     "event_days": 707,
+     "share_of_days": 0.15,
+     "move_ratio_event_vs_other": 1.022,
+     "p": 0.317
+    },
+    "slow_rules": {
+     "Jupiter in a Ketu nakshatra (Ashwini, Magha, Mula)": {
+      "all_months": {
+       "n_on_months": 21,
+       "share_on": 0.091,
+       "episodes": 9,
+       "ret1m_on": -0.95,
+       "ret1m_off": 1.01,
+       "p1m": 0.172,
+       "ret3m_on": -3.7,
+       "ret3m_off": 3.18,
+       "p3m": 0.058,
+       "ret6m_on": -2.72,
+       "ret6m_off": 6.11,
+       "p6m": 0.129,
+       "ret12m_on": -1.51,
+       "ret12m_off": 12.73,
+       "p12m": 0.24,
+       "crash6m_on": 5.3,
+       "crash6m_off": 8.2,
+       "p_crash": 0.507,
+       "gap6m_first_half": -11.91,
+       "gap6m_second_half": -3.03
+      },
+      "episodes": {
+       "episodes": 8,
+       "share_right": 0.75,
+       "base_rate": 0.39,
+       "mean_ret": -4.5,
+       "all_months_mean": 5.3,
+       "p_binom": 0.044
+      }
+     },
+     "Rahu in Dhanishta nakshatra": {
+      "all_months": {
+       "n_on_months": 13,
+       "share_on": 0.056,
+       "episodes": 2,
+       "ret1m_on": -1.3,
+       "ret1m_off": 0.96,
+       "p1m": 0.032,
+       "ret3m_on": -7.47,
+       "ret3m_off": 3.08,
+       "p3m": 0.0,
+       "ret6m_on": -32.13,
+       "ret6m_off": 7.05,
+       "p6m": 0.0,
+       "ret12m_on": -25.2,
+       "ret12m_off": 13.11,
+       "p12m": 0.0,
+       "crash6m_on": 62.5,
+       "crash6m_off": 6.0,
+       "p_crash": 0.0,
+       "gap6m_first_half": -46.45,
+       "gap6m_second_half": null
+      },
+      "episodes": {
+       "episodes": 1,
+       "note": "too few"
+      }
+     },
+     "Jupiter and Saturn in 6/8 signs (shadashtak)": {
+      "all_months": {
+       "n_on_months": 30,
+       "share_on": 0.129,
+       "episodes": 7,
+       "ret1m_on": 2.2,
+       "ret1m_off": 0.64,
+       "p1m": 0.892,
+       "ret3m_on": 8.66,
+       "ret3m_off": 1.78,
+       "p3m": 0.995,
+       "ret6m_on": 21.72,
+       "ret6m_off": 3.21,
+       "p6m": 1.0,
+       "ret12m_on": 37.47,
+       "ret12m_off": 8.06,
+       "p12m": 1.0,
+       "crash6m_on": 0.0,
+       "crash6m_off": 9.1,
+       "p_crash": 0.635,
+       "gap6m_first_half": 19.99,
+       "gap6m_second_half": null
+      },
+      "episodes": {
+       "episodes": 6,
+       "share_right": 0.33,
+       "base_rate": 0.39,
+       "mean_ret": 14.3,
+       "all_months_mean": 5.3,
+       "p_binom": 0.75
+      }
+     },
+     "Saturn and Ketu in 6/8 signs": {
+      "all_months": {
+       "n_on_months": 50,
+       "share_on": 0.216,
+       "episodes": 5,
+       "ret1m_on": 0.36,
+       "ret1m_off": 0.97,
+       "p1m": 0.178,
+       "ret3m_on": 0.79,
+       "ret3m_off": 3.08,
+       "p3m": 0.144,
+       "ret6m_on": -0.16,
+       "ret6m_off": 6.75,
+       "p6m": 0.035,
+       "ret12m_on": 1.57,
+       "ret12m_off": 13.67,
+       "p12m": 0.055,
+       "crash6m_on": 6.7,
+       "crash6m_off": 8.3,
+       "p_crash": 0.357,
+       "gap6m_first_half": -0.63,
+       "gap6m_second_half": -11.22
+      },
+      "episodes": {
+       "episodes": 5,
+       "share_right": 0.4,
+       "base_rate": 0.39,
+       "mean_ret": 5.4,
+       "all_months_mean": 5.3,
+       "p_binom": 0.644
+      }
+     },
+     "Mars and Saturn in 6/8 signs": {
+      "all_months": {
+       "n_on_months": 28,
+       "share_on": 0.121,
+       "episodes": 19,
+       "ret1m_on": 1.12,
+       "ret1m_off": 0.8,
+       "p1m": 0.612,
+       "ret3m_on": 5.5,
+       "ret3m_off": 2.23,
+       "p3m": 0.786,
+       "ret6m_on": 9.45,
+       "ret6m_off": 4.81,
+       "p6m": 0.766,
+       "ret12m_on": 11.61,
+       "ret12m_off": 11.4,
+       "p12m": 0.439,
+       "crash6m_on": 3.8,
+       "crash6m_off": 8.5,
+       "p_crash": 0.549,
+       "gap6m_first_half": 18.7,
+       "gap6m_second_half": -5.58
+      },
+      "episodes": {
+       "episodes": 18,
+       "share_right": 0.44,
+       "base_rate": 0.39,
+       "mean_ret": 10.2,
+       "all_months_mean": 5.3,
+       "p_binom": 0.4
+      }
+     },
+     "Saturn in a kendra to the Rahu-Ketu axis": {
+      "all_months": {
+       "n_on_months": 79,
+       "share_on": 0.341,
+       "episodes": 9,
+       "ret1m_on": 0.7,
+       "ret1m_off": 0.91,
+       "p1m": 0.465,
+       "ret3m_on": 0.63,
+       "ret3m_off": 3.64,
+       "p3m": 0.294,
+       "ret6m_on": 2.12,
+       "ret6m_off": 7.1,
+       "p6m": 0.336,
+       "ret12m_on": 4.2,
+       "ret12m_off": 15.69,
+       "p12m": 0.308,
+       "crash6m_on": 7.6,
+       "crash6m_off": 8.2,
+       "p_crash": 0.501,
+       "gap6m_first_half": -2.56,
+       "gap6m_second_half": -8.15
+      },
+      "episodes": {
+       "episodes": 9,
+       "share_right": 0.44,
+       "base_rate": 0.39,
+       "mean_ret": 0.4,
+       "all_months_mean": 5.3,
+       "p_binom": 0.491
+      }
+     },
+     "Mars with Rahu (same sign, Angarak yog)": {
+      "all_months": {
+       "n_on_months": 13,
+       "share_on": 0.056,
+       "episodes": 10,
+       "ret1m_on": 0.0,
+       "ret1m_off": 0.89,
+       "p1m": 0.361,
+       "ret3m_on": 4.53,
+       "ret3m_off": 2.48,
+       "p3m": 0.751,
+       "ret6m_on": 11.09,
+       "ret6m_off": 5.0,
+       "p6m": 0.83,
+       "ret12m_on": 15.72,
+       "ret12m_off": 11.18,
+       "p12m": 0.699,
+       "crash6m_on": 0.0,
+       "crash6m_off": 8.5,
+       "p_crash": 1.0,
+       "gap6m_first_half": 8.86,
+       "gap6m_second_half": 2.0
+      },
+      "episodes": {
+       "episodes": 10,
+       "share_right": 0.4,
+       "base_rate": 0.39,
+       "mean_ret": 12.7,
+       "all_months_mean": 5.3,
+       "p_binom": 0.591
+      }
+     },
+     "Jupiter-Saturn conjunction (within 15 deg)": {
+      "all_months": {
+       "n_on_months": 16,
+       "share_on": 0.069,
+       "episodes": 1,
+       "ret1m_on": 3.29,
+       "ret1m_off": 0.66,
+       "p1m": 0.929,
+       "ret3m_on": 13.6,
+       "ret3m_off": 1.81,
+       "p3m": 0.961,
+       "ret6m_on": 34.14,
+       "ret6m_off": 3.41,
+       "p6m": 0.975,
+       "ret12m_on": 64.32,
+       "ret12m_off": 8.08,
+       "p12m": 0.962,
+       "crash6m_on": 6.2,
+       "crash6m_off": 8.1,
+       "p_crash": 0.334,
+       "gap6m_first_half": null,
+       "gap6m_second_half": 27.42
+      },
+      "episodes": {
+       "episodes": 1,
+       "note": "too few"
+      }
+     },
+     "Saturn-Neptune conjunction or hard aspect (8 deg)": {
+      "all_months": {
+       "n_on_months": 40,
+       "share_on": 0.172,
+       "episodes": 6,
+       "ret1m_on": -1.55,
+       "ret1m_off": 1.33,
+       "p1m": 0.005,
+       "ret3m_on": -3.16,
+       "ret3m_off": 3.74,
+       "p3m": 0.011,
+       "ret6m_on": -5.6,
+       "ret6m_off": 7.62,
+       "p6m": 0.005,
+       "ret12m_on": -8.22,
+       "ret12m_off": 15.16,
+       "p12m": 0.019,
+       "crash6m_on": 10.8,
+       "crash6m_off": 7.4,
+       "p_crash": 0.222,
+       "gap6m_first_half": -12.38,
+       "gap6m_second_half": -13.89
+      },
+      "episodes": {
+       "episodes": 5,
+       "share_right": 0.8,
+       "base_rate": 0.39,
+       "mean_ret": -11.1,
+       "all_months_mean": 5.3,
+       "p_binom": 0.079
+      }
+     },
+     "Saturn-Uranus hard aspect (8 deg)": {
+      "all_months": {
+       "n_on_months": 48,
+       "share_on": 0.207,
+       "episodes": 8,
+       "ret1m_on": 0.55,
+       "ret1m_off": 0.91,
+       "p1m": 0.372,
+       "ret3m_on": 4.78,
+       "ret3m_off": 2.02,
+       "p3m": 0.827,
+       "ret6m_on": 14.39,
+       "ret6m_off": 3.02,
+       "p6m": 0.982,
+       "ret12m_on": 18.33,
+       "ret12m_off": 9.57,
+       "p12m": 0.757,
+       "crash6m_on": 10.4,
+       "crash6m_off": 7.3,
+       "p_crash": 0.295,
+       "gap6m_first_half": 15.13,
+       "gap6m_second_half": 5.93
+      },
+      "episodes": {
+       "episodes": 8,
+       "share_right": 0.25,
+       "base_rate": 0.39,
+       "mean_ret": 4.8,
+       "all_months_mean": 5.3,
+       "p_binom": 0.882
+      }
+     },
+     "Jupiter-Uranus hard aspect (8 deg)": {
+      "all_months": {
+       "n_on_months": 37,
+       "share_on": 0.159,
+       "episodes": 10,
+       "ret1m_on": 1.16,
+       "ret1m_off": 0.78,
+       "p1m": 0.586,
+       "ret3m_on": 4.98,
+       "ret3m_off": 2.16,
+       "p3m": 0.771,
+       "ret6m_on": 9.34,
+       "ret6m_off": 4.6,
+       "p6m": 0.712,
+       "ret12m_on": 8.38,
+       "ret12m_off": 12.03,
+       "p12m": 0.402,
+       "crash6m_on": 5.6,
+       "crash6m_off": 8.4,
+       "p_crash": 0.632,
+       "gap6m_first_half": 0.93,
+       "gap6m_second_half": 17.29
+      },
+      "episodes": {
+       "episodes": 9,
+       "share_right": 0.11,
+       "base_rate": 0.39,
+       "mean_ret": 9.2,
+       "all_months_mean": 5.3,
+       "p_binom": 0.988
+      }
+     },
+     "Saturn retrograde": {
+      "all_months": {
+       "n_on_months": 87,
+       "share_on": 0.375,
+       "episodes": 19,
+       "ret1m_on": 2.04,
+       "ret1m_off": 0.12,
+       "p1m": 0.864,
+       "ret3m_on": 6.29,
+       "ret3m_off": 0.47,
+       "p3m": 0.931,
+       "ret6m_on": 8.1,
+       "ret6m_off": 3.76,
+       "p6m": 0.654,
+       "ret12m_on": 12.52,
+       "ret12m_off": 10.76,
+       "p12m": 0.85,
+       "crash6m_on": 3.6,
+       "crash6m_off": 10.5,
+       "p_crash": 0.876,
+       "gap6m_first_half": 8.87,
+       "gap6m_second_half": -0.92
+      },
+      "episodes": {
+       "episodes": 18,
+       "share_right": 0.33,
+       "base_rate": 0.39,
+       "mean_ret": 10.5,
+       "all_months_mean": 5.3,
+       "p_binom": 0.764
+      }
+     },
+     "Saturn's 15-year 'rally half' (sidereal Libra to Aries)": {
+      "all_months": {
+       "n_on_months": 181,
+       "share_on": 0.78,
+       "episodes": 1,
+       "ret1m_on": 0.94,
+       "ret1m_off": 0.48,
+       "p1m": 0.256,
+       "ret3m_on": 2.83,
+       "ret3m_off": 1.78,
+       "p3m": 0.314,
+       "ret6m_on": 5.68,
+       "ret6m_off": 4.15,
+       "p6m": 0.389,
+       "ret12m_on": 12.08,
+       "ret12m_off": 9.26,
+       "p12m": 0.424,
+       "crash6m_on": 4.0,
+       "crash6m_off": 21.6,
+       "p_crash": 0.087,
+       "gap6m_first_half": 0.76,
+       "gap6m_second_half": NaN
+      },
+      "episodes": {
+       "episodes": 1,
+       "note": "too few"
+      }
+     }
+    },
+    "ecm": {
+     "market": "IT",
+     "dates": [
+      "2009-04-21",
+      "2011-06-14",
+      "2013-08-08",
+      "2015-10-02",
+      "2017-11-26",
+      "2020-01-19",
+      "2022-03-15",
+      "2024-05-08",
+      "2026-07-03"
+     ],
+     "n": 9,
+     "turn_within_1m": 0.222,
+     "base_rate": 0.357,
+     "p_turn": 0.974,
+     "next_3m_abs_move": 0.1879,
+     "all_days_abs_move": 0.1033,
+     "p_move": 0.023,
+     "major_only": {
+      "2011-06-14": 0,
+      "2015-10-02": 0,
+      "2020-01-19": 0,
+      "2024-05-08": 1
+     }
+    }
+   }
+  },
+  "Energy": {
+   "patterns_absolute": {
+    "basics": {
+     "start": "2011-01-31",
+     "end": "2026-12-04",
+     "days": 3886,
+     "cagr_price_pct": 9.51,
+     "daily_vol_pct": 1.31,
+     "skew": -0.71,
+     "kurtosis": 7.3,
+     "share_days_up": 0.525
+    },
+    "autocorrelation": {
+     "daily": {
+      "autocorr": 0.003,
+      "n": 3886,
+      "se": 0.016
+     },
+     "weekly": {
+      "autocorr": -0.011,
+      "n": 827,
+      "se": 0.035
+     },
+     "monthly": {
+      "autocorr": -0.036,
+      "n": 191,
+      "se": 0.072
+     },
+     "quarterly": {
+      "autocorr": -0.149,
+      "n": 64,
+      "se": 0.125
+     },
+     "yearly": {
+      "autocorr": -0.063,
+      "n": 16,
+      "se": 0.25
+     }
+    },
+    "vol_clustering": {
+     "lag 1": 0.206,
+     "lag 5": 0.107,
+     "lag 20": 0.074,
+     "lag 60": 0.021,
+     "lag 250": 0.004
+    },
+    "trend_filter": {
+     "next_month_after_up_trend_pct_yr": 7.1,
+     "after_down_trend_pct_yr": 18.8,
+     "months": 180,
+     "share_up_trend": 0.66,
+     "p": 0.251
+    },
+    "ma200": {
+     "above_pct_yr": 8.6,
+     "below_pct_yr": 10.4,
+     "vol_above": 1.19,
+     "vol_below": 1.48,
+     "p": 0.869
+    },
+    "calendar": {
+     "day_of_week": {
+      "p": 0.16,
+      "stat": 10.7714,
+      "2011\u20132017": {
+       "stat": 4.14,
+       "p": 0.6067
+      },
+      "2018\u20132026": {
+       "stat": 17.6876,
+       "p": 0.0535
+      },
+      "means_pct": {
+       "Mon": -0.039,
+       "Tue": 0.095,
+       "Wed": 0.082,
+       "Thu": -0.01,
+       "Fri": 0.056
+      },
+      "means_by_half": {
+       "2011\u20132017": {
+        "Mon": 0.024,
+        "Tue": 0.003,
+        "Wed": 0.067,
+        "Thu": -0.049,
+        "Fri": 0.081
+       },
+       "2018\u20132026": {
+        "Mon": -0.103,
+        "Tue": 0.187,
+        "Wed": 0.098,
+        "Thu": 0.028,
+        "Fri": 0.031
+       }
+      },
+      "p_adj": 0.481
+     },
+     "month_of_year": {
+      "p": 0.681,
+      "stat": 317.6701,
+      "2011\u20132017": {
+       "stat": 276.4004,
+       "p": 0.6717
+      },
+      "2018\u20132026": {
+       "stat": 328.9013,
+       "p": 0.7666
+      },
+      "means_pct": {
+       "1": 1.26,
+       "2": -1.49,
+       "3": 0.86,
+       "4": 3.93,
+       "5": 0.15,
+       "6": 1.61,
+       "7": 1.06,
+       "8": -0.51,
+       "9": 0.98,
+       "10": 1.32,
+       "11": 0.08,
+       "12": -0.18
+      },
+      "p_adj": 1.0
+     },
+     "sell_in_may": {
+      "p": 0.97,
+      "stat": -0.0319,
+      "2011\u20132017": {
+       "stat": -0.7561,
+       "p": 0.5142
+      },
+      "2018\u20132026": {
+       "stat": 0.6555,
+       "p": 0.6282
+      },
+      "note": "stat = winter minus summer, % per month",
+      "p_adj": 1.0
+     },
+     "turn_of_month": {
+      "p": 0.013,
+      "stat": 0.1326,
+      "2011\u20132017": {
+       "stat": 0.0885,
+       "p": 0.2174
+      },
+      "2018\u20132026": {
+       "stat": 0.1752,
+       "p": 0.024
+      },
+      "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
+      "p_adj": 0.065
+     },
+     "diwali_window": {
+      "p": 0.112,
+      "stat": 0.1539,
+      "2011\u20132017": {
+       "stat": 0.0389,
+       "p": 0.7581
+      },
+      "2018\u20132026": {
+       "stat": 0.2703,
+       "p": 0.052
+      },
+      "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
+      "p_adj": 0.448
+     },
+     "election_results": {
+      "elections": 9,
+      "avg_20d_before_pct": 1.8,
+      "avg_20d_after_pct": -0.1,
+      "after_each": [
+       -1.2,
+       -1.2,
+       -1.2,
+       -1.2,
+       -1.2,
+       -1.2,
+       10.0,
+       -0.6,
+       -3.0
+      ],
+      "note": "9 events: descriptive only"
+     }
+    },
+    "bull_bear_legs": [
+     {
+      "from": "2011-04-04",
+      "to": "2012-05-16",
+      "type": "bear",
+      "move_pct": -27.8,
+      "months": 13.4
+     },
+     {
+      "from": "2012-05-16",
+      "to": "2013-01-21",
+      "type": "bull",
+      "move_pct": 28.0,
+      "months": 8.2
+     },
+     {
+      "from": "2013-01-21",
+      "to": "2013-08-21",
+      "type": "bear",
+      "move_pct": -19.8,
+      "months": 7.0
+     },
+     {
+      "from": "2013-08-21",
+      "to": "2014-06-09",
+      "type": "bull",
+      "move_pct": 50.2,
+      "months": 9.6
+     },
+     {
+      "from": "2014-06-09",
+      "to": "2015-09-07",
+      "type": "bear",
+      "move_pct": -31.2,
+      "months": 14.9
+     },
+     {
+      "from": "2015-09-07",
+      "to": "2018-08-28",
+      "type": "bull",
+      "move_pct": 122.5,
+      "months": 35.7
+     },
+     {
+      "from": "2018-08-28",
+      "to": "2018-10-05",
+      "type": "bear",
+      "move_pct": -18.2,
+      "months": 1.2
+     },
+     {
+      "from": "2018-10-05",
+      "to": "2019-06-03",
+      "type": "bull",
+      "move_pct": 26.2,
+      "months": 7.9
+     },
+     {
+      "from": "2019-06-03",
+      "to": "2020-03-23",
+      "type": "bear",
+      "move_pct": -41.2,
+      "months": 9.7
+     },
+     {
+      "from": "2020-03-23",
+      "to": "2022-04-28",
+      "type": "bull",
+      "move_pct": 194.9,
+      "months": 25.2
+     },
+     {
+      "from": "2022-04-28",
+      "to": "2023-02-28",
+      "type": "bear",
+      "move_pct": -25.4,
+      "months": 10.1
+     },
+     {
+      "from": "2023-02-28",
+      "to": "2024-08-01",
+      "type": "bull",
+      "move_pct": 107.3,
+      "months": 17.1
+     },
+     {
+      "from": "2024-08-01",
+      "to": "2025-03-03",
+      "type": "bear",
+      "move_pct": -33.3,
+      "months": 7.0
+     }
+    ],
+    "bull_bear_summary": {
+     "bulls": 6,
+     "median_bull_months": 13.350000000000001,
+     "median_bull_gain": 78.75,
+     "bears": 7,
+     "median_bear_months": 9.7,
+     "median_bear_loss": -27.8
+    }
+   },
+   "patterns_relative": {
+    "basics": {
+     "start": "2011-01-31",
+     "end": "2026-12-04",
+     "days": 3886,
+     "cagr_price_pct": -0.64,
+     "daily_vol_pct": 0.84,
+     "skew": -0.06,
+     "kurtosis": 3.8,
+     "share_days_up": 0.489
+    },
+    "autocorrelation": {
+     "daily": {
+      "autocorr": 0.031,
+      "n": 3886,
+      "se": 0.016
+     },
+     "weekly": {
+      "autocorr": -0.059,
+      "n": 827,
+      "se": 0.035
+     },
+     "monthly": {
+      "autocorr": 0.089,
+      "n": 191,
+      "se": 0.072
+     },
+     "quarterly": {
+      "autocorr": 0.035,
+      "n": 64,
+      "se": 0.125
+     },
+     "yearly": {
+      "autocorr": 0.297,
+      "n": 16,
+      "se": 0.25
+     }
+    },
+    "vol_clustering": {
+     "lag 1": 0.159,
+     "lag 5": 0.098,
+     "lag 20": 0.05,
+     "lag 60": 0.006,
+     "lag 250": 0.035
+    },
+    "trend_filter": {
+     "next_month_after_up_trend_pct_yr": 3.2,
+     "after_down_trend_pct_yr": -3.4,
+     "months": 180,
+     "share_up_trend": 0.47,
+     "p": 0.271
+    },
+    "ma200": {
+     "above_pct_yr": 2.9,
+     "below_pct_yr": -3.4,
+     "vol_above": 0.89,
+     "vol_below": 0.8,
+     "p": 0.301
+    },
+    "calendar": {
+     "day_of_week": {
+      "p": 0.995,
+      "stat": 0.1518,
+      "2011\u20132017": {
+       "stat": 1.1904,
+       "p": 0.7521
+      },
+      "2018\u20132026": {
+       "stat": 0.428,
+       "p": 0.9705
+      },
+      "means_pct": {
+       "Mon": -0.003,
+       "Tue": 0.001,
+       "Wed": 0.003,
+       "Thu": -0.014,
+       "Fri": 0.001
+      },
+      "means_by_half": {
+       "2011\u20132017": {
+        "Mon": -0.006,
+        "Tue": -0.017,
+        "Wed": 0.007,
+        "Thu": -0.054,
+        "Fri": 0.019
+       },
+       "2018\u20132026": {
+        "Mon": -0.001,
+        "Tue": 0.018,
+        "Wed": -0.001,
+        "Thu": 0.023,
+        "Fri": -0.017
+       }
+      },
+      "p_adj": 1.0
+     },
+     "month_of_year": {
+      "p": 0.583,
+      "stat": 136.7024,
+      "2011\u20132017": {
+       "stat": 29.9813,
+       "p": 0.9955
+      },
+      "2018\u20132026": {
+       "stat": 247.9658,
+       "p": 0.2034
+      },
+      "means_pct": {
+       "1": 0.6,
+       "2": -0.08,
+       "3": 0.8,
+       "4": 1.71,
+       "5": -0.5,
+       "6": -0.24,
+       "7": -0.77,
+       "8": -0.22,
+       "9": 0.85,
+       "10": -0.63,
+       "11": -1.48,
+       "12": -0.65
+      },
+      "p_adj": 1.0
+     },
+     "sell_in_may": {
+      "p": 0.469,
+      "stat": 0.3967,
+      "2011\u20132017": {
+       "stat": -0.4359,
+       "p": 0.5297
+      },
+      "2018\u20132026": {
+       "stat": 1.1943,
+       "p": 0.1579
+      },
+      "note": "stat = winter minus summer, % per month",
+      "p_adj": 1.0
+     },
+     "turn_of_month": {
+      "p": 0.107,
+      "stat": 0.0527,
+      "2011\u20132017": {
+       "stat": 0.0447,
+       "p": 0.3198
+      },
+      "2018\u20132026": {
+       "stat": 0.0604,
+       "p": 0.2354
+      },
+      "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
+      "p_adj": 0.537
+     },
+     "diwali_window": {
+      "p": 0.943,
+      "stat": -0.0047,
+      "2011\u20132017": {
+       "stat": 0.0113,
+       "p": 0.8861
+      },
+      "2018\u20132026": {
+       "stat": -0.0207,
+       "p": 0.8226
+      },
+      "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
+      "p_adj": 1.0
+     },
+     "election_results": {
+      "elections": 9,
+      "avg_20d_before_pct": 0.7,
+      "avg_20d_after_pct": 0.7,
+      "after_each": [
+       2.0,
+       2.0,
+       2.0,
+       2.0,
+       2.0,
+       2.0,
+       2.8,
+       -1.4,
+       -6.6
+      ],
+      "note": "9 events: descriptive only"
+     }
+    },
+    "bull_bear_legs": [
+     {
+      "from": "2011-03-15",
+      "to": "2015-08-24",
+      "type": "bear",
+      "move_pct": -44.0,
+      "months": 53.3
+     },
+     {
+      "from": "2015-08-24",
+      "to": "2019-03-26",
+      "type": "bull",
+      "move_pct": 53.4,
+      "months": 43.0
+     },
+     {
+      "from": "2019-03-26",
+      "to": "2020-03-12",
+      "type": "bear",
+      "move_pct": -18.9,
+      "months": 11.6
+     },
+     {
+      "from": "2020-03-12",
+      "to": "2020-07-27",
+      "type": "bull",
+      "move_pct": 22.3,
+      "months": 4.5
+     },
+     {
+      "from": "2020-07-27",
+      "to": "2021-02-02",
+      "type": "bear",
+      "move_pct": -19.0,
+      "months": 6.2
+     },
+     {
+      "from": "2021-02-02",
+      "to": "2022-05-06",
+      "type": "bull",
+      "move_pct": 49.2,
+      "months": 15.0
+     },
+     {
+      "from": "2022-05-06",
+      "to": "2023-02-15",
+      "type": "bear",
+      "move_pct": -28.2,
+      "months": 9.4
+     },
+     {
+      "from": "2023-02-15",
+      "to": "2024-06-03",
+      "type": "bull",
+      "move_pct": 48.9,
+      "months": 15.6
+     },
+     {
+      "from": "2024-06-03",
+      "to": "2026-01-23",
+      "type": "bear",
+      "move_pct": -28.5,
+      "months": 19.7
+     },
+     {
+      "from": "2026-01-23",
+      "to": "2026-05-27",
+      "type": "bull",
+      "move_pct": 31.5,
+      "months": 4.1
+     }
+    ],
+    "bull_bear_summary": {
+     "bulls": 5,
+     "median_bull_months": 15.0,
+     "median_bull_gain": 48.9,
+     "bears": 5,
+     "median_bear_months": 11.6,
+     "median_bear_loss": -28.2
+    }
+   },
+   "cycles": {
+    "hurst": {
+     "weeks": 827,
+     "rows": [
+      {
+       "cycle": "20-week",
+       "strength": 1.33,
+       "global_bar": 2.67,
+       "local_bar": 2.11,
+       "beats_local": false,
+       "beats_global": false
+      },
+      {
+       "cycle": "40-week",
+       "strength": 1.85,
+       "global_bar": 2.67,
+       "local_bar": 1.82,
+       "beats_local": true,
+       "beats_global": false
+      },
+      {
+       "cycle": "18-month",
+       "strength": 0.48,
+       "global_bar": 2.67,
+       "local_bar": 1.67,
+       "beats_local": false,
+       "beats_global": false
+      },
+      {
+       "cycle": "54-month",
+       "strength": 0.61,
+       "global_bar": 2.67,
+       "local_bar": 1.27,
+       "beats_local": false,
+       "beats_global": false
+      }
+     ]
+    },
+    "volatility_cycles": {
+     "strict_bar": 2.96,
+     "peaks": [
+      {
+       "weeks": 44.1,
+       "ratio": 2.14,
+       "beats_strict": false
+      },
+      {
+       "weeks": 90.6,
+       "ratio": 1.59,
+       "beats_strict": false
+      },
+      {
+       "weeks": 7.7,
+       "ratio": 1.56,
+       "beats_strict": false
+      },
+      {
+       "weeks": 5.3,
+       "ratio": 1.16,
+       "beats_strict": false
+      }
+     ],
+     "hurst_windows": {
+      "20-week": 0.5,
+      "40-week": 2.14,
+      "18-month": 1.59,
+      "54-month": 1.96
+     }
+    },
+    "regular_lows": {
+     "10% lows": {
+      "count": 21,
+      "median_gap_weeks": 31.1,
+      "cv": 0.67,
+      "random_cv": 0.58,
+      "p_more_regular": 0.833
+     },
+     "20% lows": {
+      "count": 7,
+      "median_gap_weeks": 105.8,
+      "cv": 0.32,
+      "random_cv": 0.49,
+      "p_more_regular": 0.182
+     }
+    }
+   },
+   "gann": {
+    "gann_time_counts": {
+     "observed": 0.2095,
+     "random_median": 0.2054,
+     "p_one_sided": 0.464,
+     "p_adj": 1.0
+    },
+    "anniversaries": {
+     "observed": 0.0421,
+     "random_median": 0.0417,
+     "p_one_sided": 0.476,
+     "p_adj": 1.0
+    },
+    "equinox_solstice": {
+     "observed": 0.0952,
+     "random_median": 0.0934,
+     "p_one_sided": 0.491,
+     "p_adj": 1.0
+    },
+    "fibonacci_time": {
+     "observed": 0.225,
+     "random_median": 0.1364,
+     "p_one_sided": 0.052,
+     "p_adj": 0.26
+    },
+    "square_of_nine": {
+     "observed": 0.2134,
+     "random_median": 0.247,
+     "p_one_sided": 0.055,
+     "p_adj": 0.26
+    },
+    "_turns": 42
+   },
+   "planets": {
+    "returns": {
+     "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
+      "p": 0.956,
+      "in_minus_out": -0.84,
+      "share_of_days": 0.504,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Moon phase (8 parts)": {
+      "p": 0.691,
+      "groups": {
+       "0": 2.52,
+       "1": 17.39,
+       "2": 2.36,
+       "3": -8.07,
+       "4": 8.53,
+       "5": 28.75,
+       "6": 14.62,
+       "7": 4.59
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Mercury retrograde": {
+      "p": 0.71,
+      "in_minus_out": -5.44,
+      "share_of_days": 0.192,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Venus retrograde": {
+      "p": 0.487,
+      "in_minus_out": 16.92,
+      "share_of_days": 0.074,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Mars retrograde": {
+      "p": 0.671,
+      "in_minus_out": 7.63,
+      "share_of_days": 0.09,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Jupiter retrograde": {
+      "p": 0.814,
+      "in_minus_out": -1.87,
+      "share_of_days": 0.29,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Saturn retrograde": {
+      "p": 0.756,
+      "in_minus_out": 2.07,
+      "share_of_days": 0.392,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Jupiter sidereal sign (12)": {
+      "p": 0.017,
+      "groups": {
+       "0": 14.46,
+       "1": 0.85,
+       "2": 19.87,
+       "3": -18.64,
+       "4": 9.86,
+       "5": 32.82,
+       "6": 3.83,
+       "7": 20.5,
+       "8": -42.79,
+       "9": 75.04,
+       "10": 38.31,
+       "11": -13.99
+      },
+      "type": "groups",
+      "p_adj": 0.21,
+      "2011\u20132017": {
+       "stat": 10.639,
+       "p": 0.304
+      },
+      "2018\u20132026": {
+       "stat": 43.774,
+       "p": 0.045
+      },
+      "year_month_adjusted": {
+       "stat": 2.6347,
+       "p": 0.023
+      }
+     },
+     "Saturn sidereal sign (12)": {
+      "p": 0.909,
+      "groups": {
+       "5": 0.99,
+       "6": 3.54,
+       "7": 11.33,
+       "8": 7.22,
+       "9": 24.44,
+       "10": 4.11,
+       "11": 5.93
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Rahu sidereal sign (12)": {
+      "p": 0.39,
+      "groups": {
+       "0": -2.9,
+       "1": 42.06,
+       "2": -1.76,
+       "3": 11.44,
+       "4": 27.13,
+       "5": -6.85,
+       "6": 12.76,
+       "7": -7.45,
+       "8": -3.14,
+       "10": 2.45,
+       "11": 18.95
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Jupiter\u2013Saturn angle (8 parts)": {
+      "p": 0.093,
+      "groups": {
+       "0": 13.37,
+       "1": 36.27,
+       "2": -13.63,
+       "3": 42.77,
+       "4": -9.9,
+       "5": 4.82,
+       "6": 23.39,
+       "7": 0.49
+      },
+      "type": "groups",
+      "p_adj": 1.0,
+      "2011\u20132017": {
+       "stat": 7.504,
+       "p": 0.159
+      },
+      "2018\u20132026": {
+       "stat": 10.366,
+       "p": 0.198
+      },
+      "year_month_adjusted": {
+       "stat": 0.081,
+       "p": 0.977
+      }
+     },
+     "Eclipse window (\u00b13 days)": {
+      "p": 0.933,
+      "in_minus_out": 1.26,
+      "share_of_days": 0.103,
+      "unit": "% per year",
+      "p_adj": 1.0
+     }
+    },
+    "volatility": {
+     "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
+      "p": 0.995,
+      "in_minus_out": 0.0,
+      "share_of_days": 0.504,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Moon phase (8 parts)": {
+      "p": 0.987,
+      "groups": {
+       "0": 0.93,
+       "1": 0.99,
+       "2": 0.96,
+       "3": 0.95,
+       "4": 0.94,
+       "5": 0.95,
+       "6": 0.95,
+       "7": 0.95
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Mercury retrograde": {
+      "p": 0.526,
+      "in_minus_out": -0.02,
+      "share_of_days": 0.192,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Venus retrograde": {
+      "p": 0.572,
+      "in_minus_out": 0.04,
+      "share_of_days": 0.074,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Mars retrograde": {
+      "p": 0.46,
+      "in_minus_out": 0.07,
+      "share_of_days": 0.09,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Jupiter retrograde": {
+      "p": 0.608,
+      "in_minus_out": -0.03,
+      "share_of_days": 0.29,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Saturn retrograde": {
+      "p": 0.139,
+      "in_minus_out": -0.11,
+      "share_of_days": 0.392,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Jupiter sidereal sign (12)": {
+      "p": 0.682,
+      "groups": {
+       "0": 0.99,
+       "1": 0.97,
+       "2": 0.94,
+       "3": 0.81,
+       "4": 0.92,
+       "5": 0.75,
+       "6": 0.85,
+       "7": 1.01,
+       "8": 1.19,
+       "9": 1.26,
+       "10": 0.95,
+       "11": 0.95
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Saturn sidereal sign (12)": {
+      "p": 0.208,
+      "groups": {
+       "5": 0.98,
+       "6": 1.03,
+       "7": 0.88,
+       "8": 0.88,
+       "9": 1.13,
+       "10": 0.96,
+       "11": 0.73
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Rahu sidereal sign (12)": {
+      "p": 0.082,
+      "groups": {
+       "0": 0.84,
+       "1": 1.01,
+       "2": 1.21,
+       "3": 0.89,
+       "4": 0.77,
+       "5": 0.96,
+       "6": 1.07,
+       "7": 1.01,
+       "8": 0.94,
+       "10": 0.69,
+       "11": 1.09
+      },
+      "type": "groups",
+      "p_adj": 0.984,
+      "2011\u20132017": {
+       "stat": 20.895,
+       "p": 0.773
+      },
+      "2018\u20132026": {
+       "stat": 64.41,
+       "p": 0.093
+      },
+      "year_month_adjusted": {
+       "stat": 0.2953,
+       "p": 0.249
+      }
+     },
+     "Jupiter\u2013Saturn angle (8 parts)": {
+      "p": 0.27,
+      "groups": {
+       "0": 1.01,
+       "1": 0.95,
+       "2": 0.73,
+       "3": 0.94,
+       "4": 0.99,
+       "5": 0.98,
+       "6": 0.84,
+       "7": 1.13
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Eclipse window (\u00b13 days)": {
+      "p": 0.384,
+      "in_minus_out": -0.05,
+      "share_of_days": 0.103,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     }
+    },
+    "turns": {
+     "Eclipses": {
+      "events": 57,
+      "share_turns_within_5d": 0.048,
+      "random_share": 0.107,
+      "p_one_sided": 0.945,
+      "p_adj": 1.0
+     },
+     "Mercury stations": {
+      "events": 100,
+      "share_turns_within_5d": 0.238,
+      "random_share": 0.191,
+      "p_one_sided": 0.275,
+      "p_adj": 1.0
+     },
+     "Mars stations": {
+      "events": 14,
+      "share_turns_within_5d": 0.048,
+      "random_share": 0.026,
+      "p_one_sided": 0.279,
+      "p_adj": 1.0
+     },
+     "Jupiter & Saturn stations": {
+      "events": 61,
+      "share_turns_within_5d": 0.143,
+      "random_share": 0.113,
+      "p_one_sided": 0.333,
+      "p_adj": 1.0
+     },
+     "Slow-planet aspects (Jup/Sat/Ura/Nep/Plu)": {
+      "events": 79,
+      "share_turns_within_5d": 0.167,
+      "random_share": 0.131,
+      "p_one_sided": 0.314,
+      "p_adj": 1.0
+     },
+     "Sun\u2013Saturn aspects": {
+      "events": 95,
+      "share_turns_within_5d": 0.238,
+      "random_share": 0.179,
+      "p_one_sided": 0.206,
+      "p_adj": 1.0
+     },
+     "New and full moons": {
+      "events": 396,
+      "share_turns_within_5d": 0.762,
+      "random_share": 0.746,
+      "p_one_sided": 0.492,
+      "p_adj": 1.0
+     }
+    },
+    "_turns": 42
+   },
+   "creator_ideas": {
+    "rsi": {
+     "gfs_bull_21d": {
+      "share_of_days": 0.143,
+      "edge_pct": 0.51,
+      "boot_mean_edge_pct": -0.01,
+      "p": 0.236,
+      "halves_edge_pct": {
+       "2007-2016": -0.23,
+       "2017-2026": 0.35
+      }
+     },
+     "gfs_bear_21d": {
+      "share_of_days": 0.012,
+      "edge_pct": 7.04,
+      "boot_mean_edge_pct": 0.76,
+      "p": 0.9879807692307693,
+      "halves_edge_pct": {
+       "2007-2016": 4.57,
+       "2017-2026": null
+      }
+     },
+     "range_bull_21d": {
+      "share_of_days": 0.245,
+      "edge_pct": -0.53,
+      "boot_mean_edge_pct": -0.06,
+      "p": 0.764,
+      "halves_edge_pct": {
+       "2007-2016": -0.76,
+       "2017-2026": -0.58
+      }
+     },
+     "range_bear_21d": {
+      "share_of_days": 0.166,
+      "edge_pct": 0.09,
+      "boot_mean_edge_pct": 0.06,
+      "p": 0.548,
+      "halves_edge_pct": {
+       "2007-2016": 1.51,
+       "2017-2026": -0.74
+      }
+     },
+     "value_buy_21d": {
+      "share_of_days": 0.02,
+      "edge_pct": 4.0,
+      "boot_mean_edge_pct": 0.3,
+      "p": 0.024539877300613498,
+      "halves_edge_pct": {
+       "2007-2016": 2.39,
+       "2017-2026": 6.81
+      }
+     },
+     "gfs_bull_63d": {
+      "share_of_days": 0.143,
+      "edge_pct": 0.85,
+      "boot_mean_edge_pct": -0.37,
+      "p": 0.284,
+      "halves_edge_pct": {
+       "2007-2016": -0.48,
+       "2017-2026": 0.29
+      }
+     },
+     "gfs_bear_63d": {
+      "share_of_days": 0.012,
+      "edge_pct": 13.84,
+      "boot_mean_edge_pct": 2.46,
+      "p": 0.9806295399515739,
+      "halves_edge_pct": {
+       "2007-2016": 8.97,
+       "2017-2026": null
+      }
+     },
+     "range_bull_63d": {
+      "share_of_days": 0.245,
+      "edge_pct": -0.22,
+      "boot_mean_edge_pct": -0.28,
+      "p": 0.476,
+      "halves_edge_pct": {
+       "2007-2016": -0.54,
+       "2017-2026": -0.51
+      }
+     },
+     "range_bear_63d": {
+      "share_of_days": 0.166,
+      "edge_pct": 1.98,
+      "boot_mean_edge_pct": 0.25,
+      "p": 0.798,
+      "halves_edge_pct": {
+       "2007-2016": 1.39,
+       "2017-2026": 2.41
+      }
+     },
+     "value_buy_63d": {
+      "share_of_days": 0.02,
+      "edge_pct": 6.97,
+      "boot_mean_edge_pct": 0.7,
+      "p": 0.0508130081300813,
+      "halves_edge_pct": {
+       "2007-2016": 3.96,
+       "2017-2026": 12.65
+      }
+     },
+     "fwd_vol_21d": {
+      "gfs_bull": 19.7,
+      "gfs_bear": 32.1,
+      "range_bull": 18.7,
+      "range_bear": 21.5,
+      "all": 19.1
+     }
+    },
+    "squeeze": {
+     "squeeze_days": 282,
+     "episodes": 36,
+     "next20_vol_vs_normal": 0.79,
+     "boot_mean": 0.92,
+     "p_vol": 0.984,
+     "next20_move_size_vs_normal": 0.86,
+     "boot_mean_move": 0.92,
+     "p_move": 0.658,
+     "next20_mean_return_pct": 1.27,
+     "all_days_mean_20d_pct": 0.75,
+     "share_up_after": 0.6,
+     "share_up_all": 0.56
+    },
+    "analogs": {
+     "L40_H21": {
+      "rank_corr": -0.006,
+      "boot_mean": -0.009,
+      "p": 0.5,
+      "hit_rate": 0.524,
+      "always_long_hit": 0.595,
+      "mean_fwd_when_analogs_up_pct": 0.84,
+      "mean_fwd_all_pct": 1.09,
+      "n_forecasts": 624
+     },
+     "L60_H63": {
+      "rank_corr": -0.005,
+      "boot_mean": -0.017,
+      "p": 0.42,
+      "hit_rate": 0.535,
+      "always_long_hit": 0.654,
+      "mean_fwd_when_analogs_up_pct": 3.1,
+      "mean_fwd_all_pct": 3.04,
+      "n_forecasts": 615
+     }
+    }
+   },
+   "astrology": {
+    "nakshatra": {
+     "market": "Energy",
+     "days": 3886,
+     "from": "2011-02-01",
+     "F": 1.053,
+     "p_F": 0.3,
+     "oos_best9_minus_rest_bp_per_day": 1.81,
+     "p_oos": 0.361,
+     "best_nak_mean_bp": 27.2,
+     "worst_nak_mean_bp": -17.8,
+     "all_days_mean_bp": 3.7
+    },
+    "venus": {
+     "market": "Energy",
+     "event_days": 586,
+     "share_of_days": 0.151,
+     "move_ratio_event_vs_other": 1.023,
+     "p": 0.287
+    },
+    "slow_rules": {
+     "Jupiter in a Ketu nakshatra (Ashwini, Magha, Mula)": {
+      "all_months": {
+       "n_on_months": 19,
+       "share_on": 0.099,
+       "episodes": 8,
+       "ret1m_on": -1.03,
+       "ret1m_off": 0.94,
+       "p1m": 0.058,
+       "ret3m_on": -3.12,
+       "ret3m_off": 2.8,
+       "p3m": 0.05,
+       "ret6m_on": -0.11,
+       "ret6m_off": 5.2,
+       "p6m": 0.16,
+       "ret12m_on": 5.2,
+       "ret12m_off": 11.18,
+       "p12m": 0.26,
+       "crash6m_on": 11.8,
+       "crash6m_off": 5.3,
+       "p_crash": 0.181,
+       "gap6m_first_half": -10.84,
+       "gap6m_second_half": 3.05
+      },
+      "episodes": {
+       "episodes": 7,
+       "share_right": 0.71,
+       "base_rate": 0.39,
+       "mean_ret": -1.0,
+       "all_months_mean": 4.7,
+       "p_binom": 0.084
+      }
+     },
+     "Rahu in Dhanishta nakshatra": {
+      "all_months": {
+       "n_on_months": 5,
+       "note": "too few months"
+      },
+      "episodes": {
+       "episodes": 0,
+       "note": "too few"
+      }
+     },
+     "Jupiter and Saturn in 6/8 signs (shadashtak)": {
+      "all_months": {
+       "n_on_months": 19,
+       "share_on": 0.099,
+       "episodes": 3,
+       "ret1m_on": -1.08,
+       "ret1m_off": 0.95,
+       "p1m": 0.041,
+       "ret3m_on": -2.16,
+       "ret3m_off": 2.7,
+       "p3m": 0.065,
+       "ret6m_on": -3.8,
+       "ret6m_off": 5.6,
+       "p6m": 0.018,
+       "ret12m_on": -1.68,
+       "ret12m_off": 11.96,
+       "p12m": 0.046,
+       "crash6m_on": 0.0,
+       "crash6m_off": 6.5,
+       "p_crash": 0.538,
+       "gap6m_first_half": -9.06,
+       "gap6m_second_half": null
+      },
+      "episodes": {
+       "episodes": 2,
+       "note": "too few"
+      }
+     },
+     "Saturn and Ketu in 6/8 signs": {
+      "all_months": {
+       "n_on_months": 50,
+       "share_on": 0.26,
+       "episodes": 5,
+       "ret1m_on": 0.7,
+       "ret1m_off": 0.77,
+       "p1m": 0.36,
+       "ret3m_on": 0.41,
+       "ret3m_off": 2.88,
+       "p3m": 0.165,
+       "ret6m_on": -0.35,
+       "ret6m_off": 6.37,
+       "p6m": 0.095,
+       "ret12m_on": -3.01,
+       "ret12m_off": 14.69,
+       "p12m": 0.0,
+       "crash6m_on": 8.9,
+       "crash6m_off": 5.0,
+       "p_crash": 0.325,
+       "gap6m_first_half": -6.47,
+       "gap6m_second_half": -7.91
+      },
+      "episodes": {
+       "episodes": 5,
+       "share_right": 0.4,
+       "base_rate": 0.39,
+       "mean_ret": 6.7,
+       "all_months_mean": 4.7,
+       "p_binom": 0.64
+      }
+     },
+     "Mars and Saturn in 6/8 signs": {
+      "all_months": {
+       "n_on_months": 25,
+       "share_on": 0.13,
+       "episodes": 17,
+       "ret1m_on": -0.84,
+       "ret1m_off": 0.99,
+       "p1m": 0.067,
+       "ret3m_on": 0.72,
+       "ret3m_off": 2.46,
+       "p3m": 0.229,
+       "ret6m_on": 6.69,
+       "ret6m_off": 4.43,
+       "p6m": 0.743,
+       "ret12m_on": 12.82,
+       "ret12m_off": 10.27,
+       "p12m": 0.7,
+       "crash6m_on": 0.0,
+       "crash6m_off": 6.7,
+       "p_crash": 0.758,
+       "gap6m_first_half": -5.09,
+       "gap6m_second_half": 5.79
+      },
+      "episodes": {
+       "episodes": 16,
+       "share_right": 0.62,
+       "base_rate": 0.39,
+       "mean_ret": 4.3,
+       "all_months_mean": 4.7,
+       "p_binom": 0.047
+      }
+     },
+     "Saturn in a kendra to the Rahu-Ketu axis": {
+      "all_months": {
+       "n_on_months": 58,
+       "share_on": 0.302,
+       "episodes": 8,
+       "ret1m_on": 0.13,
+       "ret1m_off": 1.03,
+       "p1m": 0.203,
+       "ret3m_on": 0.21,
+       "ret3m_off": 3.17,
+       "p3m": 0.144,
+       "ret6m_on": 1.63,
+       "ret6m_off": 6.13,
+       "p6m": 0.207,
+       "ret12m_on": 9.42,
+       "ret12m_off": 11.16,
+       "p12m": 0.468,
+       "crash6m_on": 12.1,
+       "crash6m_off": 3.1,
+       "p_crash": 0.165,
+       "gap6m_first_half": 5.44,
+       "gap6m_second_half": -17.5
+      },
+      "episodes": {
+       "episodes": 8,
+       "share_right": 0.62,
+       "base_rate": 0.39,
+       "mean_ret": 0.3,
+       "all_months_mean": 4.7,
+       "p_binom": 0.154
+      }
+     },
+     "Mars with Rahu (same sign, Angarak yog)": {
+      "all_months": {
+       "n_on_months": 11,
+       "share_on": 0.057,
+       "episodes": 8,
+       "ret1m_on": 2.52,
+       "ret1m_off": 0.65,
+       "p1m": 0.82,
+       "ret3m_on": 5.49,
+       "ret3m_off": 2.05,
+       "p3m": 0.838,
+       "ret6m_on": 4.67,
+       "ret6m_off": 4.71,
+       "p6m": 0.48,
+       "ret12m_on": 4.85,
+       "ret12m_off": 10.94,
+       "p12m": 0.252,
+       "crash6m_on": 0.0,
+       "crash6m_off": 6.3,
+       "p_crash": 1.0,
+       "gap6m_first_half": 5.0,
+       "gap6m_second_half": -4.55
+      },
+      "episodes": {
+       "episodes": 8,
+       "share_right": 0.38,
+       "base_rate": 0.39,
+       "mean_ret": 5.0,
+       "all_months_mean": 4.7,
+       "p_binom": 0.657
+      }
+     },
+     "Jupiter-Saturn conjunction (within 15 deg)": {
+      "all_months": {
+       "n_on_months": 16,
+       "share_on": 0.083,
+       "episodes": 1,
+       "ret1m_on": 1.74,
+       "ret1m_off": 0.67,
+       "p1m": 0.781,
+       "ret3m_on": 7.66,
+       "ret3m_off": 1.76,
+       "p3m": 0.911,
+       "ret6m_on": 18.04,
+       "ret6m_off": 3.53,
+       "p6m": 0.949,
+       "ret12m_on": 40.15,
+       "ret12m_off": 8.07,
+       "p12m": 0.979,
+       "crash6m_on": 6.2,
+       "crash6m_off": 5.9,
+       "p_crash": 0.22,
+       "gap6m_first_half": null,
+       "gap6m_second_half": 13.26
+      },
+      "episodes": {
+       "episodes": 1,
+       "note": "too few"
+      }
+     },
+     "Saturn-Neptune conjunction or hard aspect (8 deg)": {
+      "all_months": {
+       "n_on_months": 39,
+       "share_on": 0.203,
+       "episodes": 5,
+       "ret1m_on": 1.23,
+       "ret1m_off": 0.64,
+       "p1m": 0.731,
+       "ret3m_on": 3.03,
+       "ret3m_off": 2.07,
+       "p3m": 0.588,
+       "ret6m_on": 6.21,
+       "ret6m_off": 4.35,
+       "p6m": 0.591,
+       "ret12m_on": 17.26,
+       "ret12m_off": 9.26,
+       "p12m": 0.831,
+       "crash6m_on": 0.0,
+       "crash6m_off": 7.3,
+       "p_crash": 0.893,
+       "gap6m_first_half": 5.85,
+       "gap6m_second_half": -3.18
+      },
+      "episodes": {
+       "episodes": 4,
+       "share_right": 0.0,
+       "base_rate": 0.39,
+       "mean_ret": 4.3,
+       "all_months_mean": 4.7,
+       "p_binom": 1.0
+      }
+     },
+     "Saturn-Uranus hard aspect (8 deg)": {
+      "all_months": {
+       "n_on_months": 28,
+       "share_on": 0.146,
+       "episodes": 4,
+       "ret1m_on": 0.88,
+       "ret1m_off": 0.73,
+       "p1m": 0.608,
+       "ret3m_on": 4.16,
+       "ret3m_off": 1.92,
+       "p3m": 0.809,
+       "ret6m_on": 7.26,
+       "ret6m_off": 4.26,
+       "p6m": 0.743,
+       "ret12m_on": 18.64,
+       "ret12m_off": 9.18,
+       "p12m": 0.894,
+       "crash6m_on": 7.1,
+       "crash6m_off": 5.7,
+       "p_crash": 0.294,
+       "gap6m_first_half": null,
+       "gap6m_second_half": 5.28
+      },
+      "episodes": {
+       "episodes": 4,
+       "share_right": 0.5,
+       "base_rate": 0.39,
+       "mean_ret": 1.0,
+       "all_months_mean": 4.7,
+       "p_binom": 0.502
+      }
+     },
+     "Jupiter-Uranus hard aspect (8 deg)": {
+      "all_months": {
+       "n_on_months": 25,
+       "share_on": 0.13,
+       "episodes": 9,
+       "ret1m_on": 3.62,
+       "ret1m_off": 0.35,
+       "p1m": 0.988,
+       "ret3m_on": 8.51,
+       "ret3m_off": 1.37,
+       "p3m": 0.992,
+       "ret6m_on": 8.7,
+       "ret6m_off": 4.13,
+       "p6m": 0.777,
+       "ret12m_on": 11.94,
+       "ret12m_off": 10.39,
+       "p12m": 0.575,
+       "crash6m_on": 0.0,
+       "crash6m_off": 6.8,
+       "p_crash": 0.838,
+       "gap6m_first_half": 5.09,
+       "gap6m_second_half": 4.88
+      },
+      "episodes": {
+       "episodes": 8,
+       "share_right": 0.12,
+       "base_rate": 0.39,
+       "mean_ret": 13.6,
+       "all_months_mean": 4.7,
+       "p_binom": 0.98
+      }
+     },
+     "Saturn retrograde": {
+      "all_months": {
+       "n_on_months": 73,
+       "share_on": 0.38,
+       "episodes": 16,
+       "ret1m_on": 0.76,
+       "ret1m_off": 0.75,
+       "p1m": 0.546,
+       "ret3m_on": 1.89,
+       "ret3m_off": 2.47,
+       "p3m": 0.35,
+       "ret6m_on": 3.19,
+       "ret6m_off": 5.61,
+       "p6m": 0.162,
+       "ret12m_on": 8.71,
+       "ret12m_off": 11.79,
+       "p12m": 0.009,
+       "crash6m_on": 8.7,
+       "crash6m_off": 4.3,
+       "p_crash": 0.218,
+       "gap6m_first_half": -1.98,
+       "gap6m_second_half": -2.65
+      },
+      "episodes": {
+       "episodes": 15,
+       "share_right": 0.4,
+       "base_rate": 0.39,
+       "mean_ret": 4.4,
+       "all_months_mean": 4.7,
+       "p_binom": 0.556
+      }
+     },
+     "Saturn's 15-year 'rally half' (sidereal Libra to Aries)": {
+      "all_months": {
+       "n_on_months": 181,
+       "share_on": 0.943,
+       "episodes": 1,
+       "ret1m_on": 0.93,
+       "ret1m_off": -2.09,
+       "p1m": 0.03,
+       "ret3m_on": 2.66,
+       "ret3m_off": -4.22,
+       "p3m": 0.083,
+       "ret6m_on": 5.63,
+       "ret6m_off": -8.92,
+       "p6m": 0.024,
+       "ret12m_on": 11.99,
+       "ret12m_off": -8.79,
+       "p12m": 0.07,
+       "crash6m_on": 6.3,
+       "crash6m_off": 0.0,
+       "p_crash": 1.0,
+       "gap6m_first_half": 14.6,
+       "gap6m_second_half": NaN
+      },
+      "episodes": {
+       "episodes": 1,
+       "note": "too few"
+      }
+     }
+    },
+    "ecm": {
+     "market": "Energy",
+     "dates": [
+      "2011-06-14",
+      "2013-08-08",
+      "2015-10-02",
+      "2017-11-26",
+      "2020-01-19",
+      "2022-03-15",
+      "2024-05-08",
+      "2026-07-03"
+     ],
+     "n": 8,
+     "turn_within_1m": 0.25,
+     "base_rate": 0.378,
+     "p_turn": 0.955,
+     "next_3m_abs_move": 0.0754,
+     "all_days_abs_move": 0.0826,
+     "p_move": 0.607,
+     "major_only": {
+      "2011-06-14": 0,
+      "2015-10-02": 1,
+      "2020-01-19": 0,
+      "2024-05-08": 0
+     }
+    }
+   }
+  },
+  "FMCG": {
+   "patterns_absolute": {
+    "basics": {
+     "start": "2011-01-31",
+     "end": "2026-12-04",
+     "days": 3885,
+     "cagr_price_pct": 11.65,
+     "daily_vol_pct": 1.05,
+     "skew": -0.33,
+     "kurtosis": 8.3,
+     "share_days_up": 0.526
+    },
+    "autocorrelation": {
+     "daily": {
+      "autocorr": -0.011,
+      "n": 3885,
+      "se": 0.016
+     },
+     "weekly": {
+      "autocorr": 0.028,
+      "n": 827,
+      "se": 0.035
+     },
+     "monthly": {
+      "autocorr": -0.063,
+      "n": 191,
+      "se": 0.072
+     },
+     "quarterly": {
+      "autocorr": -0.212,
+      "n": 64,
+      "se": 0.125
+     },
+     "yearly": {
+      "autocorr": 0.207,
+      "n": 16,
+      "se": 0.25
+     }
+    },
+    "vol_clustering": {
+     "lag 1": 0.122,
+     "lag 5": 0.065,
+     "lag 20": 0.042,
+     "lag 60": -0.013,
+     "lag 250": 0.004
+    },
+    "trend_filter": {
+     "next_month_after_up_trend_pct_yr": 11.4,
+     "after_down_trend_pct_yr": 6.8,
+     "months": 180,
+     "share_up_trend": 0.81,
+     "p": 0.695
+    },
+    "ma200": {
+     "above_pct_yr": 4.9,
+     "below_pct_yr": 24.9,
+     "vol_above": 0.97,
+     "vol_below": 1.2,
+     "p": 0.01
+    },
+    "calendar": {
+     "day_of_week": {
+      "p": 0.055,
+      "stat": 10.1857,
+      "2011\u20132017": {
+       "stat": 0.9511,
+       "p": 0.9425
+      },
+      "2018\u20132026": {
+       "stat": 15.3311,
+       "p": 0.006
+      },
+      "means_pct": {
+       "Mon": -0.033,
+       "Tue": 0.072,
+       "Wed": 0.119,
+       "Thu": 0.016,
+       "Fri": 0.049
+      },
+      "means_by_half": {
+       "2011\u20132017": {
+        "Mon": 0.043,
+        "Tue": 0.049,
+        "Wed": 0.104,
+        "Thu": 0.075,
+        "Fri": 0.055
+       },
+       "2018\u20132026": {
+        "Mon": -0.108,
+        "Tue": 0.096,
+        "Wed": 0.134,
+        "Thu": -0.041,
+        "Fri": 0.043
+       }
+      },
+      "p_adj": 0.275
+     },
+     "month_of_year": {
+      "p": 0.059,
+      "stat": 371.4965,
+      "2011\u20132017": {
+       "stat": 171.7689,
+       "p": 0.6177
+      },
+      "2018\u20132026": {
+       "stat": 342.3578,
+       "p": 0.1044
+      },
+      "means_pct": {
+       "1": -0.73,
+       "2": -1.53,
+       "3": 1.73,
+       "4": 3.29,
+       "5": 1.63,
+       "6": 1.49,
+       "7": 3.04,
+       "8": 0.4,
+       "9": -0.09,
+       "10": -0.32,
+       "11": 1.33,
+       "12": 0.63
+      },
+      "p_adj": 0.275
+     },
+     "sell_in_may": {
+      "p": 0.747,
+      "stat": -0.2248,
+      "2011\u20132017": {
+       "stat": 0.0711,
+       "p": 0.9335
+      },
+      "2018\u20132026": {
+       "stat": -0.4858,
+       "p": 0.5842
+      },
+      "note": "stat = winter minus summer, % per month",
+      "p_adj": 0.916
+     },
+     "turn_of_month": {
+      "p": 0.458,
+      "stat": 0.0328,
+      "2011\u20132017": {
+       "stat": -0.0326,
+       "p": 0.5947
+      },
+      "2018\u20132026": {
+       "stat": 0.0968,
+       "p": 0.0955
+      },
+      "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
+      "p_adj": 0.916
+     },
+     "diwali_window": {
+      "p": 0.078,
+      "stat": 0.1414,
+      "2011\u20132017": {
+       "stat": -0.0079,
+       "p": 0.946
+      },
+      "2018\u20132026": {
+       "stat": 0.2915,
+       "p": 0.008
+      },
+      "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
+      "p_adj": 0.275
+     },
+     "election_results": {
+      "elections": 9,
+      "avg_20d_before_pct": 0.4,
+      "avg_20d_after_pct": 0.9,
+      "after_each": [
+       1.6,
+       1.6,
+       1.6,
+       1.6,
+       1.6,
+       1.6,
+       -3.1,
+       -2.0,
+       3.6
+      ],
+      "note": "9 events: descriptive only"
+     }
+    },
+    "bull_bear_legs": [
+     {
+      "from": "2011-02-24",
+      "to": "2013-07-23",
+      "type": "bull",
+      "move_pct": 137.9,
+      "months": 28.9
+     },
+     {
+      "from": "2013-07-23",
+      "to": "2013-08-28",
+      "type": "bear",
+      "move_pct": -19.1,
+      "months": 1.2
+     },
+     {
+      "from": "2013-08-28",
+      "to": "2015-02-25",
+      "type": "bull",
+      "move_pct": 42.0,
+      "months": 17.9
+     },
+     {
+      "from": "2015-02-25",
+      "to": "2016-02-25",
+      "type": "bear",
+      "move_pct": -18.8,
+      "months": 12.0
+     },
+     {
+      "from": "2016-02-25",
+      "to": "2018-08-31",
+      "type": "bull",
+      "move_pct": 81.9,
+      "months": 30.2
+     },
+     {
+      "from": "2018-08-31",
+      "to": "2020-03-23",
+      "type": "bear",
+      "move_pct": -29.6,
+      "months": 18.7
+     },
+     {
+      "from": "2020-03-23",
+      "to": "2021-09-21",
+      "type": "bull",
+      "move_pct": 79.5,
+      "months": 18.0
+     },
+     {
+      "from": "2021-09-21",
+      "to": "2022-03-07",
+      "type": "bear",
+      "move_pct": -19.1,
+      "months": 5.5
+     },
+     {
+      "from": "2022-03-07",
+      "to": "2024-09-23",
+      "type": "bull",
+      "move_pct": 97.0,
+      "months": 30.6
+     }
+    ],
+    "bull_bear_summary": {
+     "bulls": 5,
+     "median_bull_months": 28.9,
+     "median_bull_gain": 81.9,
+     "bears": 4,
+     "median_bear_months": 8.75,
+     "median_bear_loss": -19.1
+    }
+   },
+   "patterns_relative": {
+    "basics": {
+     "start": "2011-01-31",
+     "end": "2026-12-04",
+     "days": 3885,
+     "cagr_price_pct": 1.3,
+     "daily_vol_pct": 0.89,
+     "skew": -0.07,
+     "kurtosis": 5.2,
+     "share_days_up": 0.494
+    },
+    "autocorrelation": {
+     "daily": {
+      "autocorr": 0.039,
+      "n": 3885,
+      "se": 0.016
+     },
+     "weekly": {
+      "autocorr": -0.038,
+      "n": 827,
+      "se": 0.035
+     },
+     "monthly": {
+      "autocorr": -0.076,
+      "n": 191,
+      "se": 0.072
+     },
+     "quarterly": {
+      "autocorr": -0.115,
+      "n": 64,
+      "se": 0.125
+     },
+     "yearly": {
+      "autocorr": 0.318,
+      "n": 16,
+      "se": 0.25
+     }
+    },
+    "vol_clustering": {
+     "lag 1": 0.137,
+     "lag 5": 0.065,
+     "lag 20": 0.106,
+     "lag 60": 0.022,
+     "lag 250": -0.008
+    },
+    "trend_filter": {
+     "next_month_after_up_trend_pct_yr": 4.1,
+     "after_down_trend_pct_yr": -5.4,
+     "months": 180,
+     "share_up_trend": 0.47,
+     "p": 0.122
+    },
+    "ma200": {
+     "above_pct_yr": -3.2,
+     "below_pct_yr": 4.9,
+     "vol_above": 0.96,
+     "vol_below": 0.83,
+     "p": 0.241
+    },
+    "calendar": {
+     "day_of_week": {
+      "p": 0.727,
+      "stat": 1.6379,
+      "2011\u20132017": {
+       "stat": 1.321,
+       "p": 0.8151
+      },
+      "2018\u20132026": {
+       "stat": 2.7434,
+       "p": 0.4258
+      },
+      "means_pct": {
+       "Mon": 0.004,
+       "Tue": -0.022,
+       "Wed": 0.04,
+       "Thu": 0.011,
+       "Fri": -0.006
+      },
+      "means_by_half": {
+       "2011\u20132017": {
+        "Mon": 0.013,
+        "Tue": 0.029,
+        "Wed": 0.044,
+        "Thu": 0.07,
+        "Fri": -0.007
+       },
+       "2018\u20132026": {
+        "Mon": -0.006,
+        "Tue": -0.073,
+        "Wed": 0.036,
+        "Thu": -0.046,
+        "Fri": -0.005
+       }
+      },
+      "p_adj": 1.0
+     },
+     "month_of_year": {
+      "p": 0.16,
+      "stat": 222.7171,
+      "2011\u20132017": {
+       "stat": 171.5734,
+       "p": 0.3793
+      },
+      "2018\u20132026": {
+       "stat": 189.2488,
+       "p": 0.2754
+      },
+      "means_pct": {
+       "1": -1.39,
+       "2": -0.12,
+       "3": 1.67,
+       "4": 1.07,
+       "5": 0.98,
+       "6": -0.35,
+       "7": 1.21,
+       "8": 0.69,
+       "9": -0.22,
+       "10": -2.27,
+       "11": -0.23,
+       "12": 0.15
+      },
+      "p_adj": 0.802
+     },
+     "sell_in_may": {
+      "p": 0.702,
+      "stat": 0.2038,
+      "2011\u20132017": {
+       "stat": 0.3914,
+       "p": 0.6262
+      },
+      "2018\u20132026": {
+       "stat": 0.0531,
+       "p": 0.9465
+      },
+      "note": "stat = winter minus summer, % per month",
+      "p_adj": 1.0
+     },
+     "turn_of_month": {
+      "p": 0.234,
+      "stat": -0.0439,
+      "2011\u20132017": {
+       "stat": -0.0764,
+       "p": 0.1434
+      },
+      "2018\u20132026": {
+       "stat": -0.0118,
+       "p": 0.8111
+      },
+      "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
+      "p_adj": 0.936
+     },
+     "diwali_window": {
+      "p": 0.785,
+      "stat": -0.0172,
+      "2011\u20132017": {
+       "stat": -0.0355,
+       "p": 0.7281
+      },
+      "2018\u20132026": {
+       "stat": 0.0005,
+       "p": 0.9955
+      },
+      "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
+      "p_adj": 1.0
+     },
+     "election_results": {
+      "elections": 9,
+      "avg_20d_before_pct": -0.6,
+      "avg_20d_after_pct": 1.7,
+      "after_each": [
+       4.7,
+       4.7,
+       4.7,
+       4.7,
+       4.7,
+       4.7,
+       -10.2,
+       -2.8,
+       -0.0
+      ],
+      "note": "9 events: descriptive only"
+     }
+    },
+    "bull_bear_legs": [
+     {
+      "from": "2011-02-04",
+      "to": "2013-07-24",
+      "type": "bull",
+      "move_pct": 111.7,
+      "months": 29.6
+     },
+     {
+      "from": "2013-07-24",
+      "to": "2014-06-25",
+      "type": "bear",
+      "move_pct": -29.4,
+      "months": 11.0
+     },
+     {
+      "from": "2014-06-25",
+      "to": "2020-04-15",
+      "type": "bull",
+      "move_pct": 45.9,
+      "months": 69.7
+     },
+     {
+      "from": "2020-04-15",
+      "to": "2022-03-30",
+      "type": "bear",
+      "move_pct": -38.4,
+      "months": 23.5
+     },
+     {
+      "from": "2022-03-30",
+      "to": "2023-06-16",
+      "type": "bull",
+      "move_pct": 35.9,
+      "months": 14.6
+     }
+    ],
+    "bull_bear_summary": {
+     "bulls": 3,
+     "median_bull_months": 29.6,
+     "median_bull_gain": 45.9,
+     "bears": 2,
+     "median_bear_months": 17.25,
+     "median_bear_loss": -33.9
+    }
+   },
+   "cycles": {
+    "hurst": {
+     "weeks": 827,
+     "rows": [
+      {
+       "cycle": "20-week",
+       "strength": 0.99,
+       "global_bar": 2.69,
+       "local_bar": 2.04,
+       "beats_local": false,
+       "beats_global": false
+      },
+      {
+       "cycle": "40-week",
+       "strength": 0.69,
+       "global_bar": 2.69,
+       "local_bar": 1.74,
+       "beats_local": false,
+       "beats_global": false
+      },
+      {
+       "cycle": "18-month",
+       "strength": 0.16,
+       "global_bar": 2.69,
+       "local_bar": 1.57,
+       "beats_local": false,
+       "beats_global": false
+      },
+      {
+       "cycle": "54-month",
+       "strength": 0.21,
+       "global_bar": 2.69,
+       "local_bar": 1.22,
+       "beats_local": false,
+       "beats_global": false
+      }
+     ]
+    },
+    "volatility_cycles": {
+     "strict_bar": 2.96,
+     "peaks": [
+      {
+       "weeks": 89.4,
+       "ratio": 3.3,
+       "beats_strict": true
+      },
+      {
+       "weeks": 114.1,
+       "ratio": 2.16,
+       "beats_strict": false
+      },
+      {
+       "weeks": 24.6,
+       "ratio": 2.01,
+       "beats_strict": false
+      },
+      {
+       "weeks": 8.8,
+       "ratio": 1.9,
+       "beats_strict": false
+      }
+     ],
+     "hurst_windows": {
+      "20-week": 2.01,
+      "40-week": 1.66,
+      "18-month": 3.3,
+      "54-month": 0.84
+     }
+    },
+    "regular_lows": {
+     "10% lows": {
+      "count": 14,
+      "median_gap_weeks": 53.6,
+      "cv": 0.65,
+      "random_cv": 0.58,
+      "p_more_regular": 0.69
+     },
+     "20% lows": {
+      "count": 5,
+      "median_gap_weeks": 130.5,
+      "cv": 0.29,
+      "random_cv": 0.49,
+      "p_more_regular": 0.149
+     }
+    }
+   },
+   "gann": {
+    "gann_time_counts": {
+     "observed": 0.1282,
+     "random_median": 0.2,
+     "p_one_sided": 0.898,
+     "p_adj": 0.898
+    },
+    "anniversaries": {
+     "observed": 0.0476,
+     "random_median": 0.0407,
+     "p_one_sided": 0.269,
+     "p_adj": 0.807
+    },
+    "equinox_solstice": {
+     "observed": 0.1852,
+     "random_median": 0.0923,
+     "p_one_sided": 0.085,
+     "p_adj": 0.34
+    },
+    "fibonacci_time": {
+     "observed": 0.16,
+     "random_median": 0.1154,
+     "p_one_sided": 0.284,
+     "p_adj": 0.807
+    },
+    "square_of_nine": {
+     "observed": 0.2029,
+     "random_median": 0.2487,
+     "p_one_sided": 0.057,
+     "p_adj": 0.285
+    },
+    "_turns": 27
+   },
+   "planets": {
+    "returns": {
+     "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
+      "p": 0.715,
+      "in_minus_out": 4.84,
+      "share_of_days": 0.504,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Moon phase (8 parts)": {
+      "p": 0.498,
+      "groups": {
+       "0": -1.46,
+       "1": 27.04,
+       "2": 5.92,
+       "3": -2.2,
+       "4": 9.32,
+       "5": 8.08,
+       "6": 18.15,
+       "7": 22.07
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Mercury retrograde": {
+      "p": 0.268,
+      "in_minus_out": 11.07,
+      "share_of_days": 0.192,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Venus retrograde": {
+      "p": 0.165,
+      "in_minus_out": 20.85,
+      "share_of_days": 0.074,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Mars retrograde": {
+      "p": 0.34,
+      "in_minus_out": 10.92,
+      "share_of_days": 0.09,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Jupiter retrograde": {
+      "p": 0.784,
+      "in_minus_out": 1.91,
+      "share_of_days": 0.29,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Saturn retrograde": {
+      "p": 0.053,
+      "in_minus_out": 13.65,
+      "share_of_days": 0.392,
+      "unit": "% per year",
+      "p_adj": 0.588,
+      "2011\u20132017": {
+       "stat": 21.359,
+       "p": 0.102
+      },
+      "2018\u20132026": {
+       "stat": 5.897,
+       "p": 0.768
+      },
+      "year_month_adjusted": {
+       "stat": -0.0093,
+       "p": 0.382
+      }
+     },
+     "Jupiter sidereal sign (12)": {
+      "p": 0.26,
+      "groups": {
+       "0": 18.55,
+       "1": 23.24,
+       "2": -7.07,
+       "3": -0.08,
+       "4": 18.98,
+       "5": 13.06,
+       "6": 6.41,
+       "7": 16.35,
+       "8": -19.95,
+       "9": 25.98,
+       "10": 18.11,
+       "11": 21.77
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Saturn sidereal sign (12)": {
+      "p": 0.434,
+      "groups": {
+       "5": 32.54,
+       "6": 18.17,
+       "7": 4.69,
+       "8": 13.79,
+       "9": 11.12,
+       "10": 10.13,
+       "11": -5.16
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Rahu sidereal sign (12)": {
+      "p": 0.427,
+      "groups": {
+       "0": 19.61,
+       "1": 17.21,
+       "2": -0.87,
+       "3": 9.95,
+       "4": 18.83,
+       "5": 3.68,
+       "6": 11.4,
+       "7": 28.43,
+       "8": 39.96,
+       "10": -9.66,
+       "11": 7.25
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Jupiter\u2013Saturn angle (8 parts)": {
+      "p": 0.02,
+      "groups": {
+       "0": 12.48,
+       "1": 17.32,
+       "2": -18.85,
+       "3": 67.54,
+       "4": 25.95,
+       "5": 16.53,
+       "6": 13.79,
+       "7": 1.02
+      },
+      "type": "groups",
+      "p_adj": 0.24,
+      "2011\u20132017": {
+       "stat": 2.72,
+       "p": 0.545
+      },
+      "2018\u20132026": {
+       "stat": 11.377,
+       "p": 0.027
+      },
+      "year_month_adjusted": {
+       "stat": 0.182,
+       "p": 0.712
+      }
+     },
+     "Eclipse window (\u00b13 days)": {
+      "p": 0.446,
+      "in_minus_out": -9.78,
+      "share_of_days": 0.103,
+      "unit": "% per year",
+      "p_adj": 1.0
+     }
+    },
+    "volatility": {
+     "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
+      "p": 0.262,
+      "in_minus_out": -0.04,
+      "share_of_days": 0.504,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Moon phase (8 parts)": {
+      "p": 0.118,
+      "groups": {
+       "0": 0.73,
+       "1": 0.74,
+       "2": 0.71,
+       "3": 0.81,
+       "4": 0.75,
+       "5": 0.71,
+       "6": 0.8,
+       "7": 0.75
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Mercury retrograde": {
+      "p": 0.31,
+      "in_minus_out": -0.05,
+      "share_of_days": 0.192,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Venus retrograde": {
+      "p": 0.812,
+      "in_minus_out": 0.02,
+      "share_of_days": 0.074,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Mars retrograde": {
+      "p": 0.336,
+      "in_minus_out": -0.08,
+      "share_of_days": 0.09,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Jupiter retrograde": {
+      "p": 0.098,
+      "in_minus_out": -0.09,
+      "share_of_days": 0.29,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0,
+      "2011\u20132017": {
+       "stat": -0.026,
+       "p": 0.608
+      },
+      "2018\u20132026": {
+       "stat": -0.154,
+       "p": 0.018
+      },
+      "year_month_adjusted": {
+       "stat": -0.018,
+       "p": 0.07
+      }
+     },
+     "Saturn retrograde": {
+      "p": 0.349,
+      "in_minus_out": -0.05,
+      "share_of_days": 0.392,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Jupiter sidereal sign (12)": {
+      "p": 0.944,
+      "groups": {
+       "0": 0.68,
+       "1": 0.73,
+       "2": 0.8,
+       "3": 0.76,
+       "4": 0.84,
+       "5": 0.76,
+       "6": 0.68,
+       "7": 0.66,
+       "8": 0.82,
+       "9": 0.93,
+       "10": 0.68,
+       "11": 0.72
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Saturn sidereal sign (12)": {
+      "p": 0.318,
+      "groups": {
+       "5": 0.85,
+       "6": 0.77,
+       "7": 0.82,
+       "8": 0.66,
+       "9": 0.81,
+       "10": 0.64,
+       "11": 0.72
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Rahu sidereal sign (12)": {
+      "p": 0.828,
+      "groups": {
+       "0": 0.63,
+       "1": 0.72,
+       "2": 0.83,
+       "3": 0.67,
+       "4": 0.8,
+       "5": 0.81,
+       "6": 0.83,
+       "7": 0.77,
+       "8": 0.85,
+       "10": 0.71,
+       "11": 0.67
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Jupiter\u2013Saturn angle (8 parts)": {
+      "p": 0.488,
+      "groups": {
+       "0": 0.71,
+       "1": 0.62,
+       "2": 0.7,
+       "3": 0.99,
+       "4": 0.77,
+       "5": 0.84,
+       "6": 0.74,
+       "7": 0.8
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Eclipse window (\u00b13 days)": {
+      "p": 0.277,
+      "in_minus_out": -0.06,
+      "share_of_days": 0.103,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     }
+    },
+    "turns": {
+     "Eclipses": {
+      "events": 57,
+      "share_turns_within_5d": 0.0,
+      "random_share": 0.112,
+      "p_one_sided": 1.0,
+      "p_adj": 1.0
+     },
+     "Mercury stations": {
+      "events": 100,
+      "share_turns_within_5d": 0.148,
+      "random_share": 0.187,
+      "p_one_sided": 0.752,
+      "p_adj": 1.0
+     },
+     "Mars stations": {
+      "events": 14,
+      "share_turns_within_5d": 0.037,
+      "random_share": 0.026,
+      "p_one_sided": 0.522,
+      "p_adj": 1.0
+     },
+     "Jupiter & Saturn stations": {
+      "events": 61,
+      "share_turns_within_5d": 0.074,
+      "random_share": 0.111,
+      "p_one_sided": 0.832,
+      "p_adj": 1.0
+     },
+     "Slow-planet aspects (Jup/Sat/Ura/Nep/Plu)": {
+      "events": 79,
+      "share_turns_within_5d": 0.222,
+      "random_share": 0.133,
+      "p_one_sided": 0.15,
+      "p_adj": 1.0
+     },
+     "Sun\u2013Saturn aspects": {
+      "events": 95,
+      "share_turns_within_5d": 0.185,
+      "random_share": 0.181,
+      "p_one_sided": 0.569,
+      "p_adj": 1.0
+     },
+     "New and full moons": {
+      "events": 396,
+      "share_turns_within_5d": 0.778,
+      "random_share": 0.747,
+      "p_one_sided": 0.486,
+      "p_adj": 1.0
+     }
+    },
+    "_turns": 27
+   },
+   "creator_ideas": {
+    "rsi": {
+     "gfs_bull_21d": {
+      "share_of_days": 0.209,
+      "edge_pct": -0.49,
+      "boot_mean_edge_pct": -0.13,
+      "p": 0.766,
+      "halves_edge_pct": {
+       "2007-2016": -1.39,
+       "2017-2026": 0.04
+      }
+     },
+     "gfs_bear_21d": {
+      "share_of_days": 0.014,
+      "edge_pct": 4.16,
+      "boot_mean_edge_pct": 0.76,
+      "p": 0.9456869009584664,
+      "halves_edge_pct": {
+       "2007-2016": null,
+       "2017-2026": 4.41
+      }
+     },
+     "range_bull_21d": {
+      "share_of_days": 0.311,
+      "edge_pct": 0.1,
+      "boot_mean_edge_pct": -0.1,
+      "p": 0.31,
+      "halves_edge_pct": {
+       "2007-2016": 0.38,
+       "2017-2026": -0.17
+      }
+     },
+     "range_bear_21d": {
+      "share_of_days": 0.158,
+      "edge_pct": -0.14,
+      "boot_mean_edge_pct": 0.09,
+      "p": 0.366,
+      "halves_edge_pct": {
+       "2007-2016": 0.64,
+       "2017-2026": -0.31
+      }
+     },
+     "value_buy_21d": {
+      "share_of_days": 0.016,
+      "edge_pct": -2.11,
+      "boot_mean_edge_pct": 0.38,
+      "p": 0.9461883408071748,
+      "halves_edge_pct": {
+       "2007-2016": null,
+       "2017-2026": -2.32
+      }
+     },
+     "gfs_bull_63d": {
+      "share_of_days": 0.209,
+      "edge_pct": -1.28,
+      "boot_mean_edge_pct": -0.3,
+      "p": 0.776,
+      "halves_edge_pct": {
+       "2007-2016": -1.43,
+       "2017-2026": -1.14
+      }
+     },
+     "gfs_bear_63d": {
+      "share_of_days": 0.014,
+      "edge_pct": 5.8,
+      "boot_mean_edge_pct": 1.77,
+      "p": 0.826797385620915,
+      "halves_edge_pct": {
+       "2007-2016": null,
+       "2017-2026": 6.6
+      }
+     },
+     "range_bull_63d": {
+      "share_of_days": 0.311,
+      "edge_pct": -0.75,
+      "boot_mean_edge_pct": -0.18,
+      "p": 0.708,
+      "halves_edge_pct": {
+       "2007-2016": -0.58,
+       "2017-2026": -1.05
+      }
+     },
+     "range_bear_63d": {
+      "share_of_days": 0.158,
+      "edge_pct": 0.83,
+      "boot_mean_edge_pct": 0.34,
+      "p": 0.626,
+      "halves_edge_pct": {
+       "2007-2016": 2.55,
+       "2017-2026": 0.48
+      }
+     },
+     "value_buy_63d": {
+      "share_of_days": 0.016,
+      "edge_pct": -4.83,
+      "boot_mean_edge_pct": 0.9,
+      "p": 0.9666666666666667,
+      "halves_edge_pct": {
+       "2007-2016": null,
+       "2017-2026": -5.11
+      }
+     },
+     "fwd_vol_21d": {
+      "gfs_bull": 14.9,
+      "gfs_bear": 24.9,
+      "range_bull": 14.7,
+      "range_bear": 16.3,
+      "all": 15.4
+     }
+    },
+    "squeeze": {
+     "squeeze_days": 216,
+     "episodes": 38,
+     "next20_vol_vs_normal": 0.83,
+     "boot_mean": 0.95,
+     "p_vol": 0.99,
+     "next20_move_size_vs_normal": 0.74,
+     "boot_mean_move": 0.93,
+     "p_move": 0.95,
+     "next20_mean_return_pct": 0.99,
+     "all_days_mean_20d_pct": 0.91,
+     "share_up_after": 0.62,
+     "share_up_all": 0.58
+    },
+    "analogs": {
+     "L40_H21": {
+      "rank_corr": 0.028,
+      "boot_mean": 0.003,
+      "p": 0.35,
+      "hit_rate": 0.518,
+      "always_long_hit": 0.552,
+      "mean_fwd_when_analogs_up_pct": 0.67,
+      "mean_fwd_all_pct": 0.68,
+      "n_forecasts": 623
+     },
+     "L60_H63": {
+      "rank_corr": 0.075,
+      "boot_mean": -0.022,
+      "p": 0.07,
+      "hit_rate": 0.582,
+      "always_long_hit": 0.61,
+      "mean_fwd_when_analogs_up_pct": 2.08,
+      "mean_fwd_all_pct": 1.92,
+      "n_forecasts": 615
+     }
+    }
+   },
+   "astrology": {
+    "nakshatra": {
+     "market": "FMCG",
+     "days": 3885,
+     "from": "2011-02-01",
+     "F": 1.385,
+     "p_F": 0.095,
+     "oos_best9_minus_rest_bp_per_day": 7.48,
+     "p_oos": 0.068,
+     "best_nak_mean_bp": 26.3,
+     "worst_nak_mean_bp": -16.7,
+     "all_days_mean_bp": 4.49
+    },
+    "venus": {
+     "market": "FMCG",
+     "event_days": 586,
+     "share_of_days": 0.151,
+     "move_ratio_event_vs_other": 0.966,
+     "p": 0.823
+    },
+    "slow_rules": {
+     "Jupiter in a Ketu nakshatra (Ashwini, Magha, Mula)": {
+      "all_months": {
+       "n_on_months": 19,
+       "share_on": 0.099,
+       "episodes": 8,
+       "ret1m_on": -0.06,
+       "ret1m_off": 1.02,
+       "p1m": 0.18,
+       "ret3m_on": 0.37,
+       "ret3m_off": 2.94,
+       "p3m": 0.123,
+       "ret6m_on": 6.29,
+       "ret6m_off": 5.24,
+       "p6m": 0.698,
+       "ret12m_on": 18.31,
+       "ret12m_off": 10.49,
+       "p12m": 0.996,
+       "crash6m_on": 0.0,
+       "crash6m_off": 0.6,
+       "p_crash": 0.241,
+       "gap6m_first_half": 0.73,
+       "gap6m_second_half": 0.55
+      },
+      "episodes": {
+       "episodes": 7,
+       "share_right": 0.43,
+       "base_rate": 0.26,
+       "mean_ret": 1.8,
+       "all_months_mean": 5.3,
+       "p_binom": 0.272
+      }
+     },
+     "Rahu in Dhanishta nakshatra": {
+      "all_months": {
+       "n_on_months": 5,
+       "note": "too few months"
+      },
+      "episodes": {
+       "episodes": 0,
+       "note": "too few"
+      }
+     },
+     "Jupiter and Saturn in 6/8 signs (shadashtak)": {
+      "all_months": {
+       "n_on_months": 19,
+       "share_on": 0.099,
+       "episodes": 3,
+       "ret1m_on": 1.3,
+       "ret1m_off": 0.88,
+       "p1m": 0.785,
+       "ret3m_on": 3.44,
+       "ret3m_off": 2.63,
+       "p3m": 0.737,
+       "ret6m_on": 8.41,
+       "ret6m_off": 5.04,
+       "p6m": 0.875,
+       "ret12m_on": 20.95,
+       "ret12m_off": 10.23,
+       "p12m": 0.977,
+       "crash6m_on": 0.0,
+       "crash6m_off": 0.6,
+       "p_crash": 0.155,
+       "gap6m_first_half": 1.01,
+       "gap6m_second_half": null
+      },
+      "episodes": {
+       "episodes": 2,
+       "note": "too few"
+      }
+     },
+     "Saturn and Ketu in 6/8 signs": {
+      "all_months": {
+       "n_on_months": 50,
+       "share_on": 0.26,
+       "episodes": 5,
+       "ret1m_on": 0.7,
+       "ret1m_off": 0.99,
+       "p1m": 0.267,
+       "ret3m_on": 1.29,
+       "ret3m_off": 3.19,
+       "p3m": 0.051,
+       "ret6m_on": 2.81,
+       "ret6m_off": 6.16,
+       "p6m": 0.025,
+       "ret12m_on": 3.34,
+       "ret12m_off": 13.48,
+       "p12m": 0.0,
+       "crash6m_on": 2.2,
+       "crash6m_off": 0.0,
+       "p_crash": 0.012,
+       "gap6m_first_half": 8.37,
+       "gap6m_second_half": -9.03
+      },
+      "episodes": {
+       "episodes": 5,
+       "share_right": 0.0,
+       "base_rate": 0.26,
+       "mean_ret": 9.2,
+       "all_months_mean": 5.3,
+       "p_binom": 1.0
+      }
+     },
+     "Mars and Saturn in 6/8 signs": {
+      "all_months": {
+       "n_on_months": 25,
+       "share_on": 0.13,
+       "episodes": 17,
+       "ret1m_on": 1.48,
+       "ret1m_off": 0.84,
+       "p1m": 0.698,
+       "ret3m_on": 1.83,
+       "ret3m_off": 2.82,
+       "p3m": 0.238,
+       "ret6m_on": 1.03,
+       "ret6m_off": 5.96,
+       "p6m": 0.013,
+       "ret12m_on": 3.63,
+       "ret12m_off": 12.36,
+       "p12m": 0.0,
+       "crash6m_on": 0.0,
+       "crash6m_off": 0.6,
+       "p_crash": 0.213,
+       "gap6m_first_half": -3.73,
+       "gap6m_second_half": -4.19
+      },
+      "episodes": {
+       "episodes": 16,
+       "share_right": 0.25,
+       "base_rate": 0.26,
+       "mean_ret": 2.0,
+       "all_months_mean": 5.3,
+       "p_binom": 0.642
+      }
+     },
+     "Saturn in a kendra to the Rahu-Ketu axis": {
+      "all_months": {
+       "n_on_months": 58,
+       "share_on": 0.302,
+       "episodes": 8,
+       "ret1m_on": 0.96,
+       "ret1m_off": 0.9,
+       "p1m": 0.586,
+       "ret3m_on": 3.27,
+       "ret3m_off": 2.45,
+       "p3m": 0.783,
+       "ret6m_on": 6.56,
+       "ret6m_off": 4.79,
+       "p6m": 0.861,
+       "ret12m_on": 13.43,
+       "ret12m_off": 10.16,
+       "p12m": 0.893,
+       "crash6m_on": 0.0,
+       "crash6m_off": 0.8,
+       "p_crash": 1.0,
+       "gap6m_first_half": 1.41,
+       "gap6m_second_half": 0.29
+      },
+      "episodes": {
+       "episodes": 8,
+       "share_right": 0.12,
+       "base_rate": 0.26,
+       "mean_ret": 10.7,
+       "all_months_mean": 5.3,
+       "p_binom": 0.913
+      }
+     },
+     "Mars with Rahu (same sign, Angarak yog)": {
+      "all_months": {
+       "n_on_months": 11,
+       "share_on": 0.057,
+       "episodes": 8,
+       "ret1m_on": 1.66,
+       "ret1m_off": 0.87,
+       "p1m": 0.725,
+       "ret3m_on": 2.55,
+       "ret3m_off": 2.71,
+       "p3m": 0.506,
+       "ret6m_on": 7.06,
+       "ret6m_off": 5.23,
+       "p6m": 0.711,
+       "ret12m_on": 9.06,
+       "ret12m_off": 11.33,
+       "p12m": 0.32,
+       "crash6m_on": 0.0,
+       "crash6m_off": 0.6,
+       "p_crash": 1.0,
+       "gap6m_first_half": 2.0,
+       "gap6m_second_half": 2.0
+      },
+      "episodes": {
+       "episodes": 8,
+       "share_right": 0.12,
+       "base_rate": 0.26,
+       "mean_ret": 7.4,
+       "all_months_mean": 5.3,
+       "p_binom": 0.913
+      }
+     },
+     "Jupiter-Saturn conjunction (within 15 deg)": {
+      "all_months": {
+       "n_on_months": 16,
+       "share_on": 0.083,
+       "episodes": 1,
+       "ret1m_on": 0.79,
+       "ret1m_off": 0.93,
+       "p1m": 0.331,
+       "ret3m_on": 3.89,
+       "ret3m_off": 2.59,
+       "p3m": 0.648,
+       "ret6m_on": 9.79,
+       "ret6m_off": 4.93,
+       "p6m": 0.788,
+       "ret12m_on": 17.1,
+       "ret12m_off": 10.64,
+       "p12m": 0.654,
+       "crash6m_on": 0.0,
+       "crash6m_off": 0.6,
+       "p_crash": 1.0,
+       "gap6m_first_half": null,
+       "gap6m_second_half": 7.68
+      },
+      "episodes": {
+       "episodes": 1,
+       "note": "too few"
+      }
+     },
+     "Saturn-Neptune conjunction or hard aspect (8 deg)": {
+      "all_months": {
+       "n_on_months": 39,
+       "share_on": 0.203,
+       "episodes": 5,
+       "ret1m_on": 0.02,
+       "ret1m_off": 1.14,
+       "p1m": 0.078,
+       "ret3m_on": -0.87,
+       "ret3m_off": 3.56,
+       "p3m": 0.028,
+       "ret6m_on": -0.26,
+       "ret6m_off": 6.73,
+       "p6m": 0.052,
+       "ret12m_on": 1.7,
+       "ret12m_off": 13.29,
+       "p12m": 0.116,
+       "crash6m_on": 0.0,
+       "crash6m_off": 0.7,
+       "p_crash": 0.326,
+       "gap6m_first_half": -3.77,
+       "gap6m_second_half": -11.59
+      },
+      "episodes": {
+       "episodes": 4,
+       "share_right": 0.25,
+       "base_rate": 0.26,
+       "mean_ret": 0.7,
+       "all_months_mean": 5.3,
+       "p_binom": 0.706
+      }
+     },
+     "Saturn-Uranus hard aspect (8 deg)": {
+      "all_months": {
+       "n_on_months": 28,
+       "share_on": 0.146,
+       "episodes": 4,
+       "ret1m_on": 0.55,
+       "ret1m_off": 0.98,
+       "p1m": 0.323,
+       "ret3m_on": 2.53,
+       "ret3m_off": 2.73,
+       "p3m": 0.501,
+       "ret6m_on": 6.01,
+       "ret6m_off": 5.22,
+       "p6m": 0.619,
+       "ret12m_on": 16.32,
+       "ret12m_off": 10.28,
+       "p12m": 0.78,
+       "crash6m_on": 0.0,
+       "crash6m_off": 0.6,
+       "p_crash": 1.0,
+       "gap6m_first_half": null,
+       "gap6m_second_half": 4.76
+      },
+      "episodes": {
+       "episodes": 4,
+       "share_right": 0.0,
+       "base_rate": 0.26,
+       "mean_ret": 4.8,
+       "all_months_mean": 5.3,
+       "p_binom": 1.0
+      }
+     },
+     "Jupiter-Uranus hard aspect (8 deg)": {
+      "all_months": {
+       "n_on_months": 25,
+       "share_on": 0.13,
+       "episodes": 9,
+       "ret1m_on": 2.69,
+       "ret1m_off": 0.67,
+       "p1m": 0.986,
+       "ret3m_on": 8.23,
+       "ret3m_off": 1.92,
+       "p3m": 1.0,
+       "ret6m_on": 12.67,
+       "ret6m_off": 4.29,
+       "p6m": 1.0,
+       "ret12m_on": 16.1,
+       "ret12m_off": 10.47,
+       "p12m": 0.864,
+       "crash6m_on": 0.0,
+       "crash6m_off": 0.6,
+       "p_crash": 0.526,
+       "gap6m_first_half": 6.03,
+       "gap6m_second_half": 8.86
+      },
+      "episodes": {
+       "episodes": 8,
+       "share_right": 0.0,
+       "base_rate": 0.26,
+       "mean_ret": 12.7,
+       "all_months_mean": 5.3,
+       "p_binom": 1.0
+      }
+     },
+     "Saturn retrograde": {
+      "all_months": {
+       "n_on_months": 73,
+       "share_on": 0.38,
+       "episodes": 16,
+       "ret1m_on": 1.51,
+       "ret1m_off": 0.55,
+       "p1m": 0.928,
+       "ret3m_on": 2.57,
+       "ret3m_off": 2.78,
+       "p3m": 0.448,
+       "ret6m_on": 2.93,
+       "ret6m_off": 6.78,
+       "p6m": 0.066,
+       "ret12m_on": 10.33,
+       "ret12m_off": 11.75,
+       "p12m": 0.142,
+       "crash6m_on": 1.4,
+       "crash6m_off": 0.0,
+       "p_crash": 0.283,
+       "gap6m_first_half": -1.28,
+       "gap6m_second_half": -6.33
+      },
+      "episodes": {
+       "episodes": 15,
+       "share_right": 0.13,
+       "base_rate": 0.26,
+       "mean_ret": 7.1,
+       "all_months_mean": 5.3,
+       "p_binom": 0.935
+      }
+     },
+     "Saturn's 15-year 'rally half' (sidereal Libra to Aries)": {
+      "all_months": {
+       "n_on_months": 181,
+       "share_on": 0.943,
+       "episodes": 1,
+       "ret1m_on": 0.88,
+       "ret1m_off": 1.58,
+       "p1m": 0.756,
+       "ret3m_on": 2.59,
+       "ret3m_off": 4.46,
+       "p3m": 0.724,
+       "ret6m_on": 5.09,
+       "ret6m_off": 9.35,
+       "p6m": 0.784,
+       "ret12m_on": 10.14,
+       "ret12m_off": 28.92,
+       "p12m": 1.0,
+       "crash6m_on": 0.6,
+       "crash6m_off": 0.0,
+       "p_crash": 1.0,
+       "gap6m_first_half": -1.91,
+       "gap6m_second_half": NaN
+      },
+      "episodes": {
+       "episodes": 1,
+       "note": "too few"
+      }
+     }
+    },
+    "ecm": {
+     "market": "FMCG",
+     "dates": [
+      "2011-06-14",
+      "2013-08-08",
+      "2015-10-02",
+      "2017-11-26",
+      "2020-01-19",
+      "2022-03-15",
+      "2024-05-08",
+      "2026-07-03"
+     ],
+     "n": 8,
+     "turn_within_1m": 0.25,
+     "base_rate": 0.397,
+     "p_turn": 1.0,
+     "next_3m_abs_move": 0.0592,
+     "all_days_abs_move": 0.0621,
+     "p_move": 0.721,
+     "major_only": {
+      "2011-06-14": 0,
+      "2015-10-02": 0,
+      "2020-01-19": 0,
+      "2024-05-08": 0
+     }
+    }
+   }
+  },
+  "Auto": {
+   "patterns_absolute": {
+    "basics": {
+     "start": "2011-07-12",
+     "end": "2026-12-04",
+     "days": 3774,
+     "cagr_price_pct": 14.0,
+     "daily_vol_pct": 1.34,
+     "skew": -0.36,
+     "kurtosis": 8.1,
+     "share_days_up": 0.527
+    },
+    "autocorrelation": {
+     "daily": {
+      "autocorr": 0.035,
+      "n": 3774,
+      "se": 0.016
+     },
+     "weekly": {
+      "autocorr": 0.033,
+      "n": 804,
+      "se": 0.035
+     },
+     "monthly": {
+      "autocorr": -0.006,
+      "n": 186,
+      "se": 0.073
+     },
+     "quarterly": {
+      "autocorr": -0.147,
+      "n": 62,
+      "se": 0.127
+     },
+     "yearly": {
+      "autocorr": -0.103,
+      "n": 16,
+      "se": 0.25
+     }
+    },
+    "vol_clustering": {
+     "lag 1": 0.171,
+     "lag 5": 0.169,
+     "lag 20": 0.08,
+     "lag 60": 0.029,
+     "lag 250": -0.001
+    },
+    "trend_filter": {
+     "next_month_after_up_trend_pct_yr": 12.8,
+     "after_down_trend_pct_yr": 15.5,
+     "months": 174,
+     "share_up_trend": 0.76,
+     "p": 0.785
+    },
+    "ma200": {
+     "above_pct_yr": 11.5,
+     "below_pct_yr": 17.1,
+     "vol_above": 1.13,
+     "vol_below": 1.7,
+     "p": 0.627
+    },
+    "calendar": {
+     "day_of_week": {
+      "p": 0.154,
+      "stat": 12.009,
+      "2011\u20132018": {
+       "stat": 2.8384,
+       "p": 0.7446
+      },
+      "2019\u20132026": {
+       "stat": 26.2664,
+       "p": 0.018
+      },
+      "means_pct": {
+       "Mon": -0.021,
+       "Tue": 0.151,
+       "Wed": 0.06,
+       "Thu": 0.03,
+       "Fri": 0.046
+      },
+      "means_by_half": {
+       "2011\u20132018": {
+        "Mon": 0.075,
+        "Tue": 0.066,
+        "Wed": -0.001,
+        "Thu": -0.007,
+        "Fri": 0.083
+       },
+       "2019\u20132026": {
+        "Mon": -0.118,
+        "Tue": 0.237,
+        "Wed": 0.122,
+        "Thu": 0.065,
+        "Fri": 0.009
+       }
+      },
+      "p_adj": 0.463
+     },
+     "month_of_year": {
+      "p": 0.237,
+      "stat": 654.7337,
+      "2011\u20132018": {
+       "stat": 149.1357,
+       "p": 0.9745
+      },
+      "2019\u20132026": {
+       "stat": 1085.838,
+       "p": 0.0355
+      },
+      "means_pct": {
+       "1": 0.65,
+       "2": -1.65,
+       "3": -2.98,
+       "4": 5.03,
+       "5": 2.51,
+       "6": 1.61,
+       "7": 1.59,
+       "8": 0.99,
+       "9": 1.47,
+       "10": 1.79,
+       "11": 1.6,
+       "12": 0.51
+      },
+      "p_adj": 0.474
+     },
+     "sell_in_may": {
+      "p": 0.252,
+      "stat": -1.1147,
+      "2011\u20132018": {
+       "stat": -0.4356,
+       "p": 0.7316
+      },
+      "2019\u20132026": {
+       "stat": -1.7609,
+       "p": 0.2684
+      },
+      "note": "stat = winter minus summer, % per month",
+      "p_adj": 0.474
+     },
+     "turn_of_month": {
+      "p": 0.027,
+      "stat": 0.1241,
+      "2011\u20132018": {
+       "stat": 0.0935,
+       "p": 0.1934
+      },
+      "2019\u20132026": {
+       "stat": 0.154,
+       "p": 0.081
+      },
+      "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
+      "p_adj": 0.108
+     },
+     "diwali_window": {
+      "p": 0.016,
+      "stat": 0.2443,
+      "2011\u20132018": {
+       "stat": 0.1505,
+       "p": 0.2234
+      },
+      "2019\u20132026": {
+       "stat": 0.3392,
+       "p": 0.0355
+      },
+      "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
+      "p_adj": 0.08
+     },
+     "election_results": {
+      "elections": 9,
+      "avg_20d_before_pct": 0.5,
+      "avg_20d_after_pct": -3.3,
+      "after_each": [
+       -6.8,
+       -6.8,
+       -6.8,
+       -6.8,
+       -6.8,
+       -6.8,
+       10.2,
+       -3.5,
+       4.6
+      ],
+      "note": "9 events: descriptive only"
+     }
+    },
+    "bull_bear_legs": [
+     {
+      "from": "2011-12-20",
+      "to": "2015-01-27",
+      "type": "bull",
+      "move_pct": 175.3,
+      "months": 37.3
+     },
+     {
+      "from": "2015-01-27",
+      "to": "2016-02-11",
+      "type": "bear",
+      "move_pct": -23.6,
+      "months": 12.5
+     },
+     {
+      "from": "2016-02-11",
+      "to": "2017-12-29",
+      "type": "bull",
+      "move_pct": 72.8,
+      "months": 22.6
+     },
+     {
+      "from": "2017-12-29",
+      "to": "2019-07-30",
+      "type": "bear",
+      "move_pct": -43.7,
+      "months": 19.0
+     },
+     {
+      "from": "2019-07-30",
+      "to": "2019-10-29",
+      "type": "bull",
+      "move_pct": 24.9,
+      "months": 3.0
+     },
+     {
+      "from": "2019-10-29",
+      "to": "2020-04-03",
+      "type": "bear",
+      "move_pct": -46.5,
+      "months": 5.2
+     },
+     {
+      "from": "2020-04-03",
+      "to": "2021-11-17",
+      "type": "bull",
+      "move_pct": 167.0,
+      "months": 19.5
+     },
+     {
+      "from": "2021-11-17",
+      "to": "2022-03-07",
+      "type": "bear",
+      "move_pct": -21.4,
+      "months": 3.6
+     },
+     {
+      "from": "2022-03-07",
+      "to": "2024-09-27",
+      "type": "bull",
+      "move_pct": 191.2,
+      "months": 30.7
+     },
+     {
+      "from": "2024-09-27",
+      "to": "2025-04-07",
+      "type": "bear",
+      "move_pct": -28.2,
+      "months": 6.3
+     }
+    ],
+    "bull_bear_summary": {
+     "bulls": 5,
+     "median_bull_months": 22.6,
+     "median_bull_gain": 167.0,
+     "bears": 5,
+     "median_bear_months": 6.3,
+     "median_bear_loss": -28.2
+    }
+   },
+   "patterns_relative": {
+    "basics": {
+     "start": "2011-07-12",
+     "end": "2026-12-04",
+     "days": 3774,
+     "cagr_price_pct": 3.17,
+     "daily_vol_pct": 0.83,
+     "skew": 0.32,
+     "kurtosis": 2.5,
+     "share_days_up": 0.495
+    },
+    "autocorrelation": {
+     "daily": {
+      "autocorr": -0.004,
+      "n": 3774,
+      "se": 0.016
+     },
+     "weekly": {
+      "autocorr": -0.001,
+      "n": 804,
+      "se": 0.035
+     },
+     "monthly": {
+      "autocorr": 0.019,
+      "n": 186,
+      "se": 0.073
+     },
+     "quarterly": {
+      "autocorr": -0.006,
+      "n": 62,
+      "se": 0.127
+     },
+     "yearly": {
+      "autocorr": 0.531,
+      "n": 16,
+      "se": 0.25
+     }
+    },
+    "vol_clustering": {
+     "lag 1": 0.147,
+     "lag 5": 0.064,
+     "lag 20": 0.07,
+     "lag 60": 0.015,
+     "lag 250": 0.031
+    },
+    "trend_filter": {
+     "next_month_after_up_trend_pct_yr": 5.3,
+     "after_down_trend_pct_yr": -2.7,
+     "months": 174,
+     "share_up_trend": 0.66,
+     "p": 0.331
+    },
+    "ma200": {
+     "above_pct_yr": 2.8,
+     "below_pct_yr": 3.7,
+     "vol_above": 0.78,
+     "vol_below": 0.88,
+     "p": 0.904
+    },
+    "calendar": {
+     "day_of_week": {
+      "p": 0.543,
+      "stat": 2.1282,
+      "2011\u20132018": {
+       "stat": 2.7904,
+       "p": 0.2809
+      },
+      "2019\u20132026": {
+       "stat": 3.5197,
+       "p": 0.3553
+      },
+      "means_pct": {
+       "Mon": 0.014,
+       "Tue": 0.051,
+       "Wed": -0.014,
+       "Thu": 0.023,
+       "Fri": -0.011
+      },
+      "means_by_half": {
+       "2011\u20132018": {
+        "Mon": 0.049,
+        "Tue": 0.036,
+        "Wed": -0.057,
+        "Thu": -0.013,
+        "Fri": 0.022
+       },
+       "2019\u20132026": {
+        "Mon": -0.021,
+        "Tue": 0.065,
+        "Wed": 0.029,
+        "Thu": 0.059,
+        "Fri": -0.044
+       }
+      },
+      "p_adj": 0.958
+     },
+     "month_of_year": {
+      "p": 0.086,
+      "stat": 271.1266,
+      "2011\u20132018": {
+       "stat": 182.7677,
+       "p": 0.1384
+      },
+      "2019\u20132026": {
+       "stat": 522.1316,
+       "p": 0.0035
+      },
+      "means_pct": {
+       "1": -0.01,
+       "2": -0.36,
+       "3": -2.44,
+       "4": 2.56,
+       "5": 1.48,
+       "6": -0.15,
+       "7": -0.56,
+       "8": 1.28,
+       "9": 1.34,
+       "10": -0.17,
+       "11": 0.05,
+       "12": 0.03
+      },
+      "p_adj": 0.428
+     },
+     "sell_in_may": {
+      "p": 0.326,
+      "stat": -0.5742,
+      "2011\u20132018": {
+       "stat": 0.1603,
+       "p": 0.8316
+      },
+      "2019\u20132026": {
+       "stat": -1.2794,
+       "p": 0.1654
+      },
+      "note": "stat = winter minus summer, % per month",
+      "p_adj": 0.958
+     },
+     "turn_of_month": {
+      "p": 0.151,
+      "stat": 0.0467,
+      "2011\u20132018": {
+       "stat": 0.0579,
+       "p": 0.1769
+      },
+      "2019\u20132026": {
+       "stat": 0.0356,
+       "p": 0.5012
+      },
+      "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
+      "p_adj": 0.604
+     },
+     "diwali_window": {
+      "p": 0.319,
+      "stat": 0.0623,
+      "2011\u20132018": {
+       "stat": 0.0749,
+       "p": 0.3393
+      },
+      "2019\u20132026": {
+       "stat": 0.0498,
+       "p": 0.5977
+      },
+      "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
+      "p_adj": 0.958
+     },
+     "election_results": {
+      "elections": 9,
+      "avg_20d_before_pct": -0.6,
+      "avg_20d_after_pct": 1.2,
+      "after_each": [
+       1.8,
+       1.8,
+       1.8,
+       1.8,
+       1.8,
+       1.8,
+       3.1,
+       -4.3,
+       1.0
+      ],
+      "note": "9 events: descriptive only"
+     }
+    },
+    "bull_bear_legs": [
+     {
+      "from": "2011-07-20",
+      "to": "2016-10-14",
+      "type": "bull",
+      "move_pct": 81.0,
+      "months": 62.8
+     },
+     {
+      "from": "2016-10-14",
+      "to": "2020-03-31",
+      "type": "bear",
+      "move_pct": -53.8,
+      "months": 41.5
+     },
+     {
+      "from": "2020-03-31",
+      "to": "2021-01-25",
+      "type": "bull",
+      "move_pct": 33.2,
+      "months": 9.9
+     },
+     {
+      "from": "2021-01-25",
+      "to": "2021-09-21",
+      "type": "bear",
+      "move_pct": -21.1,
+      "months": 7.9
+     },
+     {
+      "from": "2021-09-21",
+      "to": "2024-06-14",
+      "type": "bull",
+      "move_pct": 89.6,
+      "months": 32.8
+     },
+     {
+      "from": "2024-06-14",
+      "to": "2025-04-08",
+      "type": "bear",
+      "move_pct": -18.5,
+      "months": 9.8
+     }
+    ],
+    "bull_bear_summary": {
+     "bulls": 3,
+     "median_bull_months": 32.8,
+     "median_bull_gain": 81.0,
+     "bears": 3,
+     "median_bear_months": 9.8,
+     "median_bear_loss": -21.1
+    }
+   },
+   "cycles": {
+    "hurst": {
+     "weeks": 804,
+     "rows": [
+      {
+       "cycle": "20-week",
+       "strength": 1.14,
+       "global_bar": 2.69,
+       "local_bar": 2.07,
+       "beats_local": false,
+       "beats_global": false
+      },
+      {
+       "cycle": "40-week",
+       "strength": 1.8,
+       "global_bar": 2.69,
+       "local_bar": 1.82,
+       "beats_local": false,
+       "beats_global": false
+      },
+      {
+       "cycle": "18-month",
+       "strength": 0.78,
+       "global_bar": 2.69,
+       "local_bar": 1.63,
+       "beats_local": false,
+       "beats_global": false
+      },
+      {
+       "cycle": "54-month",
+       "strength": 0.72,
+       "global_bar": 2.69,
+       "local_bar": 1.26,
+       "beats_local": false,
+       "beats_global": false
+      }
+     ]
+    },
+    "volatility_cycles": {
+     "strict_bar": 2.97,
+     "peaks": [
+      {
+       "weeks": 43.8,
+       "ratio": 2.7,
+       "beats_strict": false
+      },
+      {
+       "weeks": 164.9,
+       "ratio": 1.58,
+       "beats_strict": false
+      },
+      {
+       "weeks": 5.4,
+       "ratio": 1.41,
+       "beats_strict": false
+      },
+      {
+       "weeks": 4.3,
+       "ratio": 1.4,
+       "beats_strict": false
+      }
+     ],
+     "hurst_windows": {
+      "20-week": 0.72,
+      "40-week": 2.7,
+      "18-month": 1.15,
+      "54-month": 5.42
+     }
+    },
+    "regular_lows": {
+     "10% lows": {
+      "count": 21,
+      "median_gap_weeks": 25.4,
+      "cv": 0.73,
+      "random_cv": 0.59,
+      "p_more_regular": 0.877
+     },
+     "20% lows": {
+      "count": 6,
+      "median_gap_weeks": 161.0,
+      "cv": 0.46,
+      "random_cv": 0.53,
+      "p_more_regular": 0.342
+     }
+    }
+   },
+   "gann": {
+    "gann_time_counts": {
+     "observed": 0.2719,
+     "random_median": 0.2089,
+     "p_one_sided": 0.06,
+     "p_adj": 0.3
+    },
+    "anniversaries": {
+     "observed": 0.0354,
+     "random_median": 0.0417,
+     "p_one_sided": 0.838,
+     "p_adj": 1.0
+    },
+    "equinox_solstice": {
+     "observed": 0.0714,
+     "random_median": 0.0909,
+     "p_one_sided": 0.686,
+     "p_adj": 1.0
+    },
+    "fibonacci_time": {
+     "observed": 0.1,
+     "random_median": 0.1212,
+     "p_one_sided": 0.676,
+     "p_adj": 1.0
+    },
+    "square_of_nine": {
+     "observed": 0.2548,
+     "random_median": 0.2488,
+     "p_one_sided": 0.601,
+     "p_adj": 1.0
+    },
+    "_turns": 42
+   },
+   "planets": {
+    "returns": {
+     "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
+      "p": 0.849,
+      "in_minus_out": -3.1,
+      "share_of_days": 0.503,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Moon phase (8 parts)": {
+      "p": 0.877,
+      "groups": {
+       "0": -0.57,
+       "1": 22.83,
+       "2": 0.87,
+       "3": 9.99,
+       "4": 10.21,
+       "5": 25.21,
+       "6": 19.18,
+       "7": 17.0
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Mercury retrograde": {
+      "p": 0.687,
+      "in_minus_out": -6.11,
+      "share_of_days": 0.194,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Venus retrograde": {
+      "p": 0.983,
+      "in_minus_out": 0.33,
+      "share_of_days": 0.077,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Mars retrograde": {
+      "p": 0.793,
+      "in_minus_out": 5.16,
+      "share_of_days": 0.093,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Jupiter retrograde": {
+      "p": 0.958,
+      "in_minus_out": 0.76,
+      "share_of_days": 0.299,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Saturn retrograde": {
+      "p": 0.7,
+      "in_minus_out": 4.44,
+      "share_of_days": 0.379,
+      "unit": "% per year",
+      "p_adj": 1.0
+     },
+     "Jupiter sidereal sign (12)": {
+      "p": 0.252,
+      "groups": {
+       "0": 34.15,
+       "1": 11.7,
+       "2": 20.23,
+       "3": 15.03,
+       "4": 19.21,
+       "5": 12.27,
+       "6": -20.02,
+       "7": -12.6,
+       "8": -20.97,
+       "9": 72.61,
+       "10": -6.05,
+       "11": 18.63
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Saturn sidereal sign (12)": {
+      "p": 0.476,
+      "groups": {
+       "5": -12.69,
+       "6": 32.34,
+       "7": 8.54,
+       "8": -8.42,
+       "9": 13.4,
+       "10": 24.87,
+       "11": 16.47
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Rahu sidereal sign (12)": {
+      "p": 0.967,
+      "groups": {
+       "0": 25.89,
+       "1": 22.63,
+       "2": -7.74,
+       "3": -13.84,
+       "4": 22.31,
+       "5": 8.18,
+       "6": 22.57,
+       "7": 17.31,
+       "10": 10.08,
+       "11": 26.8
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Jupiter\u2013Saturn angle (8 parts)": {
+      "p": 0.196,
+      "groups": {
+       "0": 13.76,
+       "1": 40.97,
+       "2": -1.51,
+       "3": 103.18,
+       "4": 8.67,
+       "5": 28.96,
+       "6": 10.32,
+       "7": -12.13
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Eclipse window (\u00b13 days)": {
+      "p": 0.04,
+      "in_minus_out": -39.56,
+      "share_of_days": 0.1,
+      "unit": "% per year",
+      "p_adj": 0.48,
+      "2011\u20132018": {
+       "stat": -27.096,
+       "p": 0.232
+      },
+      "2019\u20132026": {
+       "stat": -52.349,
+       "p": 0.071
+      },
+      "year_month_adjusted": {
+       "stat": -0.0857,
+       "p": 0.135
+      }
+     }
+    },
+    "volatility": {
+     "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
+      "p": 0.208,
+      "in_minus_out": -0.06,
+      "share_of_days": 0.503,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Moon phase (8 parts)": {
+      "p": 0.401,
+      "groups": {
+       "0": 0.93,
+       "1": 0.96,
+       "2": 0.95,
+       "3": 0.94,
+       "4": 1.06,
+       "5": 0.95,
+       "6": 0.97,
+       "7": 0.94
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Mercury retrograde": {
+      "p": 0.917,
+      "in_minus_out": -0.01,
+      "share_of_days": 0.194,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Venus retrograde": {
+      "p": 0.506,
+      "in_minus_out": 0.07,
+      "share_of_days": 0.077,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Mars retrograde": {
+      "p": 0.309,
+      "in_minus_out": -0.11,
+      "share_of_days": 0.093,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Jupiter retrograde": {
+      "p": 0.19,
+      "in_minus_out": -0.07,
+      "share_of_days": 0.299,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Saturn retrograde": {
+      "p": 0.171,
+      "in_minus_out": -0.12,
+      "share_of_days": 0.379,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     },
+     "Jupiter sidereal sign (12)": {
+      "p": 0.504,
+      "groups": {
+       "0": 0.9,
+       "1": 0.93,
+       "2": 0.94,
+       "3": 0.86,
+       "4": 1.03,
+       "5": 0.8,
+       "6": 0.75,
+       "7": 1.16,
+       "8": 1.19,
+       "9": 1.47,
+       "10": 1.01,
+       "11": 0.88
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Saturn sidereal sign (12)": {
+      "p": 0.835,
+      "groups": {
+       "5": 1.14,
+       "6": 0.91,
+       "7": 0.92,
+       "8": 0.9,
+       "9": 1.19,
+       "10": 0.84,
+       "11": 0.95
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Rahu sidereal sign (12)": {
+      "p": 0.788,
+      "groups": {
+       "0": 0.79,
+       "1": 1.08,
+       "2": 1.39,
+       "3": 0.8,
+       "4": 0.88,
+       "5": 0.93,
+       "6": 0.89,
+       "7": 1.03,
+       "10": 0.92,
+       "11": 0.94
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Jupiter\u2013Saturn angle (8 parts)": {
+      "p": 0.48,
+      "groups": {
+       "0": 1.01,
+       "1": 0.84,
+       "2": 0.9,
+       "3": 1.35,
+       "4": 1.01,
+       "5": 0.9,
+       "6": 0.82,
+       "7": 1.23
+      },
+      "type": "groups",
+      "p_adj": 1.0
+     },
+     "Eclipse window (\u00b13 days)": {
+      "p": 0.474,
+      "in_minus_out": -0.05,
+      "share_of_days": 0.1,
+      "unit": "avg |daily move| %, difference",
+      "p_adj": 1.0
+     }
+    },
+    "turns": {
+     "Eclipses": {
+      "events": 55,
+      "share_turns_within_5d": 0.119,
+      "random_share": 0.105,
+      "p_one_sided": 0.474,
+      "p_adj": 1.0
+     },
+     "Mercury stations": {
+      "events": 98,
+      "share_turns_within_5d": 0.143,
+      "random_share": 0.19,
+      "p_one_sided": 0.853,
+      "p_adj": 1.0
+     },
+     "Mars stations": {
+      "events": 14,
+      "share_turns_within_5d": 0.0,
+      "random_share": 0.027,
+      "p_one_sided": 1.0,
+      "p_adj": 1.0
+     },
+     "Jupiter & Saturn stations": {
+      "events": 60,
+      "share_turns_within_5d": 0.071,
+      "random_share": 0.116,
+      "p_one_sided": 0.865,
+      "p_adj": 1.0
+     },
+     "Slow-planet aspects (Jup/Sat/Ura/Nep/Plu)": {
+      "events": 76,
+      "share_turns_within_5d": 0.19,
+      "random_share": 0.131,
+      "p_one_sided": 0.164,
+      "p_adj": 1.0
+     },
+     "Sun\u2013Saturn aspects": {
+      "events": 91,
+      "share_turns_within_5d": 0.167,
+      "random_share": 0.177,
+      "p_one_sided": 0.574,
+      "p_adj": 1.0
+     },
+     "New and full moons": {
+      "events": 385,
+      "share_turns_within_5d": 0.786,
+      "random_share": 0.748,
+      "p_one_sided": 0.499,
+      "p_adj": 1.0
+     }
+    },
+    "_turns": 42
+   },
+   "creator_ideas": {
+    "rsi": {
+     "gfs_bull_21d": {
+      "share_of_days": 0.19,
+      "edge_pct": 0.46,
+      "boot_mean_edge_pct": -0.0,
+      "p": 0.242,
+      "halves_edge_pct": {
+       "2007-2016": 1.35,
+       "2017-2026": 0.18
+      }
+     },
+     "gfs_bear_21d": {
+      "share_of_days": 0.03,
+      "edge_pct": -3.43,
+      "boot_mean_edge_pct": 0.81,
+      "p": 0.055248618784530384,
+      "halves_edge_pct": {
+       "2007-2016": null,
+       "2017-2026": -3.22
+      }
+     },
+     "range_bull_21d": {
+      "share_of_days": 0.362,
+      "edge_pct": 0.62,
+      "boot_mean_edge_pct": 0.02,
+      "p": 0.18,
+      "halves_edge_pct": {
+       "2007-2016": -0.12,
+       "2017-2026": 1.03
+      }
+     },
+     "range_bear_21d": {
+      "share_of_days": 0.137,
+      "edge_pct": 1.76,
+      "boot_mean_edge_pct": 0.05,
+      "p": 0.93,
+      "halves_edge_pct": {
+       "2007-2016": 2.91,
+       "2017-2026": 1.33
+      }
+     },
+     "value_buy_21d": {
+      "share_of_days": 0.027,
+      "edge_pct": 1.19,
+      "boot_mean_edge_pct": 0.26,
+      "p": 0.3201754385964912,
+      "halves_edge_pct": {
+       "2007-2016": 6.05,
+       "2017-2026": -0.99
+      }
+     },
+     "gfs_bull_63d": {
+      "share_of_days": 0.19,
+      "edge_pct": 1.83,
+      "boot_mean_edge_pct": -0.48,
+      "p": 0.09,
+      "halves_edge_pct": {
+       "2007-2016": 3.71,
+       "2017-2026": 1.33
+      }
+     },
+     "gfs_bear_63d": {
+      "share_of_days": 0.03,
+      "edge_pct": 0.91,
+      "boot_mean_edge_pct": 1.82,
+      "p": 0.4424778761061947,
+      "halves_edge_pct": {
+       "2007-2016": null,
+       "2017-2026": 1.64
+      }
+     },
+     "range_bull_63d": {
+      "share_of_days": 0.362,
+      "edge_pct": 1.63,
+      "boot_mean_edge_pct": -0.2,
+      "p": 0.122,
+      "halves_edge_pct": {
+       "2007-2016": -0.65,
+       "2017-2026": 2.9
+      }
+     },
+     "range_bear_63d": {
+      "share_of_days": 0.137,
+      "edge_pct": 2.83,
+      "boot_mean_edge_pct": 0.39,
+      "p": 0.854,
+      "halves_edge_pct": {
+       "2007-2016": 3.92,
+       "2017-2026": 2.55
+      }
+     },
+     "value_buy_63d": {
+      "share_of_days": 0.027,
+      "edge_pct": -0.17,
+      "boot_mean_edge_pct": 1.12,
+      "p": 0.6616379310344828,
+      "halves_edge_pct": {
+       "2007-2016": 6.95,
+       "2017-2026": -3.28
+      }
+     },
+     "fwd_vol_21d": {
+      "gfs_bull": 16.8,
+      "gfs_bear": 38.0,
+      "range_bull": 17.5,
+      "range_bear": 24.1,
+      "all": 19.5
+     }
+    },
+    "squeeze": {
+     "squeeze_days": 272,
+     "episodes": 33,
+     "next20_vol_vs_normal": 0.74,
+     "boot_mean": 0.92,
+     "p_vol": 1.0,
+     "next20_move_size_vs_normal": 0.92,
+     "boot_mean_move": 0.93,
+     "p_move": 0.474,
+     "next20_mean_return_pct": 1.62,
+     "all_days_mean_20d_pct": 1.08,
+     "share_up_after": 0.61,
+     "share_up_all": 0.6
+    },
+    "analogs": {
+     "L40_H21": {
+      "rank_corr": -0.053,
+      "boot_mean": -0.007,
+      "p": 0.81,
+      "hit_rate": 0.549,
+      "always_long_hit": 0.591,
+      "mean_fwd_when_analogs_up_pct": 0.77,
+      "mean_fwd_all_pct": 0.93,
+      "n_forecasts": 601
+     },
+     "L60_H63": {
+      "rank_corr": 0.023,
+      "boot_mean": -0.022,
+      "p": 0.29,
+      "hit_rate": 0.57,
+      "always_long_hit": 0.607,
+      "mean_fwd_when_analogs_up_pct": 2.95,
+      "mean_fwd_all_pct": 2.66,
+      "n_forecasts": 593
+     }
+    }
+   },
+   "astrology": {
+    "nakshatra": {
+     "market": "Auto",
+     "days": 3774,
+     "from": "2011-07-13",
+     "F": 1.78,
+     "p_F": 0.021,
+     "oos_best9_minus_rest_bp_per_day": 16.49,
+     "p_oos": 0.023,
+     "best_nak_mean_bp": 36.9,
+     "worst_nak_mean_bp": -27.1,
+     "all_days_mean_bp": 5.34
+    },
+    "venus": {
+     "market": "Auto",
+     "event_days": 566,
+     "share_of_days": 0.15,
+     "move_ratio_event_vs_other": 1.022,
+     "p": 0.308
+    },
+    "slow_rules": {
+     "Jupiter in a Ketu nakshatra (Ashwini, Magha, Mula)": {
+      "all_months": {
+       "n_on_months": 17,
+       "share_on": 0.091,
+       "episodes": 8,
+       "ret1m_on": 0.35,
+       "ret1m_off": 1.18,
+       "p1m": 0.318,
+       "ret3m_on": 0.15,
+       "ret3m_off": 3.69,
+       "p3m": 0.173,
+       "ret6m_on": 4.57,
+       "ret6m_off": 7.27,
+       "p6m": 0.342,
+       "ret12m_on": 18.65,
+       "ret12m_off": 14.04,
+       "p12m": 0.636,
+       "crash6m_on": 13.3,
+       "crash6m_off": 5.5,
+       "p_crash": 0.135,
+       "gap6m_first_half": -4.26,
+       "gap6m_second_half": -0.46
+      },
+      "episodes": {
+       "episodes": 7,
+       "share_right": 0.29,
+       "base_rate": 0.34,
+       "mean_ret": 4.5,
+       "all_months_mean": 7.0,
+       "p_binom": 0.747
+      }
+     },
+     "Rahu in Dhanishta nakshatra": {
+      "all_months": {
+       "n_on_months": 5,
+       "note": "too few months"
+      },
+      "episodes": {
+       "episodes": 0,
+       "note": "too few"
+      }
+     },
+     "Jupiter and Saturn in 6/8 signs (shadashtak)": {
+      "all_months": {
+       "n_on_months": 17,
+       "share_on": 0.091,
+       "episodes": 3,
+       "ret1m_on": 0.3,
+       "ret1m_off": 1.18,
+       "p1m": 0.302,
+       "ret3m_on": 2.44,
+       "ret3m_off": 3.48,
+       "p3m": 0.381,
+       "ret6m_on": 6.71,
+       "ret6m_off": 7.07,
+       "p6m": 0.43,
+       "ret12m_on": 17.66,
+       "ret12m_off": 14.13,
+       "p12m": 0.554,
+       "crash6m_on": 0.0,
+       "crash6m_off": 6.7,
+       "p_crash": 0.429,
+       "gap6m_first_half": 1.96,
+       "gap6m_second_half": null
+      },
+      "episodes": {
+       "episodes": 2,
+       "note": "too few"
+      }
+     },
+     "Saturn and Ketu in 6/8 signs": {
+      "all_months": {
+       "n_on_months": 50,
+       "share_on": 0.269,
+       "episodes": 5,
+       "ret1m_on": 1.91,
+       "ret1m_off": 0.81,
+       "p1m": 0.844,
+       "ret3m_on": 3.64,
+       "ret3m_off": 3.31,
+       "p3m": 0.538,
+       "ret6m_on": 5.81,
+       "ret6m_off": 7.46,
+       "p6m": 0.402,
+       "ret12m_on": 9.72,
+       "ret12m_off": 15.82,
+       "p12m": 0.383,
+       "crash6m_on": 4.4,
+       "crash6m_off": 6.7,
+       "p_crash": 0.512,
+       "gap6m_first_half": 1.56,
+       "gap6m_second_half": -5.34
+      },
+      "episodes": {
+       "episodes": 5,
+       "share_right": 0.0,
+       "base_rate": 0.34,
+       "mean_ret": 22.1,
+       "all_months_mean": 7.0,
+       "p_binom": 1.0
+      }
+     },
+     "Mars and Saturn in 6/8 signs": {
+      "all_months": {
+       "n_on_months": 23,
+       "share_on": 0.124,
+       "episodes": 15,
+       "ret1m_on": 1.1,
+       "ret1m_off": 1.1,
+       "p1m": 0.515,
+       "ret3m_on": 2.74,
+       "ret3m_off": 3.48,
+       "p3m": 0.442,
+       "ret6m_on": 7.96,
+       "ret6m_off": 6.92,
+       "p6m": 0.561,
+       "ret12m_on": 18.1,
+       "ret12m_off": 13.93,
+       "p12m": 0.747,
+       "crash6m_on": 0.0,
+       "crash6m_off": 6.9,
+       "p_crash": 0.728,
+       "gap6m_first_half": -0.42,
+       "gap6m_second_half": 0.05
+      },
+      "episodes": {
+       "episodes": 14,
+       "share_right": 0.29,
+       "base_rate": 0.34,
+       "mean_ret": 8.9,
+       "all_months_mean": 7.0,
+       "p_binom": 0.753
+      }
+     },
+     "Saturn in a kendra to the Rahu-Ketu axis": {
+      "all_months": {
+       "n_on_months": 53,
+       "share_on": 0.285,
+       "episodes": 7,
+       "ret1m_on": 1.21,
+       "ret1m_off": 1.06,
+       "p1m": 0.536,
+       "ret3m_on": 2.96,
+       "ret3m_off": 3.58,
+       "p3m": 0.443,
+       "ret6m_on": 8.55,
+       "ret6m_off": 6.42,
+       "p6m": 0.591,
+       "ret12m_on": 21.82,
+       "ret12m_off": 11.33,
+       "p12m": 0.699,
+       "crash6m_on": 9.4,
+       "crash6m_off": 4.7,
+       "p_crash": 0.342,
+       "gap6m_first_half": 14.12,
+       "gap6m_second_half": -13.25
+      },
+      "episodes": {
+       "episodes": 7,
+       "share_right": 0.29,
+       "base_rate": 0.34,
+       "mean_ret": 10.3,
+       "all_months_mean": 7.0,
+       "p_binom": 0.747
+      }
+     },
+     "Mars with Rahu (same sign, Angarak yog)": {
+      "all_months": {
+       "n_on_months": 11,
+       "share_on": 0.059,
+       "episodes": 8,
+       "ret1m_on": 0.23,
+       "ret1m_off": 1.16,
+       "p1m": 0.268,
+       "ret3m_on": 3.02,
+       "ret3m_off": 3.42,
+       "p3m": 0.457,
+       "ret6m_on": 10.27,
+       "ret6m_off": 6.84,
+       "p6m": 0.768,
+       "ret12m_on": 11.36,
+       "ret12m_off": 14.62,
+       "p12m": 0.387,
+       "crash6m_on": 0.0,
+       "crash6m_off": 6.5,
+       "p_crash": 1.0,
+       "gap6m_first_half": 12.1,
+       "gap6m_second_half": -4.9
+      },
+      "episodes": {
+       "episodes": 8,
+       "share_right": 0.25,
+       "base_rate": 0.34,
+       "mean_ret": 8.5,
+       "all_months_mean": 7.0,
+       "p_binom": 0.814
+      }
+     },
+     "Jupiter-Saturn conjunction (within 15 deg)": {
+      "all_months": {
+       "n_on_months": 16,
+       "share_on": 0.086,
+       "episodes": 1,
+       "ret1m_on": 1.65,
+       "ret1m_off": 1.05,
+       "p1m": 0.648,
+       "ret3m_on": 9.45,
+       "ret3m_off": 2.84,
+       "p3m": 0.874,
+       "ret6m_on": 20.83,
+       "ret6m_off": 5.78,
+       "p6m": 0.889,
+       "ret12m_on": 35.15,
+       "ret12m_off": 12.52,
+       "p12m": 0.813,
+       "crash6m_on": 12.5,
+       "crash6m_off": 5.5,
+       "p_crash": 0.175,
+       "gap6m_first_half": null,
+       "gap6m_second_half": 12.29
+      },
+      "episodes": {
+       "episodes": 1,
+       "note": "too few"
+      }
+     },
+     "Saturn-Neptune conjunction or hard aspect (8 deg)": {
+      "all_months": {
+       "n_on_months": 39,
+       "share_on": 0.21,
+       "episodes": 5,
+       "ret1m_on": 1.23,
+       "ret1m_off": 1.07,
+       "p1m": 0.561,
+       "ret3m_on": 2.91,
+       "ret3m_off": 3.52,
+       "p3m": 0.387,
+       "ret6m_on": 6.11,
+       "ret6m_off": 7.28,
+       "p6m": 0.377,
+       "ret12m_on": 9.47,
+       "ret12m_off": 15.53,
+       "p12m": 0.289,
+       "crash6m_on": 0.0,
+       "crash6m_off": 7.6,
+       "p_crash": 0.736,
+       "gap6m_first_half": 0.75,
+       "gap6m_second_half": -2.74
+      },
+      "episodes": {
+       "episodes": 4,
+       "share_right": 0.0,
+       "base_rate": 0.34,
+       "mean_ret": 8.0,
+       "all_months_mean": 7.0,
+       "p_binom": 1.0
+      }
+     },
+     "Saturn-Uranus hard aspect (8 deg)": {
+      "all_months": {
+       "n_on_months": 26,
+       "share_on": 0.14,
+       "episodes": 4,
+       "ret1m_on": 0.44,
+       "ret1m_off": 1.21,
+       "p1m": 0.291,
+       "ret3m_on": 4.46,
+       "ret3m_off": 3.22,
+       "p3m": 0.652,
+       "ret6m_on": 10.49,
+       "ret6m_off": 6.47,
+       "p6m": 0.764,
+       "ret12m_on": 25.87,
+       "ret12m_off": 12.53,
+       "p12m": 0.902,
+       "crash6m_on": 3.8,
+       "crash6m_off": 6.5,
+       "p_crash": 0.467,
+       "gap6m_first_half": null,
+       "gap6m_second_half": 1.84
+      },
+      "episodes": {
+       "episodes": 4,
+       "share_right": 0.0,
+       "base_rate": 0.34,
+       "mean_ret": 9.8,
+       "all_months_mean": 7.0,
+       "p_binom": 1.0
+      }
+     },
+     "Jupiter-Uranus hard aspect (8 deg)": {
+      "all_months": {
+       "n_on_months": 23,
+       "share_on": 0.124,
+       "episodes": 8,
+       "ret1m_on": 4.01,
+       "ret1m_off": 0.72,
+       "p1m": 0.981,
+       "ret3m_on": 11.75,
+       "ret3m_off": 2.31,
+       "p3m": 1.0,
+       "ret6m_on": 17.53,
+       "ret6m_off": 5.66,
+       "p6m": 0.994,
+       "ret12m_on": 24.15,
+       "ret12m_off": 13.09,
+       "p12m": 0.814,
+       "crash6m_on": 0.0,
+       "crash6m_off": 7.0,
+       "p_crash": 0.872,
+       "gap6m_first_half": 16.69,
+       "gap6m_second_half": 0.58
+      },
+      "episodes": {
+       "episodes": 7,
+       "share_right": 0.0,
+       "base_rate": 0.34,
+       "mean_ret": 19.8,
+       "all_months_mean": 7.0,
+       "p_binom": 1.0
+      }
+     },
+     "Saturn retrograde": {
+      "all_months": {
+       "n_on_months": 69,
+       "share_on": 0.371,
+       "episodes": 15,
+       "ret1m_on": 1.18,
+       "ret1m_off": 1.06,
+       "p1m": 0.601,
+       "ret3m_on": 3.21,
+       "ret3m_off": 3.5,
+       "p3m": 0.524,
+       "ret6m_on": 5.8,
+       "ret6m_off": 7.75,
+       "p6m": 0.33,
+       "ret12m_on": 14.12,
+       "ret12m_off": 14.62,
+       "p12m": 0.304,
+       "crash6m_on": 7.7,
+       "crash6m_off": 5.2,
+       "p_crash": 0.238,
+       "gap6m_first_half": 0.93,
+       "gap6m_second_half": -4.96
+      },
+      "episodes": {
+       "episodes": 14,
+       "share_right": 0.36,
+       "base_rate": 0.34,
+       "mean_ret": 7.3,
+       "all_months_mean": 7.0,
+       "p_binom": 0.542
+      }
+     },
+     "Saturn's 15-year 'rally half' (sidereal Libra to Aries)": {
+      "all_months": {
+       "n_on_months": 181,
+       "note": "too few months"
+      },
+      "episodes": {
+       "episodes": 1,
+       "note": "too few"
+      }
+     }
+    },
+    "ecm": {
+     "market": "Auto",
+     "dates": [
+      "2013-08-08",
+      "2015-10-02",
+      "2017-11-26",
+      "2020-01-19",
+      "2022-03-15",
+      "2024-05-08",
+      "2026-07-03"
+     ],
+     "n": 7,
+     "turn_within_1m": 0.429,
+     "base_rate": 0.382,
+     "p_turn": 0.608,
+     "next_3m_abs_move": 0.1246,
+     "all_days_abs_move": 0.0935,
+     "p_move": 0.107,
+     "major_only": {
+      "2015-10-02": 1,
+      "2020-01-19": 0,
+      "2024-05-08": 0
+     }
+    }
+   }
+  }
+ },
+ "industry_momentum": {
+  "1m": {
+   "months": 184,
+   "top_minus_bottom_pct_yr": -6.4,
+   "p_one_sided": 0.8586,
+   "first_half_pct_yr": 1.1,
+   "second_half_pct_yr": -13.8,
+   "share_months_top_beats_bottom": 0.51
+  },
+  "3m": {
+   "months": 182,
+   "top_minus_bottom_pct_yr": -3.3,
+   "p_one_sided": 0.7129,
+   "first_half_pct_yr": -10.3,
+   "second_half_pct_yr": 3.7,
+   "share_months_top_beats_bottom": 0.52
+  },
+  "6m": {
+   "months": 179,
+   "top_minus_bottom_pct_yr": -4.1,
+   "p_one_sided": 0.7506,
+   "first_half_pct_yr": 5.3,
+   "second_half_pct_yr": -13.3,
+   "share_months_top_beats_bottom": 0.5
+  },
+  "12m": {
+   "months": 173,
+   "top_minus_bottom_pct_yr": -0.1,
+   "p_one_sided": 0.5003,
+   "first_half_pct_yr": 6.0,
+   "second_half_pct_yr": -6.2,
+   "share_months_top_beats_bottom": 0.5
+  }
+ },
+ "seasonality_oos": {
+  "Bank": {
+   "best_months_first_half": [
+    10,
+    9,
+    4
+   ],
+   "worst_months_first_half": [
+    2,
+    6,
+    8
+   ],
+   "second_half_best_minus_worst_pct_per_month": 0.45,
+   "p_one_sided": 0.329
+  },
+  "IT": {
+   "best_months_first_half": [
+    7,
+    2,
+    8
+   ],
+   "worst_months_first_half": [
+    4,
+    3,
+    9
+   ],
+   "second_half_best_minus_worst_pct_per_month": 2.1,
+   "p_one_sided": 0.088
+  },
+  "Energy": {
+   "best_months_first_half": [
+    10,
+    8,
+    4
+   ],
+   "worst_months_first_half": [
+    3,
+    11,
+    5
+   ],
+   "second_half_best_minus_worst_pct_per_month": 0.02,
+   "p_one_sided": 0.492
+  },
+  "FMCG": {
+   "best_months_first_half": [
+    5,
+    8,
+    4
+   ],
+   "worst_months_first_half": [
+    1,
+    10,
+    9
+   ],
+   "second_half_best_minus_worst_pct_per_month": 0.86,
+   "p_one_sided": 0.213
+  },
+  "Auto": {
+   "best_months_first_half": [
+    9,
+    8,
+    4
+   ],
+   "worst_months_first_half": [
+    1,
+    5,
+    6
+   ],
+   "second_half_best_minus_worst_pct_per_month": -0.89,
+   "p_one_sided": 0.741
+  },
+  "pooled": {
+   "mean_pct_per_month": 0.51,
+   "p_one_sided": 0.175
+  }
+ },
+ "summary": {
+  "tests": 522,
+  "p_below_0.05": 40,
+  "expected_by_chance": 26.1,
+  "p_below_0.01": 8,
+  "expected_by_chance_0.01": 5.2,
+  "survive_holm": 5,
+  "survive_bh_q10": 5,
+  "by_family": {
+   "astrology": "14/133",
+   "calendar": "5/55",
+   "creator ideas": "4/65",
+   "cycles": "2/35",
+   "gann": "1/25",
+   "patterns": "6/50",
+   "planets": "8/155",
+   "sector rotation": "0/4"
+  }
+ }
+}
