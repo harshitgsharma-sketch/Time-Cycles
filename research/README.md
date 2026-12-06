@@ -21,6 +21,8 @@ Findings: [NIFTY_FINDINGS.md](NIFTY_FINDINGS.md).
 .venv/bin/python research/retail_waves.py          # Google Trends retail interest vs next 6-24 months (~35 s)
 .venv/bin/python research/wild_ideas.py           # credit/dollar, lead-lag, Hindu calendar, cricket, geomagnetic storms, frozen cycles, Nifty birth chart (~2 min) ([WILD_IDEAS.md](WILD_IDEAS.md))
 .venv/bin/python research/cycle_strength.py        # relaxed 5-method cycle scan, 5 markets (~5 min); add --calibrate for the fake-market check (~15 min) ([CYCLE_STRENGTH.md](CYCLE_STRENGTH.md))
+.venv/bin/python research/fetch_participant_oi.py  # NSE participant-wise F&O open interest, daily from 2012 (~8 min first time, then only new days)
+.venv/bin/python research/fii_positioning.py       # FII/retail futures and option positioning extremes vs next 5-60 days (~5 s) ([POSITIONING.md](POSITIONING.md))
 .venv/bin/python research/effect_leaderboard.py    # every p-value in research/out, uncorrected, on one leaderboard
 ```
 

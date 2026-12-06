@@ -102,7 +102,7 @@ Status: ✅ done · ⏳ backlog · ⛔ blocked (data not available here)
 | 4 | CAPE regression line and implied 10-year return at the last CAPE | Medium | ✅ |
 | 5 | Mark the current reading on the pendulum chart | Medium | ✅ |
 | 6 | India valuation (Nifty P/E from NSE) | Medium | ⏳ |
-| 7 | Put/call ratio and investor surveys | Low | ⛔ |
+| 7 | Put/call ratio and investor surveys. Derivatives positioning (NSE participant OI, FII/client futures and option longs) done in [POSITIONING.md](research/POSITIONING.md); surveys still unavailable | Low | ✅ |
 | 8 | Drawdown-based fear measure | Low | ⏳ |
 | 9 | Market breadth | Low | ⛔ |
 | 10 | Real-time CAPE beyond 2023 | Low | ⛔ |
