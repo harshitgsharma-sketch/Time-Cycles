@@ -41,4 +41,8 @@ HISTORY = [
      "before": "Solar and Moon links to the S&P rejected.",
      "after": "Also rejected: Jevons' sunspot–recession link, Moon on the Nifty, ENSO → farm prices.",
      "why": "Each claim tested directly, with multiple-testing correction."},
+    {"date": "2026-12-06", "area": "a6", "change": "Research findings joined the dashboard",
+     "before": "Tests of YouTube creators' rules and calls, flows, astrology, wild ideas and derivatives positioning lived only in research/.",
+     "after": "Areas 4, 5, 6, 7 and 10 now carry them as claims: the F&O expiry window holds up; record FII shorts, creator calls and astrology don't.",
+     "why": "One place for every tested claim, with the same verdicts and evidence meters."},
 ]

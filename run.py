@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 
 from cycles import page, sources
 from cycles.history import HISTORY
+from areas import research
 
 AREAS = ["a1_lab", "a2_economic", "a3_credit", "a4_monetary", "a5_market", "a6_sentiment",
          "a7_sectors", "a8_demography", "a9_geopolitics", "a10_nature"]
@@ -57,6 +58,7 @@ def main():
         sources.LOG.clear()
         try:
             area = importlib.import_module(f"areas.{mod}").build()
+            area = research.extend(area)  # findings from research/ (creators, flows, astrology, positioning)
             area["datasets"] = [{"name": k, "end": v} for k, v in sorted(sources.LOG.items(), key=lambda kv: kv[1])]
             page.write_area(area)
             card = {k: area.get(k) for k in CARD_KEYS}
