@@ -175,6 +175,7 @@ Scored on the next 3- and 5-year return; price signals checked against 500 rando
 |---|---|
 | Buy when India VIX is high | Next-quarter returns, p = 0.10 |
 | 12-month trend filter (monthly) | 13.0% vs 9.2% a year, p = 0.66 |
+| US bond volatility (MOVE) above 100/120 → Nifty falls; MOVE turns down → rally ([MOVE_INDEX.md](MOVE_INDEX.md)) | No vs days with the same prior Nifty move: turn → next 20 days +1.4% vs +1.0% (p 0.57). Worked only since 2017 (+2.8%, raw p 0.04), the reverse in 2007–2016. MOVE moves *with* Nifty sell-offs (ρ −0.27) but doesn't lead them |
 
 ---
 
