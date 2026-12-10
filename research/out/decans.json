@@ -1,0 +1,126 @@
+{
+ "sp500": {
+  "market": "S&P 500",
+  "start": "1950-01-03",
+  "end": "2026-12-09",
+  "days": 19357,
+  "A_sun_decan_turns": {
+   "zigzag_pct": 0.05,
+   "turns": 442,
+   "near_change": 139,
+   "share": 0.314,
+   "base_share": 0.295,
+   "p_one_sided": 0.193
+  },
+  "B_mars_decans_vol": {
+   "corr_year_demeaned": 0.009,
+   "p": 0.748,
+   "fwd_vol_4plus": 0.138,
+   "days_4plus": 744,
+   "fwd_vol_0to1": 0.136,
+   "fwd_vol_all": 0.135
+  },
+  "C_saturn_decans": {
+   "corr_ret63": 0.027,
+   "p_ret63": 0.282,
+   "corr_dd63": 0.01,
+   "p_dd63": 0.636,
+   "ret63_4plus": 0.0194,
+   "days_4plus": 360,
+   "ret63_0to1": 0.0183,
+   "ret63_all": 0.0199
+  },
+  "sun_ruler_abs_ret_bp": {
+   "mars": 69.6,
+   "sun": 65.6,
+   "venus": 67.2,
+   "mercury": 66.6,
+   "moon": 63.4,
+   "saturn": 65.9,
+   "jupiter": 67.9
+  }
+ },
+ "nifty": {
+  "market": "Nifty 50",
+  "start": "2007-09-17",
+  "end": "2026-12-10",
+  "days": 4718,
+  "A_sun_decan_turns": {
+   "zigzag_pct": 0.07,
+   "turns": 86,
+   "near_change": 21,
+   "share": 0.244,
+   "base_share": 0.293,
+   "p_one_sided": 0.867
+  },
+  "B_mars_decans_vol": {
+   "corr_year_demeaned": 0.035,
+   "p": 0.474,
+   "fwd_vol_4plus": 0.173,
+   "days_4plus": 265,
+   "fwd_vol_0to1": 0.186,
+   "fwd_vol_all": 0.172
+  },
+  "C_saturn_decans": {
+   "corr_ret63": -0.091,
+   "p_ret63": 0.093,
+   "corr_dd63": -0.116,
+   "p_dd63": 0.037,
+   "ret63_4plus": -0.0055,
+   "days_4plus": 59,
+   "ret63_0to1": 0.0245,
+   "ret63_all": 0.0198
+  },
+  "sun_ruler_abs_ret_bp": {
+   "mars": 90.6,
+   "sun": 85.6,
+   "venus": 85.9,
+   "mercury": 85.0,
+   "moon": 79.4,
+   "saturn": 86.2,
+   "jupiter": 85.0
+  }
+ },
+ "D_years_ending_7": {
+  "series": "Shiller price, calendar-year price change",
+  "years": 152,
+  "ending_7_mean": -0.0204,
+  "others_mean": 0.071,
+  "ending_7_down": 9,
+  "ending_7_n": 15,
+  "others_down_share": 0.321,
+  "p_lower": 0.031,
+  "detail": {
+   "1877": -0.092,
+   "1887": -0.066,
+   "1897": 0.126,
+   "1907": -0.332,
+   "1917": -0.306,
+   "1927": 0.294,
+   "1937": -0.354,
+   "1947": -0.007,
+   "1957": -0.132,
+   "1967": 0.172,
+   "1977": -0.104,
+   "1987": -0.031,
+   "1997": 0.295,
+   "2007": 0.044,
+   "2017": 0.186
+  }
+ },
+ "call_nyse_feb2026": {
+  "claim": "NYSE chart triggered 17-28 Feb 2026: shock, volatility",
+  "close_16feb": 6836.2,
+  "close_27feb": 6878.9,
+  "max_dd_17feb_6mar": -0.0141,
+  "vol_17_28feb": 0.107,
+  "vol_2026_median_21d": 0.121
+ },
+ "call_mars_decans_nov2026": {
+  "claim": "Mars-decan build-up: November 2026 volatile",
+  "nov_vol": 0.321,
+  "nov_return": -0.031,
+  "vol_2026_median_monthly": 0.118,
+  "mars_count_nov2026_max": 5
+ }
+}

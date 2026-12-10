@@ -26,6 +26,7 @@ YouTube was searched for 16 phrases (English and Hindi: "financial astrology", "
 | **Sama** (The Financial Astrologer) | @TheFinancialAstrologer | 9k subs | 72 | Western astrology for Bitcoin and US stocks; paid newsletter |
 | **Margo Amala** | @MargoAmala | 2k subs | 95 | "Astro Edge" system: lunar cycles, Saros, outer planets |
 | **Jonathan Evans** | @itsjonoe | 3k subs | 328 | Bradley siderograph, zodiac calendar turn dates |
+| **Olga Morales** (Astrology for Gann Traders) | @OM618 | 13k subs | 129 | Gann plus Western astrology: decans (Hasbrouck), eclipses on the NYSE chart, Gann's years ending in 7. Tested separately in [OLGA_MORALES.md](OLGA_MORALES.md): no |
 | **Christeen Skinner, Arch Crawford, Andrew Pancholi** | Interviews on other channels (Cosmic Connections, Nadiya Shah) | – | – | Planetary cycles, Crawford's dated "crash windows", Pancholi's Market Timing Report |
 
 Instagram and LinkedIn can't be browsed signed out. The search results point to the same people, plus the viral Benner chart, which was already tested here and failed.
