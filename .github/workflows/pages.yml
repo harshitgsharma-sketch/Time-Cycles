@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -22,11 +23,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      artifact: ${{ steps.name.outputs.artifact }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
@@ -40,8 +40,38 @@ jobs:
             mkdir _site/$d
             cp $d/index.html $d/data.js _site/$d/
           done
+      # One name per attempt: deploy-pages refuses to run if a re-run leaves two uploads with the same name.
+      - id: name
+        run: echo "artifact=github-pages-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: ${{ steps.name.outputs.artifact }}
           path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      ARTIFACT: ${{ needs.build.outputs.artifact }}
+    steps:
+      # GitHub can take a few seconds to list a new upload, and deploy-pages fails at once if it isn't there
+      # (github.com/actions/deploy-pages/issues/451).
+      - name: Wait for the upload to be listed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT" --jq .total_count || echo 0)
+            echo "try $i: $n listed"
+            if [ "$n" = 1 ]; then exit 0; fi
+            sleep 4
+          done
+          echo "::error::$ARTIFACT was not listed after 2 minutes"
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ env.ARTIFACT }}
