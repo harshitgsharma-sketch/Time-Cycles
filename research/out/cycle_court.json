@@ -1,0 +1,590 @@
+{
+ "market": "Sensex",
+ "from": "1997-07-01",
+ "to": "2026-12-16",
+ "H10_3_known": [
+  {
+   "name": "Turn of month (last day + first 3)",
+   "when": "tom == 1",
+   "direction": "up",
+   "expect": "pass",
+   "days": 1415,
+   "share_of_days": 0.195011,
+   "effect_bp": 16.750629,
+   "p": 0.0005,
+   "null_mean": 0.065868,
+   "null_sd": 4.778868,
+   "halves_bp": [
+    24.911292,
+    5.008143
+   ],
+   "bound_bp": 26.051342,
+   "meaningful_bp": 5.0,
+   "verdict": "holds up",
+   "claimed_direction_max_bp": 26.051342
+  },
+  {
+   "name": "Full-moon days are weak",
+   "when": "full_moon == 1",
+   "direction": "down",
+   "expect": "fail",
+   "days": 364,
+   "share_of_days": 0.050165,
+   "effect_bp": -3.588698,
+   "p": 0.330335,
+   "null_mean": 0.033389,
+   "null_sd": 7.905824,
+   "halves_bp": [
+    -8.850666,
+    1.800905
+   ],
+   "bound_bp": 19.117502,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 19.117502
+  },
+  {
+   "name": "Mercury retrograde is weak",
+   "when": "mercury_retro == 1",
+   "direction": "down",
+   "expect": "fail",
+   "days": 1395,
+   "share_of_days": 0.192255,
+   "effect_bp": 0.162898,
+   "p": 0.522239,
+   "null_mean": -0.065869,
+   "null_sd": 4.336404,
+   "halves_bp": [
+    -2.027073,
+    2.260547
+   ],
+   "bound_bp": 8.72812,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 8.270585
+  },
+  {
+   "name": "Diwali window (-2..+5 days) is strong",
+   "when": "diwali_window == 1",
+   "direction": "up",
+   "expect": "fail",
+   "days": 232,
+   "share_of_days": 0.031974,
+   "effect_bp": 16.549873,
+   "p": 0.045977,
+   "null_mean": -0.088958,
+   "null_sd": 9.926798,
+   "halves_bp": [
+    21.857666,
+    11.070876
+   ],
+   "bound_bp": 36.095355,
+   "meaningful_bp": 5.0,
+   "verdict": "holds up",
+   "claimed_direction_max_bp": 36.095355
+  }
+ ],
+ "retrial": [
+  {
+   "name": "New-moon days",
+   "when": "new_moon == 1",
+   "direction": "either",
+   "source": "NIFTY_FINDINGS Moon",
+   "days": 365,
+   "share_of_days": 0.050303,
+   "effect_bp": 5.967481,
+   "p": 0.437281,
+   "null_mean": 0.159096,
+   "null_sd": 7.397587,
+   "halves_bp": [
+    17.048332,
+    -5.361482
+   ],
+   "bound_bp": 20.307656,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "p_holm": 1.0
+  },
+  {
+   "name": "Waxing half of the lunar month",
+   "when": "moon_phase < 4",
+   "direction": "up",
+   "source": "NIFTY_FINDINGS Moon",
+   "days": 3561,
+   "share_of_days": 0.490766,
+   "effect_bp": -2.769711,
+   "p": 0.787106,
+   "null_mean": 0.082125,
+   "null_sd": 3.604465,
+   "halves_bp": [
+    -0.868864,
+    -2.872697
+   ],
+   "bound_bp": 9.916588,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 4.212916,
+   "p_holm": 1.0
+  },
+  {
+   "name": "Eclipse days",
+   "when": "eclipse == 1",
+   "direction": "down",
+   "source": "NIFTY_FINDINGS eclipses",
+   "days": 103,
+   "share_of_days": 0.014195,
+   "effect_bp": -9.287787,
+   "p": 0.218891,
+   "null_mean": 0.782771,
+   "null_sd": 13.698364,
+   "halves_bp": [
+    2.965812,
+    -21.645855
+   ],
+   "bound_bp": 36.919352,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 36.919352,
+   "p_holm": 1.0
+  },
+  {
+   "name": "Venus retrograde",
+   "when": "venus_retro == 1",
+   "direction": "down",
+   "source": "NIFTY_FINDINGS retrogrades",
+   "days": 541,
+   "share_of_days": 0.074559,
+   "effect_bp": 3.752955,
+   "p": 0.715142,
+   "null_mean": -0.209472,
+   "null_sd": 7.229237,
+   "halves_bp": [
+    5.209265,
+    2.204857
+   ],
+   "bound_bp": 18.131731,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 10.206877,
+   "p_holm": 1.0
+  },
+  {
+   "name": "Mars retrograde",
+   "when": "mars_retro == 1",
+   "direction": "down",
+   "source": "NIFTY_FINDINGS retrogrades",
+   "days": 645,
+   "share_of_days": 0.088892,
+   "effect_bp": 3.428021,
+   "p": 0.685657,
+   "null_mean": -0.052327,
+   "null_sd": 6.17398,
+   "halves_bp": [
+    0.806146,
+    5.70926
+   ],
+   "bound_bp": 15.581348,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 8.620653,
+   "p_holm": 1.0
+  },
+  {
+   "name": "Jupiter retrograde",
+   "when": "jupiter_retro == 1",
+   "direction": "down",
+   "source": "NIFTY_FINDINGS retrogrades",
+   "days": 2178,
+   "share_of_days": 0.300165,
+   "effect_bp": 0.252711,
+   "p": 0.55972,
+   "null_mean": -0.118711,
+   "null_sd": 2.882942,
+   "halves_bp": [
+    -2.65819,
+    3.230301
+   ],
+   "bound_bp": 6.021988,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 5.279143,
+   "p_holm": 1.0
+  },
+  {
+   "name": "Saturn retrograde",
+   "when": "saturn_retro == 1",
+   "direction": "down",
+   "source": "NIFTY_FINDINGS retrogrades",
+   "days": 2702,
+   "share_of_days": 0.372381,
+   "effect_bp": 3.752081,
+   "p": 0.915042,
+   "null_mean": 0.017102,
+   "null_sd": 2.739539,
+   "halves_bp": [
+    2.900807,
+    2.890352
+   ],
+   "bound_bp": 9.104475,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 1.634517,
+   "p_holm": 1.0
+  },
+  {
+   "name": "Jupiter in its own/exalted signs (Sagittarius, Pisces, Cancer)",
+   "when": "jupiter_sign in [8, 11, 3]",
+   "direction": "up",
+   "source": "ASTRO_LONG",
+   "days": 1778,
+   "share_of_days": 0.245039,
+   "effect_bp": -9.079829,
+   "p": 0.982009,
+   "null_mean": -0.063299,
+   "null_sd": 4.212021,
+   "halves_bp": [
+    -11.771833,
+    -3.633869
+   ],
+   "bound_bp": 17.272091,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": -0.76097,
+   "p_holm": 1.0
+  },
+  {
+   "name": "Saturn in Pisces/Aries (sade-sati style 'bad Saturn')",
+   "when": "saturn_sign in [11, 0]",
+   "direction": "down",
+   "source": "ASTRO_LONG",
+   "days": 1140,
+   "share_of_days": 0.157111,
+   "effect_bp": -3.377301,
+   "p": 0.16042,
+   "null_mean": 0.305286,
+   "null_sd": 4.17581,
+   "halves_bp": [
+    -3.525914,
+    -2.425742
+   ],
+   "bound_bp": 11.867175,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 11.867175,
+   "p_holm": 1.0
+  },
+  {
+   "name": "Moon in Rohini nakshatra (Astro creators)",
+   "when": "nakshatra == 3",
+   "direction": "up",
+   "source": "ASTRO_CREATORS",
+   "days": 277,
+   "share_of_days": 0.038175,
+   "effect_bp": 5.519972,
+   "p": 0.261869,
+   "null_mean": -0.147819,
+   "null_sd": 8.488449,
+   "halves_bp": [
+    -1.202044,
+    12.074159
+   ],
+   "bound_bp": 22.30515,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 22.30515,
+   "p_holm": 1.0
+  },
+  {
+   "name": "Monday weakness",
+   "when": "weekday == 0",
+   "direction": "down",
+   "source": "NIFTY_FINDINGS day of week",
+   "days": 1456,
+   "share_of_days": 0.200662,
+   "effect_bp": -0.060505,
+   "p": 0.535232,
+   "null_mean": -0.292186,
+   "null_sd": 4.303501,
+   "halves_bp": [
+    6.312899,
+    -6.420414
+   ],
+   "bound_bp": 8.666544,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 8.203181,
+   "p_holm": 1.0
+  },
+  {
+   "name": "Wednesday strength",
+   "when": "weekday == 2",
+   "direction": "up",
+   "source": "NIFTY_FINDINGS day of week",
+   "days": 1460,
+   "share_of_days": 0.201213,
+   "effect_bp": 6.363004,
+   "p": 0.063968,
+   "null_mean": -0.126766,
+   "null_sd": 4.23728,
+   "halves_bp": [
+    8.236497,
+    3.065976
+   ],
+   "bound_bp": 14.794839,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 14.794839,
+   "p_holm": 1.0
+  },
+  {
+   "name": "Sell in May (May-Oct weak)",
+   "when": "month >= 5 and month <= 10",
+   "direction": "down",
+   "source": "NIFTY_FINDINGS month",
+   "days": 3732,
+   "share_of_days": 0.514333,
+   "effect_bp": -0.629168,
+   "p": 0.451274,
+   "null_mean": 0.016201,
+   "null_sd": 3.799329,
+   "halves_bp": [
+    -3.168632,
+    2.324745
+   ],
+   "bound_bp": 8.092055,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 8.092055,
+   "p_holm": 1.0
+  },
+  {
+   "name": "September weakness",
+   "when": "month == 9",
+   "direction": "down",
+   "source": "seasons-turns",
+   "days": 622,
+   "share_of_days": 0.085722,
+   "effect_bp": -0.711142,
+   "p": 0.412294,
+   "null_mean": 0.299882,
+   "null_sd": 6.763509,
+   "halves_bp": [
+    2.599261,
+    -4.018843
+   ],
+   "bound_bp": 14.267501,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 14.267501,
+   "p_holm": 1.0
+  },
+  {
+   "name": "December strength (Santa)",
+   "when": "month == 12",
+   "direction": "up",
+   "source": "seasons-turns",
+   "days": 625,
+   "share_of_days": 0.086136,
+   "effect_bp": 8.640904,
+   "p": 0.07996,
+   "null_mean": -0.065165,
+   "null_sd": 6.606223,
+   "halves_bp": [
+    16.924972,
+    -0.662663
+   ],
+   "bound_bp": 21.654265,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 21.654265,
+   "p_holm": 1.0
+  },
+  {
+   "name": "Pre-Budget week strength (5 days before)",
+   "when": "pre_budget == 1",
+   "direction": "up",
+   "source": "FLOW_CYCLES",
+   "days": 145,
+   "share_of_days": 0.019983,
+   "effect_bp": -25.388759,
+   "p": 0.97951,
+   "null_mean": -0.189834,
+   "null_sd": 12.263313,
+   "halves_bp": [
+    -29.312783,
+    -21.22881
+   ],
+   "bound_bp": 49.235018,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": -1.162831,
+   "p_holm": 1.0
+  },
+  {
+   "name": "RBI policy day direction",
+   "when": "rbi == 1",
+   "direction": "either",
+   "source": "vol calendar (direction)",
+   "days": 141,
+   "share_of_days": 0.019432,
+   "effect_bp": 0.057877,
+   "p": 0.981009,
+   "null_mean": 0.436773,
+   "null_sd": 11.877609,
+   "halves_bp": [
+    0.389018,
+    -0.099179
+   ],
+   "bound_bp": 23.659011,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "p_holm": 1.0
+  },
+  {
+   "name": "Day after FOMC direction",
+   "when": "fomc_next == 1",
+   "direction": "either",
+   "source": "vol calendar (direction)",
+   "days": 244,
+   "share_of_days": 0.033627,
+   "effect_bp": 19.982436,
+   "p": 0.026987,
+   "null_mean": 0.170924,
+   "null_sd": 8.988417,
+   "halves_bp": [
+    47.158545,
+    -8.778259
+   ],
+   "bound_bp": 37.42881,
+   "meaningful_bp": 5.0,
+   "verdict": "partly",
+   "p_holm": 0.566717
+  },
+  {
+   "name": "Day after a big fall bounces (prev < -200 bp)",
+   "when": "prev_ret_bp < -200",
+   "direction": "up",
+   "source": "creator ideas (reversal)",
+   "days": 417,
+   "share_of_days": 0.05747,
+   "effect_bp": -4.500674,
+   "p": 0.769615,
+   "null_mean": 0.208755,
+   "null_sd": 6.620296,
+   "halves_bp": [
+    -13.433156,
+    32.202522
+   ],
+   "bound_bp": 17.685209,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "claimed_direction_max_bp": 8.266352,
+   "p_holm": 1.0
+  },
+  {
+   "name": "Expiry day itself",
+   "when": "exp_k == 0",
+   "direction": "either",
+   "source": "EXPIRY_EXPERIMENT",
+   "days": 319,
+   "share_of_days": 0.043964,
+   "effect_bp": 8.186839,
+   "p": 0.308846,
+   "null_mean": -0.33486,
+   "null_sd": 8.246711,
+   "halves_bp": [
+    25.266631,
+    -5.739562
+   ],
+   "bound_bp": 24.685252,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "p_holm": 1.0
+  },
+  {
+   "name": "Day after monthly expiry",
+   "when": "exp_k == 1",
+   "direction": "up",
+   "source": "EXPIRY_EXPERIMENT (exploratory candidate)",
+   "days": 318,
+   "share_of_days": 0.043826,
+   "effect_bp": 24.024065,
+   "p": 0.001499,
+   "null_mean": 0.119436,
+   "null_sd": 8.233063,
+   "halves_bp": [
+    32.217605,
+    16.50679
+   ],
+   "bound_bp": 40.041433,
+   "meaningful_bp": 5.0,
+   "verdict": "holds up",
+   "claimed_direction_max_bp": 40.041433,
+   "p_holm": 0.032984
+  },
+  {
+   "name": "Gann: 1st, 15th of the month",
+   "when": "dom in [1, 15]",
+   "direction": "either",
+   "source": "NIFTY_FINDINGS Gann",
+   "days": 431,
+   "share_of_days": 0.059399,
+   "effect_bp": 8.98002,
+   "p": 0.204398,
+   "null_mean": 0.078388,
+   "null_sd": 7.083796,
+   "halves_bp": [
+    0.905785,
+    16.610516
+   ],
+   "bound_bp": 22.785873,
+   "meaningful_bp": 5.0,
+   "verdict": "not proven",
+   "p_holm": 1.0
+  }
+ ],
+ "H10_1_calibration": {
+  "random days": {
+   "claims": 500,
+   "holds_up_rate": 0.036,
+   "p_below_05_rate": 0.044,
+   "upper_ci95_holds": 0.0563
+  },
+  "random spans": {
+   "claims": 500,
+   "holds_up_rate": 0.052,
+   "p_below_05_rate": 0.06,
+   "upper_ci95_holds": 0.075266
+  },
+  "random days-of-month": {
+   "claims": 500,
+   "holds_up_rate": 0.104,
+   "p_below_05_rate": 0.124,
+   "upper_ci95_holds": 0.134141
+  },
+  "random days-of-month, link broken": {
+   "claims": 500,
+   "holds_up_rate": 0.034,
+   "p_below_05_rate": 0.036,
+   "upper_ci95_holds": 0.05388
+  },
+  "tom_share_of_rule_days": {
+   "rules that held up": 0.222516,
+   "the rest": 0.18881
+  }
+ },
+ "H10_2_power": {
+  "scattered": {
+   "planted_bp_day": 10.0,
+   "share_of_days": 0.25,
+   "detected_rate": 0.855,
+   "holds_up_rate": 0.845
+  },
+  "clustered": {
+   "planted_bp_day": 10.0,
+   "share_of_days": 0.25,
+   "detected_rate": 0.82,
+   "holds_up_rate": 0.81
+  }
+ }
+}

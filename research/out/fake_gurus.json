@@ -1,0 +1,227 @@
+{
+ "H6_1": {
+  "David Hickson": {
+   "creator": "David Hickson",
+   "index": "SPX",
+   "calls": 144,
+   "h21": {
+    "n": 142,
+    "hit_rate": 0.542254,
+    "signed_return_pct": 0.423944,
+    "luck_percentile_hits": 90.43,
+    "luck_percentile_signed": 92.125,
+    "random_date_percentile": 94.62,
+    "always_long_hit_rate": 0.612676
+   },
+   "h63": {
+    "n": 139,
+    "hit_rate": 0.496403,
+    "signed_return_pct": -0.328633,
+    "luck_percentile_hits": 71.415,
+    "luck_percentile_signed": 56.265,
+    "random_date_percentile": 76.02,
+    "always_long_hit_rate": 0.733813
+   }
+  },
+  "Sharad Jhunjhunwala": {
+   "creator": "Sharad Jhunjhunwala",
+   "index": "NIFTY",
+   "calls": 27,
+   "h21": {
+    "n": 27,
+    "hit_rate": 0.407407,
+    "signed_return_pct": -0.307037,
+    "luck_percentile_hits": 10.515,
+    "luck_percentile_signed": 52.69,
+    "random_date_percentile": 15.44,
+    "always_long_hit_rate": 0.555556
+   },
+   "h63": {
+    "n": 26,
+    "hit_rate": 0.423077,
+    "signed_return_pct": -1.997692,
+    "luck_percentile_hits": 22.695,
+    "luck_percentile_signed": 22.665,
+    "random_date_percentile": 25.62,
+    "always_long_hit_rate": 0.730769
+   }
+  }
+ },
+ "H6_3": {
+  "months": 353,
+  "gurus": 1000,
+  "bull_share": 0.6,
+  "market_up_share": 0.575071,
+  "famous_after_2y": {
+   "record_at_fame": 0.75,
+   "best_record": 0.833333,
+   "hit_rate_after_fame": 0.522492,
+   "naive_p_value_of_typical_famous": 0.011328
+  },
+  "famous_after_3y": {
+   "record_at_fame": 0.711111,
+   "best_record": 0.75,
+   "hit_rate_after_fame": 0.518612,
+   "naive_p_value_of_typical_famous": 0.005665
+  },
+  "famous_after_5y": {
+   "record_at_fame": 0.658333,
+   "best_record": 0.683333,
+   "hit_rate_after_fame": 0.539249,
+   "naive_p_value_of_typical_famous": 0.006745
+  },
+  "best_full_record": 0.606232,
+  "share_beating_60pct_over_3y": 0.121,
+  "calls_needed_55pct": 620,
+  "calls_needed_60pct": 158
+ },
+ "H6_2": {
+  "conditions": 2780,
+  "rules_tested": 9872,
+  "horizons": [
+   1,
+   3,
+   5,
+   10,
+   21
+  ],
+  "in_sample": "Sensex Jul 1997 - Dec 2011",
+  "out_of_sample": "Jan 2012 - Dec 2026",
+  "selection": {
+   "by excess hit rate": {
+    "rules_selected": 100,
+    "in_sample_excess_pts": 26.417457,
+    "out_of_sample_excess_pts": 0.869842,
+    "out_of_sample_ci95": [
+     -13.415926,
+     18.187425
+    ],
+    "share_still_positive_oos": 0.55,
+    "t_oos_mean": 1.02144
+   },
+   "by z-score": {
+    "rules_selected": 99,
+    "in_sample_excess_pts": 21.357318,
+    "out_of_sample_excess_pts": 1.685077,
+    "out_of_sample_ci95": [
+     -10.407599,
+     16.412635
+    ],
+    "share_still_positive_oos": 0.59596,
+    "t_oos_mean": 2.250376
+   }
+  },
+  "rank_corr_is_vs_oos": 0.078681,
+  "rank_corr_p": 0.0,
+  "best_in_sample_examples": [
+   {
+    "rule": "bull for 21 days when Mars in Aquarius",
+    "in_sample_excess_pts": 35.3,
+    "out_of_sample_excess_pts": 4.7,
+    "days_in_sample": 310
+   },
+   {
+    "rule": "bull for 21 days when Rahu in Pisces",
+    "in_sample_excess_pts": 25.4,
+    "out_of_sample_excess_pts": 1.4,
+    "days_in_sample": 384
+   },
+   {
+    "rule": "bull for 10 days when Rahu in Pisces",
+    "in_sample_excess_pts": 21.7,
+    "out_of_sample_excess_pts": 2.5,
+    "days_in_sample": 384
+   },
+   {
+    "rule": "bull for 21 days when Jupiter in Libra",
+    "in_sample_excess_pts": 26.0,
+    "out_of_sample_excess_pts": 6.2,
+    "days_in_sample": 266
+   },
+   {
+    "rule": "bear for 21 days when Mars in Scorpio",
+    "in_sample_excess_pts": 24.2,
+    "out_of_sample_excess_pts": 2.6,
+    "days_in_sample": 300
+   },
+   {
+    "rule": "bear for 21 days when Jupiter in Sagittarius",
+    "in_sample_excess_pts": 23.7,
+    "out_of_sample_excess_pts": -0.9,
+    "days_in_sample": 255
+   },
+   {
+    "rule": "bull for 10 days when Mars in Aquarius",
+    "in_sample_excess_pts": 19.9,
+    "out_of_sample_excess_pts": -0.8,
+    "days_in_sample": 310
+   },
+   {
+    "rule": "bear for 21 days when Mars in Gemini",
+    "in_sample_excess_pts": 18.0,
+    "out_of_sample_excess_pts": 5.8,
+    "days_in_sample": 378
+   },
+   {
+    "rule": "bull for 21 days when Venus in Cancer",
+    "in_sample_excess_pts": 19.2,
+    "out_of_sample_excess_pts": 8.6,
+    "days_in_sample": 323
+   },
+   {
+    "rule": "bull for 21 days when Jupiter square Saturn",
+    "in_sample_excess_pts": 24.0,
+    "out_of_sample_excess_pts": -7.1,
+    "days_in_sample": 202
+   },
+   {
+    "rule": "bull for 10 days when Jupiter in Virgo",
+    "in_sample_excess_pts": 20.7,
+    "out_of_sample_excess_pts": 9.7,
+    "days_in_sample": 271
+   },
+   {
+    "rule": "bull for 21 days when Mars opposite Jupiter",
+    "in_sample_excess_pts": 19.6,
+    "out_of_sample_excess_pts": 27.6,
+    "days_in_sample": 284
+   },
+   {
+    "rule": "bull for 10 days when Venus sextile Rahu",
+    "in_sample_excess_pts": 21.7,
+    "out_of_sample_excess_pts": -10.2,
+    "days_in_sample": 227
+   },
+   {
+    "rule": "bull for 10 days when Jupiter in Libra",
+    "in_sample_excess_pts": 19.9,
+    "out_of_sample_excess_pts": 0.4,
+    "days_in_sample": 266
+   },
+   {
+    "rule": "bear for 21 days when Venus in Pisces",
+    "in_sample_excess_pts": 17.1,
+    "out_of_sample_excess_pts": -1.5,
+    "days_in_sample": 358
+   }
+  ],
+  "shift_null": {
+   "runs": 200,
+   "by z-score": {
+    "null_mean_oos_pts": 0.382962,
+    "null_95": 3.102309,
+    "p": 0.228856
+   },
+   "by excess hit rate": {
+    "null_mean_oos_pts": 0.320305,
+    "null_95": 3.268705,
+    "p": 0.402985
+   },
+   "rank_corr": {
+    "null_mean": 0.016934,
+    "null_95": 0.09206,
+    "p": 0.104478
+   }
+  }
+ }
+}

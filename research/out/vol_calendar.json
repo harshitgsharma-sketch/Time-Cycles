@@ -1,0 +1,966 @@
+{
+ "sensex": {
+  "market": "Sensex",
+  "from": "2001-01-02",
+  "to": "2026-12-11",
+  "H5_1": {
+   "Union Budget": {
+    "days": 31,
+    "log_z2_gap": 1.178837,
+    "p": 0.0014,
+    "variance_ratio": 3.061144,
+    "vr_ci95": [
+     1.689156,
+     4.584796
+    ],
+    "abs_z_ratio": 1.779176,
+    "halves_vr": {
+     "first half": 3.93,
+     "second half": 2.21
+    },
+    "p_holm": 0.009798,
+    "verdict": "holds up"
+   },
+   "RBI policy": {
+    "days": 137,
+    "log_z2_gap": 0.480563,
+    "p": 0.002,
+    "variance_ratio": 1.267404,
+    "vr_ci95": [
+     0.993216,
+     1.589394
+    ],
+    "abs_z_ratio": 1.181076,
+    "halves_vr": {
+     "first half": 1.64,
+     "second half": 1.02
+    },
+    "p_holm": 0.011998,
+    "verdict": "holds up"
+   },
+   "Election results": {
+    "days": 5,
+    "log_z2_gap": 2.173035,
+    "p": 0.004199,
+    "variance_ratio": 15.395186,
+    "vr_ci95": [
+     0.356145,
+     32.88118
+    ],
+    "abs_z_ratio": 3.675426,
+    "halves_vr": {
+     "second half": 11.18
+    },
+    "p_holm": 0.020996,
+    "verdict": "partly"
+   },
+   "NSE monthly expiry": {
+    "days": 312,
+    "log_z2_gap": 0.048178,
+    "p": 0.654069,
+    "variance_ratio": 0.971638,
+    "vr_ci95": [
+     0.799044,
+     1.164543
+    ],
+    "abs_z_ratio": 1.002983,
+    "halves_vr": {
+     "first half": 0.75,
+     "second half": 1.2
+    },
+    "p_holm": 0.729454,
+    "verdict": "ruled out (no 25% extra variance)"
+   },
+   "FOMC (next Indian day)": {
+    "days": 215,
+    "log_z2_gap": 0.332929,
+    "p": 0.011598,
+    "variance_ratio": 1.27347,
+    "vr_ci95": [
+     1.003782,
+     1.595922
+    ],
+    "abs_z_ratio": 1.145448,
+    "halves_vr": {
+     "first half": 1.36,
+     "second half": 1.18
+    },
+    "p_holm": 0.046391,
+    "verdict": "holds up"
+   },
+   "US CPI (next Indian day)": {
+    "days": 310,
+    "log_z2_gap": 0.070718,
+    "p": 0.243151,
+    "variance_ratio": 1.352024,
+    "vr_ci95": [
+     0.990608,
+     1.791833
+    ],
+    "abs_z_ratio": 1.077465,
+    "halves_vr": {
+     "first half": 1.67,
+     "second half": 1.03
+    },
+    "p_holm": 0.729454,
+    "verdict": "not proven"
+   },
+   "US option expiry (next Indian day)": {
+    "days": 311,
+    "log_z2_gap": 0.09883,
+    "p": 0.302539,
+    "variance_ratio": 1.261438,
+    "vr_ci95": [
+     0.905715,
+     1.739887
+    ],
+    "abs_z_ratio": 1.052593,
+    "halves_vr": {
+     "first half": 1.13,
+     "second half": 1.4
+    },
+    "p_holm": 0.729454,
+    "verdict": "not proven"
+   }
+  },
+  "H5_3": {
+   "from": "2012-01-01",
+   "days": 3670,
+   "event_days": 719,
+   "qlike_garch": 1.472595,
+   "qlike_with_calendar": 1.473621,
+   "improvement_pct": -0.069697,
+   "dm_t": -0.158878,
+   "p_one_sided": 0.563118,
+   "event_days_only_improvement_pct": -0.359234,
+   "final_multipliers": {
+    "Union Budget": 2.417118,
+    "RBI policy": 1.096514,
+    "Election results": 7.144559,
+    "NSE monthly expiry": 0.851714,
+    "FOMC (next Indian day)": 1.099198,
+    "US CPI (next Indian day)": 1.157851,
+    "US option expiry (next Indian day)": 1.085922
+   }
+  },
+  "H5_4": {
+   "event_share_of_days": 0.187735,
+   "event_share_of_top5pct": 0.234375,
+   "top_days": 320,
+   "event_top_days": 75,
+   "p_binomial": 0.021597,
+   "p_shuffle": 0.010495
+  },
+  "H5_1_unadjusted": {
+   "Union Budget": {
+    "days": 31,
+    "log_z2_gap": 1.178837,
+    "p": 0.0022,
+    "variance_ratio": 3.061144,
+    "vr_ci95": [
+     1.734688,
+     4.583921
+    ],
+    "abs_z_ratio": 1.779176,
+    "halves_vr": {
+     "first half": 3.93,
+     "second half": 2.21
+    },
+    "p_holm": 0.013197,
+    "verdict": "holds up"
+   },
+   "RBI policy": {
+    "days": 137,
+    "log_z2_gap": 0.480563,
+    "p": 0.0012,
+    "variance_ratio": 1.267404,
+    "vr_ci95": [
+     0.981195,
+     1.584801
+    ],
+    "abs_z_ratio": 1.181076,
+    "halves_vr": {
+     "first half": 1.64,
+     "second half": 1.02
+    },
+    "p_holm": 0.008398,
+    "verdict": "holds up"
+   },
+   "Election results": {
+    "days": 5,
+    "log_z2_gap": 2.173035,
+    "p": 0.006999,
+    "variance_ratio": 15.395186,
+    "vr_ci95": [
+     0.356145,
+     32.838362
+    ],
+    "abs_z_ratio": 3.675426,
+    "halves_vr": {
+     "second half": 11.18
+    },
+    "p_holm": 0.034993,
+    "verdict": "partly"
+   },
+   "NSE monthly expiry": {
+    "days": 312,
+    "log_z2_gap": 0.048178,
+    "p": 0.656669,
+    "variance_ratio": 0.971638,
+    "vr_ci95": [
+     0.78837,
+     1.179473
+    ],
+    "abs_z_ratio": 1.002983,
+    "halves_vr": {
+     "first half": 0.75,
+     "second half": 1.2
+    },
+    "p_holm": 0.716257,
+    "verdict": "ruled out (no 25% extra variance)"
+   },
+   "FOMC (next Indian day)": {
+    "days": 215,
+    "log_z2_gap": 0.332929,
+    "p": 0.009798,
+    "variance_ratio": 1.27347,
+    "vr_ci95": [
+     1.008046,
+     1.574326
+    ],
+    "abs_z_ratio": 1.145448,
+    "halves_vr": {
+     "first half": 1.36,
+     "second half": 1.18
+    },
+    "p_holm": 0.039192,
+    "verdict": "holds up"
+   },
+   "US CPI (next Indian day)": {
+    "days": 310,
+    "log_z2_gap": 0.070718,
+    "p": 0.238752,
+    "variance_ratio": 1.352024,
+    "vr_ci95": [
+     1.015079,
+     1.799864
+    ],
+    "abs_z_ratio": 1.077465,
+    "halves_vr": {
+     "first half": 1.67,
+     "second half": 1.03
+    },
+    "p_holm": 0.716257,
+    "verdict": "not proven"
+   },
+   "US option expiry (next Indian day)": {
+    "days": 311,
+    "log_z2_gap": 0.09883,
+    "p": 0.310138,
+    "variance_ratio": 1.261438,
+    "vr_ci95": [
+     0.885133,
+     1.714765
+    ],
+    "abs_z_ratio": 1.052593,
+    "halves_vr": {
+     "first half": 1.13,
+     "second half": 1.4
+    },
+    "p_holm": 0.716257,
+    "verdict": "not proven"
+   }
+  },
+  "biggest_days": [
+   {
+    "date": "2009-05-18",
+    "move_pct": 15.99,
+    "events": [
+     "Election results",
+     "US CPI (next Indian day)",
+     "US option expiry (next Indian day)"
+    ]
+   },
+   {
+    "date": "2020-03-23",
+    "move_pct": -14.1,
+    "events": [
+     "US option expiry (next Indian day)"
+    ]
+   },
+   {
+    "date": "2004-05-17",
+    "move_pct": -11.81,
+    "events": [
+     "US CPI (next Indian day)"
+    ]
+   },
+   {
+    "date": "2008-10-24",
+    "move_pct": -11.6,
+    "events": [
+     "RBI policy"
+    ]
+   },
+   {
+    "date": "2020-04-07",
+    "move_pct": 8.59,
+    "events": []
+   },
+   {
+    "date": "2020-03-12",
+    "move_pct": -8.53,
+    "events": [
+     "US CPI (next Indian day)"
+    ]
+   },
+   {
+    "date": "2020-03-16",
+    "move_pct": -8.29,
+    "events": [
+     "FOMC (next Indian day)"
+    ]
+   },
+   {
+    "date": "2004-05-18",
+    "move_pct": 7.93,
+    "events": [
+     "RBI policy"
+    ]
+   },
+   {
+    "date": "2008-10-31",
+    "move_pct": 7.9,
+    "events": [
+     "FOMC (next Indian day)"
+    ]
+   },
+   {
+    "date": "2008-01-21",
+    "move_pct": -7.7,
+    "events": [
+     "US option expiry (next Indian day)"
+    ]
+   },
+   {
+    "date": "2009-01-07",
+    "move_pct": -7.52,
+    "events": []
+   },
+   {
+    "date": "2008-10-10",
+    "move_pct": -7.33,
+    "events": [
+     "FOMC (next Indian day)"
+    ]
+   },
+   {
+    "date": "2008-10-13",
+    "move_pct": 7.16,
+    "events": []
+   },
+   {
+    "date": "2006-05-18",
+    "move_pct": -7.0,
+    "events": [
+     "US CPI (next Indian day)"
+    ]
+   },
+   {
+    "date": "2008-11-11",
+    "move_pct": -6.84,
+    "events": []
+   },
+   {
+    "date": "2020-03-25",
+    "move_pct": 6.75,
+    "events": []
+   },
+   {
+    "date": "2006-06-15",
+    "move_pct": 6.67,
+    "events": [
+     "US CPI (next Indian day)"
+    ]
+   },
+   {
+    "date": "2008-01-25",
+    "move_pct": 6.41,
+    "events": []
+   },
+   {
+    "date": "2004-05-14",
+    "move_pct": -6.3,
+    "events": []
+   },
+   {
+    "date": "2008-03-17",
+    "move_pct": -6.22,
+    "events": [
+     "US CPI (next Indian day)"
+    ]
+   },
+   {
+    "date": "2001-03-13",
+    "move_pct": -6.22,
+    "events": []
+   },
+   {
+    "date": "2009-05-04",
+    "move_pct": 6.22,
+    "events": [
+     "FOMC (next Indian day)"
+    ]
+   },
+   {
+    "date": "2020-05-04",
+    "move_pct": -6.12,
+    "events": []
+   },
+   {
+    "date": "2015-08-24",
+    "move_pct": -6.12,
+    "events": [
+     "US option expiry (next Indian day)"
+    ]
+   },
+   {
+    "date": "2008-10-29",
+    "move_pct": 6.1,
+    "events": [
+     "NSE monthly expiry"
+    ]
+   }
+  ]
+ },
+ "nifty": {
+  "market": "Nifty 50",
+  "from": "2011-01-03",
+  "to": "2026-12-11",
+  "H5_1": {
+   "Union Budget": {
+    "days": 19,
+    "log_z2_gap": 0.849164,
+    "p": 0.053589,
+    "variance_ratio": 2.40495,
+    "vr_ci95": [
+     0.971528,
+     4.156429
+    ],
+    "abs_z_ratio": 1.549036,
+    "halves_vr": {
+     "first half": 2.02,
+     "second half": 2.72
+    },
+    "p_holm": 0.214357,
+    "verdict": "not proven"
+   },
+   "RBI policy": {
+    "days": 105,
+    "log_z2_gap": 0.286368,
+    "p": 0.069786,
+    "variance_ratio": 1.139997,
+    "vr_ci95": [
+     0.850751,
+     1.491561
+    ],
+    "abs_z_ratio": 1.114368,
+    "halves_vr": {
+     "first half": 1.39,
+     "second half": 0.9
+    },
+    "p_holm": 0.214357,
+    "verdict": "not proven"
+   },
+   "NSE monthly expiry": {
+    "days": 192,
+    "log_z2_gap": 0.233617,
+    "p": 0.092981,
+    "variance_ratio": 1.12197,
+    "vr_ci95": [
+     0.878112,
+     1.412051
+    ],
+    "abs_z_ratio": 1.085403,
+    "halves_vr": {
+     "first half": 1.12,
+     "second half": 1.13
+    },
+    "p_holm": 0.214357,
+    "verdict": "not proven"
+   },
+   "FOMC (next Indian day)": {
+    "days": 129,
+    "log_z2_gap": 0.405142,
+    "p": 0.005999,
+    "variance_ratio": 1.157483,
+    "vr_ci95": [
+     0.886105,
+     1.476738
+    ],
+    "abs_z_ratio": 1.122959,
+    "halves_vr": {
+     "first half": 1.11,
+     "second half": 1.2
+    },
+    "p_holm": 0.035993,
+    "verdict": "partly"
+   },
+   "US CPI (next Indian day)": {
+    "days": 190,
+    "log_z2_gap": 0.06283,
+    "p": 0.39812,
+    "variance_ratio": 1.056197,
+    "vr_ci95": [
+     0.772484,
+     1.428714
+    ],
+    "abs_z_ratio": 1.004398,
+    "halves_vr": {
+     "first half": 0.96,
+     "second half": 1.15
+    },
+    "p_holm": 0.39812,
+    "verdict": "not proven"
+   },
+   "US option expiry (next Indian day)": {
+    "days": 191,
+    "log_z2_gap": 0.388751,
+    "p": 0.014797,
+    "variance_ratio": 1.483518,
+    "vr_ci95": [
+     1.035322,
+     2.1257
+    ],
+    "abs_z_ratio": 1.177472,
+    "halves_vr": {
+     "first half": 1.49,
+     "second half": 1.48
+    },
+    "p_holm": 0.073985,
+    "verdict": "partly"
+   }
+  },
+  "H5_3": {
+   "from": "2012-01-01",
+   "days": 3668,
+   "event_days": 719,
+   "qlike_garch": 1.505084,
+   "qlike_with_calendar": 1.510623,
+   "improvement_pct": -0.36798,
+   "dm_t": -1.603138,
+   "p_one_sided": 0.945548,
+   "event_days_only_improvement_pct": -1.893677,
+   "final_multipliers": {
+    "Union Budget": 1.942907,
+    "RBI policy": 1.039874,
+    "Election results": 4.979954,
+    "NSE monthly expiry": 1.022442,
+    "FOMC (next Indian day)": 1.054142,
+    "US CPI (next Indian day)": 0.96705,
+    "US option expiry (next Indian day)": 1.32099
+   }
+  },
+  "H5_4": {
+   "event_share_of_days": 0.195396,
+   "event_share_of_top5pct": 0.280612,
+   "top_days": 196,
+   "event_top_days": 55,
+   "p_binomial": 0.002516,
+   "p_shuffle": 0.004498
+  },
+  "H5_1_unadjusted": {
+   "Union Budget": {
+    "days": 19,
+    "log_z2_gap": 0.849164,
+    "p": 0.056589,
+    "variance_ratio": 2.40495,
+    "vr_ci95": [
+     1.066748,
+     4.11482
+    ],
+    "abs_z_ratio": 1.549036,
+    "halves_vr": {
+     "first half": 2.02,
+     "second half": 2.72
+    },
+    "p_holm": 0.226355,
+    "verdict": "not proven"
+   },
+   "RBI policy": {
+    "days": 105,
+    "log_z2_gap": 0.286368,
+    "p": 0.068186,
+    "variance_ratio": 1.139997,
+    "vr_ci95": [
+     0.85339,
+     1.476166
+    ],
+    "abs_z_ratio": 1.114368,
+    "halves_vr": {
+     "first half": 1.39,
+     "second half": 0.9
+    },
+    "p_holm": 0.226355,
+    "verdict": "not proven"
+   },
+   "NSE monthly expiry": {
+    "days": 192,
+    "log_z2_gap": 0.233617,
+    "p": 0.095381,
+    "variance_ratio": 1.12197,
+    "vr_ci95": [
+     0.871301,
+     1.413998
+    ],
+    "abs_z_ratio": 1.085403,
+    "halves_vr": {
+     "first half": 1.12,
+     "second half": 1.13
+    },
+    "p_holm": 0.226355,
+    "verdict": "not proven"
+   },
+   "FOMC (next Indian day)": {
+    "days": 129,
+    "log_z2_gap": 0.405142,
+    "p": 0.008798,
+    "variance_ratio": 1.157483,
+    "vr_ci95": [
+     0.877578,
+     1.49551
+    ],
+    "abs_z_ratio": 1.122959,
+    "halves_vr": {
+     "first half": 1.11,
+     "second half": 1.2
+    },
+    "p_holm": 0.052789,
+    "verdict": "partly"
+   },
+   "US CPI (next Indian day)": {
+    "days": 190,
+    "log_z2_gap": 0.06283,
+    "p": 0.403919,
+    "variance_ratio": 1.056197,
+    "vr_ci95": [
+     0.767431,
+     1.423529
+    ],
+    "abs_z_ratio": 1.004398,
+    "halves_vr": {
+     "first half": 0.96,
+     "second half": 1.15
+    },
+    "p_holm": 0.403919,
+    "verdict": "not proven"
+   },
+   "US option expiry (next Indian day)": {
+    "days": 191,
+    "log_z2_gap": 0.388751,
+    "p": 0.010798,
+    "variance_ratio": 1.483518,
+    "vr_ci95": [
+     1.025656,
+     2.1097
+    ],
+    "abs_z_ratio": 1.177472,
+    "halves_vr": {
+     "first half": 1.49,
+     "second half": 1.48
+    },
+    "p_holm": 0.053989,
+    "verdict": "partly"
+   }
+  },
+  "biggest_days": [
+   {
+    "date": "2020-03-23",
+    "move_pct": -13.9,
+    "events": [
+     "US option expiry (next Indian day)"
+    ]
+   },
+   {
+    "date": "2020-03-12",
+    "move_pct": -8.67,
+    "events": [
+     "US CPI (next Indian day)"
+    ]
+   },
+   {
+    "date": "2020-04-07",
+    "move_pct": 8.4,
+    "events": []
+   },
+   {
+    "date": "2020-03-16",
+    "move_pct": -7.92,
+    "events": [
+     "FOMC (next Indian day)"
+    ]
+   },
+   {
+    "date": "2020-03-25",
+    "move_pct": 6.41,
+    "events": []
+   },
+   {
+    "date": "2024-06-04",
+    "move_pct": -6.11,
+    "events": [
+     "Election results"
+    ]
+   },
+   {
+    "date": "2015-08-24",
+    "move_pct": -6.1,
+    "events": [
+     "US option expiry (next Indian day)"
+    ]
+   },
+   {
+    "date": "2020-05-04",
+    "move_pct": -5.92,
+    "events": []
+   },
+   {
+    "date": "2020-03-18",
+    "move_pct": -5.72,
+    "events": []
+   },
+   {
+    "date": "2020-03-20",
+    "move_pct": 5.67,
+    "events": []
+   },
+   {
+    "date": "2019-09-20",
+    "move_pct": 5.18,
+    "events": []
+   },
+   {
+    "date": "2020-03-09",
+    "move_pct": -5.02,
+    "events": []
+   },
+   {
+    "date": "2022-02-24",
+    "move_pct": -4.9,
+    "events": [
+     "NSE monthly expiry"
+    ]
+   },
+   {
+    "date": "2021-02-01",
+    "move_pct": 4.63,
+    "events": [
+     "Union Budget"
+    ]
+   },
+   {
+    "date": "2020-03-30",
+    "move_pct": -4.48,
+    "events": []
+   },
+   {
+    "date": "2011-09-22",
+    "move_pct": -4.17,
+    "events": [
+     "FOMC (next Indian day)"
+    ]
+   },
+   {
+    "date": "2013-08-16",
+    "move_pct": -4.17,
+    "events": [
+     "US CPI (next Indian day)"
+    ]
+   },
+   {
+    "date": "2020-04-01",
+    "move_pct": -4.08,
+    "events": []
+   },
+   {
+    "date": "2020-04-09",
+    "move_pct": 4.07,
+    "events": []
+   },
+   {
+    "date": "2013-09-03",
+    "move_pct": -3.84,
+    "events": []
+   },
+   {
+    "date": "2021-02-26",
+    "move_pct": -3.84,
+    "events": []
+   },
+   {
+    "date": "2020-03-26",
+    "move_pct": 3.82,
+    "events": [
+     "NSE monthly expiry"
+    ]
+   },
+   {
+    "date": "2020-02-28",
+    "move_pct": -3.78,
+    "events": []
+   },
+   {
+    "date": "2020-03-31",
+    "move_pct": 3.75,
+    "events": []
+   },
+   {
+    "date": "2025-05-12",
+    "move_pct": 3.75,
+    "events": []
+   }
+  ]
+ },
+ "H5_2_india_vix": {
+  "Union Budget": {
+   "events": 22,
+   "pre_5d_pct": 3.703463,
+   "across_event_pct": -12.710438,
+   "p_pre_rise": 0.056189,
+   "p_post_fall": 0.0002,
+   "share_events_post_fall": 0.909091
+  },
+  "Election results": {
+   "events": 4,
+   "pre_5d_pct": -5.060668,
+   "across_event_pct": -22.913297,
+   "p_pre_rise": 0.814837,
+   "p_post_fall": 0.0002,
+   "share_events_post_fall": 0.75
+  },
+  "RBI policy": {
+   "events": 118,
+   "pre_5d_pct": -0.307505,
+   "across_event_pct": -1.543518,
+   "p_pre_rise": 0.584683,
+   "p_post_fall": 0.011998,
+   "share_events_post_fall": 0.652542
+  }
+ },
+ "storm_calendar": [
+  {
+   "date": "2026-12-21",
+   "kind": "US option expiry (next Indian day)",
+   "label": "US monthly options expiry 18 Dec",
+   "variance_multiplier": 1.09
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "NSE monthly expiry",
+   "label": "Nifty monthly expiry (holiday may move it a day earlier)",
+   "variance_multiplier": 0.85
+  },
+  {
+   "date": "2027-01-18",
+   "kind": "US option expiry (next Indian day)",
+   "label": "US monthly options expiry 15 Jan",
+   "variance_multiplier": 1.09
+  },
+  {
+   "date": "2027-01-26",
+   "kind": "NSE monthly expiry",
+   "label": "Nifty monthly expiry (holiday may move it a day earlier)",
+   "variance_multiplier": 0.85
+  },
+  {
+   "date": "2027-01-28",
+   "kind": "FOMC (next Indian day)",
+   "label": "Fed decision 27 Jan",
+   "variance_multiplier": 1.1
+  },
+  {
+   "date": "2027-02-01",
+   "kind": "Union Budget",
+   "label": "Union Budget 2027-28 (expected 1 Feb)",
+   "variance_multiplier": 2.42
+  },
+  {
+   "date": "2027-02-22",
+   "kind": "US option expiry (next Indian day)",
+   "label": "US monthly options expiry 19 Feb",
+   "variance_multiplier": 1.09
+  },
+  {
+   "date": "2027-02-23",
+   "kind": "NSE monthly expiry",
+   "label": "Nifty monthly expiry (holiday may move it a day earlier)",
+   "variance_multiplier": 0.85
+  },
+  {
+   "date": "2027-03-18",
+   "kind": "FOMC (next Indian day)",
+   "label": "Fed decision 17 Mar",
+   "variance_multiplier": 1.1
+  },
+  {
+   "date": "2027-03-22",
+   "kind": "US option expiry (next Indian day)",
+   "label": "US monthly options expiry 19 Mar",
+   "variance_multiplier": 1.09
+  },
+  {
+   "date": "2027-03-30",
+   "kind": "NSE monthly expiry",
+   "label": "Nifty monthly expiry (holiday may move it a day earlier)",
+   "variance_multiplier": 0.85
+  },
+  {
+   "date": "2027-04-19",
+   "kind": "US option expiry (next Indian day)",
+   "label": "US monthly options expiry 16 Apr",
+   "variance_multiplier": 1.09
+  },
+  {
+   "date": "2027-04-27",
+   "kind": "NSE monthly expiry",
+   "label": "Nifty monthly expiry (holiday may move it a day earlier)",
+   "variance_multiplier": 0.85
+  },
+  {
+   "date": "2027-04-29",
+   "kind": "FOMC (next Indian day)",
+   "label": "Fed decision 28 Apr",
+   "variance_multiplier": 1.1
+  },
+  {
+   "date": "2027-05-24",
+   "kind": "US option expiry (next Indian day)",
+   "label": "US monthly options expiry 21 May",
+   "variance_multiplier": 1.09
+  },
+  {
+   "date": "2027-05-25",
+   "kind": "NSE monthly expiry",
+   "label": "Nifty monthly expiry (holiday may move it a day earlier)",
+   "variance_multiplier": 0.85
+  },
+  {
+   "date": "2027-06-10",
+   "kind": "FOMC (next Indian day)",
+   "label": "Fed decision 09 Jun",
+   "variance_multiplier": 1.1
+  },
+  {
+   "date": "2027-06-21",
+   "kind": "US option expiry (next Indian day)",
+   "label": "US monthly options expiry 18 Jun",
+   "variance_multiplier": 1.09
+  },
+  {
+   "date": "2027-06-29",
+   "kind": "NSE monthly expiry",
+   "label": "Nifty monthly expiry (holiday may move it a day earlier)",
+   "variance_multiplier": 0.85
+  }
+ ]
+}
