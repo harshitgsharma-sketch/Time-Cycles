@@ -57,6 +57,9 @@ See [IMPROVEMENTS.md](IMPROVEMENTS.md) for the critical review: 10 improvements 
 
 ## Site structure
 
+- **Ten new tests** (`lab.html`): the December 2026 studies, pre-registered in [research/PREREGISTRATION.md](research/PREREGISTRATION.md); data from `areas/lab_page.py`
+- **Cycle Court** (`court.html`): try any timing claim in the browser against every shift of the calendar; same test as `research/cycle_court.py`
+- **Forward ledger** (`ledger.html`): dated, hash-chained predictions. Update monthly with `research/ledger.py resolve` then `issue`, and commit `research/ledger/` and `dashboard/data/ledger.js`
 - **Findings** (`index.html`): every claim grouped by verdict (holds up / partly / doesn't / can't be tested), one plain sentence each
 - **Where we are now** (`now.html`): today's readings with a trust label
 - **All claims** (`claims.html`): search and filter by verdict, market, time scale and area; filters live in the URL so views can be shared

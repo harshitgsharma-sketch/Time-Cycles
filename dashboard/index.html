@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Time Cycles</title>
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <style>
   .hero { margin: 4px 0 8px; }
   .hero h1 { font-size: clamp(30px, 4vw, 42px); }
@@ -42,6 +42,9 @@
         <a href="now.html"><b>Where we are now</b><span>Today's readings, with how far to trust each one</span></a>
         <a href="claims.html"><b>Search all claims</b><span>Filter by verdict, market and time scale</span></a>
         <a href="map.html"><b>Cycle map</b><span>Every cycle on one time scale, from days to centuries</span></a>
+        <a href="lab.html"><b>Ten new tests</b><span>December 2026: expiry rules, 29 markets, tax, fake gurus</span></a>
+        <a href="court.html"><b>Cycle Court</b><span>Try your own timing claim on 29 years of the Sensex</span></a>
+        <a href="ledger.html"><b>Forward ledger</b><span>Predictions made before the fact, then scored</span></a>
         <a href="area.html?id=a1"><b>How we test</b><span>Why most chart 'cycles' are noise</span></a>
         <a href="nifty.html"><b>Nifty 50 deep dive</b><span>36 years of NSE data vs Hurst, Gann and the planets</span></a>
       </div>
@@ -53,8 +56,8 @@
     </div>
   </div>
 </div>
-<script src="assets/glossary.js"></script>
-<script src="assets/render.js?v=3"></script>
+<script src="assets/glossary.js?v=2"></script>
+<script src="assets/render.js?v=4"></script>
 <script src="data/hub.js"></script>
 <script>
 shell("home");
@@ -74,7 +77,7 @@ function render() {
   document.getElementById("lead").innerHTML =
     `We tested <b>${claims.length} claims</b> about rhythms in markets, economies, history and nature${sel === "all" ? "" : ` (${sel} and global)`}. ` +
     `<b>${by("supported").length}</b> hold up, ${by("mixed").length} partly hold, ${by("not supported").length} don't, and ${by("descriptive").length} can't be tested. ` +
-    `What holds up: natural cycles like the Sun's, the yield curve as a recession warning, and valuation as a guide to 10-year returns. Market-timing cycles don't.`;
+    `What holds up: natural cycles like the Sun's, the yield curve as a recession warning, valuation as a guide to 10-year returns, and the days when markets move most. Timing effects that do show up tend to fade, and tax takes what's left.`;
   const present = VERDICT_ORDER.filter(v => by(v).length);
   document.getElementById("tally").innerHTML =
     `<div class="bar">${present.map(v => `<a class="${vcls(v)}" href="#g-${slug(v)}" style="flex:${by(v).length}" title="${by(v).length} ${VERDICT[v]}" aria-label="${by(v).length} claims: ${VERDICT[v]}"></a>`).join("")}</div>` +

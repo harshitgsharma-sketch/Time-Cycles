@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycle Court</title>
+<link rel="stylesheet" href="assets/site.css?v=3">
+<style>
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+  .presets button, .vals button { font: inherit; font-size: 13.5px; min-height: 34px; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); cursor: pointer; }
+  .presets button:hover, .vals button:hover { border-color: var(--accent); }
+  .presets button[aria-pressed="true"], .vals button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--card); }
+  .build { display: grid; gap: 16px; }
+  .cond { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+  .cond legend, .dir-l { font-weight: 650; font-size: 14px; padding: 0; margin-bottom: 6px; }
+  .cond select { max-width: 360px; width: 100%; }
+  .vals { display: flex; flex-wrap: wrap; gap: 6px; }
+  .vals button { min-width: 38px; }
+  #verdict { margin-top: 20px; }
+  .tries { font-size: 14px; color: var(--muted); max-width: 72ch; margin: 12px 0 0; }
+  .charts { margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Site"></nav>
+  <div class="main">
+    <button class="menu-btn" type="button" aria-label="Open menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Menu</button>
+    <div class="wrap">
+      <header>
+        <h1>Cycle Court</h1>
+        <p class="q">Put a timing claim on trial. Pick the days it's about, and see whether 29 years of Sensex returns back it.</p>
+      </header>
+      <section class="card">
+        <h2>The claim</h2>
+        <p class="help">Pick a known claim, or build your own.</p>
+        <div class="presets" id="presets" role="group" aria-label="Known claims"></div>
+        <details class="more" id="builder"><summary>Build your own claim</summary>
+        <div class="build" style="margin-top:14px">
+          <fieldset class="cond" id="c0"><legend>On days when</legend></fieldset>
+          <fieldset class="cond" id="c1"><legend>and also (optional)</legend></fieldset>
+          <div><div class="dir-l" id="dl">the Sensex is</div><span class="seg" role="group" aria-labelledby="dl" id="dir"></span></div>
+        </div></details>
+      </section>
+      <div id="verdict" aria-live="polite"></div>
+      <div class="grid charts" id="charts" hidden>
+        <section class="card"><h2>Could luck do this?</h2><p class="help">The grey bars are the same pattern of days slid along the calendar to every other position, so the link to the claim is broken. The line is the real result.</p><div class="chart" id="h1" style="height:280px"></div></section>
+        <section class="card"><h2>Does it show up in every era?</h2><p class="help">Extra return on the claim's days in each five-year stretch. A real effect should mostly point one way.</p><div class="chart" id="h2" style="height:280px"></div></section>
+      </div>
+      <details class="method-group"><summary>How the court decides</summary>
+        <div class="card"><div class="html"><ul>
+          <li><b>Holds up:</b> luck beats it less than 5% of the time, both halves of the history agree, and it's at least 2.5 hundredths of a percent a day.</li>
+          <li><b>Partly:</b> passes the luck test but not the rest.</li>
+          <li><b>Ruled out:</b> any effect is smaller than 0.05% a day.</li>
+          <li><b>Not proven:</b> no effect found, but there aren't enough days to rule a useful one out.</li></ul>
+          <p>We tested the court on itself. Given 500 made-up claims, it wrongly passed about 4%. Given a planted effect of 0.10% a day on a quarter of days, it found it 82–86% of the time. Details: <code>research/CYCLE_COURT.md</code>.</p>
+          <p>Returns are close to close, without dividends, costs or tax. Planet signs are sidereal, as used in Indian astrology.</p></div></div>
+      </details>
+      <footer id="foot"></footer>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js"></script>
+<script src="assets/glossary.js?v=2"></script>
+<script src="assets/render.js?v=4"></script>
+<script src="data/hub.js"></script>
+<script src="data/court.js"></script>
+<script src="assets/court.js?v=1"></script>
+</body>
+</html>

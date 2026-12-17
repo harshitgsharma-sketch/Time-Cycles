@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forward Ledger</title>
+<link rel="stylesheet" href="assets/site.css?v=3">
+<style>
+  .led td, .led th { text-align: left; vertical-align: top; }
+  .led td:first-child { white-space: nowrap; }
+  .led .num-c { text-align: right; white-space: nowrap; }
+  .hash { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; overflow-wrap: anywhere; color: var(--muted); }
+  @media (max-width: 600px) { .led td:first-child { white-space: normal; min-width: 52px; } .led th, .led td { padding: 8px 5px; } }
+  .stack { display: grid; gap: 16px; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Site"></nav>
+  <div class="main">
+    <button class="menu-btn" type="button" aria-label="Open menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Menu</button>
+    <div class="wrap">
+      <header>
+        <h1>Forward ledger</h1>
+        <p class="q">Predictions written down before the dates they cover, then scored. No editing afterwards: each entry is locked to the one before it.</p>
+      </header>
+      <div id="state" aria-live="polite"></div>
+      <div class="stack" id="body"></div>
+      <details class="method-group"><summary>How the ledger works</summary>
+        <div class="card"><div class="html"><ul>
+          <li><b>Locked.</b> Each entry carries a SHA-256 fingerprint of itself and the entry before. Change or delete an old one and every later fingerprint stops matching. Your browser just checked them all.</li>
+          <li><b>What that can't catch.</b> Someone with access could rebuild the whole list. Publishing on GitHub is what fixes the date, because others can then hold a copy.</li>
+          <li><b>Probabilities</b> are the signal's past hit rate, pulled toward the usual rate as if 20 ordinary cases had been added.</li>
+          <li><b>The control</b> is a random four-day window each month. It should show no skill.</li>
+          <li><b>Scoring</b> uses the Brier score: the squared gap between the probability and what happened. A signal earns its place only if its score beats simply quoting the usual rate.</li></ul></div></div>
+      </details>
+      <footer id="foot"></footer>
+    </div>
+  </div>
+</div>
+<script src="assets/glossary.js?v=2"></script>
+<script src="assets/render.js?v=4"></script>
+<script src="data/hub.js"></script>
+<script src="data/ledger.js"></script>
+<script>
+shell("ledger");
+const L = window.LEDGER.rows.map(r => ({ ...r, body: JSON.parse(r.raw) }));
+const preds = L.filter(r => r.body.type === "prediction"), res = new Map(L.filter(r => r.body.type === "result").map(r => [r.body.id, r.body]));
+const day = s => new Date(s + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const pc = x => `${Math.round(100 * x)}%`;
+const SIG = s => ({ "Bigger move: US option expiry (next Indian day)": "Bigger move after US option expiry", "Bigger move: FOMC (next Indian day)": "Bigger move after a Fed decision", "Bigger move: Union Budget": "Bigger move on Budget day", "Bigger move: RBI policy": "Bigger move on RBI policy day", "Control: random window": "Control: random days" }[s] || s);
+
+async function check() {
+  const enc = new TextEncoder(); let prev = "0".repeat(64);
+  for (let i = 0; i < L.length; i++) {
+    const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(prev + L[i].raw)))].map(b => b.toString(16).padStart(2, "0")).join("");
+    if (L[i].prev !== prev || L[i].hash !== h) return i;
+    prev = h;
+  }
+  return -1;
+}
+function state(cls, pill, take, ev) {
+  document.getElementById("state").innerHTML = `<div class="verdict-block ${cls}"><span class="vpill ${cls}">${pill}</span><p class="take">${take}</p><div class="ev">${ev}</div></div>`;
+}
+const open = preds.filter(p => !res.has(p.body.id)), done = preds.filter(p => res.has(p.body.id));
+const take = done.length ? `${done.length} predictions scored, ${open.length} still open.` : `${open.length} predictions are on record. None has been scored yet.`;
+const need = "Expect a slow verdict: monthly signals need years, not weeks, to separate skill from luck.";
+if (window.crypto && crypto.subtle) check().then(bad => bad < 0
+  ? state("v-supported", `Intact: ${L.length} entries checked`, take, `${need} Latest fingerprint: <span class="hash">${L[L.length - 1].hash}</span>`)
+  : state("v-error", "Broken", `Entry ${bad + 1} doesn't match its fingerprint.`, "Something in the record was changed after it was written. Don't trust the entries from there on."));
+else state("v-none", "Not checked", take, `${need} This browser can't check fingerprints on an insecure page. Open the https version.`);
+
+const bySig = {};
+for (const p of done) (bySig[p.body.signal] = bySig[p.body.signal] || []).push([p.body, res.get(p.body.id)]);
+const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+document.getElementById("body").innerHTML =
+  (done.length ? `<section class="card"><h2>Score so far</h2><p class="help">A lower Brier score is better. "Usual rate" is the score from always quoting the ordinary odds.</p><div class="tbl"><table><thead><tr><th>Signal</th><th>Scored</th><th>Right</th><th>Expected</th><th>Brier</th><th>Usual rate</th></tr></thead><tbody>${
+    Object.entries(bySig).map(([s, x]) => `<tr><td>${esc(SIG(s))}</td><td>${x.length}</td><td>${pc(avg(x.map(q => q[1].hit)))}</td><td>${pc(avg(x.map(q => q[0].prob)))}</td><td>${avg(x.map(q => q[1].brier)).toFixed(3)}</td><td>${avg(x.map(q => q[1].brier_base)).toFixed(3)}</td></tr>`).join("")}</tbody></table></div></section>` : "") +
+  `<section class="card"><h2>Open predictions</h2><p class="help">"Chance" is our estimate. "Usual" is how often it happens on ordinary days. The gap between them is all the signal claims to add.</p><div class="tbl" style="max-height:none"><table class="led"><thead><tr><th>From</th><th>Prediction for the Nifty 50</th><th class="num-c">Chance</th><th class="num-c">Usual</th></tr></thead><tbody>${
+    open.map(p => `<tr><td>${day(p.body.opens)}</td><td><b>${esc(SIG(p.body.signal))}</b><br><span class="sub">${esc(p.body.claim)}</span></td><td class="num-c">${pc(p.body.prob)}</td><td class="num-c">${pc(p.body.base)}</td></tr>`).join("")}</tbody></table></div></section>` +
+  (done.length ? `<section class="card"><h2>Scored predictions</h2><div class="tbl" style="max-height:none"><table class="led"><thead><tr><th>Closed</th><th>Prediction</th><th class="num-c">Chance</th><th class="num-c">Nifty</th><th>Result</th></tr></thead><tbody>${
+    done.slice().reverse().map(p => { const r = res.get(p.body.id); return `<tr><td>${day(r.exit)}</td><td><b>${esc(SIG(p.body.signal))}</b><br><span class="sub">${esc(p.body.claim)}</span></td><td class="num-c">${pc(p.body.prob)}</td><td class="num-c">${r.return_pct > 0 ? "+" : ""}${r.return_pct.toFixed(2)}%</td><td>${r.hit ? "Right" : "Wrong"}</td></tr>`; }).join("")}</tbody></table></div></section>` : "");
+document.getElementById("foot").innerHTML = `Started ${day(L[0].body.at.slice(0, 10))}. The record itself is <code>research/ledger/predictions.jsonl</code> in the repo. Research tool, not trading advice.`;
+</script>
+</body>
+</html>

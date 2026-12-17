@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 
 from cycles import page, sources
 from cycles.history import HISTORY
-from areas import research
+from areas import lab_page, research
 
 AREAS = ["a1_lab", "a2_economic", "a3_credit", "a4_monetary", "a5_market", "a6_sentiment",
          "a7_sectors", "a8_demography", "a9_geopolitics", "a10_nature"]
@@ -65,7 +65,7 @@ def main():
             card["href"] = href
             card["datasets"] = area["datasets"]
             for c in area.get("claims", []):
-                c.update(area=aid, area_title=area["title"], href=href + ("#" + page.slug(c["panel"]) if c.get("panel") else ""))
+                c.update(area=aid, area_title=area["title"], href=c.get("href") or href + ("#" + page.slug(c["panel"]) if c.get("panel") else ""))
                 claims.append(c)
             for n in area.get("now", []):
                 n.update(area=aid, area_title=area["title"], href=href)
@@ -83,6 +83,7 @@ def main():
 
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     page.write_hub(sorted(cards, key=lambda c: c["num"]), generated, claims, now, HISTORY)
+    lab_page.write()  # New tests page, upcoming events
     print(f"{len(claims)} claims, {len(now)} current readings → dashboard/data/hub.js")
     print("open http://localhost:8777 after: python3 -m http.server 8777 --directory dashboard")
 

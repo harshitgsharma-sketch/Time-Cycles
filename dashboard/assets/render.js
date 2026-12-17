@@ -146,6 +146,10 @@
       ${link("now.html", "Where we are now", "now")}
       ${link("claims.html", "All claims", "claims")}
       ${link("map.html", "Cycle map", "map")}
+      <h3>Put to the test</h3>
+      ${link("lab.html", "Ten new tests", "lab")}
+      ${link("court.html", "Cycle Court", "court")}
+      ${link("ledger.html", "Forward ledger", "ledger")}
       <h3>Ten areas</h3>
       ${H.areas.map(a => `<a class="nav ${vcls(a.status)}" href="${a.href}" ${a.id === active ? 'aria-current="page"' : ""} title="${esc(VERDICT[a.status] || a.status)}">
         <span><span class="n">${a.num}</span>${esc(a.title)}</span><span class="dot"></span></a>`).join("")}

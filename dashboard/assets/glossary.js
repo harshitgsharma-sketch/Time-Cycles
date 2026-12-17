@@ -24,4 +24,12 @@ window.GLOSSARY = [
   { term: "CAPE", aliases: [], def: "Shiller's cyclically adjusted P/E: price divided by the average of the last 10 years' inflation-adjusted earnings. High CAPE = expensive market." },
   { term: "ENSO", aliases: ["El Niño", "La Niña"], def: "El Niño–Southern Oscillation: Pacific ocean temperatures swinging between warm (El Niño) and cool (La Niña) every 2–7 years, affecting weather and crops." },
   { term: "AMO", aliases: ["Atlantic Multidecadal Oscillation"], def: "Slow warm and cool phases of North Atlantic temperatures, each lasting decades." },
+  { term: "Basis point (bp)", aliases: ["bp", "basis points", "bp/day"], def: "One hundredth of a percent. 10 bp a day is 0.10%." },
+  { term: "Monthly expiry", aliases: ["expiry", "F&O expiry"], def: "The day a month's index futures and options settle in India: the last Thursday of the month until August 2025, the last Tuesday since." },
+  { term: "Turn of the month", aliases: [], def: "The last trading day of a month and the first three of the next. Stocks have tended to rise then in most countries." },
+  { term: "Sharpe ratio", aliases: ["Sharpe", "deflated Sharpe"], def: "Return above cash divided by how much returns swing. Higher means more reward for the risk. A deflated Sharpe allows for how many strategies were tried." },
+  { term: "Survivorship bias", aliases: ["survivorship"], def: "Testing only on companies that are still around or still in the index, which makes the past look better than it was." },
+  { term: "Pre-registered", aliases: ["preregistered", "pre-registration"], def: "The question, data and pass mark were written down before the result was seen, so they couldn't be adjusted to fit." },
+  { term: "Brier score", aliases: ["Brier"], def: "How far a probability was from what happened, squared. 0 is perfect; always saying 50% scores 0.25." },
+  { term: "Variance", aliases: [], def: "The average squared size of moves. Four times the variance means moves about twice as big." },
 ];
