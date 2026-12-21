@@ -1,0 +1,11 @@
+id,said_on,source,window_start,window_end,asset,claim,test,evidence
+F1,2026-11-18,hm32UxQF9ew,2026-11-18,2026-12-31,NIFTY,Nifty falls by end of December,return_below_zero,"Nifty will definitely fall ... end of December"
+F2,2026-11-18,hm32UxQF9ew,2027-01-01,2027-03-31,NIFTY,"Extreme up, extreme down: very volatile",vol_above_median,"Jan to March end ... extreme up, extreme down"
+F3,2026-11-18,hm32UxQF9ew,2027-04-01,2027-06-30,NIFTY,"Rising phase, instant movement and growth",return_above_median,"April to June ... time of climbing"
+F4,2026-11-18,hm32UxQF9ew,2027-04-01,2027-06-30,SILVER_USD,Strong movement in silver,return_above_zero,"silver will also show strong movement"
+F5,2026-11-18,hm32UxQF9ew,2027-04-01,2027-06-30,REALTY,Real estate moves,beats_nifty,"real estate ... will show movement"
+F6,2026-11-18,hm32UxQF9ew,2027-06-01,2027-10-31,NIFTY,"Testing phase, insecurity (Saturn debilitated)",return_below_median,"June to October ... phase of testing"
+F7,2026-11-18,hm32UxQF9ew,2027-10-01,2027-12-31,NIFTY,"Main gains, FII money like a windfall",return_above_median,"October till December ... time of gains"
+F8,2026-11-18,hm32UxQF9ew,2027-01-01,2027-12-31,PHARMA,Pharma/health for the year,beats_nifty,"invest in pharma, health, defence and forget it"
+F9,2026-11-18,hm32UxQF9ew,2027-01-01,2027-12-31,DEFENCE,Defence for the year,beats_nifty,"invest in pharma, health, defence and forget it"
+F10,2026-11-18,hm32UxQF9ew,2027-01-01,2027-12-31,ENERGY,"Power and energy give good returns (Rahu in Capricorn)",beats_nifty,"power sector, energy sector ... good returns"
