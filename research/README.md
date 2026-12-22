@@ -2,6 +2,8 @@
 
 Findings: [NIFTY_FINDINGS.md](NIFTY_FINDINGS.md).
 
+Market legends (Dalio, Marks, Druckenmiller, Livermore, DeMark, Hurst, Elliott/Prechter, Gann, Armstrong and the core council), with each one's cycle claim checked against these tests: [MARKET_LEGENDS.md](MARKET_LEGENDS.md); full profiles in [`legends/`](legends/).
+
 ## Reproduce
 
 ```bash
