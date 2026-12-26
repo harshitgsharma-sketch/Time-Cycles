@@ -5,7 +5,8 @@ for the Sun, Moon, the planets to Pluto, and the mean lunar node (Rahu; Ketu is 
 Both tropical (Western) and sidereal (Lahiri, used in Indian astrology) signs are given.
 
 Events found from the daily series (dates are accurate to the day):
-  - New and full moons, with an approximate eclipse flag (Moon close to the ecliptic at syzygy)
+  - New and full moons, with eclipses found from shadow geometry (penumbral lunar eclipses included;
+    checked against NASA's catalogue in tests/test_ephemeris.py)
   - Retrograde and direct stations of Mercury, Venus, Mars, Jupiter, Saturn
   - Sign changes (sidereal and tropical) of the Sun, Mars, Jupiter, Saturn, Rahu
   - Conjunctions, squares, trines and oppositions between Sun, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto
@@ -64,6 +65,51 @@ def daily(start="1990-01-01", end="2032-12-31") -> pd.DataFrame:
     return df
 
 
+EARTH_R_KM, AU_KM = 6378.137, 149_597_870.7
+
+
+def _geometry(t: float):
+    """Sun-Moon separation, parallaxes and semi-diameters (radians), geocentric, at ephem date t."""
+    m, s = ephem.Moon(t), ephem.Sun(t)
+    sep = float(ephem.separation((m.g_ra, m.g_dec), (s.g_ra, s.g_dec)))
+    pm = math.asin(EARTH_R_KM / (m.earth_distance * AU_KM))
+    ps = math.asin(EARTH_R_KM / (s.earth_distance * AU_KM))
+    return sep, pm, ps, float(m.radius), float(s.radius)
+
+
+def _closest(t: float, metric) -> tuple:
+    """Geometry at the minimum of metric(sep) within 4 hours of t (5-minute steps)."""
+    best = None
+    for k in range(-48, 49):
+        g = _geometry(t + k * 5 / 1440)
+        if best is None or metric(g[0]) < metric(best[0]):
+            best = g
+    return best
+
+
+def solar_eclipse(t: float) -> str:
+    """'solar eclipse' if the Moon's disc touches the Sun's anywhere on Earth around new moon t, else ''."""
+    sep, pm, ps, sm, ss = _closest(t, lambda x: x)
+    return "solar eclipse" if sep < pm - ps + sm + ss else ""
+
+
+def lunar_eclipse(t: float) -> str:
+    """Lunar eclipse type around full moon t ('lunar eclipse (penumbral|partial|total)'), else ''.
+
+    Shadow radii follow Danjon: Earth's radius enlarged by 1/85 for the atmosphere."""
+    sep, pm, ps, sm, ss = _closest(t, lambda x: -x)
+    gamma = math.pi - sep                      # Moon's distance from the shadow axis
+    pm *= 1 + 1 / 85
+    pen, umb = pm + ps + ss, pm + ps - ss
+    if gamma < umb - sm:
+        return "lunar eclipse (total)"
+    if gamma < umb + sm:
+        return "lunar eclipse (partial)"
+    if gamma < pen + sm:
+        return "lunar eclipse (penumbral)"
+    return ""
+
+
 def _unwrap(s):
     return np.degrees(np.unwrap(np.radians(s.values)))
 
@@ -72,18 +118,15 @@ def events(df: pd.DataFrame) -> pd.DataFrame:
     ev = []
     idx = df.index
 
-    # Moon phases at their exact moment (dated in IST). Eclipse flag from the Moon's ecliptic
-    # latitude at that moment: solar if |lat| < 1.45°, lunar (umbral or deep penumbral) if |lat| < 0.95°.
-    for fn, kind, lim, lab in ((ephem.next_new_moon, "New moon", 1.45, "solar eclipse (approx)"),
-                               (ephem.next_full_moon, "Full moon", 0.95, "lunar eclipse (approx)")):
+    # Moon phases at their exact moment (dated in IST), with any eclipse at that syzygy.
+    for fn, kind, check in ((ephem.next_new_moon, "New moon", solar_eclipse), (ephem.next_full_moon, "Full moon", lunar_eclipse)):
         t = ephem.Date(idx[0].to_pydatetime())
         while True:
             t = fn(t)
             dt = pd.Timestamp(ephem.Date(t).datetime()) + pd.Timedelta(hours=5, minutes=30)
             if dt > idx[-1]:
                 break
-            lat = math.degrees(ephem.Ecliptic(ephem.Moon(t), epoch=t).lat)
-            ev.append((dt.normalize(), "moon", kind, lab if abs(lat) < lim else "", f"{dt:%H:%M} IST"))
+            ev.append((dt.normalize(), "moon", kind, check(t), f"{dt:%H:%M} IST"))
             t = ephem.Date(t + 1)
 
     # Stations: daily motion changes sign.

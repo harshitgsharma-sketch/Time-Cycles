@@ -55,7 +55,7 @@ def now_panels(px, m):
     ], wide=True)
     ev = R["upcoming_events"]
     rows = [[pd.Timestamp(e["date"]).strftime("%d %b %Y"), e["body"].replace("-", " – ").title(),
-             (e["detail"].replace(" (approx)", "").capitalize() if "eclipse" in e["detail"] else e["event"] + (f" ({e['detail']})" if e["detail"] else ""))] for e in ev]
+             (e["detail"].capitalize() if "eclipse" in e["detail"] else e["event"] + (f" ({e['detail']})" if e["detail"] else ""))] for e in ev]
     events = P.table("Planetary dates ahead (Dec 2026 – Dec 2027)",
                      "Eclipses, retrograde and direct stations, sidereal sign changes of Jupiter, Saturn and Rahu, and aspects between the slow planets, "
                      "computed for 10:00 IST. Listed for reference only: none of these kinds of event moved the Nifty in 36 years of tests below.",
@@ -295,7 +295,7 @@ def method_panels():
     n = P.method(P.note("Data and method", """<p><b>Data:</b> NSE Indices (niftyindices.com) Nifty 50 daily closes 3 Jul 1990 – 27 Nov 2026 (8,852 days; NSE's back-calculated series before Nov 1995),
 month-end P/E, P/B and dividend yield from Jan 1999, total return index from Jun 1999. Every series passed a checksum against the source page, and the closes match Yahoo's ^NSEI exactly from 2007.</p>
 <p><b>Planets:</b> positions for 10:00 IST each day from PyEphem (VSOP87/ELP). Sidereal signs use the Lahiri ayanamsa, Rahu the mean node.
-Eclipses are flagged from the Moon's latitude at the exact new or full moon (shallow penumbral lunar eclipses are left out).</p>
+Eclipses come from the Sun, Moon and Earth's-shadow geometry at each new and full moon, penumbral lunar eclipses included, and match NASA's catalogue for 2016–2030. Before 26 Dec 2026 penumbral eclipses were missed; rerunning the eclipse tests with them changed no verdict.</p>
 <p><b>Nulls:</b> condition tests slide the planet or calendar timeline against the returns (or shuffle labels for fixed-beat calendar labels).
 Turning-point tests rebuild 400 price paths from the Nifty's own daily moves in 20-day blocks and apply the same 10% swing rule. Holm correction within each family.</p>
 <p><b>Reproduce:</b> <code>research/ephemeris.py</code> → <code>research/nifty_deep.py</code> → <code>research/build_nifty_page.py</code>. Full write-up: <code>research/NIFTY_FINDINGS.md</code>.</p>""", wide=True))

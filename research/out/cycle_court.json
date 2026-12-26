@@ -1,7 +1,7 @@
 {
  "market": "Sensex",
  "from": "1997-07-01",
- "to": "2026-12-16",
+ "to": "2026-12-24",
  "H10_3_known": [
   {
    "name": "Turn of month (last day + first 3)",
@@ -9,39 +9,39 @@
    "direction": "up",
    "expect": "pass",
    "days": 1415,
-   "share_of_days": 0.195011,
-   "effect_bp": 16.750629,
+   "share_of_days": 0.19485,
+   "effect_bp": 16.792347,
    "p": 0.0005,
-   "null_mean": 0.065868,
-   "null_sd": 4.778868,
+   "null_mean": 0.203905,
+   "null_sd": 4.398999,
    "halves_bp": [
-    24.911292,
-    5.008143
+    24.937817,
+    5.059318
    ],
-   "bound_bp": 26.051342,
+   "bound_bp": 25.21048,
    "meaningful_bp": 5.0,
    "verdict": "holds up",
-   "claimed_direction_max_bp": 26.051342
+   "claimed_direction_max_bp": 25.21048
   },
   {
    "name": "Full-moon days are weak",
    "when": "full_moon == 1",
    "direction": "down",
    "expect": "fail",
-   "days": 364,
-   "share_of_days": 0.050165,
-   "effect_bp": -3.588698,
-   "p": 0.330335,
-   "null_mean": 0.033389,
-   "null_sd": 7.905824,
+   "days": 365,
+   "share_of_days": 0.050262,
+   "effect_bp": -3.83834,
+   "p": 0.309345,
+   "null_mean": -0.14035,
+   "null_sd": 7.56609,
    "halves_bp": [
-    -8.850666,
-    1.800905
+    -7.635784,
+    0.136253
    ],
-   "bound_bp": 19.117502,
+   "bound_bp": 18.527525,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 19.117502
+   "claimed_direction_max_bp": 18.527525
   },
   {
    "name": "Mercury retrograde is weak",
@@ -49,19 +49,19 @@
    "direction": "down",
    "expect": "fail",
    "days": 1395,
-   "share_of_days": 0.192255,
-   "effect_bp": 0.162898,
-   "p": 0.522239,
-   "null_mean": -0.065869,
-   "null_sd": 4.336404,
+   "share_of_days": 0.192096,
+   "effect_bp": 0.194985,
+   "p": 0.561219,
+   "null_mean": -0.157459,
+   "null_sd": 4.338956,
    "halves_bp": [
-    -2.027073,
-    2.260547
+    -1.998238,
+    2.289097
    ],
-   "bound_bp": 8.72812,
+   "bound_bp": 8.856798,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 8.270585
+   "claimed_direction_max_bp": 8.15191
   },
   {
    "name": "Diwali window (-2..+5 days) is strong",
@@ -69,19 +69,19 @@
    "direction": "up",
    "expect": "fail",
    "days": 232,
-   "share_of_days": 0.031974,
-   "effect_bp": 16.549873,
-   "p": 0.045977,
-   "null_mean": -0.088958,
-   "null_sd": 9.926798,
+   "share_of_days": 0.031947,
+   "effect_bp": 16.576226,
+   "p": 0.035982,
+   "null_mean": -0.049184,
+   "null_sd": 9.664974,
    "halves_bp": [
-    21.857666,
-    11.070876
+    21.883739,
+    11.097107
    ],
-   "bound_bp": 36.095355,
+   "bound_bp": 35.56876,
    "meaningful_bp": 5.0,
    "verdict": "holds up",
-   "claimed_direction_max_bp": 36.095355
+   "claimed_direction_max_bp": 35.56876
   }
  ],
  "retrial": [
@@ -91,16 +91,16 @@
    "direction": "either",
    "source": "NIFTY_FINDINGS Moon",
    "days": 365,
-   "share_of_days": 0.050303,
-   "effect_bp": 5.967481,
-   "p": 0.437281,
-   "null_mean": 0.159096,
-   "null_sd": 7.397587,
+   "share_of_days": 0.050262,
+   "effect_bp": 5.994543,
+   "p": 0.444278,
+   "null_mean": -0.111172,
+   "null_sd": 7.799753,
    "halves_bp": [
-    17.048332,
-    -5.361482
+    17.074586,
+    -5.334748
    ],
-   "bound_bp": 20.307656,
+   "bound_bp": 21.393232,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
    "p_holm": 1.0
@@ -110,20 +110,20 @@
    "when": "moon_phase < 4",
    "direction": "up",
    "source": "NIFTY_FINDINGS Moon",
-   "days": 3561,
-   "share_of_days": 0.490766,
-   "effect_bp": -2.769711,
-   "p": 0.787106,
-   "null_mean": 0.082125,
-   "null_sd": 3.604465,
+   "days": 3566,
+   "share_of_days": 0.491049,
+   "effect_bp": -2.7655,
+   "p": 0.756622,
+   "null_mean": 0.041552,
+   "null_sd": 3.705816,
    "halves_bp": [
-    -0.868864,
-    -2.872697
+    -0.848942,
+    -2.88445
    ],
-   "bound_bp": 9.916588,
+   "bound_bp": 10.070451,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 4.212916,
+   "claimed_direction_max_bp": 4.456347,
    "p_holm": 1.0
   },
   {
@@ -131,20 +131,20 @@
    "when": "eclipse == 1",
    "direction": "down",
    "source": "NIFTY_FINDINGS eclipses",
-   "days": 103,
-   "share_of_days": 0.014195,
-   "effect_bp": -9.287787,
-   "p": 0.218891,
-   "null_mean": 0.782771,
-   "null_sd": 13.698364,
+   "days": 132,
+   "share_of_days": 0.018177,
+   "effect_bp": 0.422789,
+   "p": 0.493753,
+   "null_mean": 0.168524,
+   "null_sd": 12.566469,
    "halves_bp": [
-    2.965812,
-    -21.645855
+    11.366543,
+    -10.862433
    ],
-   "bound_bp": 36.919352,
+   "bound_bp": 24.884544,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 36.919352,
+   "claimed_direction_max_bp": 24.376014,
    "p_holm": 1.0
   },
   {
@@ -153,19 +153,19 @@
    "direction": "down",
    "source": "NIFTY_FINDINGS retrogrades",
    "days": 541,
-   "share_of_days": 0.074559,
-   "effect_bp": 3.752955,
-   "p": 0.715142,
-   "null_mean": -0.209472,
-   "null_sd": 7.229237,
+   "share_of_days": 0.074497,
+   "effect_bp": 3.780743,
+   "p": 0.729135,
+   "null_mean": -0.325098,
+   "null_sd": 7.081865,
    "halves_bp": [
-    5.209265,
-    2.204857
+    5.235992,
+    2.231806
    ],
-   "bound_bp": 18.131731,
+   "bound_bp": 17.986296,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 10.206877,
+   "claimed_direction_max_bp": 9.774613,
    "p_holm": 1.0
   },
   {
@@ -174,19 +174,19 @@
    "direction": "down",
    "source": "NIFTY_FINDINGS retrogrades",
    "days": 645,
-   "share_of_days": 0.088892,
-   "effect_bp": 3.428021,
-   "p": 0.685657,
-   "null_mean": -0.052327,
-   "null_sd": 6.17398,
+   "share_of_days": 0.088819,
+   "effect_bp": 3.456223,
+   "p": 0.692154,
+   "null_mean": -0.106797,
+   "null_sd": 6.216099,
    "halves_bp": [
-    0.806146,
-    5.70926
+    1.556791,
+    5.04991
    ],
-   "bound_bp": 15.581348,
+   "bound_bp": 15.746573,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 8.620653,
+   "claimed_direction_max_bp": 8.620535,
    "p_holm": 1.0
   },
   {
@@ -194,20 +194,20 @@
    "when": "jupiter_retro == 1",
    "direction": "down",
    "source": "NIFTY_FINDINGS retrogrades",
-   "days": 2178,
-   "share_of_days": 0.300165,
-   "effect_bp": 0.252711,
-   "p": 0.55972,
-   "null_mean": -0.118711,
-   "null_sd": 2.882942,
+   "days": 2184,
+   "share_of_days": 0.300744,
+   "effect_bp": 0.165942,
+   "p": 0.558221,
+   "null_mean": -0.148066,
+   "null_sd": 2.81032,
    "halves_bp": [
-    -2.65819,
-    3.230301
+    -2.627087,
+    3.036897
    ],
-   "bound_bp": 6.021988,
+   "bound_bp": 5.822237,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 5.279143,
+   "claimed_direction_max_bp": 5.19422,
    "p_holm": 1.0
   },
   {
@@ -216,19 +216,19 @@
    "direction": "down",
    "source": "NIFTY_FINDINGS retrogrades",
    "days": 2702,
-   "share_of_days": 0.372381,
-   "effect_bp": 3.752081,
-   "p": 0.915042,
-   "null_mean": 0.017102,
-   "null_sd": 2.739539,
+   "share_of_days": 0.372074,
+   "effect_bp": 3.791567,
+   "p": 0.921039,
+   "null_mean": -0.004726,
+   "null_sd": 2.799492,
    "halves_bp": [
-    2.900807,
-    2.890352
+    3.140343,
+    2.728341
    ],
-   "bound_bp": 9.104475,
+   "bound_bp": 9.283297,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 1.634517,
+   "claimed_direction_max_bp": 1.690711,
    "p_holm": 1.0
   },
   {
@@ -237,19 +237,19 @@
    "direction": "up",
    "source": "ASTRO_LONG",
    "days": 1778,
-   "share_of_days": 0.245039,
-   "effect_bp": -9.079829,
-   "p": 0.982009,
-   "null_mean": -0.063299,
-   "null_sd": 4.212021,
+   "share_of_days": 0.244836,
+   "effect_bp": -9.043033,
+   "p": 0.981509,
+   "null_mean": -0.046896,
+   "null_sd": 4.188359,
    "halves_bp": [
-    -11.771833,
-    -3.633869
+    -11.740727,
+    -3.604025
    ],
-   "bound_bp": 17.272091,
+   "bound_bp": 17.20532,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": -0.76097,
+   "claimed_direction_max_bp": -0.786953,
    "p_holm": 1.0
   },
   {
@@ -257,20 +257,20 @@
    "when": "saturn_sign in [11, 0]",
    "direction": "down",
    "source": "ASTRO_LONG",
-   "days": 1140,
-   "share_of_days": 0.157111,
-   "effect_bp": -3.377301,
-   "p": 0.16042,
-   "null_mean": 0.305286,
-   "null_sd": 4.17581,
+   "days": 1146,
+   "share_of_days": 0.157808,
+   "effect_bp": -3.526831,
+   "p": 0.157421,
+   "null_mean": 0.311479,
+   "null_sd": 4.184546,
    "halves_bp": [
-    -3.525914,
-    -2.425742
+    -3.496798,
+    -2.833999
    ],
-   "bound_bp": 11.867175,
+   "bound_bp": 12.04002,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 11.867175,
+   "claimed_direction_max_bp": 12.04002,
    "p_holm": 1.0
   },
   {
@@ -279,19 +279,19 @@
    "direction": "up",
    "source": "ASTRO_CREATORS",
    "days": 277,
-   "share_of_days": 0.038175,
-   "effect_bp": 5.519972,
-   "p": 0.261869,
-   "null_mean": -0.147819,
-   "null_sd": 8.488449,
+   "share_of_days": 0.038144,
+   "effect_bp": 5.546769,
+   "p": 0.261369,
+   "null_mean": 0.198065,
+   "null_sd": 8.235169,
    "halves_bp": [
-    -1.202044,
-    12.074159
+    -1.17557,
+    12.100418
    ],
-   "bound_bp": 22.30515,
+   "bound_bp": 21.489634,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 22.30515,
+   "claimed_direction_max_bp": 21.489634,
    "p_holm": 1.0
   },
   {
@@ -299,20 +299,20 @@
    "when": "weekday == 0",
    "direction": "down",
    "source": "NIFTY_FINDINGS day of week",
-   "days": 1456,
-   "share_of_days": 0.200662,
-   "effect_bp": -0.060505,
-   "p": 0.535232,
-   "null_mean": -0.292186,
-   "null_sd": 4.303501,
+   "days": 1457,
+   "share_of_days": 0.200633,
+   "effect_bp": -0.070248,
+   "p": 0.501749,
+   "null_mean": -0.053758,
+   "null_sd": 4.200068,
    "halves_bp": [
-    6.312899,
-    -6.420414
+    6.400609,
+    -6.533326
    ],
-   "bound_bp": 8.666544,
+   "bound_bp": 8.248622,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 8.203181,
+   "claimed_direction_max_bp": 8.248622,
    "p_holm": 1.0
   },
   {
@@ -320,20 +320,20 @@
    "when": "weekday == 2",
    "direction": "up",
    "source": "NIFTY_FINDINGS day of week",
-   "days": 1460,
-   "share_of_days": 0.201213,
-   "effect_bp": 6.363004,
-   "p": 0.063968,
-   "null_mean": -0.126766,
-   "null_sd": 4.23728,
+   "days": 1461,
+   "share_of_days": 0.201184,
+   "effect_bp": 6.401229,
+   "p": 0.069965,
+   "null_mean": 0.080835,
+   "null_sd": 4.217372,
    "halves_bp": [
-    8.236497,
-    3.065976
+    8.223747,
+    3.143763
    ],
-   "bound_bp": 14.794839,
+   "bound_bp": 14.586443,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 14.794839,
+   "claimed_direction_max_bp": 14.586443,
    "p_holm": 1.0
   },
   {
@@ -342,19 +342,19 @@
    "direction": "down",
    "source": "NIFTY_FINDINGS month",
    "days": 3732,
-   "share_of_days": 0.514333,
-   "effect_bp": -0.629168,
-   "p": 0.451274,
-   "null_mean": 0.016201,
-   "null_sd": 3.799329,
+   "share_of_days": 0.513908,
+   "effect_bp": -0.575235,
+   "p": 0.447776,
+   "null_mean": 0.015395,
+   "null_sd": 4.000562,
    "halves_bp": [
-    -3.168632,
-    2.324745
+    -3.132881,
+    2.359069
    ],
-   "bound_bp": 8.092055,
+   "bound_bp": 8.431732,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 8.092055,
+   "claimed_direction_max_bp": 8.431732,
    "p_holm": 1.0
   },
   {
@@ -363,19 +363,19 @@
    "direction": "down",
    "source": "seasons-turns",
    "days": 622,
-   "share_of_days": 0.085722,
-   "effect_bp": -0.711142,
-   "p": 0.412294,
-   "null_mean": 0.299882,
-   "null_sd": 6.763509,
+   "share_of_days": 0.085651,
+   "effect_bp": -0.682708,
+   "p": 0.422789,
+   "null_mean": 0.254682,
+   "null_sd": 6.775512,
    "halves_bp": [
-    2.599261,
-    -4.018843
+    2.626286,
+    -3.991597
    ],
-   "bound_bp": 14.267501,
+   "bound_bp": 14.217392,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 14.267501,
+   "claimed_direction_max_bp": 14.217392,
    "p_holm": 1.0
   },
   {
@@ -383,20 +383,20 @@
    "when": "month == 12",
    "direction": "up",
    "source": "seasons-turns",
-   "days": 625,
-   "share_of_days": 0.086136,
-   "effect_bp": 8.640904,
-   "p": 0.07996,
-   "null_mean": -0.065165,
-   "null_sd": 6.606223,
+   "days": 631,
+   "share_of_days": 0.086891,
+   "effect_bp": 8.267177,
+   "p": 0.091454,
+   "null_mean": -0.068904,
+   "null_sd": 6.585695,
    "halves_bp": [
-    16.924972,
-    -0.662663
+    16.951466,
+    -1.250672
    ],
-   "bound_bp": 21.654265,
+   "bound_bp": 21.244042,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 21.654265,
+   "claimed_direction_max_bp": 21.244042,
    "p_holm": 1.0
   },
   {
@@ -405,19 +405,19 @@
    "direction": "up",
    "source": "FLOW_CYCLES",
    "days": 145,
-   "share_of_days": 0.019983,
-   "effect_bp": -25.388759,
-   "p": 0.97951,
-   "null_mean": -0.189834,
-   "null_sd": 12.263313,
+   "share_of_days": 0.019967,
+   "effect_bp": -25.361853,
+   "p": 0.976512,
+   "null_mean": 0.281721,
+   "null_sd": 12.273424,
    "halves_bp": [
-    -29.312783,
-    -21.22881
+    -25.02304,
+    -25.188059
    ],
-   "bound_bp": 49.235018,
+   "bound_bp": 49.699485,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": -1.162831,
+   "claimed_direction_max_bp": -1.587664,
    "p_holm": 1.0
   },
   {
@@ -426,16 +426,16 @@
    "direction": "either",
    "source": "vol calendar (direction)",
    "days": 141,
-   "share_of_days": 0.019432,
-   "effect_bp": 0.057877,
-   "p": 0.981009,
-   "null_mean": 0.436773,
-   "null_sd": 11.877609,
+   "share_of_days": 0.019416,
+   "effect_bp": 0.084339,
+   "p": 0.98051,
+   "null_mean": -0.250442,
+   "null_sd": 11.777031,
    "halves_bp": [
-    0.389018,
-    -0.099179
+    0.415127,
+    -0.072881
    ],
-   "bound_bp": 23.659011,
+   "bound_bp": 23.417762,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
    "p_holm": 1.0
@@ -446,19 +446,19 @@
    "direction": "either",
    "source": "vol calendar (direction)",
    "days": 244,
-   "share_of_days": 0.033627,
-   "effect_bp": 19.982436,
-   "p": 0.026987,
-   "null_mean": 0.170924,
-   "null_sd": 8.988417,
+   "share_of_days": 0.0336,
+   "effect_bp": 20.008713,
+   "p": 0.031984,
+   "null_mean": 0.018276,
+   "null_sd": 9.241621,
    "halves_bp": [
-    47.158545,
-    -8.778259
+    47.184268,
+    -8.751752
    ],
-   "bound_bp": 37.42881,
+   "bound_bp": 38.104015,
    "meaningful_bp": 5.0,
    "verdict": "partly",
-   "p_holm": 0.566717
+   "p_holm": 0.671664
   },
   {
    "name": "Day after a big fall bounces (prev < -200 bp)",
@@ -466,19 +466,19 @@
    "direction": "up",
    "source": "creator ideas (reversal)",
    "days": 417,
-   "share_of_days": 0.05747,
-   "effect_bp": -4.500674,
-   "p": 0.769615,
-   "null_mean": 0.208755,
-   "null_sd": 6.620296,
+   "share_of_days": 0.057422,
+   "effect_bp": -4.472917,
+   "p": 0.757621,
+   "null_mean": 0.144248,
+   "null_sd": 6.798842,
    "halves_bp": [
-    -13.433156,
-    32.202522
+    -13.405403,
+    32.228463
    ],
-   "bound_bp": 17.685209,
+   "bound_bp": 17.942897,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
-   "claimed_direction_max_bp": 8.266352,
+   "claimed_direction_max_bp": 8.708566,
    "p_holm": 1.0
   },
   {
@@ -487,16 +487,16 @@
    "direction": "either",
    "source": "EXPIRY_EXPERIMENT",
    "days": 319,
-   "share_of_days": 0.043964,
-   "effect_bp": 8.186839,
-   "p": 0.308846,
-   "null_mean": -0.33486,
-   "null_sd": 8.246711,
+   "share_of_days": 0.043927,
+   "effect_bp": 8.261637,
+   "p": 0.327336,
+   "null_mean": 0.010946,
+   "null_sd": 8.153094,
    "halves_bp": [
-    25.266631,
-    -5.739562
+    25.29268,
+    -5.628589
    ],
-   "bound_bp": 24.685252,
+   "bound_bp": 24.230755,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
    "p_holm": 1.0
@@ -507,19 +507,19 @@
    "direction": "up",
    "source": "EXPIRY_EXPERIMENT (exploratory candidate)",
    "days": 318,
-   "share_of_days": 0.043826,
-   "effect_bp": 24.024065,
+   "share_of_days": 0.04379,
+   "effect_bp": 24.050293,
    "p": 0.001499,
-   "null_mean": 0.119436,
-   "null_sd": 8.233063,
+   "null_mean": -0.148431,
+   "null_sd": 8.219573,
    "halves_bp": [
-    32.217605,
-    16.50679
+    32.24354,
+    16.533046
    ],
-   "bound_bp": 40.041433,
+   "bound_bp": 40.309088,
    "meaningful_bp": 5.0,
    "verdict": "holds up",
-   "claimed_direction_max_bp": 40.041433,
+   "claimed_direction_max_bp": 40.309088,
    "p_holm": 0.032984
   },
   {
@@ -528,16 +528,16 @@
    "direction": "either",
    "source": "NIFTY_FINDINGS Gann",
    "days": 431,
-   "share_of_days": 0.059399,
-   "effect_bp": 8.98002,
-   "p": 0.204398,
-   "null_mean": 0.078388,
-   "null_sd": 7.083796,
+   "share_of_days": 0.05935,
+   "effect_bp": 9.007138,
+   "p": 0.197901,
+   "null_mean": -0.001281,
+   "null_sd": 6.950602,
    "halves_bp": [
-    0.905785,
-    16.610516
+    0.93251,
+    16.636836
    ],
-   "bound_bp": 22.785873,
+   "bound_bp": 22.631598,
    "meaningful_bp": 5.0,
    "verdict": "not proven",
    "p_holm": 1.0
@@ -546,45 +546,45 @@
  "H10_1_calibration": {
   "random days": {
    "claims": 500,
-   "holds_up_rate": 0.036,
-   "p_below_05_rate": 0.044,
-   "upper_ci95_holds": 0.0563
+   "holds_up_rate": 0.044,
+   "p_below_05_rate": 0.048,
+   "upper_ci95_holds": 0.065861
   },
   "random spans": {
    "claims": 500,
-   "holds_up_rate": 0.052,
-   "p_below_05_rate": 0.06,
-   "upper_ci95_holds": 0.075266
+   "holds_up_rate": 0.038,
+   "p_below_05_rate": 0.056,
+   "upper_ci95_holds": 0.058707
   },
   "random days-of-month": {
    "claims": 500,
-   "holds_up_rate": 0.104,
-   "p_below_05_rate": 0.124,
-   "upper_ci95_holds": 0.134141
+   "holds_up_rate": 0.12,
+   "p_below_05_rate": 0.14,
+   "upper_ci95_holds": 0.151752
   },
   "random days-of-month, link broken": {
    "claims": 500,
-   "holds_up_rate": 0.034,
-   "p_below_05_rate": 0.036,
-   "upper_ci95_holds": 0.05388
+   "holds_up_rate": 0.042,
+   "p_below_05_rate": 0.046,
+   "upper_ci95_holds": 0.063487
   },
   "tom_share_of_rule_days": {
-   "rules that held up": 0.222516,
-   "the rest": 0.18881
+   "rules that held up": 0.22615,
+   "the rest": 0.187842
   }
  },
  "H10_2_power": {
   "scattered": {
    "planted_bp_day": 10.0,
    "share_of_days": 0.25,
-   "detected_rate": 0.855,
-   "holds_up_rate": 0.845
+   "detected_rate": 0.785,
+   "holds_up_rate": 0.775
   },
   "clustered": {
    "planted_bp_day": 10.0,
    "share_of_days": 0.25,
-   "detected_rate": 0.82,
-   "holds_up_rate": 0.81
+   "detected_rate": 0.83,
+   "holds_up_rate": 0.79
   }
  }
 }

@@ -1,0 +1,66 @@
+{
+ "eclipses_1990_2032": {
+  "old": 150,
+  "new": 194
+ },
+ "Sensex": {
+  "from": "1997-07-01",
+  "to": "2026-12-24",
+  "old": {
+   "returns_pct_per_year": -10.06,
+   "returns_p": 0.456,
+   "abs_move_diff_pct": -0.1,
+   "abs_move_p": 0.151,
+   "turns": {
+    "events": 103,
+    "share_turns_within_5d": 0.092,
+    "random_share": 0.105,
+    "p_one_sided": 0.734,
+    "p_adj": 1.0
+   }
+  },
+  "new": {
+   "returns_pct_per_year": -2.02,
+   "returns_p": 0.858,
+   "abs_move_diff_pct": -0.1,
+   "abs_move_p": 0.126,
+   "turns": {
+    "events": 132,
+    "share_turns_within_5d": 0.143,
+    "random_share": 0.135,
+    "p_one_sided": 0.48,
+    "p_adj": 1.0
+   }
+  }
+ },
+ "Nifty (Yahoo)": {
+  "from": "2007-09-17",
+  "to": "2026-12-24",
+  "old": {
+   "returns_pct_per_year": -13.49,
+   "returns_p": 0.362,
+   "abs_move_diff_pct": -0.1,
+   "abs_move_p": 0.211,
+   "turns": {
+    "events": 69,
+    "share_turns_within_5d": 0.051,
+    "random_share": 0.109,
+    "p_one_sided": 0.96,
+    "p_adj": 1.0
+   }
+  },
+  "new": {
+   "returns_pct_per_year": -2.59,
+   "returns_p": 0.827,
+   "abs_move_diff_pct": -0.11,
+   "abs_move_p": 0.154,
+   "turns": {
+    "events": 87,
+    "share_turns_within_5d": 0.085,
+    "random_share": 0.137,
+    "p_one_sided": 0.94,
+    "p_adj": 1.0
+   }
+  }
+ }
+}

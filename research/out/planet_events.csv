@@ -6,13 +6,13 @@ date,body,event,detail,position
 1990-01-20,mercury,Direct station,,279.7°
 1990-01-21,mars,Enters Dhanu,sidereal,
 1990-01-21,sun,Enters Aquarius,tropical,
-1990-01-27,moon,New moon,solar eclipse (approx),00:50 IST
+1990-01-27,moon,New moon,solar eclipse,00:50 IST
 1990-01-30,mars,Enters Capricorn,tropical,
 1990-02-01,mars-jupiter,Opposition,,
 1990-02-07,sun-pluto,Square,,
 1990-02-08,venus,Direct station,,290.9°
 1990-02-09,mars-uranus,Conjunction,,
-1990-02-10,moon,Full moon,lunar eclipse (approx),00:45 IST
+1990-02-10,moon,Full moon,lunar eclipse (total),00:45 IST
 1990-02-13,sun,Enters Kumbha,sidereal,
 1990-02-17,mars-neptune,Conjunction,,
 1990-02-19,sun,Enters Pisces,tropical,
@@ -78,11 +78,11 @@ date,body,event,detail,position
 1990-07-17,sun,Enters Karka,sidereal,
 1990-07-21,jupiter,Enters Karka,sidereal,
 1990-07-22,mars-uranus,Trine,,
-1990-07-22,moon,New moon,solar eclipse (approx),08:24 IST
+1990-07-22,moon,New moon,solar eclipse,08:24 IST
 1990-07-23,sun,Enters Leo,tropical,
 1990-08-01,mars-neptune,Trine,,
 1990-08-05,mars-pluto,Opposition,,
-1990-08-06,moon,Full moon,lunar eclipse (approx),19:49 IST
+1990-08-06,moon,Full moon,lunar eclipse (partial),19:49 IST
 1990-08-08,sun-pluto,Square,,
 1990-08-13,mars-saturn,Trine,,
 1990-08-13,sun-mars,Square,,
@@ -134,13 +134,13 @@ date,body,event,detail,position
 1991-01-04,mercury,Direct station,,263.7°
 1991-01-05,sun-neptune,Conjunction,,
 1991-01-15,sun,Enters Makara,sidereal,
-1991-01-16,moon,New moon,solar eclipse (approx),05:19 IST
+1991-01-16,moon,New moon,solar eclipse,05:19 IST
 1991-01-18,sun-saturn,Conjunction,,
 1991-01-20,sun-mars,Trine,,
 1991-01-21,mars,Enters Gemini,tropical,
 1991-01-21,sun,Enters Aquarius,tropical,
 1991-01-29,sun-jupiter,Opposition,,
-1991-01-30,moon,Full moon,,11:39 IST
+1991-01-30,moon,Full moon,lunar eclipse (penumbral),11:39 IST
 1991-02-07,saturn,Enters Aquarius,tropical,
 1991-02-09,sun-pluto,Square,,
 1991-02-13,sun,Enters Kumbha,sidereal,
@@ -190,17 +190,17 @@ date,body,event,detail,position
 1991-06-16,sun,Enters Mithuna,sidereal,
 1991-06-22,sun,Enters Cancer,tropical,
 1991-06-25,mars-pluto,Square,,
-1991-06-27,moon,Full moon,,08:28 IST
+1991-06-27,moon,Full moon,lunar eclipse (penumbral),08:28 IST
 1991-07-04,sun-uranus,Opposition,,
 1991-07-06,mars,Enters Simha,sidereal,
 1991-07-08,sun-neptune,Opposition,,
 1991-07-10,sun-pluto,Trine,,
-1991-07-12,moon,New moon,solar eclipse (approx),00:36 IST
+1991-07-12,moon,New moon,solar eclipse,00:36 IST
 1991-07-16,mars,Enters Virgo,tropical,
 1991-07-17,jupiter-pluto,Square,,
 1991-07-17,sun,Enters Karka,sidereal,
 1991-07-24,sun,Enters Leo,tropical,
-1991-07-26,moon,Full moon,,23:54 IST
+1991-07-26,moon,Full moon,lunar eclipse (penumbral),23:54 IST
 1991-07-27,sun-saturn,Opposition,,
 1991-08-01,venus,Retrograde station,,157.3°
 1991-08-02,mars-uranus,Trine,,
@@ -255,11 +255,11 @@ date,body,event,detail,position
 1991-12-17,sun,Enters Dhanu,sidereal,
 1991-12-18,mercury,Direct station,,247.9°
 1991-12-19,mars-jupiter,Square,,
-1991-12-21,moon,Full moon,,15:53 IST
+1991-12-21,moon,Full moon,lunar eclipse (partial),15:53 IST
 1991-12-23,sun,Enters Capricorn,tropical,
 1991-12-31,jupiter,Retrograde station,,164.6°
 1992-01-01,mars,Enters Dhanu,sidereal,
-1992-01-05,moon,New moon,solar eclipse (approx),04:39 IST
+1992-01-05,moon,New moon,solar eclipse,04:39 IST
 1992-01-05,sun-jupiter,Trine,,
 1992-01-05,sun-uranus,Conjunction,,
 1992-01-07,sun-neptune,Conjunction,,
@@ -319,11 +319,11 @@ date,body,event,detail,position
 1992-06-07,mars,Enters Mesha,sidereal,
 1992-06-09,sun-saturn,Trine,,
 1992-06-15,mars,Enters Taurus,tropical,
-1992-06-15,moon,Full moon,lunar eclipse (approx),10:19 IST
+1992-06-15,moon,Full moon,lunar eclipse (partial),10:19 IST
 1992-06-15,sun,Enters Mithuna,sidereal,
 1992-06-21,sun,Enters Cancer,tropical,
 1992-06-27,mars-jupiter,Trine,,
-1992-06-30,moon,New moon,solar eclipse (approx),17:48 IST
+1992-06-30,moon,New moon,solar eclipse,17:48 IST
 1992-07-04,rahu,Enters Sagittarius,tropical,
 1992-07-07,mars-uranus,Trine,,
 1992-07-08,mars-saturn,Square,,
@@ -385,12 +385,12 @@ date,body,event,detail,position
 1992-11-24,moon,New moon,,14:41 IST
 1992-11-29,mars,Retrograde station,,117.6°
 1992-12-01,mercury,Direct station,,232.2°
-1992-12-10,moon,Full moon,lunar eclipse (approx),05:10 IST
+1992-12-10,moon,Full moon,lunar eclipse (total),05:10 IST
 1992-12-16,sun,Enters Dhanu,sidereal,
 1992-12-21,mars-pluto,Trine,,
 1992-12-22,sun,Enters Capricorn,tropical,
 1992-12-23,mars,Enters Mithuna,sidereal,
-1992-12-24,moon,New moon,solar eclipse (approx),06:12 IST
+1992-12-24,moon,New moon,solar eclipse,06:12 IST
 1993-01-04,sun-jupiter,Square,,
 1993-01-06,mars-neptune,Opposition,,
 1993-01-07,mars-uranus,Opposition,,
@@ -443,13 +443,13 @@ date,body,event,detail,position
 1993-05-13,sun-uranus,Trine,,
 1993-05-15,sun,Enters Vrishabha,sidereal,
 1993-05-15,sun-pluto,Opposition,,
-1993-05-21,moon,New moon,solar eclipse (approx),19:36 IST
+1993-05-21,moon,New moon,solar eclipse,19:36 IST
 1993-05-21,sun,Enters Gemini,tropical,
 1993-05-21,sun-saturn,Square,,
 1993-05-22,saturn,Enters Pisces,tropical,
 1993-05-26,sun-jupiter,Trine,,
 1993-06-01,jupiter,Direct station,,184.8°
-1993-06-04,moon,Full moon,lunar eclipse (approx),18:32 IST
+1993-06-04,moon,Full moon,lunar eclipse (total),18:32 IST
 1993-06-10,saturn,Retrograde station,,330.3°
 1993-06-12,mars-pluto,Square,,
 1993-06-13,mars,Enters Simha,sidereal,
@@ -517,13 +517,13 @@ date,body,event,detail,position
 1993-11-10,mars,Enters Sagittarius,tropical,
 1993-11-10,saturn,Enters Kumbha,sidereal,
 1993-11-11,jupiter,Enters Scorpio,tropical,
-1993-11-14,moon,New moon,solar eclipse (approx),03:04 IST
+1993-11-14,moon,New moon,solar eclipse,03:04 IST
 1993-11-15,mercury,Direct station,,216.5°
 1993-11-16,sun,Enters Vrishchika,sidereal,
 1993-11-16,sun-saturn,Square,,
 1993-11-18,sun-pluto,Conjunction,,
 1993-11-23,sun,Enters Sagittarius,tropical,
-1993-11-29,moon,Full moon,lunar eclipse (approx),12:00 IST
+1993-11-29,moon,Full moon,lunar eclipse (total),12:00 IST
 1993-12-12,mars,Enters Dhanu,sidereal,
 1993-12-13,moon,New moon,,14:56 IST
 1993-12-16,sun,Enters Dhanu,sidereal,
@@ -577,7 +577,7 @@ date,body,event,detail,position
 1994-04-26,moon,Full moon,,01:14 IST
 1994-04-29,jupiter-saturn,Trine,,
 1994-04-30,sun-jupiter,Opposition,,
-1994-05-10,moon,New moon,solar eclipse (approx),22:36 IST
+1994-05-10,moon,New moon,solar eclipse,22:36 IST
 1994-05-14,sun-neptune,Trine,,
 1994-05-15,mars-neptune,Square,,
 1994-05-15,sun,Enters Vrishabha,sidereal,
@@ -588,7 +588,7 @@ date,body,event,detail,position
 1994-05-20,rahu,Enters Tula,sidereal,
 1994-05-22,sun,Enters Gemini,tropical,
 1994-05-24,mars,Enters Taurus,tropical,
-1994-05-25,moon,Full moon,lunar eclipse (approx),09:09 IST
+1994-05-25,moon,Full moon,lunar eclipse (partial),09:09 IST
 1994-06-01,mars-jupiter,Opposition,,
 1994-06-03,sun-saturn,Square,,
 1994-06-09,moon,New moon,,13:56 IST
@@ -647,12 +647,12 @@ date,body,event,detail,position
 1994-10-24,sun,Enters Scorpio,tropical,
 1994-10-29,sun-saturn,Trine,,
 1994-10-30,mercury,Direct station,,200.8°
-1994-11-03,moon,New moon,solar eclipse (approx),19:05 IST
+1994-11-03,moon,New moon,solar eclipse,19:05 IST
 1994-11-09,saturn,Direct station,,335.7°
 1994-11-12,jupiter,Enters Vrishchika,sidereal,
 1994-11-12,sun-mars,Square,,
 1994-11-17,sun,Enters Vrishchika,sidereal,
-1994-11-18,moon,Full moon,,12:27 IST
+1994-11-18,moon,Full moon,lunar eclipse (penumbral),12:27 IST
 1994-11-18,sun-jupiter,Conjunction,,
 1994-11-20,sun-pluto,Conjunction,,
 1994-11-23,mars,Enters Simha,sidereal,
@@ -700,12 +700,12 @@ date,body,event,detail,position
 1995-04-04,sun-mars,Trine,,
 1995-04-05,sun-jupiter,Trine,,
 1995-04-13,mars-jupiter,Trine,,
-1995-04-15,moon,Full moon,,17:38 IST
+1995-04-15,moon,Full moon,lunar eclipse (partial),17:38 IST
 1995-04-15,sun,Enters Mesha,sidereal,
 1995-04-16,sun-neptune,Square,,
 1995-04-21,sun,Enters Taurus,tropical,
 1995-04-21,sun-uranus,Square,,
-1995-04-29,moon,New moon,solar eclipse (approx),23:06 IST
+1995-04-29,moon,New moon,solar eclipse,23:06 IST
 1995-05-11,mars,Enters Simha,sidereal,
 1995-05-15,moon,Full moon,,02:18 IST
 1995-05-15,sun,Enters Vrishabha,sidereal,
@@ -764,7 +764,7 @@ date,body,event,detail,position
 1995-09-24,moon,New moon,,22:24 IST
 1995-09-24,sun,Enters Libra,tropical,
 1995-10-06,mars-saturn,Trine,,
-1995-10-08,moon,Full moon,,21:21 IST
+1995-10-08,moon,Full moon,lunar eclipse (penumbral),21:21 IST
 1995-10-12,mars,Enters Vrishchika,sidereal,
 1995-10-14,mercury,Direct station,,185.0°
 1995-10-16,sun-neptune,Square,,
@@ -772,7 +772,7 @@ date,body,event,detail,position
 1995-10-20,mars-pluto,Conjunction,,
 1995-10-20,sun-uranus,Square,,
 1995-10-21,mars,Enters Sagittarius,tropical,
-1995-10-24,moon,New moon,solar eclipse (approx),10:06 IST
+1995-10-24,moon,New moon,solar eclipse,10:06 IST
 1995-10-24,sun,Enters Scorpio,tropical,
 1995-11-07,moon,Full moon,,12:50 IST
 1995-11-11,jupiter-saturn,Square,,
@@ -827,13 +827,13 @@ date,body,event,detail,position
 1996-03-23,sun-pluto,Trine,,
 1996-03-25,mars,Enters Aries,tropical,
 1996-03-28,mars-pluto,Trine,,
-1996-04-04,moon,Full moon,lunar eclipse (approx),05:36 IST
+1996-04-04,moon,Full moon,lunar eclipse (total),05:36 IST
 1996-04-06,sun-jupiter,Square,,
 1996-04-08,saturn,Enters Aries,tropical,
 1996-04-14,sun,Enters Mesha,sidereal,
 1996-04-16,mars-jupiter,Square,,
 1996-04-17,sun-neptune,Square,,
-1996-04-18,moon,New moon,solar eclipse (approx),04:18 IST
+1996-04-18,moon,New moon,solar eclipse,04:18 IST
 1996-04-20,sun,Enters Taurus,tropical,
 1996-04-24,sun-uranus,Square,,
 1996-04-25,mars,Enters Mesha,sidereal,
@@ -900,10 +900,10 @@ date,body,event,detail,position
 1996-09-23,sun,Enters Libra,tropical,
 1996-09-23,sun-uranus,Trine,,
 1996-09-27,mercury,Direct station,,169.0°
-1996-09-27,moon,Full moon,lunar eclipse (approx),08:20 IST
+1996-09-27,moon,Full moon,lunar eclipse (total),08:20 IST
 1996-09-27,sun-saturn,Opposition,,
 1996-10-02,sun-jupiter,Square,,
-1996-10-12,moon,New moon,solar eclipse (approx),19:44 IST
+1996-10-12,moon,New moon,solar eclipse,19:44 IST
 1996-10-17,sun,Enters Tula,sidereal,
 1996-10-18,sun-neptune,Square,,
 1996-10-20,mars,Enters Simha,sidereal,
@@ -958,12 +958,12 @@ date,body,event,detail,position
 1997-02-24,sun-pluto,Square,,
 1997-02-28,rahu,Enters Virgo,tropical,
 1997-03-09,mars,Enters Virgo,tropical,
-1997-03-09,moon,New moon,solar eclipse (approx),06:44 IST
+1997-03-09,moon,New moon,solar eclipse,06:44 IST
 1997-03-11,mars-neptune,Trine,,
 1997-03-15,sun,Enters Meena,sidereal,
 1997-03-17,sun-mars,Opposition,,
 1997-03-21,sun,Enters Aries,tropical,
-1997-03-24,moon,Full moon,lunar eclipse (approx),10:15 IST
+1997-03-24,moon,Full moon,lunar eclipse (partial),10:15 IST
 1997-03-25,mars,Enters Simha,sidereal,
 1997-03-26,sun-pluto,Trine,,
 1997-03-31,sun-saturn,Conjunction,,
@@ -1020,10 +1020,10 @@ date,body,event,detail,position
 1997-08-23,mars-uranus,Square,,
 1997-08-23,sun,Enters Virgo,tropical,
 1997-08-26,sun-pluto,Square,,
-1997-09-02,moon,New moon,solar eclipse (approx),05:21 IST
+1997-09-02,moon,New moon,solar eclipse,05:21 IST
 1997-09-05,mars-jupiter,Square,,
 1997-09-10,mercury,Direct station,,152.7°
-1997-09-17,moon,Full moon,lunar eclipse (approx),00:20 IST
+1997-09-17,moon,Full moon,lunar eclipse (total),00:20 IST
 1997-09-17,sun,Enters Kanya,sidereal,
 1997-09-20,mars,Enters Vrishchika,sidereal,
 1997-09-20,sun-neptune,Trine,,
@@ -1083,11 +1083,11 @@ date,body,event,detail,position
 1998-02-19,sun,Enters Pisces,tropical,
 1998-02-23,sun-jupiter,Conjunction,,
 1998-02-25,mars,Enters Meena,sidereal,
-1998-02-26,moon,New moon,solar eclipse (approx),22:55 IST
+1998-02-26,moon,New moon,solar eclipse,22:55 IST
 1998-02-27,sun-pluto,Square,,
 1998-03-05,mars,Enters Aries,tropical,
 1998-03-10,jupiter-pluto,Square,,
-1998-03-13,moon,Full moon,,10:04 IST
+1998-03-13,moon,Full moon,lunar eclipse (penumbral),10:04 IST
 1998-03-15,mars-pluto,Trine,,
 1998-03-15,sun,Enters Meena,sidereal,
 1998-03-21,sun,Enters Aries,tropical,
@@ -1143,14 +1143,14 @@ date,body,event,detail,position
 1998-07-28,sun-pluto,Trine,,
 1998-07-31,mercury,Retrograde station,,148.3°
 1998-08-03,sun-uranus,Opposition,,
-1998-08-08,moon,Full moon,,07:39 IST
+1998-08-08,moon,Full moon,lunar eclipse (penumbral),07:39 IST
 1998-08-12,mars,Enters Karka,sidereal,
 1998-08-16,mars-jupiter,Trine,,
 1998-08-16,saturn,Retrograde station,,33.6°
 1998-08-17,sun,Enters Simha,sidereal,
 1998-08-21,mars,Enters Leo,tropical,
 1998-08-21,mars-neptune,Opposition,,
-1998-08-22,moon,New moon,solar eclipse (approx),07:33 IST
+1998-08-22,moon,New moon,solar eclipse,07:33 IST
 1998-08-24,mercury,Direct station,,136.0°
 1998-08-24,sun,Enters Virgo,tropical,
 1998-08-26,mars-saturn,Square,,
@@ -1158,7 +1158,7 @@ date,body,event,detail,position
 1998-08-29,mars-pluto,Trine,,
 1998-08-29,sun-pluto,Square,,
 1998-09-05,mars-uranus,Opposition,,
-1998-09-06,moon,Full moon,,16:51 IST
+1998-09-06,moon,Full moon,lunar eclipse (penumbral),16:51 IST
 1998-09-11,jupiter,Enters Kumbha,sidereal,
 1998-09-16,sun-jupiter,Opposition,,
 1998-09-17,sun,Enters Kanya,sidereal,
@@ -1213,12 +1213,12 @@ date,body,event,detail,position
 1999-01-21,sun,Enters Aquarius,tropical,
 1999-01-22,sun-neptune,Conjunction,,
 1999-01-27,mars,Enters Scorpio,tropical,
-1999-01-31,moon,Full moon,,21:36 IST
+1999-01-31,moon,Full moon,lunar eclipse (penumbral),21:36 IST
 1999-02-01,mars-neptune,Square,,
 1999-02-02,sun-uranus,Conjunction,,
 1999-02-13,jupiter,Enters Aries,tropical,
 1999-02-13,sun,Enters Kumbha,sidereal,
-1999-02-16,moon,New moon,solar eclipse (approx),12:08 IST
+1999-02-16,moon,New moon,solar eclipse,12:08 IST
 1999-02-19,sun,Enters Pisces,tropical,
 1999-03-01,saturn,Enters Taurus,tropical,
 1999-03-01,sun-mars,Trine,,
@@ -1273,7 +1273,7 @@ date,body,event,detail,position
 1999-07-24,sun,Enters Leo,tropical,
 1999-07-26,sun-neptune,Opposition,,
 1999-07-27,sun-jupiter,Square,,
-1999-07-28,moon,Full moon,lunar eclipse (approx),16:54 IST
+1999-07-28,moon,Full moon,lunar eclipse (partial),16:54 IST
 1999-07-30,venus,Retrograde station,,155.1°
 1999-07-31,sun-pluto,Trine,,
 1999-08-06,mercury,Direct station,,118.6°
@@ -1282,7 +1282,7 @@ date,body,event,detail,position
 1999-08-08,sun-uranus,Opposition,,
 1999-08-10,sun-saturn,Square,,
 1999-08-11,mars-saturn,Opposition,,
-1999-08-11,moon,New moon,solar eclipse (approx),16:38 IST
+1999-08-11,moon,New moon,solar eclipse,16:38 IST
 1999-08-17,sun,Enters Simha,sidereal,
 1999-08-24,mars,Enters Vrishchika,sidereal,
 1999-08-24,sun,Enters Virgo,tropical,
@@ -1343,12 +1343,12 @@ date,body,event,detail,position
 2000-01-15,sun,Enters Makara,sidereal,
 2000-01-17,sun-jupiter,Square,,
 2000-01-19,mars-pluto,Square,,
-2000-01-21,moon,Full moon,lunar eclipse (approx),10:10 IST
+2000-01-21,moon,Full moon,lunar eclipse (total),10:10 IST
 2000-01-21,sun,Enters Aquarius,tropical,
 2000-01-25,sun-neptune,Conjunction,,
 2000-01-31,sun-saturn,Square,,
 2000-02-04,mars,Enters Meena,sidereal,
-2000-02-05,moon,New moon,solar eclipse (approx),18:33 IST
+2000-02-05,moon,New moon,solar eclipse,18:33 IST
 2000-02-06,sun-uranus,Conjunction,,
 2000-02-12,mars,Enters Aries,tropical,
 2000-02-14,sun,Enters Kumbha,sidereal,
@@ -1406,15 +1406,15 @@ date,body,event,detail,position
 2000-06-23,mercury,Retrograde station,,110.0°
 2000-07-01,jupiter,Enters Gemini,tropical,
 2000-07-01,sun-mars,Conjunction,,
-2000-07-02,moon,New moon,solar eclipse (approx),00:49 IST
-2000-07-16,moon,Full moon,lunar eclipse (approx),19:25 IST
+2000-07-02,moon,New moon,solar eclipse,00:49 IST
+2000-07-16,moon,Full moon,lunar eclipse (total),19:25 IST
 2000-07-16,sun,Enters Karka,sidereal,
 2000-07-17,mercury,Direct station,,100.4°
 2000-07-23,mars,Enters Karka,sidereal,
 2000-07-23,sun,Enters Leo,tropical,
 2000-07-27,jupiter-neptune,Trine,,
 2000-07-28,sun-neptune,Opposition,,
-2000-07-31,moon,New moon,solar eclipse (approx),07:55 IST
+2000-07-31,moon,New moon,solar eclipse,07:55 IST
 2000-07-31,rahu,Enters Mithuna,sidereal,
 2000-08-01,mars,Enters Leo,tropical,
 2000-08-02,sun-pluto,Trine,,
@@ -1475,9 +1475,9 @@ date,body,event,detail,position
 2000-12-16,sun,Enters Dhanu,sidereal,
 2000-12-22,sun,Enters Capricorn,tropical,
 2000-12-24,mars,Enters Scorpio,tropical,
-2000-12-25,moon,New moon,solar eclipse (approx),22:51 IST
+2000-12-25,moon,New moon,solar eclipse,22:51 IST
 2001-01-02,mars-neptune,Square,,
-2001-01-10,moon,Full moon,lunar eclipse (approx),01:54 IST
+2001-01-10,moon,Full moon,lunar eclipse (total),01:54 IST
 2001-01-14,sun,Enters Makara,sidereal,
 2001-01-14,sun-saturn,Trine,,
 2001-01-20,sun,Enters Aquarius,tropical,
@@ -1539,11 +1539,11 @@ date,body,event,detail,position
 2001-06-16,jupiter,Enters Mithuna,sidereal,
 2001-06-16,sun-uranus,Trine,,
 2001-06-19,jupiter-uranus,Trine,,
-2001-06-21,moon,New moon,solar eclipse (approx),17:27 IST
+2001-06-21,moon,New moon,solar eclipse,17:27 IST
 2001-06-22,sun,Enters Cancer,tropical,
 2001-06-25,saturn-neptune,Trine,,
 2001-06-28,mercury,Direct station,,81.3°
-2001-07-05,moon,Full moon,lunar eclipse (approx),20:33 IST
+2001-07-05,moon,Full moon,lunar eclipse (partial),20:33 IST
 2001-07-13,jupiter,Enters Cancer,tropical,
 2001-07-17,sun,Enters Karka,sidereal,
 2001-07-20,mars,Direct station,,255.1°
@@ -1599,12 +1599,12 @@ date,body,event,detail,position
 2001-12-03,sun-saturn,Opposition,,
 2001-12-07,sun-pluto,Conjunction,,
 2001-12-09,mars,Enters Pisces,tropical,
-2001-12-15,moon,New moon,solar eclipse (approx),02:17 IST
+2001-12-15,moon,New moon,solar eclipse,02:17 IST
 2001-12-16,sun,Enters Dhanu,sidereal,
 2001-12-22,mars-saturn,Square,,
 2001-12-22,sun,Enters Capricorn,tropical,
 2001-12-25,mars-jupiter,Trine,,
-2001-12-30,moon,Full moon,,16:10 IST
+2001-12-30,moon,Full moon,lunar eclipse (penumbral),16:10 IST
 2001-12-31,mars-pluto,Square,,
 2002-01-01,sun-jupiter,Opposition,,
 2002-01-11,mars,Enters Meena,sidereal,
@@ -1659,18 +1659,18 @@ date,body,event,detail,position
 2002-05-20,sun-uranus,Square,,
 2002-05-22,sun,Enters Gemini,tropical,
 2002-05-26,mars-uranus,Trine,,
-2002-05-26,moon,Full moon,,17:21 IST
+2002-05-26,moon,Full moon,lunar eclipse (penumbral),17:21 IST
 2002-05-26,saturn-pluto,Opposition,,
 2002-05-29,mars,Enters Cancer,tropical,
 2002-06-01,sun-neptune,Trine,,
 2002-06-07,sun-pluto,Opposition,,
 2002-06-08,mercury,Direct station,,61.4°
 2002-06-09,sun-saturn,Conjunction,,
-2002-06-11,moon,New moon,solar eclipse (approx),05:16 IST
+2002-06-11,moon,New moon,solar eclipse,05:16 IST
 2002-06-15,sun,Enters Mithuna,sidereal,
 2002-06-20,sun-uranus,Trine,,
 2002-06-22,sun,Enters Cancer,tropical,
-2002-06-25,moon,Full moon,,03:12 IST
+2002-06-25,moon,Full moon,lunar eclipse (penumbral),03:12 IST
 2002-07-03,mars-jupiter,Conjunction,,
 2002-07-04,mars,Enters Karka,sidereal,
 2002-07-06,jupiter,Enters Karka,sidereal,
@@ -1725,7 +1725,7 @@ date,body,event,detail,position
 2002-11-10,sun-jupiter,Square,,
 2002-11-17,sun,Enters Vrishchika,sidereal,
 2002-11-17,sun-uranus,Square,,
-2002-11-20,moon,Full moon,,07:03 IST
+2002-11-20,moon,Full moon,lunar eclipse (penumbral),07:03 IST
 2002-11-21,venus,Direct station,,210.1°
 2002-11-22,mars,Enters Tula,sidereal,
 2002-11-23,sun,Enters Sagittarius,tropical,
@@ -1733,7 +1733,7 @@ date,body,event,detail,position
 2002-11-27,mars-saturn,Trine,,
 2002-12-02,mars,Enters Scorpio,tropical,
 2002-12-04,jupiter,Retrograde station,,138.1°
-2002-12-04,moon,New moon,solar eclipse (approx),13:04 IST
+2002-12-04,moon,New moon,solar eclipse,13:04 IST
 2002-12-10,sun-jupiter,Trine,,
 2002-12-10,sun-pluto,Conjunction,,
 2002-12-15,mars-neptune,Square,,
@@ -1794,11 +1794,11 @@ date,body,event,detail,position
 2003-05-14,mars-neptune,Conjunction,,
 2003-05-14,rahu,Enters Taurus,tropical,
 2003-05-15,sun,Enters Vrishabha,sidereal,
-2003-05-16,moon,Full moon,lunar eclipse (approx),09:05 IST
+2003-05-16,moon,Full moon,lunar eclipse (total),09:05 IST
 2003-05-20,mercury,Direct station,,41.1°
 2003-05-22,sun,Enters Gemini,tropical,
 2003-05-24,sun-uranus,Square,,
-2003-05-31,moon,New moon,solar eclipse (approx),09:49 IST
+2003-05-31,moon,New moon,solar eclipse,09:49 IST
 2003-06-03,jupiter-neptune,Opposition,,
 2003-06-04,mars,Enters Kumbha,sidereal,
 2003-06-04,saturn,Enters Cancer,tropical,
@@ -1855,13 +1855,13 @@ date,body,event,detail,position
 2003-10-30,sun-mars,Trine,,
 2003-11-03,sun-neptune,Square,,
 2003-11-06,sun-saturn,Trine,,
-2003-11-09,moon,Full moon,lunar eclipse (approx),06:43 IST
+2003-11-09,moon,Full moon,lunar eclipse (total),06:43 IST
 2003-11-14,mars-saturn,Trine,,
 2003-11-17,sun,Enters Vrishchika,sidereal,
 2003-11-20,mars-jupiter,Opposition,,
 2003-11-22,sun-uranus,Square,,
 2003-11-23,sun,Enters Sagittarius,tropical,
-2003-11-24,moon,New moon,solar eclipse (approx),04:28 IST
+2003-11-24,moon,New moon,solar eclipse,04:28 IST
 2003-11-27,mars-pluto,Square,,
 2003-12-06,mars,Enters Meena,sidereal,
 2003-12-09,moon,Full moon,,02:06 IST
@@ -1911,14 +1911,14 @@ date,body,event,detail,position
 2004-04-12,sun-pluto,Trine,,
 2004-04-14,mars-neptune,Trine,,
 2004-04-14,sun,Enters Mesha,sidereal,
-2004-04-19,moon,New moon,solar eclipse (approx),18:51 IST
+2004-04-19,moon,New moon,solar eclipse,18:51 IST
 2004-04-20,sun,Enters Taurus,tropical,
 2004-04-25,mars-pluto,Opposition,,
 2004-04-28,mars,Enters Mithuna,sidereal,
 2004-04-29,sun-jupiter,Trine,,
 2004-04-30,mercury,Direct station,,21.1°
 2004-05-05,jupiter,Direct station,,158.9°
-2004-05-05,moon,Full moon,lunar eclipse (approx),02:03 IST
+2004-05-05,moon,Full moon,lunar eclipse (total),02:03 IST
 2004-05-05,sun-neptune,Square,,
 2004-05-08,mars,Enters Cancer,tropical,
 2004-05-15,sun,Enters Vrishabha,sidereal,
@@ -1975,13 +1975,13 @@ date,body,event,detail,position
 2004-09-27,mars-jupiter,Conjunction,,
 2004-09-28,moon,Full moon,,18:39 IST
 2004-10-05,sun-neptune,Trine,,
-2004-10-14,moon,New moon,solar eclipse (approx),08:18 IST
+2004-10-14,moon,New moon,solar eclipse,08:18 IST
 2004-10-16,mars-neptune,Trine,,
 2004-10-17,sun,Enters Tula,sidereal,
 2004-10-20,sun-saturn,Square,,
 2004-10-23,sun,Enters Scorpio,tropical,
 2004-10-26,sun-uranus,Trine,,
-2004-10-28,moon,Full moon,lunar eclipse (approx),08:37 IST
+2004-10-28,moon,Full moon,lunar eclipse (total),08:37 IST
 2004-11-02,mars,Enters Tula,sidereal,
 2004-11-05,sun-neptune,Square,,
 2004-11-07,mars-saturn,Square,,
@@ -2042,7 +2042,7 @@ date,body,event,detail,position
 2005-03-26,moon,Full moon,,02:28 IST
 2005-04-03,sun-jupiter,Opposition,,
 2005-04-08,mars-jupiter,Trine,,
-2005-04-09,moon,New moon,solar eclipse (approx),02:02 IST
+2005-04-09,moon,New moon,solar eclipse,02:02 IST
 2005-04-10,sun-saturn,Square,,
 2005-04-12,mercury,Direct station,,1.8°
 2005-04-13,mars-neptune,Conjunction,,
@@ -2050,7 +2050,7 @@ date,body,event,detail,position
 2005-04-14,sun-pluto,Trine,,
 2005-04-20,sun,Enters Taurus,tropical,
 2005-04-23,mars,Enters Kumbha,sidereal,
-2005-04-24,moon,Full moon,,15:36 IST
+2005-04-24,moon,Full moon,lunar eclipse (penumbral),15:36 IST
 2005-05-01,mars,Enters Pisces,tropical,
 2005-05-08,moon,New moon,,14:15 IST
 2005-05-08,sun-neptune,Square,,
@@ -2105,9 +2105,9 @@ date,body,event,detail,position
 2005-09-23,sun,Enters Libra,tropical,
 2005-09-28,jupiter,Enters Tula,sidereal,
 2005-10-02,mars,Retrograde station,,53.4°
-2005-10-03,moon,New moon,solar eclipse (approx),15:57 IST
+2005-10-03,moon,New moon,solar eclipse,15:57 IST
 2005-10-08,sun-neptune,Trine,,
-2005-10-17,moon,Full moon,,17:43 IST
+2005-10-17,moon,Full moon,lunar eclipse (partial),17:43 IST
 2005-10-18,sun,Enters Tula,sidereal,
 2005-10-22,sun-jupiter,Conjunction,,
 2005-10-24,sun,Enters Scorpio,tropical,
@@ -2163,7 +2163,7 @@ date,body,event,detail,position
 2006-03-05,jupiter,Retrograde station,,228.9°
 2006-03-09,sun-jupiter,Trine,,
 2006-03-12,mars-uranus,Square,,
-2006-03-15,moon,Full moon,lunar eclipse (approx),05:05 IST
+2006-03-15,moon,Full moon,lunar eclipse (penumbral),05:05 IST
 2006-03-15,sun,Enters Meena,sidereal,
 2006-03-16,jupiter-neptune,Square,,
 2006-03-17,sun-pluto,Square,,
@@ -2171,7 +2171,7 @@ date,body,event,detail,position
 2006-03-25,mars-neptune,Trine,,
 2006-03-25,mercury,Direct station,,343.2°
 2006-03-25,sun-saturn,Trine,,
-2006-03-29,moon,New moon,solar eclipse (approx),15:45 IST
+2006-03-29,moon,New moon,solar eclipse,15:45 IST
 2006-04-04,mars,Enters Mithuna,sidereal,
 2006-04-05,saturn,Direct station,,124.4°
 2006-04-08,mars-pluto,Opposition,,
@@ -2232,10 +2232,10 @@ date,body,event,detail,position
 2006-08-31,saturn-neptune,Opposition,,
 2006-09-05,sun-uranus,Opposition,,
 2006-09-08,mars,Enters Libra,tropical,
-2006-09-08,moon,Full moon,,00:12 IST
+2006-09-08,moon,Full moon,lunar eclipse (partial),00:12 IST
 2006-09-17,sun,Enters Kanya,sidereal,
 2006-09-17,sun-pluto,Square,,
-2006-09-22,moon,New moon,solar eclipse (approx),17:15 IST
+2006-09-22,moon,New moon,solar eclipse,17:15 IST
 2006-09-23,sun,Enters Libra,tropical,
 2006-09-25,jupiter-neptune,Square,,
 2006-10-04,mars-neptune,Trine,,
@@ -2297,13 +2297,13 @@ date,body,event,detail,position
 2007-02-19,sun,Enters Pisces,tropical,
 2007-02-26,mars,Enters Aquarius,tropical,
 2007-02-28,saturn-neptune,Opposition,,
-2007-03-04,moon,Full moon,lunar eclipse (approx),04:47 IST
+2007-03-04,moon,Full moon,lunar eclipse (total),04:47 IST
 2007-03-05,sun-uranus,Conjunction,,
 2007-03-08,mercury,Direct station,,325.4°
 2007-03-09,sun-jupiter,Square,,
 2007-03-15,sun,Enters Meena,sidereal,
 2007-03-17,jupiter-saturn,Trine,,
-2007-03-19,moon,New moon,solar eclipse (approx),08:12 IST
+2007-03-19,moon,New moon,solar eclipse,08:12 IST
 2007-03-20,sun-pluto,Square,,
 2007-03-21,sun,Enters Aries,tropical,
 2007-03-23,mars-saturn,Opposition,,
@@ -2370,14 +2370,14 @@ date,body,event,detail,position
 2007-08-22,sun-saturn,Conjunction,,
 2007-08-23,mars-jupiter,Opposition,,
 2007-08-24,sun,Enters Virgo,tropical,
-2007-08-28,moon,Full moon,lunar eclipse (approx),16:05 IST
+2007-08-28,moon,Full moon,lunar eclipse (total),16:05 IST
 2007-09-03,saturn,Enters Virgo,tropical,
 2007-09-04,mars-uranus,Square,,
 2007-09-04,sun-jupiter,Square,,
 2007-09-08,venus,Direct station,,136.6°
 2007-09-09,mars-neptune,Trine,,
 2007-09-10,sun-uranus,Opposition,,
-2007-09-11,moon,New moon,solar eclipse (approx),18:14 IST
+2007-09-11,moon,New moon,solar eclipse,18:14 IST
 2007-09-17,mars,Enters Mithuna,sidereal,
 2007-09-18,sun,Enters Kanya,sidereal,
 2007-09-18,sun-mars,Square,,
@@ -2427,13 +2427,13 @@ date,body,event,detail,position
 2008-01-22,moon,Full moon,,19:04 IST
 2008-01-29,mercury,Retrograde station,,323.9°
 2008-01-31,mars,Direct station,,84.1°
-2008-02-07,moon,New moon,solar eclipse (approx),09:14 IST
+2008-02-07,moon,New moon,solar eclipse,09:14 IST
 2008-02-11,sun-neptune,Conjunction,,
 2008-02-14,sun,Enters Kumbha,sidereal,
 2008-02-14,sun-mars,Trine,,
 2008-02-19,mercury,Direct station,,308.3°
 2008-02-20,sun,Enters Pisces,tropical,
-2008-02-21,moon,Full moon,lunar eclipse (approx),09:00 IST
+2008-02-21,moon,Full moon,lunar eclipse (total),09:00 IST
 2008-02-24,sun-saturn,Opposition,,
 2008-03-05,mars,Enters Cancer,tropical,
 2008-03-07,mars-pluto,Opposition,,
@@ -2486,12 +2486,12 @@ date,body,event,detail,position
 2008-07-18,moon,Full moon,,13:29 IST
 2008-07-23,sun,Enters Leo,tropical,
 2008-07-27,mars-jupiter,Trine,,
-2008-08-01,moon,New moon,solar eclipse (approx),15:42 IST
+2008-08-01,moon,New moon,solar eclipse,15:42 IST
 2008-08-07,mars-uranus,Opposition,,
 2008-08-10,mars,Enters Kanya,sidereal,
 2008-08-15,sun-neptune,Opposition,,
 2008-08-17,mars-pluto,Square,,
-2008-08-17,moon,Full moon,lunar eclipse (approx),02:46 IST
+2008-08-17,moon,Full moon,lunar eclipse (partial),02:46 IST
 2008-08-17,sun,Enters Simha,sidereal,
 2008-08-20,mars,Enters Libra,tropical,
 2008-08-21,sun-pluto,Trine,,
@@ -2554,12 +2554,12 @@ date,body,event,detail,position
 2009-01-20,sun,Enters Aquarius,tropical,
 2009-01-24,mars-saturn,Trine,,
 2009-01-24,sun-jupiter,Conjunction,,
-2009-01-26,moon,New moon,solar eclipse (approx),13:25 IST
+2009-01-26,moon,New moon,solar eclipse,13:25 IST
 2009-01-28,mars,Enters Makara,sidereal,
 2009-02-01,mercury,Direct station,,291.7°
 2009-02-05,mars,Enters Aquarius,tropical,
 2009-02-05,saturn-uranus,Opposition,,
-2009-02-09,moon,Full moon,,20:19 IST
+2009-02-09,moon,Full moon,lunar eclipse (penumbral),20:19 IST
 2009-02-12,sun-neptune,Conjunction,,
 2009-02-13,sun,Enters Kumbha,sidereal,
 2009-02-17,mars-jupiter,Conjunction,,
@@ -2616,16 +2616,16 @@ date,body,event,detail,position
 2009-07-04,mars,Enters Vrishabha,sidereal,
 2009-07-06,mars-neptune,Square,,
 2009-07-07,mars-jupiter,Square,,
-2009-07-07,moon,Full moon,,14:51 IST
+2009-07-07,moon,Full moon,lunar eclipse (penumbral),14:51 IST
 2009-07-10,jupiter-neptune,Conjunction,,
 2009-07-12,mars,Enters Gemini,tropical,
 2009-07-17,sun,Enters Karka,sidereal,
 2009-07-19,sun-uranus,Trine,,
-2009-07-22,moon,New moon,solar eclipse (approx),08:04 IST
+2009-07-22,moon,New moon,solar eclipse,08:04 IST
 2009-07-23,sun,Enters Leo,tropical,
 2009-07-27,rahu,Enters Capricorn,tropical,
 2009-07-31,jupiter,Enters Makara,sidereal,
-2009-08-06,moon,Full moon,,06:24 IST
+2009-08-06,moon,Full moon,lunar eclipse (penumbral),06:24 IST
 2009-08-11,mars-saturn,Square,,
 2009-08-13,mars-jupiter,Trine,,
 2009-08-15,sun-jupiter,Opposition,,
@@ -2683,9 +2683,9 @@ date,body,event,detail,position
 2009-12-25,sun-pluto,Conjunction,,
 2009-12-26,mercury,Retrograde station,,291.8°
 2009-12-26,sun-saturn,Square,,
-2010-01-01,moon,Full moon,,00:42 IST
+2010-01-01,moon,Full moon,lunar eclipse (partial),00:42 IST
 2010-01-13,saturn,Retrograde station,,184.6°
-2010-01-15,moon,New moon,solar eclipse (approx),12:41 IST
+2010-01-15,moon,New moon,solar eclipse,12:41 IST
 2010-01-15,sun,Enters Makara,sidereal,
 2010-01-16,mercury,Direct station,,275.6°
 2010-01-18,jupiter,Enters Pisces,tropical,
@@ -2741,9 +2741,9 @@ date,body,event,detail,position
 2010-06-22,sun,Enters Cancer,tropical,
 2010-06-22,sun-uranus,Square,,
 2010-06-23,sun-jupiter,Square,,
-2010-06-26,moon,Full moon,lunar eclipse (approx),17:00 IST
+2010-06-26,moon,Full moon,lunar eclipse (partial),17:00 IST
 2010-06-26,sun-pluto,Opposition,,
-2010-07-12,moon,New moon,solar eclipse (approx),01:10 IST
+2010-07-12,moon,New moon,solar eclipse,01:10 IST
 2010-07-17,sun,Enters Karka,sidereal,
 2010-07-20,mars,Enters Kanya,sidereal,
 2010-07-22,saturn,Enters Libra,tropical,
@@ -2815,13 +2815,13 @@ date,body,event,detail,position
 2010-12-16,sun,Enters Dhanu,sidereal,
 2010-12-17,sun-jupiter,Square,,
 2010-12-19,sun-uranus,Square,,
-2010-12-21,moon,Full moon,lunar eclipse (approx),13:43 IST
+2010-12-21,moon,Full moon,lunar eclipse (total),13:43 IST
 2010-12-22,sun,Enters Capricorn,tropical,
 2010-12-27,sun-pluto,Conjunction,,
 2010-12-29,mars-saturn,Square,,
 2010-12-30,mercury,Direct station,,259.6°
 2011-01-04,jupiter-uranus,Conjunction,,
-2011-01-04,moon,New moon,solar eclipse (approx),14:32 IST
+2011-01-04,moon,New moon,solar eclipse,14:32 IST
 2011-01-07,sun-saturn,Square,,
 2011-01-09,mars,Enters Makara,sidereal,
 2011-01-15,sun,Enters Makara,sidereal,
@@ -2875,12 +2875,12 @@ date,body,event,detail,position
 2011-05-22,sun,Enters Gemini,tropical,
 2011-05-22,sun-neptune,Square,,
 2011-06-01,sun-saturn,Trine,,
-2011-06-02,moon,New moon,solar eclipse (approx),02:32 IST
+2011-06-02,moon,New moon,solar eclipse,02:32 IST
 2011-06-05,jupiter,Enters Taurus,tropical,
 2011-06-07,rahu,Enters Vrishchika,sidereal,
 2011-06-13,mars,Enters Vrishabha,sidereal,
 2011-06-13,saturn,Direct station,,190.4°
-2011-06-16,moon,Full moon,lunar eclipse (approx),01:43 IST
+2011-06-16,moon,Full moon,lunar eclipse (total),01:43 IST
 2011-06-16,sun,Enters Mithuna,sidereal,
 2011-06-21,mars,Enters Gemini,tropical,
 2011-06-22,mars-neptune,Square,,
@@ -2888,7 +2888,7 @@ date,body,event,detail,position
 2011-06-22,sun-neptune,Trine,,
 2011-06-26,sun-uranus,Square,,
 2011-06-28,sun-pluto,Opposition,,
-2011-07-01,moon,New moon,solar eclipse (approx),14:23 IST
+2011-07-01,moon,New moon,solar eclipse,14:23 IST
 2011-07-03,sun-saturn,Square,,
 2011-07-06,mars-saturn,Trine,,
 2011-07-07,jupiter-pluto,Trine,,
@@ -2944,9 +2944,9 @@ date,body,event,detail,position
 2011-11-23,sun,Enters Sagittarius,tropical,
 2011-11-23,sun-uranus,Trine,,
 2011-11-24,mercury,Retrograde station,,260.1°
-2011-11-25,moon,New moon,solar eclipse (approx),11:39 IST
+2011-11-25,moon,New moon,solar eclipse,11:39 IST
 2011-12-02,sun-mars,Square,,
-2011-12-10,moon,Full moon,lunar eclipse (approx),20:06 IST
+2011-12-10,moon,Full moon,lunar eclipse (total),20:06 IST
 2011-12-14,mercury,Direct station,,243.9°
 2011-12-17,sun,Enters Dhanu,sidereal,
 2011-12-22,sun-jupiter,Trine,,
@@ -2997,10 +2997,10 @@ date,body,event,detail,position
 2012-05-16,mars-pluto,Trine,,
 2012-05-16,saturn,Enters Kanya,sidereal,
 2012-05-17,jupiter,Enters Vrishabha,sidereal,
-2012-05-21,moon,New moon,solar eclipse (approx),05:17 IST
+2012-05-21,moon,New moon,solar eclipse,05:17 IST
 2012-05-21,sun,Enters Gemini,tropical,
 2012-05-24,sun-neptune,Square,,
-2012-06-04,moon,Full moon,lunar eclipse (approx),16:41 IST
+2012-06-04,moon,Full moon,lunar eclipse (partial),16:41 IST
 2012-06-08,sun-mars,Square,,
 2012-06-12,jupiter,Enters Gemini,tropical,
 2012-06-13,sun-saturn,Trine,,
@@ -3065,7 +3065,7 @@ date,body,event,detail,position
 2012-10-30,moon,Full moon,,01:19 IST
 2012-11-07,mercury,Retrograde station,,244.3°
 2012-11-09,mars,Enters Dhanu,sidereal,
-2012-11-14,moon,New moon,solar eclipse (approx),03:38 IST
+2012-11-14,moon,New moon,solar eclipse,03:38 IST
 2012-11-16,sun,Enters Vrishchika,sidereal,
 2012-11-17,mars,Enters Capricorn,tropical,
 2012-11-22,sun,Enters Sagittarius,tropical,
@@ -3074,7 +3074,7 @@ date,body,event,detail,position
 2012-11-26,sun-uranus,Trine,,
 2012-11-27,mercury,Direct station,,228.2°
 2012-11-28,mars-pluto,Conjunction,,
-2012-11-28,moon,Full moon,,20:15 IST
+2012-11-28,moon,Full moon,lunar eclipse (penumbral),20:15 IST
 2012-12-03,sun-jupiter,Opposition,,
 2012-12-13,moon,New moon,,14:11 IST
 2012-12-16,sun,Enters Dhanu,sidereal,
@@ -3125,17 +3125,17 @@ date,body,event,detail,position
 2013-04-18,sun-mars,Conjunction,,
 2013-04-20,sun,Enters Taurus,tropical,
 2013-04-21,mars,Enters Taurus,tropical,
-2013-04-26,moon,Full moon,,01:27 IST
+2013-04-26,moon,Full moon,lunar eclipse (partial),01:27 IST
 2013-04-28,sun-saturn,Opposition,,
 2013-05-01,mars-saturn,Opposition,,
 2013-05-02,sun-pluto,Trine,,
 2013-05-06,mars-pluto,Trine,,
-2013-05-10,moon,New moon,solar eclipse (approx),05:58 IST
+2013-05-10,moon,New moon,solar eclipse,05:58 IST
 2013-05-15,sun,Enters Vrishabha,sidereal,
 2013-05-21,sun,Enters Gemini,tropical,
 2013-05-21,uranus-pluto,Square,,
 2013-05-23,mars,Enters Vrishabha,sidereal,
-2013-05-25,moon,Full moon,,09:54 IST
+2013-05-25,moon,Full moon,lunar eclipse (penumbral),09:54 IST
 2013-05-26,sun-neptune,Square,,
 2013-05-31,jupiter,Enters Mithuna,sidereal,
 2013-06-01,mars,Enters Gemini,tropical,
@@ -3193,14 +3193,14 @@ date,body,event,detail,position
 2013-10-12,sun-jupiter,Square,,
 2013-10-16,mars,Enters Virgo,tropical,
 2013-10-18,sun,Enters Tula,sidereal,
-2013-10-19,moon,Full moon,,05:07 IST
+2013-10-19,moon,Full moon,lunar eclipse (penumbral),05:07 IST
 2013-10-20,mars-neptune,Opposition,,
 2013-10-21,mercury,Retrograde station,,228.4°
 2013-10-24,sun,Enters Scorpio,tropical,
 2013-10-26,sun-neptune,Trine,,
 2013-10-31,mars-pluto,Trine,,
 2013-11-01,uranus-pluto,Square,,
-2013-11-03,moon,New moon,solar eclipse (approx),18:19 IST
+2013-11-03,moon,New moon,solar eclipse,18:19 IST
 2013-11-06,sun-saturn,Conjunction,,
 2013-11-07,jupiter,Retrograde station,,110.5°
 2013-11-11,mercury,Direct station,,212.5°
@@ -3259,7 +3259,7 @@ date,body,event,detail,position
 2014-04-03,sun-pluto,Square,,
 2014-04-09,sun-mars,Opposition,,
 2014-04-14,sun,Enters Mesha,sidereal,
-2014-04-15,moon,Full moon,lunar eclipse (approx),13:12 IST
+2014-04-15,moon,Full moon,lunar eclipse (total),13:12 IST
 2014-04-20,jupiter-uranus,Square,,
 2014-04-20,sun,Enters Taurus,tropical,
 2014-04-21,jupiter-pluto,Opposition,,
@@ -3267,7 +3267,7 @@ date,body,event,detail,position
 2014-04-23,mars-jupiter,Square,,
 2014-04-23,mars-pluto,Square,,
 2014-04-23,mars-uranus,Opposition,,
-2014-04-29,moon,New moon,solar eclipse (approx),11:44 IST
+2014-04-29,moon,New moon,solar eclipse,11:44 IST
 2014-05-04,sun-pluto,Trine,,
 2014-05-11,sun-saturn,Opposition,,
 2014-05-15,moon,Full moon,,00:45 IST
@@ -3324,12 +3324,12 @@ date,body,event,detail,position
 2014-10-04,sun-pluto,Square,,
 2014-10-05,mars-uranus,Trine,,
 2014-10-05,mercury,Retrograde station,,212.3°
-2014-10-08,moon,Full moon,lunar eclipse (approx),16:20 IST
+2014-10-08,moon,Full moon,lunar eclipse (total),16:20 IST
 2014-10-08,sun-uranus,Opposition,,
 2014-10-09,mars-jupiter,Trine,,
 2014-10-18,sun,Enters Tula,sidereal,
 2014-10-19,mars,Enters Dhanu,sidereal,
-2014-10-24,moon,New moon,solar eclipse (approx),03:26 IST
+2014-10-24,moon,New moon,solar eclipse,03:26 IST
 2014-10-24,sun,Enters Scorpio,tropical,
 2014-10-26,mercury,Direct station,,196.8°
 2014-10-27,mars,Enters Capricorn,tropical,
@@ -3386,13 +3386,13 @@ date,body,event,detail,position
 2015-03-14,saturn,Retrograde station,,244.9°
 2015-03-15,sun,Enters Meena,sidereal,
 2015-03-17,uranus-pluto,Square,,
-2015-03-20,moon,New moon,solar eclipse (approx),15:06 IST
+2015-03-20,moon,New moon,solar eclipse,15:06 IST
 2015-03-21,sun,Enters Aries,tropical,
 2015-03-24,mars,Enters Mesha,sidereal,
 2015-03-26,sun-saturn,Trine,,
 2015-04-01,mars,Enters Taurus,tropical,
 2015-04-03,sun-jupiter,Trine,,
-2015-04-04,moon,Full moon,lunar eclipse (approx),17:35 IST
+2015-04-04,moon,Full moon,lunar eclipse (total),17:35 IST
 2015-04-05,sun-pluto,Square,,
 2015-04-06,sun-uranus,Conjunction,,
 2015-04-08,jupiter,Direct station,,132.6°
@@ -3455,7 +3455,7 @@ date,body,event,detail,position
 2015-09-06,sun-pluto,Trine,,
 2015-09-06,venus,Direct station,,134.4°
 2015-09-09,mars-uranus,Trine,,
-2015-09-13,moon,New moon,solar eclipse (approx),12:11 IST
+2015-09-13,moon,New moon,solar eclipse,12:11 IST
 2015-09-16,mars,Enters Simha,sidereal,
 2015-09-17,jupiter-neptune,Opposition,,
 2015-09-18,mercury,Retrograde station,,195.9°
@@ -3464,7 +3464,7 @@ date,body,event,detail,position
 2015-09-24,sun,Enters Libra,tropical,
 2015-09-25,mars,Enters Virgo,tropical,
 2015-09-26,mars-saturn,Square,,
-2015-09-28,moon,Full moon,lunar eclipse (approx),08:20 IST
+2015-09-28,moon,Full moon,lunar eclipse (total),08:20 IST
 2015-10-06,sun-pluto,Square,,
 2015-10-07,mars-neptune,Opposition,,
 2015-10-09,mercury,Direct station,,180.9°
@@ -3519,12 +3519,12 @@ date,body,event,detail,position
 2016-03-06,mars,Enters Sagittarius,tropical,
 2016-03-06,sun-saturn,Square,,
 2016-03-08,sun-jupiter,Opposition,,
-2016-03-09,moon,New moon,solar eclipse (approx),07:24 IST
+2016-03-09,moon,New moon,solar eclipse,07:24 IST
 2016-03-15,sun,Enters Meena,sidereal,
 2016-03-17,jupiter-pluto,Trine,,
 2016-03-20,sun,Enters Aries,tropical,
 2016-03-23,jupiter-saturn,Square,,
-2016-03-23,moon,Full moon,,17:30 IST
+2016-03-23,moon,Full moon,lunar eclipse (penumbral),17:30 IST
 2016-03-25,saturn,Retrograde station,,256.4°
 2016-03-26,sun-mars,Trine,,
 2016-04-05,sun-saturn,Trine,,
@@ -3579,7 +3579,7 @@ date,body,event,detail,position
 2016-08-24,mars-saturn,Conjunction,,
 2016-08-26,mars-neptune,Square,,
 2016-08-30,mercury,Retrograde station,,179.1°
-2016-09-01,moon,New moon,solar eclipse (approx),14:33 IST
+2016-09-01,moon,New moon,solar eclipse,14:33 IST
 2016-09-02,sun-neptune,Opposition,,
 2016-09-02,sun-saturn,Square,,
 2016-09-07,sun-pluto,Trine,,
@@ -3587,7 +3587,7 @@ date,body,event,detail,position
 2016-09-10,saturn-neptune,Square,,
 2016-09-14,sun-mars,Square,,
 2016-09-17,mars-uranus,Trine,,
-2016-09-17,moon,Full moon,,00:35 IST
+2016-09-17,moon,Full moon,lunar eclipse (penumbral),00:35 IST
 2016-09-17,sun,Enters Kanya,sidereal,
 2016-09-18,mars,Enters Dhanu,sidereal,
 2016-09-22,mercury,Direct station,,164.8°
@@ -3639,12 +3639,12 @@ date,body,event,detail,position
 2017-01-28,moon,New moon,,05:37 IST
 2017-01-29,mars,Enters Aries,tropical,
 2017-02-06,jupiter,Retrograde station,,203.1°
-2017-02-11,moon,Full moon,,06:02 IST
+2017-02-11,moon,Full moon,lunar eclipse (penumbral),06:02 IST
 2017-02-11,sun-jupiter,Trine,,
 2017-02-13,sun,Enters Kumbha,sidereal,
 2017-02-19,sun,Enters Pisces,tropical,
 2017-02-22,mars-pluto,Square,,
-2017-02-26,moon,New moon,solar eclipse (approx),20:28 IST
+2017-02-26,moon,New moon,solar eclipse,20:28 IST
 2017-02-27,mars-jupiter,Opposition,,
 2017-02-27,mars-uranus,Conjunction,,
 2017-03-02,mars,Enters Mesha,sidereal,
@@ -3711,14 +3711,14 @@ date,body,event,detail,position
 2017-07-23,sun,Enters Leo,tropical,
 2017-07-27,sun-mars,Conjunction,,
 2017-08-05,jupiter-pluto,Square,,
-2017-08-07,moon,Full moon,lunar eclipse (approx),23:40 IST
+2017-08-07,moon,Full moon,lunar eclipse (partial),23:40 IST
 2017-08-13,mercury,Retrograde station,,161.6°
 2017-08-14,sun-saturn,Trine,,
 2017-08-17,sun,Enters Simha,sidereal,
 2017-08-18,rahu,Enters Karka,sidereal,
 2017-08-21,sun-uranus,Trine,,
 2017-08-22,mars-saturn,Trine,,
-2017-08-22,moon,New moon,solar eclipse (approx),00:00 IST
+2017-08-22,moon,New moon,solar eclipse,00:00 IST
 2017-08-23,sun,Enters Virgo,tropical,
 2017-08-25,saturn,Direct station,,261.2°
 2017-08-27,mars,Enters Simha,sidereal,
@@ -3779,10 +3779,10 @@ date,body,event,detail,position
 2018-01-17,moon,New moon,,07:47 IST
 2018-01-20,sun,Enters Aquarius,tropical,
 2018-01-27,mars,Enters Sagittarius,tropical,
-2018-01-31,moon,Full moon,lunar eclipse (approx),18:56 IST
+2018-01-31,moon,Full moon,lunar eclipse (total),18:56 IST
 2018-02-11,sun-jupiter,Square,,
 2018-02-13,sun,Enters Kumbha,sidereal,
-2018-02-16,moon,New moon,solar eclipse (approx),02:35 IST
+2018-02-16,moon,New moon,solar eclipse,02:35 IST
 2018-02-17,mars-neptune,Square,,
 2018-02-19,sun,Enters Pisces,tropical,
 2018-03-02,moon,Full moon,,06:21 IST
@@ -3832,16 +3832,16 @@ date,body,event,detail,position
 2018-07-08,sun-neptune,Trine,,
 2018-07-11,jupiter,Direct station,,223.3°
 2018-07-12,sun-pluto,Opposition,,
-2018-07-13,moon,New moon,solar eclipse (approx),08:17 IST
+2018-07-13,moon,New moon,solar eclipse,08:17 IST
 2018-07-17,sun,Enters Karka,sidereal,
 2018-07-23,sun,Enters Leo,tropical,
 2018-07-25,sun-uranus,Square,,
 2018-07-26,mercury,Retrograde station,,143.5°
 2018-07-27,sun-mars,Opposition,,
-2018-07-28,moon,Full moon,lunar eclipse (approx),01:50 IST
+2018-07-28,moon,Full moon,lunar eclipse (total),01:50 IST
 2018-08-02,mars-uranus,Square,,
 2018-08-07,sun-jupiter,Square,,
-2018-08-11,moon,New moon,solar eclipse (approx),15:27 IST
+2018-08-11,moon,New moon,solar eclipse,15:27 IST
 2018-08-13,mars,Enters Capricorn,tropical,
 2018-08-17,sun,Enters Simha,sidereal,
 2018-08-19,jupiter-neptune,Trine,,
@@ -3895,13 +3895,13 @@ date,body,event,detail,position
 2018-12-24,mars,Enters Meena,sidereal,
 2019-01-01,mars,Enters Aries,tropical,
 2019-01-02,sun-saturn,Conjunction,,
-2019-01-06,moon,New moon,solar eclipse (approx),06:58 IST
+2019-01-06,moon,New moon,solar eclipse,06:58 IST
 2019-01-11,sun-pluto,Conjunction,,
 2019-01-14,jupiter-neptune,Square,,
 2019-01-15,sun,Enters Makara,sidereal,
 2019-01-19,sun-uranus,Square,,
 2019-01-21,mars-saturn,Square,,
-2019-01-21,moon,Full moon,lunar eclipse (approx),10:46 IST
+2019-01-21,moon,Full moon,lunar eclipse (total),10:46 IST
 2019-01-21,sun,Enters Aquarius,tropical,
 2019-01-26,mars-jupiter,Trine,,
 2019-02-02,mars-pluto,Square,,
@@ -3959,13 +3959,13 @@ date,body,event,detail,position
 2019-06-22,sun,Enters Cancer,tropical,
 2019-06-23,mars,Enters Karka,sidereal,
 2019-07-02,mars,Enters Leo,tropical,
-2019-07-03,moon,New moon,solar eclipse (approx),00:46 IST
+2019-07-03,moon,New moon,solar eclipse,00:46 IST
 2019-07-08,mercury,Retrograde station,,124.5°
 2019-07-10,sun-saturn,Opposition,,
 2019-07-11,sun-neptune,Trine,,
 2019-07-12,mars-uranus,Square,,
 2019-07-14,sun-pluto,Opposition,,
-2019-07-17,moon,Full moon,lunar eclipse (approx),03:08 IST
+2019-07-17,moon,Full moon,lunar eclipse (partial),03:08 IST
 2019-07-17,sun,Enters Karka,sidereal,
 2019-07-23,sun,Enters Leo,tropical,
 2019-07-25,mars-jupiter,Trine,,
@@ -4028,10 +4028,10 @@ date,body,event,detail,position
 2019-12-22,sun,Enters Capricorn,tropical,
 2019-12-25,sun-uranus,Trine,,
 2019-12-26,mars,Enters Vrishchika,sidereal,
-2019-12-26,moon,New moon,solar eclipse (approx),10:43 IST
+2019-12-26,moon,New moon,solar eclipse,10:43 IST
 2019-12-28,sun-jupiter,Conjunction,,
 2020-01-04,mars,Enters Sagittarius,tropical,
-2020-01-11,moon,Full moon,,00:51 IST
+2020-01-11,moon,Full moon,lunar eclipse (penumbral),00:51 IST
 2020-01-12,saturn-pluto,Conjunction,,
 2020-01-13,sun-pluto,Conjunction,,
 2020-01-13,sun-saturn,Conjunction,,
@@ -4085,21 +4085,21 @@ date,body,event,detail,position
 2020-05-22,moon,New moon,,23:08 IST
 2020-05-22,sun-saturn,Trine,,
 2020-06-05,rahu,Enters Gemini,tropical,
-2020-06-06,moon,Full moon,,00:42 IST
+2020-06-06,moon,Full moon,lunar eclipse (penumbral),00:42 IST
 2020-06-07,sun-mars,Square,,
 2020-06-11,sun-neptune,Square,,
 2020-06-13,mars-neptune,Conjunction,,
 2020-06-15,sun,Enters Mithuna,sidereal,
 2020-06-18,mercury,Retrograde station,,104.8°
 2020-06-19,mars,Enters Meena,sidereal,
-2020-06-21,moon,New moon,solar eclipse (approx),12:11 IST
+2020-06-21,moon,New moon,solar eclipse,12:11 IST
 2020-06-21,sun,Enters Cancer,tropical,
 2020-06-25,venus,Direct station,,65.3°
 2020-06-28,mars,Enters Aries,tropical,
 2020-06-30,jupiter,Enters Dhanu,sidereal,
 2020-06-30,jupiter-pluto,Conjunction,,
 2020-07-02,saturn,Enters Capricorn,tropical,
-2020-07-05,moon,Full moon,,10:14 IST
+2020-07-05,moon,Full moon,lunar eclipse (penumbral),10:14 IST
 2020-07-12,mercury,Direct station,,95.5°
 2020-07-13,sun-neptune,Trine,,
 2020-07-14,sun-jupiter,Opposition,,
@@ -4154,10 +4154,10 @@ date,body,event,detail,position
 2020-11-16,sun,Enters Vrishchika,sidereal,
 2020-11-21,jupiter,Enters Makara,sidereal,
 2020-11-22,sun,Enters Sagittarius,tropical,
-2020-11-30,moon,Full moon,,14:59 IST
+2020-11-30,moon,Full moon,lunar eclipse (penumbral),14:59 IST
 2020-12-10,sun-neptune,Square,,
 2020-12-11,sun-mars,Trine,,
-2020-12-14,moon,New moon,solar eclipse (approx),21:46 IST
+2020-12-14,moon,New moon,solar eclipse,21:46 IST
 2020-12-16,sun,Enters Dhanu,sidereal,
 2020-12-17,saturn,Enters Aquarius,tropical,
 2020-12-20,jupiter,Enters Aquarius,tropical,
@@ -4216,13 +4216,13 @@ date,body,event,detail,position
 2021-05-21,sun,Enters Gemini,tropical,
 2021-05-21,sun-jupiter,Square,,
 2021-05-23,saturn,Retrograde station,,313.5°
-2021-05-26,moon,Full moon,lunar eclipse (approx),16:43 IST
+2021-05-26,moon,Full moon,lunar eclipse (total),16:43 IST
 2021-05-30,mercury,Retrograde station,,84.7°
 2021-05-31,mars-neptune,Trine,,
 2021-06-02,mars,Enters Karka,sidereal,
 2021-06-04,sun-saturn,Trine,,
 2021-06-06,mars-pluto,Opposition,,
-2021-06-10,moon,New moon,solar eclipse (approx),16:22 IST
+2021-06-10,moon,New moon,solar eclipse,16:22 IST
 2021-06-12,mars,Enters Leo,tropical,
 2021-06-14,sun-neptune,Square,,
 2021-06-15,saturn-uranus,Square,,
@@ -4289,11 +4289,11 @@ date,body,event,detail,position
 2021-11-16,sun-jupiter,Square,,
 2021-11-17,sun,Enters Vrishchika,sidereal,
 2021-11-18,mars-uranus,Opposition,,
-2021-11-19,moon,Full moon,lunar eclipse (approx),14:27 IST
+2021-11-19,moon,Full moon,lunar eclipse (partial),14:27 IST
 2021-11-21,jupiter,Enters Kumbha,sidereal,
 2021-11-22,sun,Enters Sagittarius,tropical,
 2021-11-29,mars-neptune,Trine,,
-2021-12-04,moon,New moon,solar eclipse (approx),13:13 IST
+2021-12-04,moon,New moon,solar eclipse,13:13 IST
 2021-12-05,mars,Enters Vrishchika,sidereal,
 2021-12-08,mars-jupiter,Square,,
 2021-12-12,sun-neptune,Square,,
@@ -4346,12 +4346,12 @@ date,body,event,detail,position
 2022-04-18,sun-pluto,Square,,
 2022-04-20,sun,Enters Taurus,tropical,
 2022-04-29,saturn,Enters Kumbha,sidereal,
-2022-05-01,moon,New moon,solar eclipse (approx),01:58 IST
+2022-05-01,moon,New moon,solar eclipse,01:58 IST
 2022-05-05,sun-uranus,Conjunction,,
 2022-05-10,mercury,Retrograde station,,64.9°
 2022-05-11,jupiter,Enters Aries,tropical,
 2022-05-15,sun,Enters Vrishabha,sidereal,
-2022-05-16,moon,Full moon,lunar eclipse (approx),09:44 IST
+2022-05-16,moon,Full moon,lunar eclipse (total),09:44 IST
 2022-05-16,sun-saturn,Square,,
 2022-05-17,mars,Enters Meena,sidereal,
 2022-05-18,mars-neptune,Conjunction,,
@@ -4413,10 +4413,10 @@ date,body,event,detail,position
 2022-10-19,sun-pluto,Square,,
 2022-10-23,saturn,Direct station,,318.6°
 2022-10-24,sun,Enters Scorpio,tropical,
-2022-10-25,moon,New moon,solar eclipse (approx),16:18 IST
+2022-10-25,moon,New moon,solar eclipse,16:18 IST
 2022-10-29,jupiter,Enters Pisces,tropical,
 2022-10-30,mars,Retrograde station,,85.6°
-2022-11-08,moon,Full moon,lunar eclipse (approx),16:32 IST
+2022-11-08,moon,Full moon,lunar eclipse (total),16:32 IST
 2022-11-09,sun-uranus,Opposition,,
 2022-11-11,sun-saturn,Square,,
 2022-11-14,mars,Enters Vrishabha,sidereal,
@@ -4467,12 +4467,12 @@ date,body,event,detail,position
 2023-04-06,moon,Full moon,,10:04 IST
 2023-04-12,sun-jupiter,Conjunction,,
 2023-04-15,sun,Enters Mesha,sidereal,
-2023-04-20,moon,New moon,solar eclipse (approx),09:42 IST
+2023-04-20,moon,New moon,solar eclipse,09:42 IST
 2023-04-20,sun-pluto,Square,,
 2023-04-21,mercury,Retrograde station,,45.6°
 2023-04-21,sun,Enters Taurus,tropical,
 2023-04-22,jupiter,Enters Mesha,sidereal,
-2023-05-05,moon,Full moon,,23:04 IST
+2023-05-05,moon,Full moon,lunar eclipse (penumbral),23:04 IST
 2023-05-10,sun-uranus,Conjunction,,
 2023-05-11,mars,Enters Karka,sidereal,
 2023-05-15,mars-neptune,Trine,,
@@ -4536,13 +4536,13 @@ date,body,event,detail,position
 2023-10-09,mars-pluto,Square,,
 2023-10-12,mars,Enters Scorpio,tropical,
 2023-10-13,mars-saturn,Trine,,
-2023-10-14,moon,New moon,solar eclipse (approx),23:25 IST
+2023-10-14,moon,New moon,solar eclipse,23:25 IST
 2023-10-18,sun,Enters Tula,sidereal,
 2023-10-21,sun-pluto,Square,,
 2023-10-24,sun,Enters Scorpio,tropical,
 2023-10-24,sun-saturn,Trine,,
 2023-10-28,mars-jupiter,Opposition,,
-2023-10-29,moon,Full moon,lunar eclipse (approx),01:54 IST
+2023-10-29,moon,Full moon,lunar eclipse (partial),01:54 IST
 2023-10-31,rahu,Enters Meena,sidereal,
 2023-11-03,sun-jupiter,Opposition,,
 2023-11-04,saturn,Direct station,,330.5°
@@ -4597,9 +4597,9 @@ date,body,event,detail,position
 2024-03-17,sun-neptune,Conjunction,,
 2024-03-20,sun,Enters Aries,tropical,
 2024-03-23,mars,Enters Pisces,tropical,
-2024-03-25,moon,Full moon,,12:30 IST
+2024-03-25,moon,Full moon,lunar eclipse (penumbral),12:30 IST
 2024-04-02,mercury,Retrograde station,,27.2°
-2024-04-08,moon,New moon,solar eclipse (approx),23:50 IST
+2024-04-08,moon,New moon,solar eclipse,23:50 IST
 2024-04-11,mars-saturn,Conjunction,,
 2024-04-14,sun,Enters Mesha,sidereal,
 2024-04-20,sun,Enters Taurus,tropical,
@@ -4658,13 +4658,13 @@ date,body,event,detail,position
 2024-09-08,sun-saturn,Opposition,,
 2024-09-12,sun-jupiter,Square,,
 2024-09-17,sun,Enters Kanya,sidereal,
-2024-09-18,moon,Full moon,,08:04 IST
+2024-09-18,moon,Full moon,lunar eclipse (partial),08:04 IST
 2024-09-19,sun-uranus,Trine,,
 2024-09-21,sun-neptune,Opposition,,
 2024-09-22,sun-pluto,Trine,,
 2024-09-23,sun,Enters Libra,tropical,
 2024-09-30,mars-saturn,Trine,,
-2024-10-03,moon,New moon,solar eclipse (approx),00:19 IST
+2024-10-03,moon,New moon,solar eclipse,00:19 IST
 2024-10-09,jupiter,Retrograde station,,81.3°
 2024-10-14,sun-jupiter,Trine,,
 2024-10-14,sun-mars,Square,,
@@ -4722,12 +4722,12 @@ date,body,event,detail,position
 2025-03-03,sun-jupiter,Square,,
 2025-03-08,sun-mars,Trine,,
 2025-03-12,sun-saturn,Conjunction,,
-2025-03-14,moon,Full moon,lunar eclipse (approx),12:24 IST
+2025-03-14,moon,Full moon,lunar eclipse (total),12:24 IST
 2025-03-15,mercury,Retrograde station,,9.6°
 2025-03-15,sun,Enters Meena,sidereal,
 2025-03-20,sun-neptune,Conjunction,,
 2025-03-21,sun,Enters Aries,tropical,
-2025-03-29,moon,New moon,solar eclipse (approx),16:27 IST
+2025-03-29,moon,New moon,solar eclipse,16:27 IST
 2025-03-30,saturn,Enters Meena,sidereal,
 2025-04-03,mars,Enters Karka,sidereal,
 2025-04-05,mars-saturn,Trine,,
@@ -4787,11 +4787,11 @@ date,body,event,detail,position
 2025-08-24,sun-uranus,Square,,
 2025-09-02,saturn,Enters Pisces,tropical,
 2025-09-05,mars-jupiter,Square,,
-2025-09-07,moon,Full moon,lunar eclipse (approx),23:38 IST
+2025-09-07,moon,Full moon,lunar eclipse (total),23:38 IST
 2025-09-14,mars,Enters Tula,sidereal,
 2025-09-17,sun,Enters Kanya,sidereal,
 2025-09-21,sun-saturn,Opposition,,
-2025-09-22,moon,New moon,solar eclipse (approx),01:24 IST
+2025-09-22,moon,New moon,solar eclipse,01:24 IST
 2025-09-23,mars,Enters Scorpio,tropical,
 2025-09-23,sun,Enters Libra,tropical,
 2025-09-23,sun-neptune,Opposition,,
@@ -4851,14 +4851,14 @@ date,body,event,detail,position
 2026-02-13,sun,Enters Kumbha,sidereal,
 2026-02-14,saturn,Enters Aries,tropical,
 2026-02-16,sun-uranus,Square,,
-2026-02-17,moon,New moon,solar eclipse (approx),17:31 IST
+2026-02-17,moon,New moon,solar eclipse,17:31 IST
 2026-02-19,sun,Enters Pisces,tropical,
 2026-02-21,saturn-neptune,Conjunction,,
 2026-02-24,mars,Enters Kumbha,sidereal,
 2026-02-26,mercury,Retrograde station,,352.6°
 2026-02-27,mars-uranus,Square,,
 2026-03-03,mars,Enters Pisces,tropical,
-2026-03-03,moon,Full moon,lunar eclipse (approx),17:07 IST
+2026-03-03,moon,Full moon,lunar eclipse (total),17:07 IST
 2026-03-06,sun-jupiter,Trine,,
 2026-03-11,jupiter,Direct station,,105.1°
 2026-03-15,sun,Enters Meena,sidereal,
@@ -4917,12 +4917,12 @@ date,body,event,detail,position
 2026-08-03,mars,Enters Mithuna,sidereal,
 2026-08-07,sun-saturn,Trine,,
 2026-08-12,mars,Enters Cancer,tropical,
-2026-08-12,moon,New moon,solar eclipse (approx),23:06 IST
+2026-08-12,moon,New moon,solar eclipse,23:06 IST
 2026-08-17,mars-neptune,Square,,
 2026-08-17,sun,Enters Simha,sidereal,
 2026-08-19,rahu,Enters Aquarius,tropical,
 2026-08-23,sun,Enters Virgo,tropical,
-2026-08-28,moon,Full moon,lunar eclipse (approx),09:48 IST
+2026-08-28,moon,Full moon,lunar eclipse (partial),09:48 IST
 2026-08-29,sun-uranus,Square,,
 2026-09-01,jupiter-saturn,Trine,,
 2026-09-01,mars-saturn,Square,,
@@ -4982,7 +4982,7 @@ date,body,event,detail,position
 2027-01-22,sun-uranus,Trine,,
 2027-01-25,jupiter,Enters Karka,sidereal,
 2027-01-25,sun-pluto,Conjunction,,
-2027-02-06,moon,New moon,solar eclipse (approx),21:26 IST
+2027-02-06,moon,New moon,solar eclipse,21:26 IST
 2027-02-10,mercury,Retrograde station,,336.0°
 2027-02-11,sun-jupiter,Opposition,,
 2027-02-13,sun,Enters Kumbha,sidereal,
@@ -4990,7 +4990,7 @@ date,body,event,detail,position
 2027-02-19,sun,Enters Pisces,tropical,
 2027-02-19,sun-mars,Opposition,,
 2027-02-20,sun-uranus,Square,,
-2027-02-21,moon,Full moon,,04:53 IST
+2027-02-21,moon,Full moon,lunar eclipse (penumbral),04:53 IST
 2027-02-22,mars,Enters Leo,tropical,
 2027-03-03,mercury,Direct station,,320.9°
 2027-03-08,moon,New moon,,14:59 IST
@@ -5036,7 +5036,7 @@ date,body,event,detail,position
 2027-07-12,jupiter-saturn,Trine,,
 2027-07-16,mars,Enters Libra,tropical,
 2027-07-17,sun,Enters Karka,sidereal,
-2027-07-18,moon,Full moon,,21:14 IST
+2027-07-18,moon,Full moon,lunar eclipse (penumbral),21:14 IST
 2027-07-20,sun-saturn,Square,,
 2027-07-23,sun,Enters Leo,tropical,
 2027-07-25,mars-pluto,Trine,,
@@ -5045,9 +5045,9 @@ date,body,event,detail,position
 2027-07-29,sun-pluto,Opposition,,
 2027-07-30,sun-neptune,Trine,,
 2027-07-31,mars-uranus,Trine,,
-2027-08-02,moon,New moon,solar eclipse (approx),15:35 IST
+2027-08-02,moon,New moon,solar eclipse,15:35 IST
 2027-08-10,saturn,Retrograde station,,27.9°
-2027-08-17,moon,Full moon,,12:58 IST
+2027-08-17,moon,Full moon,lunar eclipse (penumbral),12:58 IST
 2027-08-18,sun,Enters Simha,sidereal,
 2027-08-21,sun-saturn,Trine,,
 2027-08-24,mars,Enters Tula,sidereal,
@@ -5106,14 +5106,14 @@ date,body,event,detail,position
 2028-01-11,mars-pluto,Conjunction,,
 2028-01-12,jupiter,Retrograde station,,177.5°
 2028-01-12,mars-uranus,Trine,,
-2028-01-12,moon,Full moon,,09:32 IST
+2028-01-12,moon,Full moon,lunar eclipse (partial),09:32 IST
 2028-01-12,sun-saturn,Square,,
 2028-01-13,uranus-pluto,Trine,,
 2028-01-15,sun,Enters Makara,sidereal,
 2028-01-18,sun-jupiter,Trine,,
 2028-01-21,sun,Enters Aquarius,tropical,
 2028-01-24,mercury,Retrograde station,,319.7°
-2028-01-26,moon,New moon,solar eclipse (approx),20:42 IST
+2028-01-26,moon,New moon,solar eclipse,20:42 IST
 2028-01-26,sun-uranus,Trine,,
 2028-01-27,sun-pluto,Conjunction,,
 2028-02-04,mars,Enters Kumbha,sidereal,
@@ -5176,12 +5176,12 @@ date,body,event,detail,position
 2028-06-24,rahu,Enters Dhanu,sidereal,
 2028-06-24,saturn-pluto,Square,,
 2028-06-30,sun-neptune,Square,,
-2028-07-06,moon,Full moon,lunar eclipse (approx),23:40 IST
+2028-07-06,moon,Full moon,lunar eclipse (partial),23:40 IST
 2028-07-09,mars-jupiter,Square,,
 2028-07-13,mars,Enters Mithuna,sidereal,
 2028-07-17,sun,Enters Karka,sidereal,
 2028-07-21,mars,Enters Cancer,tropical,
-2028-07-22,moon,New moon,solar eclipse (approx),08:31 IST
+2028-07-22,moon,New moon,solar eclipse,08:31 IST
 2028-07-23,sun,Enters Leo,tropical,
 2028-07-25,jupiter,Enters Kanya,sidereal,
 2028-07-30,sun-pluto,Opposition,,
@@ -5241,12 +5241,12 @@ date,body,event,detail,position
 2028-12-26,sun-saturn,Trine,,
 2028-12-27,jupiter,Enters Tula,sidereal,
 2028-12-27,sun-neptune,Square,,
-2028-12-31,moon,Full moon,lunar eclipse (approx),22:18 IST
+2028-12-31,moon,Full moon,lunar eclipse (total),22:18 IST
 2029-01-05,saturn,Direct station,,34.4°
 2029-01-06,mars-neptune,Opposition,,
 2029-01-07,mercury,Retrograde station,,303.6°
 2029-01-11,mars-pluto,Trine,,
-2029-01-14,moon,New moon,solar eclipse (approx),22:54 IST
+2029-01-14,moon,New moon,solar eclipse,22:54 IST
 2029-01-14,sun,Enters Makara,sidereal,
 2029-01-16,sun-jupiter,Square,,
 2029-01-20,mars-uranus,Trine,,
@@ -5296,17 +5296,17 @@ date,body,event,detail,position
 2029-06-04,sun-uranus,Conjunction,,
 2029-06-06,mars,Enters Libra,tropical,
 2029-06-08,sun-jupiter,Trine,,
-2029-06-12,moon,New moon,solar eclipse (approx),09:20 IST
+2029-06-12,moon,New moon,solar eclipse,09:20 IST
 2029-06-14,jupiter,Direct station,,197.5°
 2029-06-15,sun,Enters Mithuna,sidereal,
 2029-06-21,sun,Enters Cancer,tropical,
-2029-06-26,moon,Full moon,lunar eclipse (approx),08:52 IST
+2029-06-26,moon,Full moon,lunar eclipse (total),08:52 IST
 2029-07-01,mars-pluto,Trine,,
 2029-07-02,sun-mars,Square,,
 2029-07-03,mars-neptune,Opposition,,
 2029-07-03,sun-neptune,Square,,
 2029-07-10,sun-jupiter,Square,,
-2029-07-11,moon,New moon,solar eclipse (approx),21:20 IST
+2029-07-11,moon,New moon,solar eclipse,21:20 IST
 2029-07-14,mars-uranus,Trine,,
 2029-07-17,sun,Enters Karka,sidereal,
 2029-07-20,mars-jupiter,Conjunction,,
@@ -5361,13 +5361,13 @@ date,body,event,detail,position
 2029-11-22,sun,Enters Sagittarius,tropical,
 2029-11-30,mars-saturn,Trine,,
 2029-11-30,sun-neptune,Trine,,
-2029-12-05,moon,New moon,solar eclipse (approx),20:22 IST
+2029-12-05,moon,New moon,solar eclipse,20:22 IST
 2029-12-06,mars,Enters Makara,sidereal,
 2029-12-08,sun-uranus,Opposition,,
 2029-12-14,mars,Enters Aquarius,tropical,
 2029-12-16,sun,Enters Dhanu,sidereal,
 2029-12-17,venus,Retrograde station,,294.0°
-2029-12-21,moon,Full moon,lunar eclipse (approx),04:16 IST
+2029-12-21,moon,Full moon,lunar eclipse (total),04:16 IST
 2029-12-22,jupiter-saturn,Opposition,,
 2029-12-22,mercury,Retrograde station,,287.7°
 2029-12-22,sun,Enters Capricorn,tropical,
@@ -5433,13 +5433,13 @@ date,body,event,detail,position
 2030-05-20,mars,Enters Gemini,tropical,
 2030-05-21,sun,Enters Gemini,tropical,
 2030-05-25,sun-mars,Conjunction,,
-2030-06-01,moon,New moon,solar eclipse (approx),11:51 IST
+2030-06-01,moon,New moon,solar eclipse,11:51 IST
 2030-06-01,saturn,Enters Gemini,tropical,
 2030-06-02,sun-pluto,Trine,,
 2030-06-05,mars-pluto,Trine,,
 2030-06-09,sun-uranus,Conjunction,,
 2030-06-15,mars-uranus,Conjunction,,
-2030-06-16,moon,Full moon,lunar eclipse (approx),00:10 IST
+2030-06-16,moon,Full moon,lunar eclipse (partial),00:10 IST
 2030-06-16,sun,Enters Mithuna,sidereal,
 2030-06-22,sun,Enters Cancer,tropical,
 2030-06-24,mars,Enters Mithuna,sidereal,
@@ -5496,7 +5496,7 @@ date,body,event,detail,position
 2030-11-20,jupiter-saturn,Opposition,,
 2030-11-22,mars,Enters Libra,tropical,
 2030-11-23,sun,Enters Sagittarius,tropical,
-2030-11-25,moon,New moon,solar eclipse (approx),12:16 IST
+2030-11-25,moon,New moon,solar eclipse,12:16 IST
 2030-11-27,sun-saturn,Opposition,,
 2030-11-30,mars-saturn,Trine,,
 2030-11-30,sun-jupiter,Conjunction,,
@@ -5505,7 +5505,7 @@ date,body,event,detail,position
 2030-12-09,mars-pluto,Trine,,
 2030-12-10,jupiter-neptune,Trine,,
 2030-12-10,mars-neptune,Opposition,,
-2030-12-10,moon,Full moon,,04:10 IST
+2030-12-10,moon,Full moon,lunar eclipse (penumbral),04:10 IST
 2030-12-13,sun-uranus,Opposition,,
 2030-12-17,sun,Enters Dhanu,sidereal,
 2030-12-22,sun,Enters Capricorn,tropical,
@@ -5553,13 +5553,13 @@ date,body,event,detail,position
 2031-05-04,sun-mars,Opposition,,
 2031-05-04,sun-pluto,Square,,
 2031-05-05,mars-pluto,Square,,
-2031-05-07,moon,Full moon,,09:09 IST
+2031-05-07,moon,Full moon,lunar eclipse (penumbral),09:09 IST
 2031-05-16,sun,Enters Vrishabha,sidereal,
-2031-05-21,moon,New moon,solar eclipse (approx),12:47 IST
+2031-05-21,moon,New moon,solar eclipse,12:47 IST
 2031-05-22,sun,Enters Gemini,tropical,
 2031-06-03,sun-saturn,Conjunction,,
 2031-06-04,sun-pluto,Trine,,
-2031-06-05,moon,Full moon,,17:28 IST
+2031-06-05,moon,Full moon,lunar eclipse (penumbral),17:28 IST
 2031-06-11,saturn-pluto,Trine,,
 2031-06-13,mars,Direct station,,214.4°
 2031-06-14,jupiter,Enters Vrishchika,sidereal,
@@ -5618,11 +5618,11 @@ date,body,event,detail,position
 2031-10-21,sun-uranus,Trine,,
 2031-10-24,sun,Enters Scorpio,tropical,
 2031-10-29,mars-neptune,Square,,
-2031-10-30,moon,Full moon,,13:02 IST
+2031-10-30,moon,Full moon,lunar eclipse (penumbral),13:02 IST
 2031-10-31,jupiter-uranus,Opposition,,
 2031-11-04,sun-pluto,Square,,
 2031-11-13,mars,Enters Makara,sidereal,
-2031-11-15,moon,New moon,solar eclipse (approx),02:39 IST
+2031-11-15,moon,New moon,solar eclipse,02:39 IST
 2031-11-16,jupiter,Enters Capricorn,tropical,
 2031-11-17,sun,Enters Vrishchika,sidereal,
 2031-11-20,mercury,Retrograde station,,256.0°
@@ -5682,11 +5682,11 @@ date,body,event,detail,position
 2032-04-20,sun,Enters Taurus,tropical,
 2032-04-20,sun-jupiter,Square,,
 2032-04-21,mars,Enters Vrishabha,sidereal,
-2032-04-25,moon,Full moon,lunar eclipse (approx),20:39 IST
+2032-04-25,moon,Full moon,lunar eclipse (total),20:39 IST
 2032-04-29,mars,Enters Gemini,tropical,
 2032-05-01,mars-jupiter,Trine,,
 2032-05-05,sun-pluto,Square,,
-2032-05-09,moon,New moon,solar eclipse (approx),19:05 IST
+2032-05-09,moon,New moon,solar eclipse,19:05 IST
 2032-05-15,sun,Enters Vrishabha,sidereal,
 2032-05-19,jupiter,Retrograde station,,302.1°
 2032-05-21,mars-pluto,Trine,,
@@ -5745,7 +5745,7 @@ date,body,event,detail,position
 2032-10-09,sun-neptune,Opposition,,
 2032-10-16,sun-jupiter,Square,,
 2032-10-17,sun,Enters Tula,sidereal,
-2032-10-19,moon,Full moon,lunar eclipse (approx),00:27 IST
+2032-10-19,moon,Full moon,lunar eclipse (total),00:27 IST
 2032-10-19,saturn,Retrograde station,,97.2°
 2032-10-20,mars-jupiter,Trine,,
 2032-10-21,mars,Enters Kanya,sidereal,
@@ -5757,7 +5757,7 @@ date,body,event,detail,position
 2032-11-01,mars-uranus,Square,,
 2032-11-01,rahu,Enters Libra,tropical,
 2032-11-02,mercury,Retrograde station,,240.2°
-2032-11-03,moon,New moon,solar eclipse (approx),11:14 IST
+2032-11-03,moon,New moon,solar eclipse,11:14 IST
 2032-11-05,sun-pluto,Square,,
 2032-11-10,mars-saturn,Square,,
 2032-11-16,sun,Enters Vrishchika,sidereal,

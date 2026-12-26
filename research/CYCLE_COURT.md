@@ -36,7 +36,7 @@ Describe a claim as a condition on the day ("Mercury is retrograde", "trading da
 | Sell in May | −0.6 | 0.45 | 1.0 | 8 | Not proven |
 | September weakness | −0.7 | 0.41 | 1.0 | 14 | Not proven |
 | Saturn in Pisces or Aries is bad | −3.4 | 0.16 | 1.0 | 12 | Not proven |
-| Eclipse days are weak | −9.3 | 0.22 | 1.0 | 37 | Not proven |
+| Eclipse days are weak | +0.4 | 0.49 | 1.0 | 25 | Not proven (rerun 26 Dec 2026 with penumbral lunar eclipses added: 132 days, was 103 at −9.3, p 0.22) |
 | Moon in Rohini is good | +5.5 | 0.26 | 1.0 | 22 | Not proven |
 | Jupiter, Mars, Venus retrograde are weak | +0.3, +3.4, +3.8 | 0.56–0.72 | 1.0 | 6, 16, 18 | Not proven |
 
@@ -54,7 +54,7 @@ This one-sided reading was added after the run, so it is exploratory.
 ## What this changes
 
 - **No earlier "No" is *ruled out* by the pre-registered two-sided test.** 29 years of daily data can't exclude effects of 5 bp/day (about 13% a year if it applied every day) for most claims. The honest wording for most of the repo's "No" results is "no evidence, and any effect is smaller than X".
-- **Rare events are the least settled.** Eclipse days could still hide ±37 bp.
+- **Rare events are the least settled.** Eclipse days could still hide ±25 bp (±37 before penumbral eclipses were added).
 - **One claim was strengthened:** the day after expiry survives correction across all 22 claims.
 
 ## Limits

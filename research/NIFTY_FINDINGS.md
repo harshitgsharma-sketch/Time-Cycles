@@ -138,7 +138,8 @@ The full list for 1990–2032 (5,780 events: phases, eclipses, stations, sign ch
 
 **Accuracy:**
 - Dates are accurate to the day.
-- Eclipse flags cover total, annular and partial eclipses. Shallow penumbral lunar eclipses are left out.
+- Eclipses come from Sun, Moon and shadow geometry, penumbral lunar eclipses included, and match NASA's catalogue for 2016–2030 ([`tests/test_ephemeris.py`](../tests/test_ephemeris.py)).
+- **Eclipse fix, 26 Dec 2026.** The tests above used an older rule that missed 44 lunar eclipses in 1990–2032, mostly penumbral (194 eclipses now, 150 before). NSE's 1990– file is no longer on disk, so [`eclipse_recheck.py`](eclipse_recheck.py) reran the same tests on the Sensex (1997–) and the Yahoo Nifty (2007–), with both lists. With the full list the eclipse-window effect shrinks: Sensex −10.1 → −2.0 %/yr (p 0.46 → 0.86), Nifty −13.5 → −2.6 (p 0.36 → 0.83). Turns near eclipses stay at chance: Sensex 14.3% vs 13.5% random, p 0.48; Nifty 8.5% vs 13.7%, p 0.94. The verdict stays **No**. The Cycle Court and sector studies were rerun too, and no verdict changed.
 - Diwali dates match published dates to within a day.
 
 ## 5. Valuation: the signal that isn't a clock

@@ -2,28 +2,28 @@
  "data": {
   "Bank": [
    "2007-09-17",
-   "2026-12-04",
-   4729
+   "2026-12-24",
+   4743
   ],
   "IT": [
    "2007-09-17",
-   "2026-12-04",
-   4729
+   "2026-12-24",
+   4743
   ],
   "Energy": [
    "2011-01-31",
-   "2026-12-04",
-   3887
+   "2026-12-24",
+   3901
   ],
   "FMCG": [
    "2011-01-31",
-   "2026-12-04",
-   3886
+   "2026-12-24",
+   3900
   ],
   "Auto": [
    "2011-07-12",
-   "2026-12-04",
-   3775
+   "2026-12-24",
+   3789
   ]
  },
  "sectors": {
@@ -31,80 +31,80 @@
    "patterns_absolute": {
     "basics": {
      "start": "2007-09-17",
-     "end": "2026-12-04",
-     "days": 4728,
-     "cagr_price_pct": 12.31,
+     "end": "2026-12-24",
+     "days": 4742,
+     "cagr_price_pct": 12.16,
      "daily_vol_pct": 1.71,
      "skew": -0.19,
-     "kurtosis": 9.5,
+     "kurtosis": 9.6,
      "share_days_up": 0.526
     },
     "autocorrelation": {
      "daily": {
-      "autocorr": 0.086,
-      "n": 4728,
+      "autocorr": 0.085,
+      "n": 4742,
       "se": 0.015
      },
      "weekly": {
       "autocorr": -0.022,
-      "n": 1003,
+      "n": 1006,
       "se": 0.032
      },
      "monthly": {
-      "autocorr": 0.017,
+      "autocorr": 0.015,
       "n": 232,
       "se": 0.066
      },
      "quarterly": {
-      "autocorr": -0.116,
+      "autocorr": -0.115,
       "n": 78,
       "se": 0.113
      },
      "yearly": {
-      "autocorr": -0.626,
+      "autocorr": -0.627,
       "n": 20,
       "se": 0.224
      }
     },
     "vol_clustering": {
-     "lag 1": 0.272,
+     "lag 1": 0.273,
      "lag 5": 0.283,
-     "lag 20": 0.221,
-     "lag 60": 0.169,
+     "lag 20": 0.22,
+     "lag 60": 0.17,
      "lag 250": 0.11
     },
     "trend_filter": {
-     "next_month_after_up_trend_pct_yr": 7.1,
+     "next_month_after_up_trend_pct_yr": 7.0,
      "after_down_trend_pct_yr": 29.5,
      "months": 220,
      "share_up_trend": 0.75,
-     "p": 0.105
+     "p": 0.118
     },
     "ma200": {
-     "above_pct_yr": 14.8,
+     "above_pct_yr": 14.6,
      "below_pct_yr": 5.7,
      "vol_above": 1.29,
      "vol_below": 2.34,
-     "p": 0.499
+     "p": 0.513
     },
     "calendar": {
      "day_of_week": {
-      "p": 0.608,
-      "stat": 8.0433,
+      "p": 0.598,
+      "stat": 8.244,
       "2007\u20132016": {
        "stat": 10.3461,
-       "p": 0.6247
+       "p": 0.6147
       },
       "2017\u20132026": {
-       "stat": 12.8594,
-       "p": 0.1504
+       "stat": 12.8356,
+       "p": 0.1444
       },
       "means_pct": {
-       "Mon": 0.0,
-       "Tue": 0.049,
-       "Wed": 0.099,
+       "Mon": -0.001,
+       "Tue": 0.048,
+       "Wed": 0.098,
        "Thu": 0.001,
-       "Fri": 0.086
+       "Fri": 0.088
       },
       "means_by_half": {
        "2007\u20132016": {
@@ -115,25 +115,25 @@
         "Fri": 0.145
        },
        "2017\u20132026": {
-        "Mon": -0.065,
-        "Tue": 0.14,
-        "Wed": 0.111,
+        "Mon": -0.068,
+        "Tue": 0.137,
+        "Wed": 0.109,
         "Thu": 0.008,
-        "Fri": 0.028
+        "Fri": 0.031
        }
       },
       "p_adj": 1.0
      },
      "month_of_year": {
       "p": 0.391,
-      "stat": 842.8649,
+      "stat": 842.025,
       "2007\u20132016": {
        "stat": 827.4759,
-       "p": 0.6477
+       "p": 0.6482
       },
       "2017\u20132026": {
-       "stat": 808.7011,
-       "p": 0.1339
+       "stat": 808.1521,
+       "p": 0.1319
       },
       "means_pct": {
        "1": -1.08,
@@ -147,51 +147,51 @@
        "9": 1.31,
        "10": 2.18,
        "11": 2.58,
-       "12": 1.17
+       "12": 1.08
       },
       "p_adj": 1.0
      },
      "sell_in_may": {
-      "p": 0.843,
-      "stat": -0.206,
+      "p": 0.832,
+      "stat": -0.2215,
       "2007\u20132016": {
        "stat": -0.2204,
-       "p": 0.8986
+       "p": 0.9
       },
       "2017\u20132026": {
-       "stat": -0.191,
-       "p": 0.8906
+       "stat": -0.223,
+       "p": 0.8661
       },
       "note": "stat = winter minus summer, % per month",
       "p_adj": 1.0
      },
      "turn_of_month": {
-      "p": 0.014,
-      "stat": 0.1536,
+      "p": 0.016,
+      "stat": 0.1523,
       "2007\u20132016": {
        "stat": 0.2521,
-       "p": 0.0125
+       "p": 0.0135
       },
       "2017\u20132026": {
-       "stat": 0.0552,
-       "p": 0.4413
+       "stat": 0.0528,
+       "p": 0.4513
       },
       "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
-      "p_adj": 0.07
+      "p_adj": 0.08
      },
      "diwali_window": {
-      "p": 0.077,
-      "stat": 0.2097,
+      "p": 0.095,
+      "stat": 0.1982,
       "2007\u20132016": {
        "stat": 0.0832,
-       "p": 0.6582
+       "p": 0.6587
       },
       "2017\u20132026": {
-       "stat": 0.3372,
-       "p": 0.012
+       "stat": 0.314,
+       "p": 0.0225
       },
       "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
-      "p_adj": 0.308
+      "p_adj": 0.378
      },
      "election_results": {
       "elections": 9,
@@ -379,9 +379,9 @@
    "patterns_relative": {
     "basics": {
      "start": "2007-09-17",
-     "end": "2026-12-04",
-     "days": 4728,
-     "cagr_price_pct": 2.56,
+     "end": "2026-12-24",
+     "days": 4742,
+     "cagr_price_pct": 2.55,
      "daily_vol_pct": 0.82,
      "skew": 0.26,
      "kurtosis": 5.3,
@@ -389,13 +389,13 @@
     },
     "autocorrelation": {
      "daily": {
-      "autocorr": 0.104,
-      "n": 4728,
+      "autocorr": 0.103,
+      "n": 4742,
       "se": 0.015
      },
      "weekly": {
       "autocorr": -0.03,
-      "n": 1003,
+      "n": 1006,
       "se": 0.032
      },
      "monthly": {
@@ -416,7 +416,7 @@
     },
     "vol_clustering": {
      "lag 1": 0.269,
-     "lag 5": 0.222,
+     "lag 5": 0.223,
      "lag 20": 0.239,
      "lag 60": 0.166,
      "lag 250": 0.052
@@ -426,33 +426,33 @@
      "after_down_trend_pct_yr": 3.4,
      "months": 220,
      "share_up_trend": 0.62,
-     "p": 0.945
+     "p": 0.949
     },
     "ma200": {
-     "above_pct_yr": 1.3,
+     "above_pct_yr": 1.2,
      "below_pct_yr": 4.7,
      "vol_above": 0.69,
      "vol_below": 1.0,
-     "p": 0.566
+     "p": 0.576
     },
     "calendar": {
      "day_of_week": {
-      "p": 0.774,
-      "stat": 1.2113,
+      "p": 0.752,
+      "stat": 1.3288,
       "2007\u20132016": {
        "stat": 5.2771,
-       "p": 0.2144
+       "p": 0.2099
       },
       "2017\u20132026": {
-       "stat": 0.9415,
-       "p": 0.6942
+       "stat": 0.9997,
+       "p": 0.6722
       },
       "means_pct": {
-       "Mon": 0.006,
+       "Mon": 0.004,
        "Tue": -0.009,
        "Wed": -0.003,
-       "Thu": 0.025,
-       "Fri": 0.033
+       "Thu": 0.026,
+       "Fri": 0.034
       },
       "means_by_half": {
        "2007\u20132016": {
@@ -463,25 +463,25 @@
         "Fri": 0.086
        },
        "2017\u20132026": {
-        "Mon": -0.022,
-        "Tue": 0.017,
-        "Wed": 0.029,
-        "Thu": 0.003,
-        "Fri": -0.019
+        "Mon": -0.026,
+        "Tue": 0.016,
+        "Wed": 0.028,
+        "Thu": 0.007,
+        "Fri": -0.018
        }
       },
       "p_adj": 1.0
      },
      "month_of_year": {
-      "p": 0.149,
-      "stat": 272.0512,
+      "p": 0.15,
+      "stat": 272.195,
       "2007\u20132016": {
        "stat": 282.3174,
-       "p": 0.3378
+       "p": 0.3248
       },
       "2017\u20132026": {
-       "stat": 171.0168,
-       "p": 0.2259
+       "stat": 171.0913,
+       "p": 0.2199
       },
       "means_pct": {
        "1": 0.39,
@@ -495,48 +495,48 @@
        "9": 0.73,
        "10": 1.73,
        "11": 1.49,
-       "12": -0.27
+       "12": -0.28
       },
-      "p_adj": 0.747
+      "p_adj": 0.75
      },
      "sell_in_may": {
-      "p": 0.86,
-      "stat": 0.1075,
+      "p": 0.851,
+      "stat": 0.1062,
       "2007\u20132016": {
        "stat": 0.0274,
-       "p": 0.9765
+       "p": 0.9755
       },
       "2017\u20132026": {
-       "stat": 0.1623,
-       "p": 0.8111
+       "stat": 0.1596,
+       "p": 0.8191
       },
       "note": "stat = winter minus summer, % per month",
       "p_adj": 1.0
      },
      "turn_of_month": {
-      "p": 0.45,
-      "stat": 0.0232,
+      "p": 0.439,
+      "stat": 0.023,
       "2007\u20132016": {
        "stat": 0.0662,
-       "p": 0.1614
+       "p": 0.1634
       },
       "2017\u20132026": {
-       "stat": -0.0199,
-       "p": 0.5322
+       "stat": -0.0202,
+       "p": 0.5412
       },
       "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
       "p_adj": 1.0
      },
      "diwali_window": {
-      "p": 0.268,
-      "stat": 0.063,
+      "p": 0.276,
+      "stat": 0.0594,
       "2007\u20132016": {
        "stat": 0.077,
-       "p": 0.3923
+       "p": 0.3763
       },
       "2017\u20132026": {
-       "stat": 0.0488,
-       "p": 0.4333
+       "stat": 0.0416,
+       "p": 0.5002
       },
       "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
       "p_adj": 1.0
@@ -642,71 +642,71 @@
    },
    "cycles": {
     "hurst": {
-     "weeks": 1003,
+     "weeks": 1006,
      "rows": [
       {
        "cycle": "20-week",
-       "strength": 1.01,
-       "global_bar": 2.83,
-       "local_bar": 2.19,
+       "strength": 1.05,
+       "global_bar": 2.7,
+       "local_bar": 2.16,
        "beats_local": false,
        "beats_global": false
       },
       {
        "cycle": "40-week",
-       "strength": 1.02,
-       "global_bar": 2.83,
-       "local_bar": 1.88,
+       "strength": 0.96,
+       "global_bar": 2.7,
+       "local_bar": 1.97,
        "beats_local": false,
        "beats_global": false
       },
       {
        "cycle": "18-month",
-       "strength": 0.61,
-       "global_bar": 2.83,
-       "local_bar": 1.68,
+       "strength": 0.68,
+       "global_bar": 2.7,
+       "local_bar": 1.62,
        "beats_local": false,
        "beats_global": false
       },
       {
        "cycle": "54-month",
-       "strength": 0.38,
-       "global_bar": 2.83,
-       "local_bar": 1.38,
+       "strength": 0.4,
+       "global_bar": 2.7,
+       "local_bar": 1.48,
        "beats_local": false,
        "beats_global": false
       }
      ]
     },
     "volatility_cycles": {
-     "strict_bar": 2.98,
+     "strict_bar": 3.06,
      "peaks": [
       {
-       "weeks": 114.6,
-       "ratio": 1.3,
+       "weeks": 113.4,
+       "ratio": 1.34,
        "beats_strict": false
       },
       {
        "weeks": 5.5,
-       "ratio": 1.1,
+       "ratio": 1.16,
        "beats_strict": false
       },
       {
        "weeks": 8.7,
-       "ratio": 0.84,
+       "ratio": 0.9,
        "beats_strict": false
       },
       {
-       "weeks": 44.6,
-       "ratio": 0.84,
+       "weeks": 44.7,
+       "ratio": 0.83,
        "beats_strict": false
       }
      ],
      "hurst_windows": {
-      "20-week": 0.37,
-      "40-week": 0.84,
+      "20-week": 0.35,
+      "40-week": 0.83,
       "18-month": 0.69,
-      "54-month": 3.07
+      "54-month": 2.77
      }
     },
     "regular_lows": {
@@ -714,47 +714,47 @@
       "count": 45,
       "median_gap_weeks": 15.2,
       "cv": 0.97,
-      "random_cv": 0.72,
-      "p_more_regular": 0.98
+      "random_cv": 0.71,
+      "p_more_regular": 0.99
      },
      "20% lows": {
       "count": 12,
       "median_gap_weeks": 89.0,
       "cv": 0.83,
-      "random_cv": 0.59,
-      "p_more_regular": 0.937
+      "random_cv": 0.61,
+      "p_more_regular": 0.933
      }
     }
    },
    "gann": {
     "gann_time_counts": {
      "observed": 0.2407,
-     "random_median": 0.2054,
-     "p_one_sided": 0.037,
-     "p_adj": 0.185
+     "random_median": 0.209,
+     "p_one_sided": 0.04,
+     "p_adj": 0.2
     },
     "anniversaries": {
      "observed": 0.0467,
-     "random_median": 0.0419,
-     "p_one_sided": 0.092,
-     "p_adj": 0.368
+     "random_median": 0.0418,
+     "p_one_sided": 0.12,
+     "p_adj": 0.48
     },
     "equinox_solstice": {
      "observed": 0.1011,
-     "random_median": 0.0989,
-     "p_one_sided": 0.479,
+     "random_median": 0.1,
+     "p_one_sided": 0.496,
      "p_adj": 1.0
     },
     "fibonacci_time": {
      "observed": 0.1149,
-     "random_median": 0.1176,
-     "p_one_sided": 0.529,
+     "random_median": 0.1229,
+     "p_one_sided": 0.601,
      "p_adj": 1.0
     },
     "square_of_nine": {
      "observed": 0.2689,
-     "random_median": 0.2499,
-     "p_one_sided": 0.875,
+     "random_median": 0.2498,
+     "p_one_sided": 0.89,
      "p_adj": 1.0
     },
     "_turns": 89
@@ -762,70 +762,70 @@
    "planets": {
     "returns": {
      "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
-      "p": 0.8,
-      "in_minus_out": 5.22,
+      "p": 0.784,
+      "in_minus_out": 5.68,
       "share_of_days": 0.503,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Moon phase (8 parts)": {
-      "p": 0.911,
+      "p": 0.902,
       "groups": {
-       "0": 24.4,
-       "1": 7.67,
-       "2": -2.64,
-       "3": 5.51,
-       "4": 18.87,
+       "0": 24.54,
+       "1": 7.02,
+       "2": -2.42,
+       "3": 4.81,
+       "4": 18.83,
        "5": 28.47,
        "6": 10.03,
-       "7": 1.4
+       "7": 1.42
       },
       "type": "groups",
       "p_adj": 1.0
      },
      "Mercury retrograde": {
-      "p": 0.585,
-      "in_minus_out": 9.9,
-      "share_of_days": 0.194,
+      "p": 0.615,
+      "in_minus_out": 10.05,
+      "share_of_days": 0.193,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Venus retrograde": {
-      "p": 0.266,
-      "in_minus_out": 33.66,
+      "p": 0.229,
+      "in_minus_out": 33.8,
       "share_of_days": 0.072,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Mars retrograde": {
-      "p": 0.216,
-      "in_minus_out": 33.28,
+      "p": 0.237,
+      "in_minus_out": 33.41,
       "share_of_days": 0.097,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Jupiter retrograde": {
-      "p": 0.569,
-      "in_minus_out": 9.33,
-      "share_of_days": 0.291,
+      "p": 0.535,
+      "in_minus_out": 8.73,
+      "share_of_days": 0.292,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Saturn retrograde": {
-      "p": 0.828,
-      "in_minus_out": 3.33,
+      "p": 0.786,
+      "in_minus_out": 3.63,
       "share_of_days": 0.379,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Jupiter sidereal sign (12)": {
-      "p": 0.406,
+      "p": 0.385,
       "groups": {
        "0": -1.8,
        "1": 21.45,
        "2": 6.0,
        "3": 17.04,
-       "4": 12.55,
+       "4": 10.5,
        "5": 26.35,
        "6": 0.42,
        "7": 41.24,
@@ -838,7 +838,7 @@
       "p_adj": 1.0
      },
      "Saturn sidereal sign (12)": {
-      "p": 0.955,
+      "p": 0.973,
       "groups": {
        "4": 6.2,
        "5": 11.69,
@@ -847,13 +847,13 @@
        "8": 15.85,
        "9": 12.53,
        "10": 6.91,
-       "11": 13.16
+       "11": 11.68
       },
       "type": "groups",
       "p_adj": 1.0
      },
      "Rahu sidereal sign (12)": {
-      "p": 0.58,
+      "p": 0.608,
       "groups": {
        "0": 8.56,
        "1": 37.63,
@@ -864,7 +864,7 @@
        "6": 10.4,
        "7": 8.3,
        "8": 10.01,
-       "9": 13.24,
+       "9": 11.6,
        "10": 11.54,
        "11": 16.64
       },
@@ -872,12 +872,12 @@
       "p_adj": 1.0
      },
      "Jupiter\u2013Saturn angle (8 parts)": {
-      "p": 0.23,
+      "p": 0.282,
       "groups": {
        "0": 8.41,
        "1": 22.15,
        "2": -9.82,
-       "3": 35.43,
+       "3": 33.78,
        "4": 10.06,
        "5": 20.59,
        "6": 12.32,
@@ -887,17 +887,17 @@
       "p_adj": 1.0
      },
      "Eclipse window (\u00b13 days)": {
-      "p": 0.367,
-      "in_minus_out": -20.11,
-      "share_of_days": 0.101,
+      "p": 0.65,
+      "in_minus_out": -8.92,
+      "share_of_days": 0.127,
       "unit": "% per year",
       "p_adj": 1.0
      }
     },
     "volatility": {
      "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
-      "p": 0.565,
-      "in_minus_out": -0.02,
+      "p": 0.534,
+      "in_minus_out": -0.03,
       "share_of_days": 0.503,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
@@ -918,48 +918,48 @@
       "p_adj": 1.0
      },
      "Mercury retrograde": {
-      "p": 0.769,
-      "in_minus_out": 0.01,
-      "share_of_days": 0.194,
+      "p": 0.841,
+      "in_minus_out": 0.02,
+      "share_of_days": 0.193,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Venus retrograde": {
-      "p": 0.437,
+      "p": 0.404,
       "in_minus_out": 0.1,
       "share_of_days": 0.072,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Mars retrograde": {
-      "p": 0.754,
+      "p": 0.756,
       "in_minus_out": -0.04,
       "share_of_days": 0.097,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Jupiter retrograde": {
-      "p": 0.264,
-      "in_minus_out": -0.08,
-      "share_of_days": 0.291,
+      "p": 0.221,
+      "in_minus_out": -0.09,
+      "share_of_days": 0.292,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Saturn retrograde": {
-      "p": 0.207,
+      "p": 0.214,
       "in_minus_out": -0.12,
       "share_of_days": 0.379,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Jupiter sidereal sign (12)": {
-      "p": 0.53,
+      "p": 0.528,
       "groups": {
        "0": 0.99,
        "1": 0.86,
        "2": 1.08,
        "3": 0.85,
-       "4": 1.04,
+       "4": 1.01,
        "5": 0.68,
        "6": 0.7,
        "7": 1.15,
@@ -972,7 +972,7 @@
       "p_adj": 1.0
      },
      "Saturn sidereal sign (12)": {
-      "p": 0.007,
+      "p": 0.005,
       "groups": {
        "4": 2.49,
        "5": 1.2,
@@ -981,25 +981,25 @@
        "8": 0.77,
        "9": 1.32,
        "10": 0.7,
-       "11": 0.73
+       "11": 0.72
       },
       "type": "groups",
-      "p_adj": 0.09,
+      "p_adj": 0.06,
       "2007\u20132016": {
        "stat": 761.054,
        "p": 0.001
       },
       "2017\u20132026": {
-       "stat": 171.107,
-       "p": 0.493
+       "stat": 172.408,
+       "p": 0.478
       },
       "year_month_adjusted": {
        "stat": 0.0427,
-       "p": 0.906
+       "p": 0.904
       }
      },
      "Rahu sidereal sign (12)": {
-      "p": 0.649,
+      "p": 0.696,
       "groups": {
        "0": 0.73,
        "1": 1.15,
@@ -1010,7 +1010,7 @@
        "6": 1.25,
        "7": 1.22,
        "8": 1.15,
-       "9": 2.52,
+       "9": 2.45,
        "10": 1.12,
        "11": 0.74
       },
@@ -1018,12 +1018,12 @@
       "p_adj": 1.0
      },
      "Jupiter\u2013Saturn angle (8 parts)": {
-      "p": 0.987,
+      "p": 0.994,
       "groups": {
        "0": 1.0,
        "1": 0.68,
        "2": 1.47,
-       "3": 1.61,
+       "3": 1.59,
        "4": 1.16,
        "5": 1.15,
        "6": 0.77,
@@ -1033,61 +1033,61 @@
       "p_adj": 1.0
      },
      "Eclipse window (\u00b13 days)": {
-      "p": 0.208,
+      "p": 0.13,
       "in_minus_out": -0.12,
-      "share_of_days": 0.101,
+      "share_of_days": 0.127,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      }
     },
     "turns": {
      "Eclipses": {
-      "events": 69,
-      "share_turns_within_5d": 0.124,
-      "random_share": 0.107,
-      "p_one_sided": 0.342,
+      "events": 87,
+      "share_turns_within_5d": 0.157,
+      "random_share": 0.137,
+      "p_one_sided": 0.331,
       "p_adj": 1.0
      },
      "Mercury stations": {
       "events": 122,
       "share_turns_within_5d": 0.124,
-      "random_share": 0.192,
-      "p_one_sided": 0.983,
+      "random_share": 0.19,
+      "p_one_sided": 0.992,
       "p_adj": 1.0
      },
      "Mars stations": {
-      "events": 18,
+      "events": 19,
       "share_turns_within_5d": 0.011,
-      "random_share": 0.028,
-      "p_one_sided": 0.954,
+      "random_share": 0.03,
+      "p_one_sided": 0.966,
       "p_adj": 1.0
      },
      "Jupiter & Saturn stations": {
       "events": 73,
       "share_turns_within_5d": 0.079,
-      "random_share": 0.11,
-      "p_one_sided": 0.885,
+      "random_share": 0.109,
+      "p_one_sided": 0.876,
       "p_adj": 1.0
      },
      "Slow-planet aspects (Jup/Sat/Ura/Nep/Plu)": {
       "events": 101,
-      "share_turns_within_5d": 0.213,
-      "random_share": 0.144,
-      "p_one_sided": 0.046,
-      "p_adj": 0.322
+      "share_turns_within_5d": 0.202,
+      "random_share": 0.142,
+      "p_one_sided": 0.073,
+      "p_adj": 0.511
      },
      "Sun\u2013Saturn aspects": {
       "events": 114,
-      "share_turns_within_5d": 0.169,
-      "random_share": 0.177,
-      "p_one_sided": 0.658,
+      "share_turns_within_5d": 0.146,
+      "random_share": 0.176,
+      "p_one_sided": 0.825,
       "p_adj": 1.0
      },
      "New and full moons": {
-      "events": 479,
-      "share_turns_within_5d": 0.753,
-      "random_share": 0.745,
-      "p_one_sided": 0.584,
+      "events": 481,
+      "share_turns_within_5d": 0.764,
+      "random_share": 0.747,
+      "p_one_sided": 0.449,
       "p_adj": 1.0
      }
     },
@@ -1096,100 +1096,100 @@
    "creator_ideas": {
     "rsi": {
      "gfs_bull_21d": {
-      "share_of_days": 0.201,
+      "share_of_days": 0.202,
       "edge_pct": -0.12,
-      "boot_mean_edge_pct": -0.03,
-      "p": 0.564,
+      "boot_mean_edge_pct": 0.03,
+      "p": 0.554,
       "halves_edge_pct": {
        "2007-2016": 1.39,
-       "2017-2026": -1.05
+       "2017-2026": -1.04
       }
      },
      "gfs_bear_21d": {
       "share_of_days": 0.007,
-      "edge_pct": 7.51,
-      "boot_mean_edge_pct": 0.79,
-      "p": 0.9827213822894169,
+      "edge_pct": 7.5,
+      "boot_mean_edge_pct": 1.04,
+      "p": 0.9697624190064795,
       "halves_edge_pct": {
        "2007-2016": null,
-       "2017-2026": 5.67
+       "2017-2026": 5.65
       }
      },
      "range_bull_21d": {
-      "share_of_days": 0.301,
-      "edge_pct": -0.24,
-      "boot_mean_edge_pct": -0.02,
-      "p": 0.636,
+      "share_of_days": 0.3,
+      "edge_pct": -0.25,
+      "boot_mean_edge_pct": -0.01,
+      "p": 0.632,
       "halves_edge_pct": {
        "2007-2016": -0.19,
-       "2017-2026": -0.3
+       "2017-2026": -0.32
       }
      },
      "range_bear_21d": {
       "share_of_days": 0.155,
       "edge_pct": 2.88,
       "boot_mean_edge_pct": 0.0,
-      "p": 0.994,
+      "p": 0.998,
       "halves_edge_pct": {
        "2007-2016": 3.46,
-       "2017-2026": 2.12
+       "2017-2026": 2.14
       }
      },
      "value_buy_21d": {
       "share_of_days": 0.015,
       "edge_pct": 5.35,
-      "boot_mean_edge_pct": 0.25,
-      "p": 0.008032128514056224,
+      "boot_mean_edge_pct": 0.37,
+      "p": 0.012048192771084338,
       "halves_edge_pct": {
        "2007-2016": 5.69,
        "2017-2026": null
       }
      },
      "gfs_bull_63d": {
-      "share_of_days": 0.201,
-      "edge_pct": -1.94,
-      "boot_mean_edge_pct": -0.42,
-      "p": 0.754,
+      "share_of_days": 0.202,
+      "edge_pct": -1.97,
+      "boot_mean_edge_pct": -0.26,
+      "p": 0.794,
       "halves_edge_pct": {
        "2007-2016": -0.15,
-       "2017-2026": -3.09
+       "2017-2026": -3.14
       }
      },
      "gfs_bear_63d": {
       "share_of_days": 0.007,
-      "edge_pct": 14.77,
-      "boot_mean_edge_pct": 2.56,
-      "p": 0.975609756097561,
+      "edge_pct": 14.74,
+      "boot_mean_edge_pct": 2.21,
+      "p": 0.977924944812362,
       "halves_edge_pct": {
        "2007-2016": null,
-       "2017-2026": 12.31
+       "2017-2026": 12.26
       }
      },
      "range_bull_63d": {
-      "share_of_days": 0.301,
-      "edge_pct": -2.08,
-      "boot_mean_edge_pct": -0.24,
-      "p": 0.85,
+      "share_of_days": 0.3,
+      "edge_pct": -2.07,
+      "boot_mean_edge_pct": -0.17,
+      "p": 0.852,
       "halves_edge_pct": {
        "2007-2016": -2.83,
-       "2017-2026": -1.61
+       "2017-2026": -1.6
       }
      },
      "range_bear_63d": {
       "share_of_days": 0.155,
-      "edge_pct": 3.26,
-      "boot_mean_edge_pct": 0.44,
-      "p": 0.886,
+      "edge_pct": 3.29,
+      "boot_mean_edge_pct": 0.38,
+      "p": 0.89,
       "halves_edge_pct": {
        "2007-2016": 1.83,
-       "2017-2026": 5.65
+       "2017-2026": 5.67
       }
      },
      "value_buy_63d": {
       "share_of_days": 0.015,
-      "edge_pct": 7.29,
-      "boot_mean_edge_pct": 0.84,
-      "p": 0.0642570281124498,
+      "edge_pct": 7.26,
+      "boot_mean_edge_pct": 1.0,
+      "p": 0.08433734939759036,
       "halves_edge_pct": {
        "2007-2016": 8.73,
        "2017-2026": null
@@ -1199,7 +1199,7 @@
       "gfs_bull": 17.3,
       "gfs_bear": 57.7,
       "range_bull": 19.1,
-      "range_bear": 29.8,
+      "range_bear": 29.7,
       "all": 23.1
      }
     },
@@ -1207,11 +1207,11 @@
      "squeeze_days": 370,
      "episodes": 46,
      "next20_vol_vs_normal": 0.69,
-     "boot_mean": 0.84,
-     "p_vol": 0.986,
+     "boot_mean": 0.83,
+     "p_vol": 0.98,
      "next20_move_size_vs_normal": 0.71,
      "boot_mean_move": 0.85,
-     "p_move": 0.894,
+     "p_move": 0.878,
      "next20_mean_return_pct": 1.8,
      "all_days_mean_20d_pct": 0.89,
      "share_up_after": 0.63,
@@ -1219,46 +1219,46 @@
     },
     "analogs": {
      "L40_H21": {
-      "rank_corr": 0.094,
-      "boot_mean": -0.007,
-      "p": 0.01,
-      "hit_rate": 0.535,
-      "always_long_hit": 0.591,
-      "mean_fwd_when_analogs_up_pct": 0.9,
-      "mean_fwd_all_pct": 0.85,
-      "n_forecasts": 792
+      "rank_corr": 0.095,
+      "boot_mean": -0.008,
+      "p": 0.015,
+      "hit_rate": 0.536,
+      "always_long_hit": 0.592,
+      "mean_fwd_when_analogs_up_pct": 0.92,
+      "mean_fwd_all_pct": 0.86,
+      "n_forecasts": 795
      },
      "L60_H63": {
-      "rank_corr": 0.042,
-      "boot_mean": -0.025,
-      "p": 0.185,
-      "hit_rate": 0.515,
-      "always_long_hit": 0.634,
-      "mean_fwd_when_analogs_up_pct": 2.61,
-      "mean_fwd_all_pct": 2.55,
-      "n_forecasts": 784
+      "rank_corr": 0.045,
+      "boot_mean": -0.012,
+      "p": 0.175,
+      "hit_rate": 0.517,
+      "always_long_hit": 0.635,
+      "mean_fwd_when_analogs_up_pct": 2.65,
+      "mean_fwd_all_pct": 2.57,
+      "n_forecasts": 786
      }
     }
    },
    "astrology": {
     "nakshatra": {
      "market": "Bank",
-     "days": 4728,
+     "days": 4742,
      "from": "2007-09-18",
-     "F": 0.661,
-     "p_F": 0.873,
-     "oos_best9_minus_rest_bp_per_day": -2.73,
-     "p_oos": 0.677,
+     "F": 0.658,
+     "p_F": 0.89,
+     "oos_best9_minus_rest_bp_per_day": -2.55,
+     "p_oos": 0.672,
      "best_nak_mean_bp": 30.0,
-     "worst_nak_mean_bp": -16.4,
-     "all_days_mean_bp": 4.72
+     "worst_nak_mean_bp": -16.1,
+     "all_days_mean_bp": 4.66
     },
     "venus": {
      "market": "Bank",
      "event_days": 707,
-     "share_of_days": 0.15,
-     "move_ratio_event_vs_other": 0.996,
-     "p": 0.56
+     "share_of_days": 0.149,
+     "move_ratio_event_vs_other": 0.997,
+     "p": 0.524
     },
     "slow_rules": {
      "Jupiter in a Ketu nakshatra (Ashwini, Magha, Mula)": {
@@ -1266,23 +1266,23 @@
        "n_on_months": 21,
        "share_on": 0.091,
        "episodes": 9,
-       "ret1m_on": -1.68,
+       "ret1m_on": -1.77,
        "ret1m_off": 1.15,
        "p1m": 0.127,
        "ret3m_on": -6.48,
-       "ret3m_off": 3.43,
+       "ret3m_off": 3.42,
        "p3m": 0.039,
        "ret6m_on": -12.18,
-       "ret6m_off": 6.85,
+       "ret6m_off": 6.84,
        "p6m": 0.026,
        "ret12m_on": -1.63,
-       "ret12m_off": 13.1,
+       "ret12m_off": 13.09,
        "p12m": 0.205,
        "crash6m_on": 42.1,
        "crash6m_off": 9.7,
        "p_crash": 0.025,
        "gap6m_first_half": -22.83,
-       "gap6m_second_half": -14.69
+       "gap6m_second_half": -14.68
       },
       "episodes": {
        "episodes": 8,
@@ -1298,17 +1298,17 @@
        "n_on_months": 13,
        "share_on": 0.056,
        "episodes": 2,
-       "ret1m_on": -2.99,
+       "ret1m_on": -3.13,
        "ret1m_off": 1.12,
-       "p1m": 0.006,
-       "ret3m_on": -12.06,
+       "p1m": 0.0,
+       "ret3m_on": -12.22,
        "ret3m_off": 3.29,
        "p3m": 0.0,
        "ret6m_on": -27.96,
-       "ret6m_off": 6.57,
+       "ret6m_off": 6.56,
        "p6m": 0.0,
        "ret12m_on": -16.41,
-       "ret12m_off": 12.97,
+       "ret12m_off": 12.96,
        "p12m": 0.0,
        "crash6m_on": 87.5,
        "crash6m_off": 9.6,
@@ -1326,17 +1326,17 @@
        "n_on_months": 30,
        "share_on": 0.129,
        "episodes": 7,
-       "ret1m_on": 1.55,
+       "ret1m_on": 1.49,
        "ret1m_off": 0.81,
-       "p1m": 0.659,
+       "p1m": 0.652,
        "ret3m_on": 4.19,
-       "ret3m_off": 2.35,
+       "ret3m_off": 2.34,
        "p3m": 0.692,
        "ret6m_on": 10.12,
-       "ret6m_off": 4.41,
+       "ret6m_off": 4.4,
        "p6m": 0.87,
        "ret12m_on": 16.79,
-       "ret12m_off": 11.03,
+       "ret12m_off": 11.02,
        "p12m": 0.753,
        "crash6m_on": 35.7,
        "crash6m_off": 9.1,
@@ -1358,23 +1358,23 @@
        "n_on_months": 50,
        "share_on": 0.216,
        "episodes": 5,
-       "ret1m_on": 2.06,
+       "ret1m_on": 2.02,
        "ret1m_off": 0.59,
        "p1m": 0.921,
-       "ret3m_on": 4.24,
+       "ret3m_on": 4.2,
        "ret3m_off": 2.13,
-       "p3m": 0.717,
-       "ret6m_on": 6.55,
+       "p3m": 0.711,
+       "ret6m_on": 6.51,
        "ret6m_off": 4.75,
        "p6m": 0.5,
-       "ret12m_on": 8.76,
+       "ret12m_on": 8.71,
        "ret12m_off": 12.4,
-       "p12m": 0.275,
+       "p12m": 0.269,
        "crash6m_on": 0.0,
        "crash6m_off": 15.5,
        "p_crash": 0.743,
        "gap6m_first_half": 6.5,
-       "gap6m_second_half": -0.98
+       "gap6m_second_half": -1.04
       },
       "episodes": {
        "episodes": 5,
@@ -1390,23 +1390,23 @@
        "n_on_months": 28,
        "share_on": 0.121,
        "episodes": 19,
-       "ret1m_on": 1.35,
+       "ret1m_on": 1.28,
        "ret1m_off": 0.84,
        "p1m": 0.562,
        "ret3m_on": 4.19,
        "ret3m_off": 2.36,
        "p3m": 0.705,
        "ret6m_on": 5.15,
-       "ret6m_off": 5.1,
+       "ret6m_off": 5.09,
        "p6m": 0.438,
        "ret12m_on": 9.83,
-       "ret12m_off": 12.0,
+       "ret12m_off": 11.99,
        "p12m": 0.325,
        "crash6m_on": 11.5,
        "crash6m_off": 12.5,
        "p_crash": 0.481,
        "gap6m_first_half": 0.56,
-       "gap6m_second_half": -0.22
+       "gap6m_second_half": -0.2
       },
       "episodes": {
        "episodes": 18,
@@ -1423,22 +1423,22 @@
        "share_on": 0.341,
        "episodes": 9,
        "ret1m_on": 0.76,
-       "ret1m_off": 0.97,
-       "p1m": 0.464,
+       "ret1m_off": 0.96,
+       "p1m": 0.468,
        "ret3m_on": 0.54,
-       "ret3m_off": 3.65,
-       "p3m": 0.166,
+       "ret3m_off": 3.64,
+       "p3m": 0.173,
        "ret6m_on": 0.28,
-       "ret6m_off": 7.79,
+       "ret6m_off": 7.78,
        "p6m": 0.138,
        "ret12m_on": 2.71,
-       "ret12m_off": 17.14,
+       "ret12m_off": 17.13,
        "p12m": 0.078,
        "crash6m_on": 24.1,
        "crash6m_off": 6.1,
        "p_crash": 0.038,
        "gap6m_first_half": -5.19,
-       "gap6m_second_half": -12.36
+       "gap6m_second_half": -12.34
       },
       "episodes": {
        "episodes": 9,
@@ -1455,22 +1455,22 @@
        "share_on": 0.056,
        "episodes": 10,
        "ret1m_on": 1.57,
-       "ret1m_off": 0.86,
+       "ret1m_off": 0.85,
        "p1m": 0.625,
        "ret3m_on": 8.88,
-       "ret3m_off": 2.2,
+       "ret3m_off": 2.19,
        "p3m": 0.921,
        "ret6m_on": 14.31,
-       "ret6m_off": 4.57,
+       "ret6m_off": 4.56,
        "p6m": 0.882,
        "ret12m_on": 9.17,
-       "ret12m_off": 11.89,
+       "ret12m_off": 11.88,
        "p12m": 0.397,
        "crash6m_on": 0.0,
        "crash6m_off": 13.1,
        "p_crash": 1.0,
        "gap6m_first_half": 15.03,
-       "gap6m_second_half": 1.8
+       "gap6m_second_half": 1.82
       },
       "episodes": {
        "episodes": 10,
@@ -1488,21 +1488,21 @@
        "episodes": 1,
        "ret1m_on": 0.89,
        "ret1m_off": 0.9,
-       "p1m": 0.482,
+       "p1m": 0.487,
        "ret3m_on": 5.85,
-       "ret3m_off": 2.33,
+       "ret3m_off": 2.32,
        "p3m": 0.825,
        "ret6m_on": 18.4,
-       "ret6m_off": 4.15,
+       "ret6m_off": 4.14,
        "p6m": 0.887,
        "ret12m_on": 36.17,
-       "ret12m_off": 10.02,
+       "ret12m_off": 10.01,
        "p12m": 0.881,
        "crash6m_on": 12.5,
        "crash6m_off": 12.4,
        "p_crash": 0.342,
        "gap6m_first_half": null,
-       "gap6m_second_half": 14.09
+       "gap6m_second_half": 14.11
       },
       "episodes": {
        "episodes": 1,
@@ -1514,23 +1514,23 @@
        "n_on_months": 40,
        "share_on": 0.172,
        "episodes": 6,
-       "ret1m_on": 0.03,
+       "ret1m_on": -0.02,
        "ret1m_off": 1.08,
-       "p1m": 0.157,
+       "p1m": 0.152,
        "ret3m_on": 0.87,
-       "ret3m_off": 2.9,
-       "p3m": 0.159,
+       "ret3m_off": 2.89,
+       "p3m": 0.163,
        "ret6m_on": 2.91,
-       "ret6m_off": 5.54,
-       "p6m": 0.217,
-       "ret12m_on": 8.91,
+       "ret6m_off": 5.53,
+       "p6m": 0.224,
+       "ret12m_on": 8.85,
        "ret12m_off": 12.23,
        "p12m": 0.275,
        "crash6m_on": 2.7,
        "crash6m_off": 14.3,
        "p_crash": 0.844,
        "gap6m_first_half": -2.01,
-       "gap6m_second_half": -3.2
+       "gap6m_second_half": -3.18
       },
       "episodes": {
        "episodes": 5,
@@ -1547,22 +1547,22 @@
        "share_on": 0.207,
        "episodes": 8,
        "ret1m_on": 0.08,
-       "ret1m_off": 1.12,
+       "ret1m_off": 1.11,
        "p1m": 0.157,
        "ret3m_on": 2.48,
-       "ret3m_off": 2.6,
+       "ret3m_off": 2.59,
        "p3m": 0.464,
        "ret6m_on": 6.53,
-       "ret6m_off": 4.72,
+       "ret6m_off": 4.71,
        "p6m": 0.647,
        "ret12m_on": 16.66,
-       "ret12m_off": 10.41,
+       "ret12m_off": 10.4,
        "p12m": 0.865,
        "crash6m_on": 18.8,
        "crash6m_off": 10.7,
        "p_crash": 0.275,
        "gap6m_first_half": 3.17,
-       "gap6m_second_half": 0.35
+       "gap6m_second_half": 0.37
       },
       "episodes": {
        "episodes": 8,
@@ -1582,19 +1582,19 @@
        "ret1m_off": 0.32,
        "p1m": 1.0,
        "ret3m_on": 9.49,
-       "ret3m_off": 1.33,
+       "ret3m_off": 1.32,
        "p3m": 0.996,
        "ret6m_on": 9.9,
-       "ret6m_off": 4.22,
+       "ret6m_off": 4.21,
        "p6m": 0.862,
        "ret12m_on": 8.68,
-       "ret12m_off": 12.35,
+       "ret12m_off": 12.34,
        "p12m": 0.321,
        "crash6m_on": 5.6,
        "crash6m_off": 13.7,
        "p_crash": 0.743,
        "gap6m_first_half": 7.05,
-       "gap6m_second_half": 1.14
+       "gap6m_second_half": 1.16
       },
       "episodes": {
        "episodes": 9,
@@ -1610,23 +1610,23 @@
        "n_on_months": 87,
        "share_on": 0.375,
        "episodes": 19,
-       "ret1m_on": 1.37,
+       "ret1m_on": 1.35,
        "ret1m_off": 0.62,
        "p1m": 0.758,
-       "ret3m_on": 3.67,
+       "ret3m_on": 3.65,
        "ret3m_off": 1.93,
        "p3m": 0.778,
        "ret6m_on": 6.94,
-       "ret6m_off": 4.05,
+       "ret6m_off": 4.04,
        "p6m": 0.808,
        "ret12m_on": 11.28,
-       "ret12m_off": 12.03,
+       "ret12m_off": 12.01,
        "p12m": 0.325,
        "crash6m_on": 12.0,
        "crash6m_off": 12.6,
        "p_crash": 0.552,
        "gap6m_first_half": 2.61,
-       "gap6m_second_half": 2.89
+       "gap6m_second_half": 2.92
       },
       "episodes": {
        "episodes": 18,
@@ -1642,16 +1642,16 @@
        "n_on_months": 181,
        "share_on": 0.78,
        "episodes": 1,
-       "ret1m_on": 1.17,
+       "ret1m_on": 1.16,
        "ret1m_off": -0.02,
        "p1m": 0.044,
-       "ret3m_on": 3.21,
+       "ret3m_on": 3.2,
        "ret3m_off": 0.38,
-       "p3m": 0.081,
-       "ret6m_on": 6.38,
+       "p3m": 0.087,
+       "ret6m_on": 6.37,
        "ret6m_off": 0.82,
        "p6m": 0.093,
-       "ret12m_on": 13.0,
+       "ret12m_on": 12.99,
        "ret12m_off": 7.68,
        "p12m": 0.107,
        "crash6m_on": 6.9,
@@ -1681,11 +1681,11 @@
      ],
      "n": 9,
      "turn_within_1m": 0.556,
-     "base_rate": 0.418,
-     "p_turn": 0.337,
+     "base_rate": 0.417,
+     "p_turn": 0.324,
      "next_3m_abs_move": 0.1533,
      "all_days_abs_move": 0.1032,
-     "p_move": 0.085,
+     "p_move": 0.081,
      "major_only": {
       "2011-06-14": 0,
       "2015-10-02": 1,
@@ -1699,9 +1699,9 @@
    "patterns_absolute": {
     "basics": {
      "start": "2007-09-17",
-     "end": "2026-12-04",
-     "days": 4728,
-     "cagr_price_pct": 10.82,
+     "end": "2026-12-24",
+     "days": 4742,
+     "cagr_price_pct": 10.55,
      "daily_vol_pct": 1.55,
      "skew": -0.19,
      "kurtosis": 5.8,
@@ -1709,17 +1709,17 @@
     },
     "autocorrelation": {
      "daily": {
-      "autocorr": 0.017,
-      "n": 4728,
+      "autocorr": 0.019,
+      "n": 4742,
       "se": 0.015
      },
      "weekly": {
       "autocorr": 0.023,
-      "n": 1003,
+      "n": 1006,
       "se": 0.032
      },
      "monthly": {
-      "autocorr": 0.035,
+      "autocorr": 0.034,
       "n": 232,
       "se": 0.066
      },
@@ -1729,7 +1729,7 @@
       "se": 0.113
      },
      "yearly": {
-      "autocorr": -0.275,
+      "autocorr": -0.269,
       "n": 20,
       "se": 0.224
      }
@@ -1737,42 +1737,42 @@
     "vol_clustering": {
      "lag 1": 0.236,
      "lag 5": 0.191,
-     "lag 20": 0.135,
+     "lag 20": 0.136,
      "lag 60": 0.085,
-     "lag 250": 0.048
+     "lag 250": 0.047
     },
     "trend_filter": {
      "next_month_after_up_trend_pct_yr": 13.3,
-     "after_down_trend_pct_yr": 8.3,
+     "after_down_trend_pct_yr": 7.6,
      "months": 220,
      "share_up_trend": 0.65,
-     "p": 0.772
+     "p": 0.74
     },
     "ma200": {
-     "above_pct_yr": 16.3,
+     "above_pct_yr": 15.8,
      "below_pct_yr": 1.9,
      "vol_above": 1.33,
      "vol_below": 1.83,
-     "p": 0.307
+     "p": 0.323
     },
     "calendar": {
      "day_of_week": {
-      "p": 0.134,
-      "stat": 17.0541,
+      "p": 0.13,
+      "stat": 17.6807,
       "2007\u20132016": {
        "stat": 21.527,
-       "p": 0.1129
+       "p": 0.1119
       },
       "2017\u20132026": {
-       "stat": 4.5096,
-       "p": 0.6847
+       "stat": 5.4492,
+       "p": 0.5972
       },
       "means_pct": {
-       "Mon": 0.044,
+       "Mon": 0.048,
        "Tue": 0.057,
-       "Wed": 0.138,
-       "Thu": -0.046,
-       "Fri": 0.014
+       "Wed": 0.135,
+       "Thu": -0.053,
+       "Fri": 0.015
       },
       "means_by_half": {
        "2007\u20132016": {
@@ -1783,25 +1783,25 @@
         "Fri": 0.011
        },
        "2017\u20132026": {
-        "Mon": 0.065,
+        "Mon": 0.073,
         "Tue": 0.114,
-        "Wed": 0.068,
-        "Thu": -0.012,
+        "Wed": 0.062,
+        "Thu": -0.025,
         "Fri": 0.018
        }
       },
-      "p_adj": 0.536
+      "p_adj": 0.522
      },
      "month_of_year": {
-      "p": 0.45,
-      "stat": 563.9158,
+      "p": 0.482,
+      "stat": 549.8395,
       "2007\u20132016": {
        "stat": 264.369,
-       "p": 0.9515
+       "p": 0.9725
       },
       "2017\u20132026": {
-       "stat": 830.5344,
-       "p": 0.0545
+       "stat": 814.7014,
+       "p": 0.065
       },
       "means_pct": {
        "1": 0.16,
@@ -1815,51 +1815,51 @@
        "9": -0.2,
        "10": 0.65,
        "11": 0.87,
-       "12": 2.62
+       "12": 2.41
       },
-      "p_adj": 0.901
+      "p_adj": 0.964
      },
      "sell_in_may": {
-      "p": 0.152,
-      "stat": -1.3519,
+      "p": 0.139,
+      "stat": -1.3878,
       "2007\u20132016": {
        "stat": -1.1189,
-       "p": 0.4528
+       "p": 0.4448
       },
       "2017\u20132026": {
-       "stat": -1.5558,
-       "p": 0.2219
+       "stat": -1.6301,
+       "p": 0.1984
       },
       "note": "stat = winter minus summer, % per month",
-      "p_adj": 0.536
+      "p_adj": 0.522
      },
      "turn_of_month": {
-      "p": 0.011,
-      "stat": 0.142,
+      "p": 0.019,
+      "stat": 0.1374,
       "2007\u20132016": {
        "stat": 0.196,
-       "p": 0.0285
+       "p": 0.029
       },
       "2017\u20132026": {
-       "stat": 0.0881,
-       "p": 0.2124
+       "stat": 0.0789,
+       "p": 0.2724
       },
       "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
-      "p_adj": 0.053
+      "p_adj": 0.095
      },
      "diwali_window": {
-      "p": 0.967,
-      "stat": -0.0045,
+      "p": 0.872,
+      "stat": -0.0154,
       "2007\u20132016": {
        "stat": -0.1068,
-       "p": 0.4963
+       "p": 0.4923
       },
       "2017\u20132026": {
-       "stat": 0.0987,
-       "p": 0.4538
+       "stat": 0.0769,
+       "p": 0.5457
       },
       "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
-      "p_adj": 0.967
+      "p_adj": 0.964
      },
      "election_results": {
       "elections": 9,
@@ -2012,37 +2012,37 @@
    "patterns_relative": {
     "basics": {
      "start": "2007-09-17",
-     "end": "2026-12-04",
-     "days": 4728,
-     "cagr_price_pct": 1.21,
+     "end": "2026-12-24",
+     "days": 4742,
+     "cagr_price_pct": 1.07,
      "daily_vol_pct": 1.22,
-     "skew": -0.36,
+     "skew": -0.35,
      "kurtosis": 6.1,
      "share_days_up": 0.5
     },
     "autocorrelation": {
      "daily": {
-      "autocorr": 0.086,
-      "n": 4728,
+      "autocorr": 0.087,
+      "n": 4742,
       "se": 0.015
      },
      "weekly": {
       "autocorr": 0.028,
-      "n": 1003,
+      "n": 1006,
       "se": 0.032
      },
      "monthly": {
-      "autocorr": -0.074,
+      "autocorr": -0.072,
       "n": 232,
       "se": 0.066
      },
      "quarterly": {
-      "autocorr": -0.115,
+      "autocorr": -0.119,
       "n": 78,
       "se": 0.113
      },
      "yearly": {
-      "autocorr": -0.226,
+      "autocorr": -0.217,
       "n": 20,
       "se": 0.224
      }
@@ -2051,40 +2051,40 @@
      "lag 1": 0.158,
      "lag 5": 0.084,
      "lag 20": 0.057,
-     "lag 60": 0.038,
-     "lag 250": 0.008
+     "lag 60": 0.039,
+     "lag 250": 0.007
     },
     "trend_filter": {
      "next_month_after_up_trend_pct_yr": -3.7,
-     "after_down_trend_pct_yr": 9.8,
+     "after_down_trend_pct_yr": 9.4,
      "months": 220,
      "share_up_trend": 0.58,
-     "p": 0.065
+     "p": 0.071
     },
     "ma200": {
-     "above_pct_yr": -1.0,
+     "above_pct_yr": -1.3,
      "below_pct_yr": 3.5,
      "vol_above": 1.2,
      "vol_below": 1.24,
-     "p": 0.599
+     "p": 0.549
     },
     "calendar": {
      "day_of_week": {
-      "p": 0.48,
-      "stat": 5.3916,
+      "p": 0.423,
+      "stat": 5.8962,
       "2007\u20132016": {
        "stat": 5.1601,
-       "p": 0.5387
+       "p": 0.5332
       },
       "2017\u20132026": {
-       "stat": 6.0642,
-       "p": 0.3243
+       "stat": 7.16,
+       "p": 0.2494
       },
       "means_pct": {
-       "Mon": 0.049,
-       "Tue": -0.001,
-       "Wed": 0.037,
-       "Thu": -0.023,
+       "Mon": 0.053,
+       "Tue": -0.0,
+       "Wed": 0.035,
+       "Thu": -0.027,
        "Fri": -0.039
       },
       "means_by_half": {
@@ -2096,25 +2096,25 @@
         "Fri": -0.048
        },
        "2017\u20132026": {
-        "Mon": 0.108,
-        "Tue": -0.008,
-        "Wed": -0.014,
-        "Thu": -0.017,
-        "Fri": -0.03
+        "Mon": 0.115,
+        "Tue": -0.006,
+        "Wed": -0.018,
+        "Thu": -0.026,
+        "Fri": -0.031
        }
       },
-      "p_adj": 0.96
+      "p_adj": 0.847
      },
      "month_of_year": {
-      "p": 0.248,
-      "stat": 530.9628,
+      "p": 0.273,
+      "stat": 525.9607,
       "2007\u20132016": {
        "stat": 345.2317,
-       "p": 0.7716
+       "p": 0.7811
       },
       "2017\u20132026": {
-       "stat": 418.0462,
-       "p": 0.2754
+       "stat": 410.4449,
+       "p": 0.2889
       },
       "means_pct": {
        "1": 1.63,
@@ -2128,51 +2128,51 @@
        "9": -0.78,
        "10": 0.21,
        "11": -0.22,
-       "12": 1.18
+       "12": 1.05
       },
-      "p_adj": 0.866
+      "p_adj": 0.82
      },
      "sell_in_may": {
-      "p": 0.216,
-      "stat": -1.0383,
+      "p": 0.186,
+      "stat": -1.06,
       "2007\u20132016": {
        "stat": -0.871,
-       "p": 0.4978
+       "p": 0.4958
       },
       "2017\u20132026": {
-       "stat": -1.2025,
-       "p": 0.2619
+       "stat": -1.2475,
+       "p": 0.2189
       },
       "note": "stat = winter minus summer, % per month",
-      "p_adj": 0.866
+      "p_adj": 0.746
      },
      "turn_of_month": {
-      "p": 0.796,
-      "stat": 0.0116,
+      "p": 0.854,
+      "stat": 0.008,
       "2007\u20132016": {
        "stat": 0.0102,
-       "p": 0.8841
+       "p": 0.8876
       },
       "2017\u20132026": {
-       "stat": 0.0131,
-       "p": 0.8221
+       "stat": 0.0059,
+       "p": 0.921
       },
       "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
-      "p_adj": 0.96
+      "p_adj": 0.854
      },
      "diwali_window": {
-      "p": 0.067,
-      "stat": -0.1512,
+      "p": 0.061,
+      "stat": -0.1541,
       "2007\u20132016": {
        "stat": -0.113,
-       "p": 0.3648
+       "p": 0.3753
       },
       "2017\u20132026": {
-       "stat": -0.1897,
-       "p": 0.0865
+       "stat": -0.1955,
+       "p": 0.07
       },
       "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
-      "p_adj": 0.335
+      "p_adj": 0.307
      },
      "election_results": {
       "elections": 9,
@@ -2352,71 +2352,71 @@
    },
    "cycles": {
     "hurst": {
-     "weeks": 1003,
+     "weeks": 1006,
      "rows": [
       {
        "cycle": "20-week",
-       "strength": 0.62,
-       "global_bar": 2.87,
-       "local_bar": 2.14,
+       "strength": 0.64,
+       "global_bar": 2.71,
+       "local_bar": 2.16,
        "beats_local": false,
        "beats_global": false
       },
       {
        "cycle": "40-week",
-       "strength": 0.41,
-       "global_bar": 2.87,
-       "local_bar": 1.79,
+       "strength": 0.48,
+       "global_bar": 2.71,
+       "local_bar": 1.87,
        "beats_local": false,
        "beats_global": false
       },
       {
        "cycle": "18-month",
        "strength": 0.4,
-       "global_bar": 2.87,
-       "local_bar": 1.67,
+       "global_bar": 2.71,
+       "local_bar": 1.65,
        "beats_local": false,
        "beats_global": false
       },
       {
        "cycle": "54-month",
-       "strength": 0.78,
-       "global_bar": 2.87,
-       "local_bar": 1.39,
+       "strength": 0.79,
+       "global_bar": 2.71,
+       "local_bar": 1.34,
        "beats_local": false,
        "beats_global": false
       }
      ]
     },
     "volatility_cycles": {
-     "strict_bar": 2.98,
+     "strict_bar": 3.05,
      "peaks": [
       {
-       "weeks": 4.3,
-       "ratio": 1.55,
+       "weeks": 90.4,
+       "ratio": 1.58,
        "beats_strict": false
       },
       {
-       "weeks": 90.2,
-       "ratio": 1.5,
+       "weeks": 4.3,
+       "ratio": 1.48,
        "beats_strict": false
       },
       {
        "weeks": 6.5,
-       "ratio": 1.44,
+       "ratio": 1.45,
        "beats_strict": false
       },
       {
-       "weeks": 24.8,
-       "ratio": 1.29,
+       "weeks": 24.9,
+       "ratio": 1.16,
        "beats_strict": false
       }
      ],
      "hurst_windows": {
-      "20-week": 1.29,
-      "40-week": 0.91,
-      "18-month": 1.5,
-      "54-month": 1.38
+      "20-week": 1.16,
+      "40-week": 0.97,
+      "18-month": 1.58,
+      "54-month": 1.23
      }
     },
     "regular_lows": {
@@ -2425,129 +2425,117 @@
       "median_gap_weeks": 20.4,
       "cv": 0.78,
       "random_cv": 0.68,
-      "p_more_regular": 0.853
+      "p_more_regular": 0.83
      },
      "20% lows": {
       "count": 9,
       "median_gap_weeks": 124.7,
       "cv": 0.53,
-      "random_cv": 0.55,
-      "p_more_regular": 0.42
+      "random_cv": 0.56,
+      "p_more_regular": 0.397
      }
     }
    },
    "gann": {
     "gann_time_counts": {
-     "observed": 0.2244,
-     "random_median": 0.2075,
-     "p_one_sided": 0.259,
-     "p_adj": 0.856
+     "observed": 0.2222,
+     "random_median": 0.2061,
+     "p_one_sided": 0.227,
+     "p_adj": 0.72
     },
     "anniversaries": {
-     "observed": 0.0458,
-     "random_median": 0.042,
-     "p_one_sided": 0.214,
-     "p_adj": 0.856
+     "observed": 0.0457,
+     "random_median": 0.0414,
+     "p_one_sided": 0.18,
+     "p_adj": 0.72
     },
     "equinox_solstice": {
-     "observed": 0.1558,
-     "random_median": 0.1039,
-     "p_one_sided": 0.087,
-     "p_adj": 0.435
+     "observed": 0.1538,
+     "random_median": 0.0987,
+     "p_one_sided": 0.09,
+     "p_adj": 0.45
     },
     "fibonacci_time": {
-     "observed": 0.1067,
-     "random_median": 0.1304,
-     "p_one_sided": 0.753,
+     "observed": 0.1053,
+     "random_median": 0.1343,
+     "p_one_sided": 0.743,
      "p_adj": 1.0
     },
     "square_of_nine": {
-     "observed": 0.2705,
-     "random_median": 0.2506,
-     "p_one_sided": 0.888,
+     "observed": 0.2687,
+     "random_median": 0.2485,
+     "p_one_sided": 0.875,
      "p_adj": 1.0
     },
-    "_turns": 77
+    "_turns": 78
    },
    "planets": {
     "returns": {
      "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
-      "p": 0.14,
-      "in_minus_out": 27.28,
+      "p": 0.111,
+      "in_minus_out": 28.82,
       "share_of_days": 0.503,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Moon phase (8 parts)": {
-      "p": 0.577,
+      "p": 0.451,
       "groups": {
-       "0": 12.67,
-       "1": -3.97,
-       "2": 5.34,
-       "3": -7.48,
-       "4": 9.4,
+       "0": 12.02,
+       "1": -6.27,
+       "2": 5.9,
+       "3": -7.92,
+       "4": 8.37,
        "5": 13.37,
        "6": 9.52,
-       "7": 44.23
+       "7": 46.27
       },
       "type": "groups",
       "p_adj": 1.0
      },
      "Mercury retrograde": {
-      "p": 0.812,
-      "in_minus_out": -5.45,
-      "share_of_days": 0.194,
+      "p": 0.838,
+      "in_minus_out": -5.13,
+      "share_of_days": 0.193,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Venus retrograde": {
-      "p": 0.892,
-      "in_minus_out": -2.37,
+      "p": 0.925,
+      "in_minus_out": -2.1,
       "share_of_days": 0.072,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Mars retrograde": {
-      "p": 0.371,
-      "in_minus_out": -19.96,
+      "p": 0.384,
+      "in_minus_out": -19.67,
       "share_of_days": 0.097,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Jupiter retrograde": {
-      "p": 0.082,
-      "in_minus_out": 22.67,
-      "share_of_days": 0.291,
+      "p": 0.137,
+      "in_minus_out": 20.79,
+      "share_of_days": 0.292,
       "unit": "% per year",
-      "p_adj": 0.907,
-      "2007\u20132016": {
-       "stat": 27.017,
-       "p": 0.296
-      },
-      "2017\u20132026": {
-       "stat": 18.36,
-       "p": 0.51
-      },
-      "year_month_adjusted": {
-       "stat": 0.0194,
-       "p": 0.246
-      }
+      "p_adj": 1.0
      },
      "Saturn retrograde": {
-      "p": 0.746,
-      "in_minus_out": 7.38,
+      "p": 0.697,
+      "in_minus_out": 8.56,
       "share_of_days": 0.379,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Jupiter sidereal sign (12)": {
-      "p": 0.462,
+      "p": 0.436,
       "groups": {
        "0": 4.57,
        "1": 10.57,
        "2": 3.07,
        "3": 21.06,
-       "4": 2.57,
+       "4": -0.97,
        "5": -6.61,
        "6": 31.52,
        "7": -5.37,
@@ -2560,7 +2548,7 @@
       "p_adj": 1.0
      },
      "Saturn sidereal sign (12)": {
-      "p": 0.698,
+      "p": 0.697,
       "groups": {
        "4": 1.81,
        "5": 9.53,
@@ -2569,13 +2557,13 @@
        "8": 16.47,
        "9": 27.12,
        "10": 2.48,
-       "11": -6.86
+       "11": -9.07
       },
       "type": "groups",
       "p_adj": 1.0
      },
      "Rahu sidereal sign (12)": {
-      "p": 0.735,
+      "p": 0.804,
       "groups": {
        "0": -7.51,
        "1": 35.9,
@@ -2586,7 +2574,7 @@
        "6": 33.03,
        "7": -6.58,
        "8": 12.21,
-       "9": 15.25,
+       "9": 12.02,
        "10": -8.89,
        "11": 14.19
       },
@@ -2594,56 +2582,56 @@
       "p_adj": 1.0
      },
      "Jupiter\u2013Saturn angle (8 parts)": {
-      "p": 0.019,
+      "p": 0.023,
       "groups": {
        "0": 12.75,
        "1": 10.01,
        "2": -36.76,
-       "3": 56.29,
+       "3": 53.1,
        "4": -3.37,
        "5": 26.15,
        "6": 7.51,
        "7": 19.42
       },
       "type": "groups",
-      "p_adj": 0.228,
+      "p_adj": 0.282,
       "2007\u20132016": {
        "stat": 65.593,
-       "p": 0.003
+       "p": 0.002
       },
       "2017\u20132026": {
-       "stat": 4.534,
-       "p": 0.808
+       "stat": 5.215,
+       "p": 0.803
       },
       "year_month_adjusted": {
-       "stat": 0.3974,
-       "p": 0.598
+       "stat": 0.3956,
+       "p": 0.576
       }
      },
      "Eclipse window (\u00b13 days)": {
-      "p": 0.658,
-      "in_minus_out": -8.37,
-      "share_of_days": 0.101,
+      "p": 0.782,
+      "in_minus_out": -5.19,
+      "share_of_days": 0.127,
       "unit": "% per year",
       "p_adj": 1.0
      }
     },
     "volatility": {
      "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
-      "p": 0.221,
-      "in_minus_out": -0.06,
+      "p": 0.262,
+      "in_minus_out": -0.05,
       "share_of_days": 0.503,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Moon phase (8 parts)": {
-      "p": 0.393,
+      "p": 0.498,
       "groups": {
        "0": 1.07,
        "1": 1.03,
        "2": 1.02,
-       "3": 1.11,
-       "4": 1.14,
+       "3": 1.1,
+       "4": 1.15,
        "5": 1.04,
        "6": 1.11,
        "7": 1.06
@@ -2652,60 +2640,60 @@
       "p_adj": 1.0
      },
      "Mercury retrograde": {
-      "p": 0.386,
-      "in_minus_out": 0.06,
-      "share_of_days": 0.194,
+      "p": 0.473,
+      "in_minus_out": 0.05,
+      "share_of_days": 0.193,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Venus retrograde": {
-      "p": 0.883,
+      "p": 0.904,
       "in_minus_out": 0.01,
       "share_of_days": 0.072,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Mars retrograde": {
-      "p": 0.742,
+      "p": 0.748,
       "in_minus_out": -0.03,
       "share_of_days": 0.097,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Jupiter retrograde": {
-      "p": 0.034,
+      "p": 0.015,
       "in_minus_out": -0.11,
-      "share_of_days": 0.291,
+      "share_of_days": 0.292,
       "unit": "avg |daily move| %, difference",
-      "p_adj": 0.374,
+      "p_adj": 0.165,
       "2007\u20132016": {
        "stat": -0.126,
-       "p": 0.041
+       "p": 0.038
       },
       "2017\u20132026": {
-       "stat": -0.106,
-       "p": 0.405
+       "stat": -0.104,
+       "p": 0.345
       },
       "year_month_adjusted": {
-       "stat": -0.0075,
-       "p": 0.47
+       "stat": -0.0093,
+       "p": 0.334
       }
      },
      "Saturn retrograde": {
-      "p": 0.215,
-      "in_minus_out": -0.08,
+      "p": 0.258,
+      "in_minus_out": -0.07,
       "share_of_days": 0.379,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Jupiter sidereal sign (12)": {
-      "p": 0.422,
+      "p": 0.433,
       "groups": {
        "0": 0.99,
        "1": 0.91,
        "2": 0.99,
        "3": 0.99,
-       "4": 0.84,
+       "4": 0.87,
        "5": 0.75,
        "6": 0.73,
        "7": 0.94,
@@ -2718,7 +2706,7 @@
       "p_adj": 1.0
      },
      "Saturn sidereal sign (12)": {
-      "p": 0.012,
+      "p": 0.009,
       "groups": {
        "4": 2.04,
        "5": 1.04,
@@ -2727,25 +2715,25 @@
        "8": 0.79,
        "9": 1.16,
        "10": 0.94,
-       "11": 1.13
+       "11": 1.14
       },
       "type": "groups",
-      "p_adj": 0.15,
+      "p_adj": 0.108,
       "2007\u20132016": {
        "stat": 491.912,
        "p": 0.001
       },
       "2017\u20132026": {
-       "stat": 68.342,
-       "p": 0.039
+       "stat": 69.964,
+       "p": 0.038
       },
       "year_month_adjusted": {
        "stat": 0.1484,
-       "p": 0.396
+       "p": 0.425
       }
      },
      "Rahu sidereal sign (12)": {
-      "p": 0.75,
+      "p": 0.744,
       "groups": {
        "0": 0.98,
        "1": 1.05,
@@ -2756,7 +2744,7 @@
        "6": 0.94,
        "7": 1.04,
        "8": 0.95,
-       "9": 2.04,
+       "9": 2.02,
        "10": 1.31,
        "11": 0.98
       },
@@ -2764,7 +2752,7 @@
       "p_adj": 1.0
      },
      "Jupiter\u2013Saturn angle (8 parts)": {
-      "p": 0.974,
+      "p": 0.981,
       "groups": {
        "0": 1.06,
        "1": 0.95,
@@ -2779,166 +2767,178 @@
       "p_adj": 1.0
      },
      "Eclipse window (\u00b13 days)": {
-      "p": 0.18,
-      "in_minus_out": -0.11,
-      "share_of_days": 0.101,
+      "p": 0.097,
+      "in_minus_out": -0.13,
+      "share_of_days": 0.127,
       "unit": "avg |daily move| %, difference",
-      "p_adj": 1.0
+      "p_adj": 0.97,
+      "2007\u20132016": {
+       "stat": -0.137,
+       "p": 0.169
+      },
+      "2017\u20132026": {
+       "stat": -0.117,
+       "p": 0.236
+      },
+      "year_month_adjusted": {
+       "stat": -0.0464,
+       "p": 0.176
+      }
      }
     },
     "turns": {
      "Eclipses": {
-      "events": 69,
-      "share_turns_within_5d": 0.065,
-      "random_share": 0.107,
-      "p_one_sided": 0.941,
+      "events": 87,
+      "share_turns_within_5d": 0.09,
+      "random_share": 0.138,
+      "p_one_sided": 0.907,
       "p_adj": 1.0
      },
      "Mercury stations": {
       "events": 122,
-      "share_turns_within_5d": 0.208,
+      "share_turns_within_5d": 0.205,
       "random_share": 0.191,
-      "p_one_sided": 0.403,
+      "p_one_sided": 0.413,
       "p_adj": 1.0
      },
      "Mars stations": {
-      "events": 18,
-      "share_turns_within_5d": 0.052,
-      "random_share": 0.028,
-      "p_one_sided": 0.175,
+      "events": 19,
+      "share_turns_within_5d": 0.051,
+      "random_share": 0.03,
+      "p_one_sided": 0.2,
       "p_adj": 1.0
      },
      "Jupiter & Saturn stations": {
       "events": 73,
-      "share_turns_within_5d": 0.091,
-      "random_share": 0.109,
-      "p_one_sided": 0.76,
+      "share_turns_within_5d": 0.09,
+      "random_share": 0.11,
+      "p_one_sided": 0.759,
       "p_adj": 1.0
      },
      "Slow-planet aspects (Jup/Sat/Ura/Nep/Plu)": {
       "events": 101,
-      "share_turns_within_5d": 0.182,
-      "random_share": 0.142,
-      "p_one_sided": 0.2,
+      "share_turns_within_5d": 0.179,
+      "random_share": 0.141,
+      "p_one_sided": 0.206,
       "p_adj": 1.0
      },
      "Sun\u2013Saturn aspects": {
       "events": 114,
-      "share_turns_within_5d": 0.221,
-      "random_share": 0.179,
-      "p_one_sided": 0.214,
+      "share_turns_within_5d": 0.218,
+      "random_share": 0.177,
+      "p_one_sided": 0.229,
       "p_adj": 1.0
      },
      "New and full moons": {
-      "events": 479,
-      "share_turns_within_5d": 0.779,
-      "random_share": 0.746,
-      "p_one_sided": 0.331,
+      "events": 481,
+      "share_turns_within_5d": 0.782,
+      "random_share": 0.749,
+      "p_one_sided": 0.206,
       "p_adj": 1.0
      }
     },
-    "_turns": 77
+    "_turns": 78
    },
    "creator_ideas": {
     "rsi": {
      "gfs_bull_21d": {
-      "share_of_days": 0.177,
-      "edge_pct": 0.21,
-      "boot_mean_edge_pct": 0.03,
-      "p": 0.412,
+      "share_of_days": 0.176,
+      "edge_pct": 0.2,
+      "boot_mean_edge_pct": 0.08,
+      "p": 0.43,
       "halves_edge_pct": {
        "2007-2016": 0.12,
-       "2017-2026": 0.26
+       "2017-2026": 0.24
       }
      },
      "gfs_bear_21d": {
       "share_of_days": 0.016,
-      "edge_pct": 5.19,
-      "boot_mean_edge_pct": 0.38,
-      "p": 0.9598214285714286,
+      "edge_pct": 5.18,
+      "boot_mean_edge_pct": 0.51,
+      "p": 0.9649122807017544,
       "halves_edge_pct": {
        "2007-2016": 6.99,
-       "2017-2026": 4.48
+       "2017-2026": 4.46
       }
      },
      "range_bull_21d": {
-      "share_of_days": 0.356,
-      "edge_pct": 0.8,
-      "boot_mean_edge_pct": 0.03,
-      "p": 0.114,
+      "share_of_days": 0.358,
+      "edge_pct": 0.79,
+      "boot_mean_edge_pct": 0.04,
+      "p": 0.104,
       "halves_edge_pct": {
        "2007-2016": 1.26,
-       "2017-2026": 0.45
+       "2017-2026": 0.43
       }
      },
      "range_bear_21d": {
       "share_of_days": 0.152,
-      "edge_pct": 0.57,
-      "boot_mean_edge_pct": -0.04,
-      "p": 0.728,
+      "edge_pct": 0.56,
+      "boot_mean_edge_pct": 0.03,
+      "p": 0.666,
       "halves_edge_pct": {
        "2007-2016": 0.97,
-       "2017-2026": 0.11
+       "2017-2026": 0.09
       }
      },
      "value_buy_21d": {
       "share_of_days": 0.031,
-      "edge_pct": 1.98,
-      "boot_mean_edge_pct": 0.22,
+      "edge_pct": 1.97,
+      "boot_mean_edge_pct": 0.38,
       "p": 0.16532258064516128,
       "halves_edge_pct": {
        "2007-2016": 2.49,
-       "2017-2026": 1.63
+       "2017-2026": 1.61
       }
      },
      "gfs_bull_63d": {
-      "share_of_days": 0.177,
-      "edge_pct": 1.32,
-      "boot_mean_edge_pct": -0.29,
-      "p": 0.224,
+      "share_of_days": 0.176,
+      "edge_pct": 1.29,
+      "boot_mean_edge_pct": -0.27,
+      "p": 0.2,
       "halves_edge_pct": {
        "2007-2016": 1.04,
-       "2017-2026": 1.5
+       "2017-2026": 1.45
       }
      },
      "gfs_bear_63d": {
       "share_of_days": 0.016,
-      "edge_pct": 7.08,
-      "boot_mean_edge_pct": 1.81,
-      "p": 0.8669623059866962,
+      "edge_pct": 7.05,
+      "boot_mean_edge_pct": 1.68,
+      "p": 0.8791208791208791,
       "halves_edge_pct": {
        "2007-2016": 19.68,
-       "2017-2026": 2.15
+       "2017-2026": 2.1
       }
      },
      "range_bull_63d": {
-      "share_of_days": 0.356,
+      "share_of_days": 0.358,
       "edge_pct": 2.53,
-      "boot_mean_edge_pct": -0.14,
-      "p": 0.036,
+      "boot_mean_edge_pct": -0.15,
+      "p": 0.046,
       "halves_edge_pct": {
        "2007-2016": 3.9,
-       "2017-2026": 1.53
+       "2017-2026": 1.52
       }
      },
      "range_bear_63d": {
       "share_of_days": 0.152,
-      "edge_pct": 1.49,
-      "boot_mean_edge_pct": 0.39,
-      "p": 0.686,
+      "edge_pct": 1.46,
+      "boot_mean_edge_pct": 0.19,
+      "p": 0.72,
       "halves_edge_pct": {
        "2007-2016": 1.72,
-       "2017-2026": 1.3
+       "2017-2026": 1.24
       }
      },
      "value_buy_63d": {
       "share_of_days": 0.031,
-      "edge_pct": 3.94,
-      "boot_mean_edge_pct": 0.71,
-      "p": 0.1710261569416499,
+      "edge_pct": 3.91,
+      "boot_mean_edge_pct": 0.54,
+      "p": 0.17137096774193547,
       "halves_edge_pct": {
        "2007-2016": 2.54,
-       "2017-2026": 4.79
+       "2017-2026": 4.73
       }
      },
      "fwd_vol_21d": {
@@ -2946,7 +2946,7 @@
       "gfs_bear": 35.0,
       "range_bull": 20.6,
       "range_bear": 25.3,
-      "all": 22.1
+      "all": 22.2
      }
     },
     "squeeze": {
@@ -2954,57 +2954,57 @@
      "episodes": 50,
      "next20_vol_vs_normal": 0.85,
      "boot_mean": 0.92,
-     "p_vol": 0.882,
+     "p_vol": 0.886,
      "next20_move_size_vs_normal": 0.98,
      "boot_mean_move": 0.95,
-     "p_move": 0.378,
+     "p_move": 0.386,
      "next20_mean_return_pct": 0.67,
-     "all_days_mean_20d_pct": 0.81,
+     "all_days_mean_20d_pct": 0.82,
      "share_up_after": 0.58,
-     "share_up_all": 0.57
+     "share_up_all": 0.58
     },
     "analogs": {
      "L40_H21": {
-      "rank_corr": -0.028,
-      "boot_mean": -0.004,
-      "p": 0.665,
-      "hit_rate": 0.515,
-      "always_long_hit": 0.574,
-      "mean_fwd_when_analogs_up_pct": 0.73,
-      "mean_fwd_all_pct": 0.82,
-      "n_forecasts": 792
+      "rank_corr": -0.027,
+      "boot_mean": -0.002,
+      "p": 0.66,
+      "hit_rate": 0.517,
+      "always_long_hit": 0.576,
+      "mean_fwd_when_analogs_up_pct": 0.75,
+      "mean_fwd_all_pct": 0.83,
+      "n_forecasts": 795
      },
      "L60_H63": {
       "rank_corr": -0.062,
-      "boot_mean": -0.019,
-      "p": 0.745,
-      "hit_rate": 0.506,
-      "always_long_hit": 0.598,
-      "mean_fwd_when_analogs_up_pct": 1.83,
-      "mean_fwd_all_pct": 2.4,
-      "n_forecasts": 784
+      "boot_mean": -0.014,
+      "p": 0.74,
+      "hit_rate": 0.508,
+      "always_long_hit": 0.599,
+      "mean_fwd_when_analogs_up_pct": 1.88,
+      "mean_fwd_all_pct": 2.43,
+      "n_forecasts": 786
      }
     }
    },
    "astrology": {
     "nakshatra": {
      "market": "IT",
-     "days": 4728,
+     "days": 4742,
      "from": "2007-09-18",
-     "F": 1.017,
-     "p_F": 0.394,
-     "oos_best9_minus_rest_bp_per_day": -1.03,
-     "p_oos": 0.553,
-     "best_nak_mean_bp": 26.0,
-     "worst_nak_mean_bp": -23.6,
-     "all_days_mean_bp": 4.17
+     "F": 1.007,
+     "p_F": 0.413,
+     "oos_best9_minus_rest_bp_per_day": -1.24,
+     "p_oos": 0.578,
+     "best_nak_mean_bp": 24.9,
+     "worst_nak_mean_bp": -24.0,
+     "all_days_mean_bp": 4.07
     },
     "venus": {
      "market": "IT",
      "event_days": 707,
-     "share_of_days": 0.15,
-     "move_ratio_event_vs_other": 1.022,
-     "p": 0.317
+     "share_of_days": 0.149,
+     "move_ratio_event_vs_other": 1.02,
+     "p": 0.3
     },
     "slow_rules": {
      "Jupiter in a Ketu nakshatra (Ashwini, Magha, Mula)": {
@@ -3012,23 +3012,23 @@
        "n_on_months": 21,
        "share_on": 0.091,
        "episodes": 9,
-       "ret1m_on": -0.95,
+       "ret1m_on": -1.16,
        "ret1m_off": 1.01,
-       "p1m": 0.172,
+       "p1m": 0.139,
        "ret3m_on": -3.7,
-       "ret3m_off": 3.18,
-       "p3m": 0.058,
+       "ret3m_off": 3.16,
+       "p3m": 0.068,
        "ret6m_on": -2.72,
-       "ret6m_off": 6.11,
+       "ret6m_off": 6.09,
        "p6m": 0.129,
        "ret12m_on": -1.51,
-       "ret12m_off": 12.73,
+       "ret12m_off": 12.71,
        "p12m": 0.24,
        "crash6m_on": 5.3,
        "crash6m_off": 8.2,
        "p_crash": 0.507,
        "gap6m_first_half": -11.91,
-       "gap6m_second_half": -3.03
+       "gap6m_second_half": -2.99
       },
       "episodes": {
        "episodes": 8,
@@ -3044,17 +3044,17 @@
        "n_on_months": 13,
        "share_on": 0.056,
        "episodes": 2,
-       "ret1m_on": -1.3,
+       "ret1m_on": -1.64,
        "ret1m_off": 0.96,
-       "p1m": 0.032,
-       "ret3m_on": -7.47,
+       "p1m": 0.009,
+       "ret3m_on": -7.86,
        "ret3m_off": 3.08,
        "p3m": 0.0,
        "ret6m_on": -32.13,
-       "ret6m_off": 7.05,
+       "ret6m_off": 7.03,
        "p6m": 0.0,
        "ret12m_on": -25.2,
-       "ret12m_off": 13.11,
+       "ret12m_off": 13.09,
        "p12m": 0.0,
        "crash6m_on": 62.5,
        "crash6m_off": 6.0,
@@ -3072,17 +3072,17 @@
        "n_on_months": 30,
        "share_on": 0.129,
        "episodes": 7,
-       "ret1m_on": 2.2,
+       "ret1m_on": 2.06,
        "ret1m_off": 0.64,
-       "p1m": 0.892,
+       "p1m": 0.849,
        "ret3m_on": 8.66,
-       "ret3m_off": 1.78,
+       "ret3m_off": 1.75,
        "p3m": 0.995,
        "ret6m_on": 21.72,
-       "ret6m_off": 3.21,
+       "ret6m_off": 3.18,
        "p6m": 1.0,
        "ret12m_on": 37.47,
-       "ret12m_off": 8.06,
+       "ret12m_off": 8.04,
        "p12m": 1.0,
        "crash6m_on": 0.0,
        "crash6m_off": 9.1,
@@ -3104,23 +3104,23 @@
        "n_on_months": 50,
        "share_on": 0.216,
        "episodes": 5,
-       "ret1m_on": 0.36,
+       "ret1m_on": 0.28,
        "ret1m_off": 0.97,
-       "p1m": 0.178,
-       "ret3m_on": 0.79,
+       "p1m": 0.162,
+       "ret3m_on": 0.7,
        "ret3m_off": 3.08,
-       "p3m": 0.144,
-       "ret6m_on": -0.16,
+       "p3m": 0.14,
+       "ret6m_on": -0.25,
        "ret6m_off": 6.75,
        "p6m": 0.035,
-       "ret12m_on": 1.57,
+       "ret12m_on": 1.47,
        "ret12m_off": 13.67,
        "p12m": 0.055,
        "crash6m_on": 6.7,
        "crash6m_off": 8.3,
        "p_crash": 0.357,
        "gap6m_first_half": -0.63,
-       "gap6m_second_half": -11.22
+       "gap6m_second_half": -11.36
       },
       "episodes": {
        "episodes": 5,
@@ -3136,23 +3136,23 @@
        "n_on_months": 28,
        "share_on": 0.121,
        "episodes": 19,
-       "ret1m_on": 1.12,
+       "ret1m_on": 0.96,
        "ret1m_off": 0.8,
-       "p1m": 0.612,
+       "p1m": 0.545,
        "ret3m_on": 5.5,
-       "ret3m_off": 2.23,
+       "ret3m_off": 2.21,
        "p3m": 0.786,
        "ret6m_on": 9.45,
-       "ret6m_off": 4.81,
+       "ret6m_off": 4.79,
        "p6m": 0.766,
        "ret12m_on": 11.61,
-       "ret12m_off": 11.4,
+       "ret12m_off": 11.37,
        "p12m": 0.439,
        "crash6m_on": 3.8,
        "crash6m_off": 8.5,
        "p_crash": 0.549,
        "gap6m_first_half": 18.7,
-       "gap6m_second_half": -5.58
+       "gap6m_second_half": -5.53
       },
       "episodes": {
        "episodes": 18,
@@ -3169,22 +3169,22 @@
        "share_on": 0.341,
        "episodes": 9,
        "ret1m_on": 0.7,
-       "ret1m_off": 0.91,
+       "ret1m_off": 0.88,
        "p1m": 0.465,
        "ret3m_on": 0.63,
-       "ret3m_off": 3.64,
-       "p3m": 0.294,
+       "ret3m_off": 3.61,
+       "p3m": 0.302,
        "ret6m_on": 2.12,
-       "ret6m_off": 7.1,
+       "ret6m_off": 7.07,
        "p6m": 0.336,
        "ret12m_on": 4.2,
-       "ret12m_off": 15.69,
+       "ret12m_off": 15.65,
        "p12m": 0.308,
        "crash6m_on": 7.6,
        "crash6m_off": 8.2,
        "p_crash": 0.501,
        "gap6m_first_half": -2.56,
-       "gap6m_second_half": -8.15
+       "gap6m_second_half": -8.1
       },
       "episodes": {
        "episodes": 9,
@@ -3201,22 +3201,22 @@
        "share_on": 0.056,
        "episodes": 10,
        "ret1m_on": 0.0,
-       "ret1m_off": 0.89,
+       "ret1m_off": 0.87,
        "p1m": 0.361,
        "ret3m_on": 4.53,
-       "ret3m_off": 2.48,
-       "p3m": 0.751,
+       "ret3m_off": 2.46,
+       "p3m": 0.758,
        "ret6m_on": 11.09,
-       "ret6m_off": 5.0,
+       "ret6m_off": 4.98,
        "p6m": 0.83,
        "ret12m_on": 15.72,
-       "ret12m_off": 11.18,
+       "ret12m_off": 11.16,
        "p12m": 0.699,
        "crash6m_on": 0.0,
        "crash6m_off": 8.5,
        "p_crash": 1.0,
        "gap6m_first_half": 8.86,
-       "gap6m_second_half": 2.0
+       "gap6m_second_half": 2.04
       },
       "episodes": {
        "episodes": 10,
@@ -3233,22 +3233,22 @@
        "share_on": 0.069,
        "episodes": 1,
        "ret1m_on": 3.29,
-       "ret1m_off": 0.66,
+       "ret1m_off": 0.64,
        "p1m": 0.929,
        "ret3m_on": 13.6,
-       "ret3m_off": 1.81,
+       "ret3m_off": 1.79,
        "p3m": 0.961,
        "ret6m_on": 34.14,
-       "ret6m_off": 3.41,
+       "ret6m_off": 3.39,
        "p6m": 0.975,
        "ret12m_on": 64.32,
-       "ret12m_off": 8.08,
+       "ret12m_off": 8.06,
        "p12m": 0.962,
        "crash6m_on": 6.2,
        "crash6m_off": 8.1,
        "p_crash": 0.334,
        "gap6m_first_half": null,
-       "gap6m_second_half": 27.42
+       "gap6m_second_half": 27.46
       },
       "episodes": {
        "episodes": 1,
@@ -3260,23 +3260,23 @@
        "n_on_months": 40,
        "share_on": 0.172,
        "episodes": 6,
-       "ret1m_on": -1.55,
+       "ret1m_on": -1.66,
        "ret1m_off": 1.33,
        "p1m": 0.005,
        "ret3m_on": -3.16,
-       "ret3m_off": 3.74,
+       "ret3m_off": 3.72,
        "p3m": 0.011,
        "ret6m_on": -5.6,
-       "ret6m_off": 7.62,
+       "ret6m_off": 7.6,
        "p6m": 0.005,
-       "ret12m_on": -8.22,
+       "ret12m_on": -8.34,
        "ret12m_off": 15.16,
        "p12m": 0.019,
        "crash6m_on": 10.8,
        "crash6m_off": 7.4,
        "p_crash": 0.222,
        "gap6m_first_half": -12.38,
-       "gap6m_second_half": -13.89
+       "gap6m_second_half": -13.85
       },
       "episodes": {
        "episodes": 5,
@@ -3293,22 +3293,22 @@
        "share_on": 0.207,
        "episodes": 8,
        "ret1m_on": 0.55,
-       "ret1m_off": 0.91,
-       "p1m": 0.372,
+       "ret1m_off": 0.89,
+       "p1m": 0.384,
        "ret3m_on": 4.78,
-       "ret3m_off": 2.02,
+       "ret3m_off": 2.0,
        "p3m": 0.827,
        "ret6m_on": 14.39,
-       "ret6m_off": 3.02,
+       "ret6m_off": 3.0,
        "p6m": 0.982,
        "ret12m_on": 18.33,
-       "ret12m_off": 9.57,
+       "ret12m_off": 9.54,
        "p12m": 0.757,
        "crash6m_on": 10.4,
        "crash6m_off": 7.3,
        "p_crash": 0.295,
        "gap6m_first_half": 15.13,
-       "gap6m_second_half": 5.93
+       "gap6m_second_half": 5.98
       },
       "episodes": {
        "episodes": 8,
@@ -3325,22 +3325,22 @@
        "share_on": 0.159,
        "episodes": 10,
        "ret1m_on": 1.16,
-       "ret1m_off": 0.78,
-       "p1m": 0.586,
+       "ret1m_off": 0.75,
+       "p1m": 0.597,
        "ret3m_on": 4.98,
-       "ret3m_off": 2.16,
-       "p3m": 0.771,
+       "ret3m_off": 2.13,
+       "p3m": 0.777,
        "ret6m_on": 9.34,
-       "ret6m_off": 4.6,
-       "p6m": 0.712,
+       "ret6m_off": 4.57,
+       "p6m": 0.716,
        "ret12m_on": 8.38,
-       "ret12m_off": 12.03,
-       "p12m": 0.402,
+       "ret12m_off": 12.0,
+       "p12m": 0.408,
        "crash6m_on": 5.6,
        "crash6m_off": 8.4,
        "p_crash": 0.632,
        "gap6m_first_half": 0.93,
-       "gap6m_second_half": 17.29
+       "gap6m_second_half": 17.33
       },
       "episodes": {
        "episodes": 9,
@@ -3356,23 +3356,23 @@
        "n_on_months": 87,
        "share_on": 0.375,
        "episodes": 19,
-       "ret1m_on": 2.04,
+       "ret1m_on": 1.99,
        "ret1m_off": 0.12,
-       "p1m": 0.864,
-       "ret3m_on": 6.29,
+       "p1m": 0.852,
+       "ret3m_on": 6.24,
        "ret3m_off": 0.47,
        "p3m": 0.931,
        "ret6m_on": 8.1,
-       "ret6m_off": 3.76,
+       "ret6m_off": 3.73,
        "p6m": 0.654,
        "ret12m_on": 12.52,
-       "ret12m_off": 10.76,
-       "p12m": 0.85,
+       "ret12m_off": 10.73,
+       "p12m": 0.858,
        "crash6m_on": 3.6,
        "crash6m_off": 10.5,
        "p_crash": 0.876,
        "gap6m_first_half": 8.87,
-       "gap6m_second_half": -0.92
+       "gap6m_second_half": -0.86
       },
       "episodes": {
        "episodes": 18,
@@ -3388,16 +3388,16 @@
        "n_on_months": 181,
        "share_on": 0.78,
        "episodes": 1,
-       "ret1m_on": 0.94,
+       "ret1m_on": 0.91,
        "ret1m_off": 0.48,
        "p1m": 0.256,
-       "ret3m_on": 2.83,
+       "ret3m_on": 2.8,
        "ret3m_off": 1.78,
        "p3m": 0.314,
-       "ret6m_on": 5.68,
+       "ret6m_on": 5.66,
        "ret6m_off": 4.15,
        "p6m": 0.389,
-       "ret12m_on": 12.08,
+       "ret12m_on": 12.06,
        "ret12m_off": 9.26,
        "p12m": 0.424,
        "crash6m_on": 4.0,
@@ -3427,11 +3427,11 @@
      ],
      "n": 9,
      "turn_within_1m": 0.222,
-     "base_rate": 0.357,
-     "p_turn": 0.974,
+     "base_rate": 0.356,
+     "p_turn": 0.972,
      "next_3m_abs_move": 0.1879,
-     "all_days_abs_move": 0.1033,
-     "p_move": 0.023,
+     "all_days_abs_move": 0.1034,
+     "p_move": 0.019,
      "major_only": {
       "2011-06-14": 0,
       "2015-10-02": 0,
@@ -3445,109 +3445,109 @@
    "patterns_absolute": {
     "basics": {
      "start": "2011-01-31",
-     "end": "2026-12-04",
-     "days": 3886,
-     "cagr_price_pct": 9.51,
-     "daily_vol_pct": 1.31,
+     "end": "2026-12-24",
+     "days": 3900,
+     "cagr_price_pct": 9.29,
+     "daily_vol_pct": 1.3,
      "skew": -0.71,
      "kurtosis": 7.3,
      "share_days_up": 0.525
     },
     "autocorrelation": {
      "daily": {
-      "autocorr": 0.003,
-      "n": 3886,
+      "autocorr": 0.004,
+      "n": 3900,
       "se": 0.016
      },
      "weekly": {
       "autocorr": -0.011,
-      "n": 827,
+      "n": 830,
       "se": 0.035
      },
      "monthly": {
-      "autocorr": -0.036,
+      "autocorr": -0.038,
       "n": 191,
       "se": 0.072
      },
      "quarterly": {
-      "autocorr": -0.149,
+      "autocorr": -0.144,
       "n": 64,
       "se": 0.125
      },
      "yearly": {
-      "autocorr": -0.063,
+      "autocorr": -0.051,
       "n": 16,
       "se": 0.25
      }
     },
     "vol_clustering": {
-     "lag 1": 0.206,
-     "lag 5": 0.107,
-     "lag 20": 0.074,
-     "lag 60": 0.021,
-     "lag 250": 0.004
+     "lag 1": 0.207,
+     "lag 5": 0.108,
+     "lag 20": 0.075,
+     "lag 60": 0.022,
+     "lag 250": 0.005
     },
     "trend_filter": {
-     "next_month_after_up_trend_pct_yr": 7.1,
+     "next_month_after_up_trend_pct_yr": 6.8,
      "after_down_trend_pct_yr": 18.8,
      "months": 180,
      "share_up_trend": 0.66,
-     "p": 0.251
+     "p": 0.247
     },
     "ma200": {
      "above_pct_yr": 8.6,
-     "below_pct_yr": 10.4,
+     "below_pct_yr": 9.8,
      "vol_above": 1.19,
-     "vol_below": 1.48,
-     "p": 0.869
+     "vol_below": 1.47,
+     "p": 0.912
     },
     "calendar": {
      "day_of_week": {
-      "p": 0.16,
-      "stat": 10.7714,
-      "2011\u20132017": {
-       "stat": 4.14,
-       "p": 0.6067
+      "p": 0.169,
+      "stat": 10.625,
+      "2011\u20132018": {
+       "stat": 4.3594,
+       "p": 0.5772
       },
-      "2018\u20132026": {
-       "stat": 17.6876,
-       "p": 0.0535
+      "2019\u20132026": {
+       "stat": 16.1568,
+       "p": 0.0775
       },
       "means_pct": {
-       "Mon": -0.039,
-       "Tue": 0.095,
-       "Wed": 0.082,
+       "Mon": -0.04,
+       "Tue": 0.094,
+       "Wed": 0.081,
        "Thu": -0.01,
        "Fri": 0.056
       },
       "means_by_half": {
-       "2011\u20132017": {
-        "Mon": 0.024,
-        "Tue": 0.003,
-        "Wed": 0.067,
-        "Thu": -0.049,
-        "Fri": 0.081
+       "2011\u20132018": {
+        "Mon": 0.017,
+        "Tue": 0.006,
+        "Wed": 0.071,
+        "Thu": -0.05,
+        "Fri": 0.08
        },
-       "2018\u20132026": {
-        "Mon": -0.103,
-        "Tue": 0.187,
-        "Wed": 0.098,
-        "Thu": 0.028,
-        "Fri": 0.031
+       "2019\u20132026": {
+        "Mon": -0.099,
+        "Tue": 0.181,
+        "Wed": 0.09,
+        "Thu": 0.029,
+        "Fri": 0.032
        }
       },
-      "p_adj": 0.481
+      "p_adj": 0.508
      },
      "month_of_year": {
-      "p": 0.681,
-      "stat": 317.6701,
-      "2011\u20132017": {
-       "stat": 276.4004,
-       "p": 0.6717
+      "p": 0.679,
+      "stat": 323.0203,
+      "2011\u20132018": {
+       "stat": 276.2905,
+       "p": 0.6577
       },
-      "2018\u20132026": {
-       "stat": 328.9013,
-       "p": 0.7666
+      "2019\u20132026": {
+       "stat": 333.6896,
+       "p": 0.7866
       },
       "means_pct": {
        "1": 1.26,
@@ -3561,51 +3561,51 @@
        "9": 0.98,
        "10": 1.32,
        "11": 0.08,
-       "12": -0.18
+       "12": -0.34
       },
       "p_adj": 1.0
      },
      "sell_in_may": {
-      "p": 0.97,
-      "stat": -0.0319,
-      "2011\u20132017": {
-       "stat": -0.7561,
-       "p": 0.5142
+      "p": 0.954,
+      "stat": -0.0598,
+      "2011\u20132018": {
+       "stat": -0.7574,
+       "p": 0.5147
       },
-      "2018\u20132026": {
-       "stat": 0.6555,
-       "p": 0.6282
+      "2019\u20132026": {
+       "stat": 0.6257,
+       "p": 0.6582
       },
       "note": "stat = winter minus summer, % per month",
       "p_adj": 1.0
      },
      "turn_of_month": {
-      "p": 0.013,
-      "stat": 0.1326,
-      "2011\u20132017": {
-       "stat": 0.0885,
-       "p": 0.2174
+      "p": 0.011,
+      "stat": 0.1338,
+      "2011\u20132018": {
+       "stat": 0.0861,
+       "p": 0.2344
       },
-      "2018\u20132026": {
-       "stat": 0.1752,
-       "p": 0.024
+      "2019\u20132026": {
+       "stat": 0.181,
+       "p": 0.016
       },
       "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
-      "p_adj": 0.065
+      "p_adj": 0.053
      },
      "diwali_window": {
-      "p": 0.112,
-      "stat": 0.1539,
-      "2011\u20132017": {
-       "stat": 0.0389,
-       "p": 0.7581
+      "p": 0.118,
+      "stat": 0.1472,
+      "2011\u20132018": {
+       "stat": 0.0391,
+       "p": 0.7816
       },
-      "2018\u20132026": {
-       "stat": 0.2703,
-       "p": 0.052
+      "2019\u20132026": {
+       "stat": 0.2565,
+       "p": 0.0815
       },
       "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
-      "p_adj": 0.448
+      "p_adj": 0.474
      },
      "election_results": {
       "elections": 9,
@@ -3730,37 +3730,37 @@
    "patterns_relative": {
     "basics": {
      "start": "2011-01-31",
-     "end": "2026-12-04",
-     "days": 3886,
-     "cagr_price_pct": -0.64,
+     "end": "2026-12-24",
+     "days": 3900,
+     "cagr_price_pct": -0.71,
      "daily_vol_pct": 0.84,
      "skew": -0.06,
      "kurtosis": 3.8,
-     "share_days_up": 0.489
+     "share_days_up": 0.488
     },
     "autocorrelation": {
      "daily": {
       "autocorr": 0.031,
-      "n": 3886,
+      "n": 3900,
       "se": 0.016
      },
      "weekly": {
       "autocorr": -0.059,
-      "n": 827,
+      "n": 830,
       "se": 0.035
      },
      "monthly": {
-      "autocorr": 0.089,
+      "autocorr": 0.091,
       "n": 191,
       "se": 0.072
      },
      "quarterly": {
-      "autocorr": 0.035,
+      "autocorr": 0.036,
       "n": 64,
       "se": 0.125
      },
      "yearly": {
-      "autocorr": 0.297,
+      "autocorr": 0.306,
       "n": 16,
       "se": 0.25
      }
@@ -3768,71 +3768,71 @@
     "vol_clustering": {
      "lag 1": 0.159,
      "lag 5": 0.098,
-     "lag 20": 0.05,
-     "lag 60": 0.006,
-     "lag 250": 0.035
+     "lag 20": 0.048,
+     "lag 60": 0.007,
+     "lag 250": 0.036
     },
     "trend_filter": {
-     "next_month_after_up_trend_pct_yr": 3.2,
+     "next_month_after_up_trend_pct_yr": 3.1,
      "after_down_trend_pct_yr": -3.4,
      "months": 180,
      "share_up_trend": 0.47,
-     "p": 0.271
+     "p": 0.295
     },
     "ma200": {
      "above_pct_yr": 2.9,
      "below_pct_yr": -3.4,
      "vol_above": 0.89,
      "vol_below": 0.8,
-     "p": 0.301
+     "p": 0.289
     },
     "calendar": {
      "day_of_week": {
-      "p": 0.995,
-      "stat": 0.1518,
-      "2011\u20132017": {
-       "stat": 1.1904,
-       "p": 0.7521
+      "p": 0.996,
+      "stat": 0.1036,
+      "2011\u20132018": {
+       "stat": 1.1593,
+       "p": 0.7481
       },
-      "2018\u20132026": {
-       "stat": 0.428,
-       "p": 0.9705
+      "2019\u20132026": {
+       "stat": 0.5087,
+       "p": 0.9615
       },
       "means_pct": {
-       "Mon": -0.003,
-       "Tue": 0.001,
+       "Mon": -0.004,
+       "Tue": -0.0,
        "Wed": 0.003,
-       "Thu": -0.014,
-       "Fri": 0.001
+       "Thu": -0.012,
+       "Fri": -0.0
       },
       "means_by_half": {
-       "2011\u20132017": {
-        "Mon": -0.006,
-        "Tue": -0.017,
+       "2011\u20132018": {
+        "Mon": -0.007,
+        "Tue": -0.015,
         "Wed": 0.007,
-        "Thu": -0.054,
+        "Thu": -0.053,
         "Fri": 0.019
        },
-       "2018\u20132026": {
-        "Mon": -0.001,
-        "Tue": 0.018,
-        "Wed": -0.001,
-        "Thu": 0.023,
-        "Fri": -0.017
+       "2019\u20132026": {
+        "Mon": -0.002,
+        "Tue": 0.015,
+        "Wed": -0.002,
+        "Thu": 0.028,
+        "Fri": -0.02
        }
       },
       "p_adj": 1.0
      },
      "month_of_year": {
-      "p": 0.583,
-      "stat": 136.7024,
-      "2011\u20132017": {
-       "stat": 29.9813,
-       "p": 0.9955
+      "p": 0.579,
+      "stat": 137.9742,
+      "2011\u20132018": {
+       "stat": 30.0695,
+       "p": 0.994
       },
-      "2018\u20132026": {
-       "stat": 247.9658,
-       "p": 0.2034
+      "2019\u20132026": {
+       "stat": 252.6616,
+       "p": 0.2059
       },
       "means_pct": {
        "1": 0.6,
@@ -3846,48 +3846,48 @@
        "9": 0.85,
        "10": -0.63,
        "11": -1.48,
-       "12": -0.65
+       "12": -0.71
       },
       "p_adj": 1.0
      },
      "sell_in_may": {
-      "p": 0.469,
-      "stat": 0.3967,
-      "2011\u20132017": {
-       "stat": -0.4359,
-       "p": 0.5297
+      "p": 0.48,
+      "stat": 0.3861,
+      "2011\u20132018": {
+       "stat": -0.4224,
+       "p": 0.5257
       },
-      "2018\u20132026": {
-       "stat": 1.1943,
-       "p": 0.1579
+      "2019\u20132026": {
+       "stat": 1.1831,
+       "p": 0.1584
       },
       "note": "stat = winter minus summer, % per month",
       "p_adj": 1.0
      },
      "turn_of_month": {
-      "p": 0.107,
-      "stat": 0.0527,
-      "2011\u20132017": {
-       "stat": 0.0447,
-       "p": 0.3198
+      "p": 0.1,
+      "stat": 0.0552,
+      "2011\u20132018": {
+       "stat": 0.0454,
+       "p": 0.3118
       },
-      "2018\u20132026": {
-       "stat": 0.0604,
-       "p": 0.2354
+      "2019\u20132026": {
+       "stat": 0.0649,
+       "p": 0.2104
       },
       "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
-      "p_adj": 0.537
+      "p_adj": 0.502
      },
      "diwali_window": {
-      "p": 0.943,
-      "stat": -0.0047,
-      "2011\u20132017": {
-       "stat": 0.0113,
-       "p": 0.8861
+      "p": 0.979,
+      "stat": -0.0016,
+      "2011\u20132018": {
+       "stat": 0.0111,
+       "p": 0.901
       },
-      "2018\u20132026": {
-       "stat": -0.0207,
-       "p": 0.8226
+      "2019\u20132026": {
+       "stat": -0.0143,
+       "p": 0.8731
       },
       "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
       "p_adj": 1.0
@@ -3993,71 +3993,71 @@
    },
    "cycles": {
     "hurst": {
-     "weeks": 827,
+     "weeks": 830,
      "rows": [
       {
        "cycle": "20-week",
-       "strength": 1.33,
-       "global_bar": 2.67,
-       "local_bar": 2.11,
+       "strength": 1.28,
+       "global_bar": 2.69,
+       "local_bar": 2.07,
        "beats_local": false,
        "beats_global": false
       },
       {
        "cycle": "40-week",
-       "strength": 1.85,
-       "global_bar": 2.67,
-       "local_bar": 1.82,
-       "beats_local": true,
+       "strength": 1.75,
+       "global_bar": 2.69,
+       "local_bar": 1.81,
+       "beats_local": false,
        "beats_global": false
       },
       {
        "cycle": "18-month",
-       "strength": 0.48,
-       "global_bar": 2.67,
-       "local_bar": 1.67,
+       "strength": 0.52,
+       "global_bar": 2.69,
+       "local_bar": 1.62,
        "beats_local": false,
        "beats_global": false
       },
       {
        "cycle": "54-month",
-       "strength": 0.61,
-       "global_bar": 2.67,
-       "local_bar": 1.27,
+       "strength": 0.6,
+       "global_bar": 2.69,
+       "local_bar": 1.25,
        "beats_local": false,
        "beats_global": false
       }
      ]
     },
     "volatility_cycles": {
-     "strict_bar": 2.96,
+     "strict_bar": 2.88,
      "peaks": [
       {
-       "weeks": 44.1,
-       "ratio": 2.14,
+       "weeks": 44.0,
+       "ratio": 2.18,
        "beats_strict": false
       },
       {
-       "weeks": 90.6,
-       "ratio": 1.59,
+       "weeks": 89.7,
+       "ratio": 1.75,
        "beats_strict": false
       },
       {
        "weeks": 7.7,
-       "ratio": 1.56,
+       "ratio": 1.51,
        "beats_strict": false
       },
       {
-       "weeks": 5.3,
-       "ratio": 1.16,
+       "weeks": 112.5,
+       "ratio": 1.46,
        "beats_strict": false
       }
      ],
      "hurst_windows": {
-      "20-week": 0.5,
-      "40-week": 2.14,
-      "18-month": 1.59,
-      "54-month": 1.96
+      "20-week": 0.52,
+      "40-week": 2.18,
+      "18-month": 1.75,
+      "54-month": 2.13
      }
     },
     "regular_lows": {
@@ -4065,118 +4065,118 @@
       "count": 21,
       "median_gap_weeks": 31.1,
       "cv": 0.67,
-      "random_cv": 0.58,
-      "p_more_regular": 0.833
+      "random_cv": 0.57,
+      "p_more_regular": 0.827
      },
      "20% lows": {
       "count": 7,
       "median_gap_weeks": 105.8,
       "cv": 0.32,
-      "random_cv": 0.49,
-      "p_more_regular": 0.182
+      "random_cv": 0.48,
+      "p_more_regular": 0.132
      }
     }
    },
    "gann": {
     "gann_time_counts": {
      "observed": 0.2095,
-     "random_median": 0.2054,
-     "p_one_sided": 0.464,
+     "random_median": 0.206,
+     "p_one_sided": 0.456,
      "p_adj": 1.0
     },
     "anniversaries": {
      "observed": 0.0421,
-     "random_median": 0.0417,
-     "p_one_sided": 0.476,
+     "random_median": 0.0412,
+     "p_one_sided": 0.444,
      "p_adj": 1.0
     },
     "equinox_solstice": {
      "observed": 0.0952,
-     "random_median": 0.0934,
-     "p_one_sided": 0.491,
+     "random_median": 0.1,
+     "p_one_sided": 0.551,
      "p_adj": 1.0
     },
     "fibonacci_time": {
      "observed": 0.225,
-     "random_median": 0.1364,
-     "p_one_sided": 0.052,
-     "p_adj": 0.26
+     "random_median": 0.1297,
+     "p_one_sided": 0.057,
+     "p_adj": 0.275
     },
     "square_of_nine": {
      "observed": 0.2134,
-     "random_median": 0.247,
+     "random_median": 0.2488,
      "p_one_sided": 0.055,
-     "p_adj": 0.26
+     "p_adj": 0.275
     },
     "_turns": 42
    },
    "planets": {
     "returns": {
      "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
-      "p": 0.956,
-      "in_minus_out": -0.84,
+      "p": 0.963,
+      "in_minus_out": -0.68,
       "share_of_days": 0.504,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Moon phase (8 parts)": {
-      "p": 0.691,
+      "p": 0.788,
       "groups": {
-       "0": 2.52,
-       "1": 17.39,
-       "2": 2.36,
-       "3": -8.07,
-       "4": 8.53,
+       "0": 1.83,
+       "1": 16.92,
+       "2": 2.52,
+       "3": -8.57,
+       "4": 8.3,
        "5": 28.75,
        "6": 14.62,
-       "7": 4.59
+       "7": 4.76
       },
       "type": "groups",
       "p_adj": 1.0
      },
      "Mercury retrograde": {
-      "p": 0.71,
-      "in_minus_out": -5.44,
+      "p": 0.718,
+      "in_minus_out": -5.19,
       "share_of_days": 0.192,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Venus retrograde": {
-      "p": 0.487,
-      "in_minus_out": 16.92,
+      "p": 0.497,
+      "in_minus_out": 17.14,
       "share_of_days": 0.074,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Mars retrograde": {
-      "p": 0.671,
-      "in_minus_out": 7.63,
+      "p": 0.657,
+      "in_minus_out": 7.85,
       "share_of_days": 0.09,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Jupiter retrograde": {
-      "p": 0.814,
-      "in_minus_out": -1.87,
-      "share_of_days": 0.29,
+      "p": 0.82,
+      "in_minus_out": -2.22,
+      "share_of_days": 0.292,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Saturn retrograde": {
-      "p": 0.756,
-      "in_minus_out": 2.07,
+      "p": 0.791,
+      "in_minus_out": 2.11,
       "share_of_days": 0.392,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Jupiter sidereal sign (12)": {
-      "p": 0.017,
+      "p": 0.01,
       "groups": {
        "0": 14.46,
        "1": 0.85,
        "2": 19.87,
        "3": -18.64,
-       "4": 9.86,
+       "4": 7.22,
        "5": 32.82,
        "6": 3.83,
        "7": 20.5,
@@ -4186,22 +4186,22 @@
        "11": -13.99
       },
       "type": "groups",
-      "p_adj": 0.21,
-      "2011\u20132017": {
-       "stat": 10.639,
-       "p": 0.304
+      "p_adj": 0.126,
+      "2011\u20132018": {
+       "stat": 10.498,
+       "p": 0.293
       },
-      "2018\u20132026": {
-       "stat": 43.774,
-       "p": 0.045
+      "2019\u20132026": {
+       "stat": 42.96,
+       "p": 0.046
       },
       "year_month_adjusted": {
-       "stat": 2.6347,
-       "p": 0.023
+       "stat": 2.6345,
+       "p": 0.029
       }
      },
      "Saturn sidereal sign (12)": {
-      "p": 0.909,
+      "p": 0.929,
       "groups": {
        "5": 0.99,
        "6": 3.54,
@@ -4209,13 +4209,13 @@
        "8": 7.22,
        "9": 24.44,
        "10": 4.11,
-       "11": 5.93
+       "11": 4.18
       },
       "type": "groups",
       "p_adj": 1.0
      },
      "Rahu sidereal sign (12)": {
-      "p": 0.39,
+      "p": 0.496,
       "groups": {
        "0": -2.9,
        "1": 42.06,
@@ -4226,6 +4226,7 @@
        "6": 12.76,
        "7": -7.45,
        "8": -3.14,
+       "9": -47.44,
        "10": 2.45,
        "11": 18.95
       },
@@ -4233,52 +4234,40 @@
       "p_adj": 1.0
      },
      "Jupiter\u2013Saturn angle (8 parts)": {
-      "p": 0.093,
+      "p": 0.105,
       "groups": {
        "0": 13.37,
        "1": 36.27,
        "2": -13.63,
-       "3": 42.77,
+       "3": 26.16,
        "4": -9.9,
        "5": 4.82,
        "6": 23.39,
        "7": 0.49
       },
       "type": "groups",
-      "p_adj": 1.0,
-      "2011\u20132017": {
-       "stat": 7.504,
-       "p": 0.159
-      },
-      "2018\u20132026": {
-       "stat": 10.366,
-       "p": 0.198
-      },
-      "year_month_adjusted": {
-       "stat": 0.081,
-       "p": 0.977
-      }
+      "p_adj": 1.0
      },
      "Eclipse window (\u00b13 days)": {
-      "p": 0.933,
-      "in_minus_out": 1.26,
-      "share_of_days": 0.103,
+      "p": 0.211,
+      "in_minus_out": 19.0,
+      "share_of_days": 0.127,
       "unit": "% per year",
       "p_adj": 1.0
      }
     },
     "volatility": {
      "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
-      "p": 0.995,
-      "in_minus_out": 0.0,
+      "p": 0.982,
+      "in_minus_out": -0.0,
       "share_of_days": 0.504,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Moon phase (8 parts)": {
-      "p": 0.987,
+      "p": 0.988,
       "groups": {
-       "0": 0.93,
+       "0": 0.92,
        "1": 0.99,
        "2": 0.96,
        "3": 0.95,
@@ -4291,48 +4280,48 @@
       "p_adj": 1.0
      },
      "Mercury retrograde": {
-      "p": 0.526,
+      "p": 0.612,
       "in_minus_out": -0.02,
       "share_of_days": 0.192,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Venus retrograde": {
-      "p": 0.572,
+      "p": 0.574,
       "in_minus_out": 0.04,
       "share_of_days": 0.074,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Mars retrograde": {
-      "p": 0.46,
-      "in_minus_out": 0.07,
+      "p": 0.443,
+      "in_minus_out": 0.08,
       "share_of_days": 0.09,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Jupiter retrograde": {
-      "p": 0.608,
+      "p": 0.592,
       "in_minus_out": -0.03,
-      "share_of_days": 0.29,
+      "share_of_days": 0.292,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Saturn retrograde": {
-      "p": 0.139,
+      "p": 0.158,
       "in_minus_out": -0.11,
       "share_of_days": 0.392,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Jupiter sidereal sign (12)": {
-      "p": 0.682,
+      "p": 0.712,
       "groups": {
        "0": 0.99,
        "1": 0.97,
        "2": 0.94,
        "3": 0.81,
-       "4": 0.92,
+       "4": 0.9,
        "5": 0.75,
        "6": 0.85,
        "7": 1.01,
@@ -4345,7 +4334,7 @@
       "p_adj": 1.0
      },
      "Saturn sidereal sign (12)": {
-      "p": 0.208,
+      "p": 0.153,
       "groups": {
        "5": 0.98,
        "6": 1.03,
@@ -4353,13 +4342,13 @@
        "8": 0.88,
        "9": 1.13,
        "10": 0.96,
-       "11": 0.73
+       "11": 0.72
       },
       "type": "groups",
       "p_adj": 1.0
      },
      "Rahu sidereal sign (12)": {
-      "p": 0.082,
+      "p": 0.087,
       "groups": {
        "0": 0.84,
        "1": 1.01,
@@ -4370,31 +4359,32 @@
        "6": 1.07,
        "7": 1.01,
        "8": 0.94,
+       "9": 0.43,
        "10": 0.69,
        "11": 1.09
       },
       "type": "groups",
-      "p_adj": 0.984,
-      "2011\u20132017": {
-       "stat": 20.895,
-       "p": 0.773
+      "p_adj": 1.0,
+      "2011\u20132018": {
+       "stat": 20.967,
+       "p": 0.765
       },
-      "2018\u20132026": {
-       "stat": 64.41,
-       "p": 0.093
+      "2019\u20132026": {
+       "stat": 68.46,
+       "p": 0.087
       },
       "year_month_adjusted": {
-       "stat": 0.2953,
-       "p": 0.249
+       "stat": 0.2932,
+       "p": 0.584
       }
      },
      "Jupiter\u2013Saturn angle (8 parts)": {
-      "p": 0.27,
+      "p": 0.252,
       "groups": {
        "0": 1.01,
        "1": 0.95,
        "2": 0.73,
-       "3": 0.94,
+       "3": 0.84,
        "4": 0.99,
        "5": 0.98,
        "6": 0.84,
@@ -4404,61 +4394,61 @@
       "p_adj": 1.0
      },
      "Eclipse window (\u00b13 days)": {
-      "p": 0.384,
-      "in_minus_out": -0.05,
-      "share_of_days": 0.103,
+      "p": 0.178,
+      "in_minus_out": -0.08,
+      "share_of_days": 0.127,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      }
     },
     "turns": {
      "Eclipses": {
-      "events": 57,
+      "events": 71,
       "share_turns_within_5d": 0.048,
-      "random_share": 0.107,
-      "p_one_sided": 0.945,
+      "random_share": 0.134,
+      "p_one_sided": 0.979,
       "p_adj": 1.0
      },
      "Mercury stations": {
       "events": 100,
       "share_turns_within_5d": 0.238,
-      "random_share": 0.191,
-      "p_one_sided": 0.275,
+      "random_share": 0.189,
+      "p_one_sided": 0.265,
       "p_adj": 1.0
      },
      "Mars stations": {
-      "events": 14,
+      "events": 15,
       "share_turns_within_5d": 0.048,
-      "random_share": 0.026,
-      "p_one_sided": 0.279,
+      "random_share": 0.028,
+      "p_one_sided": 0.324,
       "p_adj": 1.0
      },
      "Jupiter & Saturn stations": {
       "events": 61,
-      "share_turns_within_5d": 0.143,
-      "random_share": 0.113,
-      "p_one_sided": 0.333,
+      "share_turns_within_5d": 0.119,
+      "random_share": 0.108,
+      "p_one_sided": 0.484,
       "p_adj": 1.0
      },
      "Slow-planet aspects (Jup/Sat/Ura/Nep/Plu)": {
       "events": 79,
       "share_turns_within_5d": 0.167,
-      "random_share": 0.131,
-      "p_one_sided": 0.314,
+      "random_share": 0.134,
+      "p_one_sided": 0.338,
       "p_adj": 1.0
      },
      "Sun\u2013Saturn aspects": {
       "events": 95,
       "share_turns_within_5d": 0.238,
-      "random_share": 0.179,
-      "p_one_sided": 0.206,
+      "random_share": 0.173,
+      "p_one_sided": 0.217,
       "p_adj": 1.0
      },
      "New and full moons": {
-      "events": 396,
+      "events": 398,
       "share_turns_within_5d": 0.762,
-      "random_share": 0.746,
-      "p_one_sided": 0.492,
+      "random_share": 0.748,
+      "p_one_sided": 0.476,
       "p_adj": 1.0
      }
     },
@@ -4468,19 +4458,19 @@
     "rsi": {
      "gfs_bull_21d": {
       "share_of_days": 0.143,
-      "edge_pct": 0.51,
-      "boot_mean_edge_pct": -0.01,
-      "p": 0.236,
+      "edge_pct": 0.52,
+      "boot_mean_edge_pct": -0.02,
+      "p": 0.26,
       "halves_edge_pct": {
        "2007-2016": -0.23,
-       "2017-2026": 0.35
+       "2017-2026": 0.37
       }
      },
      "gfs_bear_21d": {
       "share_of_days": 0.012,
-      "edge_pct": 7.04,
+      "edge_pct": 7.05,
       "boot_mean_edge_pct": 0.76,
-      "p": 0.9879807692307693,
+      "p": 0.9953917050691244,
       "halves_edge_pct": {
        "2007-2016": 4.57,
        "2017-2026": null
@@ -4488,49 +4478,49 @@
      },
      "range_bull_21d": {
       "share_of_days": 0.245,
-      "edge_pct": -0.53,
-      "boot_mean_edge_pct": -0.06,
-      "p": 0.764,
+      "edge_pct": -0.52,
+      "boot_mean_edge_pct": -0.13,
+      "p": 0.728,
       "halves_edge_pct": {
        "2007-2016": -0.76,
-       "2017-2026": -0.58
+       "2017-2026": -0.56
       }
      },
      "range_bear_21d": {
-      "share_of_days": 0.166,
-      "edge_pct": 0.09,
-      "boot_mean_edge_pct": 0.06,
-      "p": 0.548,
+      "share_of_days": 0.165,
+      "edge_pct": 0.1,
+      "boot_mean_edge_pct": 0.02,
+      "p": 0.558,
       "halves_edge_pct": {
        "2007-2016": 1.51,
-       "2017-2026": -0.74
+       "2017-2026": -0.73
       }
      },
      "value_buy_21d": {
       "share_of_days": 0.02,
-      "edge_pct": 4.0,
-      "boot_mean_edge_pct": 0.3,
-      "p": 0.024539877300613498,
+      "edge_pct": 4.01,
+      "boot_mean_edge_pct": 0.45,
+      "p": 0.028513238289205704,
       "halves_edge_pct": {
        "2007-2016": 2.39,
-       "2017-2026": 6.81
+       "2017-2026": 6.82
       }
      },
      "gfs_bull_63d": {
       "share_of_days": 0.143,
-      "edge_pct": 0.85,
-      "boot_mean_edge_pct": -0.37,
-      "p": 0.284,
+      "edge_pct": 0.87,
+      "boot_mean_edge_pct": -0.43,
+      "p": 0.254,
       "halves_edge_pct": {
        "2007-2016": -0.48,
-       "2017-2026": 0.29
+       "2017-2026": 0.32
       }
      },
      "gfs_bear_63d": {
       "share_of_days": 0.012,
-      "edge_pct": 13.84,
-      "boot_mean_edge_pct": 2.46,
-      "p": 0.9806295399515739,
+      "edge_pct": 13.86,
+      "boot_mean_edge_pct": 2.25,
+      "p": 0.9879807692307693,
       "halves_edge_pct": {
        "2007-2016": 8.97,
        "2017-2026": null
@@ -4538,32 +4528,32 @@
      },
      "range_bull_63d": {
       "share_of_days": 0.245,
-      "edge_pct": -0.22,
-      "boot_mean_edge_pct": -0.28,
-      "p": 0.476,
+      "edge_pct": -0.2,
+      "boot_mean_edge_pct": -0.29,
+      "p": 0.486,
       "halves_edge_pct": {
        "2007-2016": -0.54,
-       "2017-2026": -0.51
+       "2017-2026": -0.47
       }
      },
      "range_bear_63d": {
-      "share_of_days": 0.166,
-      "edge_pct": 1.98,
-      "boot_mean_edge_pct": 0.25,
-      "p": 0.798,
+      "share_of_days": 0.165,
+      "edge_pct": 1.83,
+      "boot_mean_edge_pct": 0.2,
+      "p": 0.812,
       "halves_edge_pct": {
        "2007-2016": 1.39,
-       "2017-2026": 2.41
+       "2017-2026": 2.11
       }
      },
      "value_buy_63d": {
       "share_of_days": 0.02,
-      "edge_pct": 6.97,
-      "boot_mean_edge_pct": 0.7,
-      "p": 0.0508130081300813,
+      "edge_pct": 6.99,
+      "boot_mean_edge_pct": 1.12,
+      "p": 0.05476673427991886,
       "halves_edge_pct": {
        "2007-2016": 3.96,
-       "2017-2026": 12.65
+       "2017-2026": 12.69
       }
      },
      "fwd_vol_21d": {
@@ -4576,60 +4566,60 @@
     },
     "squeeze": {
      "squeeze_days": 282,
-     "episodes": 36,
-     "next20_vol_vs_normal": 0.79,
+     "episodes": 37,
+     "next20_vol_vs_normal": 0.8,
      "boot_mean": 0.92,
-     "p_vol": 0.984,
-     "next20_move_size_vs_normal": 0.86,
-     "boot_mean_move": 0.92,
-     "p_move": 0.658,
+     "p_vol": 0.988,
+     "next20_move_size_vs_normal": 0.87,
+     "boot_mean_move": 0.93,
+     "p_move": 0.692,
      "next20_mean_return_pct": 1.27,
-     "all_days_mean_20d_pct": 0.75,
+     "all_days_mean_20d_pct": 0.74,
      "share_up_after": 0.6,
-     "share_up_all": 0.56
+     "share_up_all": 0.55
     },
     "analogs": {
      "L40_H21": {
-      "rank_corr": -0.006,
-      "boot_mean": -0.009,
-      "p": 0.5,
-      "hit_rate": 0.524,
-      "always_long_hit": 0.595,
-      "mean_fwd_when_analogs_up_pct": 0.84,
-      "mean_fwd_all_pct": 1.09,
-      "n_forecasts": 624
+      "rank_corr": -0.008,
+      "boot_mean": -0.004,
+      "p": 0.545,
+      "hit_rate": 0.522,
+      "always_long_hit": 0.593,
+      "mean_fwd_when_analogs_up_pct": 0.82,
+      "mean_fwd_all_pct": 1.08,
+      "n_forecasts": 626
      },
      "L60_H63": {
-      "rank_corr": -0.005,
-      "boot_mean": -0.017,
-      "p": 0.42,
-      "hit_rate": 0.535,
-      "always_long_hit": 0.654,
-      "mean_fwd_when_analogs_up_pct": 3.1,
-      "mean_fwd_all_pct": 3.04,
-      "n_forecasts": 615
+      "rank_corr": -0.009,
+      "boot_mean": -0.021,
+      "p": 0.47,
+      "hit_rate": 0.532,
+      "always_long_hit": 0.65,
+      "mean_fwd_when_analogs_up_pct": 3.05,
+      "mean_fwd_all_pct": 3.01,
+      "n_forecasts": 618
      }
     }
    },
    "astrology": {
     "nakshatra": {
      "market": "Energy",
-     "days": 3886,
+     "days": 3900,
      "from": "2011-02-01",
-     "F": 1.053,
-     "p_F": 0.3,
-     "oos_best9_minus_rest_bp_per_day": 1.81,
-     "p_oos": 0.361,
-     "best_nak_mean_bp": 27.2,
-     "worst_nak_mean_bp": -17.8,
-     "all_days_mean_bp": 3.7
+     "F": 1.047,
+     "p_F": 0.357,
+     "oos_best9_minus_rest_bp_per_day": 2.16,
+     "p_oos": 0.397,
+     "best_nak_mean_bp": 26.7,
+     "worst_nak_mean_bp": -18.2,
+     "all_days_mean_bp": 3.62
     },
     "venus": {
      "market": "Energy",
      "event_days": 586,
-     "share_of_days": 0.151,
-     "move_ratio_event_vs_other": 1.023,
-     "p": 0.287
+     "share_of_days": 0.15,
+     "move_ratio_event_vs_other": 1.025,
+     "p": 0.231
     },
     "slow_rules": {
      "Jupiter in a Ketu nakshatra (Ashwini, Magha, Mula)": {
@@ -4637,23 +4627,23 @@
        "n_on_months": 19,
        "share_on": 0.099,
        "episodes": 8,
-       "ret1m_on": -1.03,
+       "ret1m_on": -1.17,
        "ret1m_off": 0.94,
        "p1m": 0.058,
        "ret3m_on": -3.12,
-       "ret3m_off": 2.8,
+       "ret3m_off": 2.78,
        "p3m": 0.05,
        "ret6m_on": -0.11,
-       "ret6m_off": 5.2,
+       "ret6m_off": 5.19,
        "p6m": 0.16,
        "ret12m_on": 5.2,
-       "ret12m_off": 11.18,
+       "ret12m_off": 11.16,
        "p12m": 0.26,
        "crash6m_on": 11.8,
        "crash6m_off": 5.3,
        "p_crash": 0.181,
        "gap6m_first_half": -10.84,
-       "gap6m_second_half": 3.05
+       "gap6m_second_half": 3.08
       },
       "episodes": {
        "episodes": 7,
@@ -4679,18 +4669,18 @@
        "n_on_months": 19,
        "share_on": 0.099,
        "episodes": 3,
-       "ret1m_on": -1.08,
+       "ret1m_on": -1.23,
        "ret1m_off": 0.95,
-       "p1m": 0.041,
+       "p1m": 0.016,
        "ret3m_on": -2.16,
-       "ret3m_off": 2.7,
+       "ret3m_off": 2.68,
        "p3m": 0.065,
        "ret6m_on": -3.8,
-       "ret6m_off": 5.6,
+       "ret6m_off": 5.59,
        "p6m": 0.018,
        "ret12m_on": -1.68,
-       "ret12m_off": 11.96,
-       "p12m": 0.046,
+       "ret12m_off": 11.94,
+       "p12m": 0.051,
        "crash6m_on": 0.0,
        "crash6m_off": 6.5,
        "p_crash": 0.538,
@@ -4707,23 +4697,23 @@
        "n_on_months": 50,
        "share_on": 0.26,
        "episodes": 5,
-       "ret1m_on": 0.7,
+       "ret1m_on": 0.65,
        "ret1m_off": 0.77,
-       "p1m": 0.36,
-       "ret3m_on": 0.41,
+       "p1m": 0.346,
+       "ret3m_on": 0.36,
        "ret3m_off": 2.88,
        "p3m": 0.165,
-       "ret6m_on": -0.35,
+       "ret6m_on": -0.41,
        "ret6m_off": 6.37,
        "p6m": 0.095,
-       "ret12m_on": -3.01,
+       "ret12m_on": -3.08,
        "ret12m_off": 14.69,
        "p12m": 0.0,
        "crash6m_on": 8.9,
        "crash6m_off": 5.0,
        "p_crash": 0.325,
        "gap6m_first_half": -6.47,
-       "gap6m_second_half": -7.91
+       "gap6m_second_half": -8.0
       },
       "episodes": {
        "episodes": 5,
@@ -4739,23 +4729,23 @@
        "n_on_months": 25,
        "share_on": 0.13,
        "episodes": 17,
-       "ret1m_on": -0.84,
+       "ret1m_on": -0.95,
        "ret1m_off": 0.99,
-       "p1m": 0.067,
+       "p1m": 0.061,
        "ret3m_on": 0.72,
-       "ret3m_off": 2.46,
+       "ret3m_off": 2.45,
        "p3m": 0.229,
        "ret6m_on": 6.69,
-       "ret6m_off": 4.43,
+       "ret6m_off": 4.41,
        "p6m": 0.743,
        "ret12m_on": 12.82,
-       "ret12m_off": 10.27,
+       "ret12m_off": 10.26,
        "p12m": 0.7,
        "crash6m_on": 0.0,
        "crash6m_off": 6.7,
        "p_crash": 0.758,
        "gap6m_first_half": -5.09,
-       "gap6m_second_half": 5.79
+       "gap6m_second_half": 5.83
       },
       "episodes": {
        "episodes": 16,
@@ -4772,22 +4762,22 @@
        "share_on": 0.302,
        "episodes": 8,
        "ret1m_on": 0.13,
-       "ret1m_off": 1.03,
+       "ret1m_off": 1.01,
        "p1m": 0.203,
        "ret3m_on": 0.21,
-       "ret3m_off": 3.17,
+       "ret3m_off": 3.15,
        "p3m": 0.144,
        "ret6m_on": 1.63,
-       "ret6m_off": 6.13,
-       "p6m": 0.207,
+       "ret6m_off": 6.11,
+       "p6m": 0.211,
        "ret12m_on": 9.42,
-       "ret12m_off": 11.16,
+       "ret12m_off": 11.14,
        "p12m": 0.468,
        "crash6m_on": 12.1,
        "crash6m_off": 3.1,
        "p_crash": 0.165,
        "gap6m_first_half": 5.44,
-       "gap6m_second_half": -17.5
+       "gap6m_second_half": -17.46
       },
       "episodes": {
        "episodes": 8,
@@ -4804,22 +4794,22 @@
        "share_on": 0.057,
        "episodes": 8,
        "ret1m_on": 2.52,
-       "ret1m_off": 0.65,
-       "p1m": 0.82,
+       "ret1m_off": 0.63,
+       "p1m": 0.827,
        "ret3m_on": 5.49,
-       "ret3m_off": 2.05,
+       "ret3m_off": 2.04,
        "p3m": 0.838,
        "ret6m_on": 4.67,
-       "ret6m_off": 4.71,
+       "ret6m_off": 4.69,
        "p6m": 0.48,
        "ret12m_on": 4.85,
-       "ret12m_off": 10.94,
+       "ret12m_off": 10.93,
        "p12m": 0.252,
        "crash6m_on": 0.0,
        "crash6m_off": 6.3,
        "p_crash": 1.0,
        "gap6m_first_half": 5.0,
-       "gap6m_second_half": -4.55
+       "gap6m_second_half": -4.52
       },
       "episodes": {
        "episodes": 8,
@@ -4836,22 +4826,22 @@
        "share_on": 0.083,
        "episodes": 1,
        "ret1m_on": 1.74,
-       "ret1m_off": 0.67,
+       "ret1m_off": 0.65,
        "p1m": 0.781,
        "ret3m_on": 7.66,
-       "ret3m_off": 1.76,
+       "ret3m_off": 1.75,
        "p3m": 0.911,
        "ret6m_on": 18.04,
-       "ret6m_off": 3.53,
+       "ret6m_off": 3.52,
        "p6m": 0.949,
        "ret12m_on": 40.15,
-       "ret12m_off": 8.07,
+       "ret12m_off": 8.05,
        "p12m": 0.979,
        "crash6m_on": 6.2,
        "crash6m_off": 5.9,
        "p_crash": 0.22,
        "gap6m_first_half": null,
-       "gap6m_second_half": 13.26
+       "gap6m_second_half": 13.3
       },
       "episodes": {
        "episodes": 1,
@@ -4863,23 +4853,23 @@
        "n_on_months": 39,
        "share_on": 0.203,
        "episodes": 5,
-       "ret1m_on": 1.23,
+       "ret1m_on": 1.16,
        "ret1m_off": 0.64,
-       "p1m": 0.731,
+       "p1m": 0.702,
        "ret3m_on": 3.03,
-       "ret3m_off": 2.07,
+       "ret3m_off": 2.05,
        "p3m": 0.588,
        "ret6m_on": 6.21,
-       "ret6m_off": 4.35,
+       "ret6m_off": 4.33,
        "p6m": 0.591,
-       "ret12m_on": 17.26,
+       "ret12m_on": 17.16,
        "ret12m_off": 9.26,
        "p12m": 0.831,
        "crash6m_on": 0.0,
        "crash6m_off": 7.3,
        "p_crash": 0.893,
        "gap6m_first_half": 5.85,
-       "gap6m_second_half": -3.18
+       "gap6m_second_half": -3.15
       },
       "episodes": {
        "episodes": 4,
@@ -4896,22 +4886,22 @@
        "share_on": 0.146,
        "episodes": 4,
        "ret1m_on": 0.88,
-       "ret1m_off": 0.73,
+       "ret1m_off": 0.72,
        "p1m": 0.608,
        "ret3m_on": 4.16,
-       "ret3m_off": 1.92,
+       "ret3m_off": 1.91,
        "p3m": 0.809,
        "ret6m_on": 7.26,
-       "ret6m_off": 4.26,
+       "ret6m_off": 4.24,
        "p6m": 0.743,
        "ret12m_on": 18.64,
-       "ret12m_off": 9.18,
+       "ret12m_off": 9.16,
        "p12m": 0.894,
        "crash6m_on": 7.1,
        "crash6m_off": 5.7,
        "p_crash": 0.294,
        "gap6m_first_half": null,
-       "gap6m_second_half": 5.28
+       "gap6m_second_half": 5.32
       },
       "episodes": {
        "episodes": 4,
@@ -4928,22 +4918,22 @@
        "share_on": 0.13,
        "episodes": 9,
        "ret1m_on": 3.62,
-       "ret1m_off": 0.35,
+       "ret1m_off": 0.33,
        "p1m": 0.988,
        "ret3m_on": 8.51,
-       "ret3m_off": 1.37,
+       "ret3m_off": 1.35,
        "p3m": 0.992,
        "ret6m_on": 8.7,
-       "ret6m_off": 4.13,
+       "ret6m_off": 4.11,
        "p6m": 0.777,
        "ret12m_on": 11.94,
-       "ret12m_off": 10.39,
+       "ret12m_off": 10.37,
        "p12m": 0.575,
        "crash6m_on": 0.0,
        "crash6m_off": 6.8,
        "p_crash": 0.838,
        "gap6m_first_half": 5.09,
-       "gap6m_second_half": 4.88
+       "gap6m_second_half": 4.91
       },
       "episodes": {
        "episodes": 8,
@@ -4959,23 +4949,23 @@
        "n_on_months": 73,
        "share_on": 0.38,
        "episodes": 16,
-       "ret1m_on": 0.76,
+       "ret1m_on": 0.72,
        "ret1m_off": 0.75,
-       "p1m": 0.546,
-       "ret3m_on": 1.89,
+       "p1m": 0.512,
+       "ret3m_on": 1.85,
        "ret3m_off": 2.47,
-       "p3m": 0.35,
+       "p3m": 0.333,
        "ret6m_on": 3.19,
-       "ret6m_off": 5.61,
+       "ret6m_off": 5.59,
        "p6m": 0.162,
        "ret12m_on": 8.71,
-       "ret12m_off": 11.79,
+       "ret12m_off": 11.76,
        "p12m": 0.009,
        "crash6m_on": 8.7,
        "crash6m_off": 4.3,
        "p_crash": 0.218,
        "gap6m_first_half": -1.98,
-       "gap6m_second_half": -2.65
+       "gap6m_second_half": -2.6
       },
       "episodes": {
        "episodes": 15,
@@ -4991,16 +4981,16 @@
        "n_on_months": 181,
        "share_on": 0.943,
        "episodes": 1,
-       "ret1m_on": 0.93,
+       "ret1m_on": 0.92,
        "ret1m_off": -2.09,
        "p1m": 0.03,
-       "ret3m_on": 2.66,
+       "ret3m_on": 2.65,
        "ret3m_off": -4.22,
        "p3m": 0.083,
-       "ret6m_on": 5.63,
+       "ret6m_on": 5.61,
        "ret6m_off": -8.92,
        "p6m": 0.024,
-       "ret12m_on": 11.99,
+       "ret12m_on": 11.98,
        "ret12m_off": -8.79,
        "p12m": 0.07,
        "crash6m_on": 6.3,
@@ -5029,11 +5019,11 @@
      ],
      "n": 8,
      "turn_within_1m": 0.25,
-     "base_rate": 0.378,
-     "p_turn": 0.955,
+     "base_rate": 0.376,
+     "p_turn": 0.966,
      "next_3m_abs_move": 0.0754,
-     "all_days_abs_move": 0.0826,
-     "p_move": 0.607,
+     "all_days_abs_move": 0.0825,
+     "p_move": 0.523,
      "major_only": {
       "2011-06-14": 0,
       "2015-10-02": 1,
@@ -5047,9 +5037,9 @@
    "patterns_absolute": {
     "basics": {
      "start": "2011-01-31",
-     "end": "2026-12-04",
-     "days": 3885,
-     "cagr_price_pct": 11.65,
+     "end": "2026-12-24",
+     "days": 3899,
+     "cagr_price_pct": 11.37,
      "daily_vol_pct": 1.05,
      "skew": -0.33,
      "kurtosis": 8.3,
@@ -5058,32 +5048,32 @@
     "autocorrelation": {
      "daily": {
       "autocorr": -0.011,
-      "n": 3885,
+      "n": 3899,
       "se": 0.016
      },
      "weekly": {
       "autocorr": 0.028,
-      "n": 827,
+      "n": 830,
       "se": 0.035
      },
      "monthly": {
-      "autocorr": -0.063,
+      "autocorr": -0.073,
       "n": 191,
       "se": 0.072
      },
      "quarterly": {
-      "autocorr": -0.212,
+      "autocorr": -0.202,
       "n": 64,
       "se": 0.125
      },
      "yearly": {
-      "autocorr": 0.207,
+      "autocorr": 0.222,
       "n": 16,
       "se": 0.25
      }
     },
     "vol_clustering": {
-     "lag 1": 0.122,
+     "lag 1": 0.121,
      "lag 5": 0.065,
      "lag 20": 0.042,
      "lag 60": -0.013,
@@ -5091,65 +5081,65 @@
     },
     "trend_filter": {
      "next_month_after_up_trend_pct_yr": 11.4,
-     "after_down_trend_pct_yr": 6.8,
+     "after_down_trend_pct_yr": 5.6,
      "months": 180,
      "share_up_trend": 0.81,
-     "p": 0.695
+     "p": 0.623
     },
     "ma200": {
-     "above_pct_yr": 4.9,
+     "above_pct_yr": 4.6,
      "below_pct_yr": 24.9,
-     "vol_above": 0.97,
+     "vol_above": 0.96,
      "vol_below": 1.2,
-     "p": 0.01
+     "p": 0.011
     },
     "calendar": {
      "day_of_week": {
-      "p": 0.055,
-      "stat": 10.1857,
-      "2011\u20132017": {
-       "stat": 0.9511,
-       "p": 0.9425
+      "p": 0.056,
+      "stat": 10.4008,
+      "2011\u20132018": {
+       "stat": 1.1763,
+       "p": 0.915
       },
-      "2018\u20132026": {
-       "stat": 15.3311,
-       "p": 0.006
+      "2019\u20132026": {
+       "stat": 15.0028,
+       "p": 0.011
       },
       "means_pct": {
-       "Mon": -0.033,
-       "Tue": 0.072,
+       "Mon": -0.034,
+       "Tue": 0.071,
        "Wed": 0.119,
-       "Thu": 0.016,
-       "Fri": 0.049
+       "Thu": 0.013,
+       "Fri": 0.05
       },
       "means_by_half": {
-       "2011\u20132017": {
-        "Mon": 0.043,
+       "2011\u20132018": {
+        "Mon": 0.04,
         "Tue": 0.049,
-        "Wed": 0.104,
-        "Thu": 0.075,
-        "Fri": 0.055
+        "Wed": 0.109,
+        "Thu": 0.074,
+        "Fri": 0.054
        },
-       "2018\u20132026": {
+       "2019\u20132026": {
         "Mon": -0.108,
-        "Tue": 0.096,
-        "Wed": 0.134,
-        "Thu": -0.041,
-        "Fri": 0.043
+        "Tue": 0.092,
+        "Wed": 0.129,
+        "Thu": -0.046,
+        "Fri": 0.047
        }
       },
-      "p_adj": 0.275
+      "p_adj": 0.28
      },
      "month_of_year": {
-      "p": 0.059,
-      "stat": 371.4965,
-      "2011\u20132017": {
-       "stat": 171.7689,
-       "p": 0.6177
+      "p": 0.061,
+      "stat": 374.0997,
+      "2011\u20132018": {
+       "stat": 170.9931,
+       "p": 0.6152
       },
-      "2018\u20132026": {
-       "stat": 342.3578,
-       "p": 0.1044
+      "2019\u20132026": {
+       "stat": 341.3099,
+       "p": 0.1239
       },
       "means_pct": {
        "1": -0.73,
@@ -5163,51 +5153,51 @@
        "9": -0.09,
        "10": -0.32,
        "11": 1.33,
-       "12": 0.63
+       "12": 0.41
       },
-      "p_adj": 0.275
+      "p_adj": 0.28
      },
      "sell_in_may": {
-      "p": 0.747,
-      "stat": -0.2248,
-      "2011\u20132017": {
-       "stat": 0.0711,
-       "p": 0.9335
+      "p": 0.698,
+      "stat": -0.2603,
+      "2011\u20132018": {
+       "stat": 0.0693,
+       "p": 0.938
       },
-      "2018\u20132026": {
-       "stat": -0.4858,
-       "p": 0.5842
+      "2019\u20132026": {
+       "stat": -0.5775,
+       "p": 0.5357
       },
       "note": "stat = winter minus summer, % per month",
-      "p_adj": 0.916
+      "p_adj": 1.0
      },
      "turn_of_month": {
-      "p": 0.458,
-      "stat": 0.0328,
-      "2011\u20132017": {
-       "stat": -0.0326,
-       "p": 0.5947
+      "p": 0.501,
+      "stat": 0.0293,
+      "2011\u20132018": {
+       "stat": -0.0355,
+       "p": 0.5397
       },
-      "2018\u20132026": {
-       "stat": 0.0968,
-       "p": 0.0955
+      "2019\u20132026": {
+       "stat": 0.0937,
+       "p": 0.1114
       },
       "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
-      "p_adj": 0.916
+      "p_adj": 1.0
      },
      "diwali_window": {
-      "p": 0.078,
-      "stat": 0.1414,
-      "2011\u20132017": {
+      "p": 0.1,
+      "stat": 0.1272,
+      "2011\u20132018": {
        "stat": -0.0079,
-       "p": 0.946
+       "p": 0.9455
       },
-      "2018\u20132026": {
-       "stat": 0.2915,
-       "p": 0.008
+      "2019\u20132026": {
+       "stat": 0.2634,
+       "p": 0.0155
       },
       "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
-      "p_adj": 0.275
+      "p_adj": 0.298
      },
      "election_results": {
       "elections": 9,
@@ -5304,37 +5294,37 @@
    "patterns_relative": {
     "basics": {
      "start": "2011-01-31",
-     "end": "2026-12-04",
-     "days": 3885,
-     "cagr_price_pct": 1.3,
+     "end": "2026-12-24",
+     "days": 3899,
+     "cagr_price_pct": 1.18,
      "daily_vol_pct": 0.89,
-     "skew": -0.07,
+     "skew": -0.06,
      "kurtosis": 5.2,
      "share_days_up": 0.494
     },
     "autocorrelation": {
      "daily": {
       "autocorr": 0.039,
-      "n": 3885,
+      "n": 3899,
       "se": 0.016
      },
      "weekly": {
       "autocorr": -0.038,
-      "n": 827,
+      "n": 830,
       "se": 0.035
      },
      "monthly": {
-      "autocorr": -0.076,
+      "autocorr": -0.077,
       "n": 191,
       "se": 0.072
      },
      "quarterly": {
-      "autocorr": -0.115,
+      "autocorr": -0.112,
       "n": 64,
       "se": 0.125
      },
      "yearly": {
-      "autocorr": 0.318,
+      "autocorr": 0.327,
       "n": 16,
       "se": 0.25
      }
@@ -5342,71 +5332,71 @@
     "vol_clustering": {
      "lag 1": 0.137,
      "lag 5": 0.065,
-     "lag 20": 0.106,
-     "lag 60": 0.022,
-     "lag 250": -0.008
+     "lag 20": 0.104,
+     "lag 60": 0.021,
+     "lag 250": -0.007
     },
     "trend_filter": {
      "next_month_after_up_trend_pct_yr": 4.1,
-     "after_down_trend_pct_yr": -5.4,
+     "after_down_trend_pct_yr": -5.7,
      "months": 180,
      "share_up_trend": 0.47,
-     "p": 0.122
+     "p": 0.092
     },
     "ma200": {
      "above_pct_yr": -3.2,
-     "below_pct_yr": 4.9,
+     "below_pct_yr": 4.6,
      "vol_above": 0.96,
      "vol_below": 0.83,
-     "p": 0.241
+     "p": 0.254
     },
     "calendar": {
      "day_of_week": {
-      "p": 0.727,
-      "stat": 1.6379,
-      "2011\u20132017": {
-       "stat": 1.321,
-       "p": 0.8151
+      "p": 0.712,
+      "stat": 1.7106,
+      "2011\u20132018": {
+       "stat": 1.3591,
+       "p": 0.8086
       },
-      "2018\u20132026": {
-       "stat": 2.7434,
-       "p": 0.4258
+      "2019\u20132026": {
+       "stat": 2.8041,
+       "p": 0.4558
       },
       "means_pct": {
-       "Mon": 0.004,
-       "Tue": -0.022,
+       "Mon": 0.002,
+       "Tue": -0.023,
        "Wed": 0.04,
        "Thu": 0.011,
        "Fri": -0.006
       },
       "means_by_half": {
-       "2011\u20132017": {
-        "Mon": 0.013,
-        "Tue": 0.029,
+       "2011\u20132018": {
+        "Mon": 0.015,
+        "Tue": 0.028,
         "Wed": 0.044,
-        "Thu": 0.07,
-        "Fri": -0.007
+        "Thu": 0.071,
+        "Fri": -0.008
        },
-       "2018\u20132026": {
-        "Mon": -0.006,
-        "Tue": -0.073,
-        "Wed": 0.036,
-        "Thu": -0.046,
+       "2019\u20132026": {
+        "Mon": -0.012,
+        "Tue": -0.074,
+        "Wed": 0.037,
+        "Thu": -0.048,
         "Fri": -0.005
        }
       },
       "p_adj": 1.0
      },
      "month_of_year": {
-      "p": 0.16,
-      "stat": 222.7171,
-      "2011\u20132017": {
-       "stat": 171.5734,
-       "p": 0.3793
+      "p": 0.168,
+      "stat": 222.734,
+      "2011\u20132018": {
+       "stat": 171.8461,
+       "p": 0.3573
       },
-      "2018\u20132026": {
-       "stat": 189.2488,
-       "p": 0.2754
+      "2019\u20132026": {
+       "stat": 190.2424,
+       "p": 0.2559
       },
       "means_pct": {
        "1": -1.39,
@@ -5420,48 +5410,48 @@
        "9": -0.22,
        "10": -2.27,
        "11": -0.23,
-       "12": 0.15
+       "12": 0.04
       },
-      "p_adj": 0.802
+      "p_adj": 0.839
      },
      "sell_in_may": {
-      "p": 0.702,
-      "stat": 0.2038,
-      "2011\u20132017": {
-       "stat": 0.3914,
-       "p": 0.6262
+      "p": 0.762,
+      "stat": 0.1855,
+      "2011\u20132018": {
+       "stat": 0.4043,
+       "p": 0.6067
       },
-      "2018\u20132026": {
-       "stat": 0.0531,
-       "p": 0.9465
+      "2019\u20132026": {
+       "stat": -0.0201,
+       "p": 0.975
       },
       "note": "stat = winter minus summer, % per month",
       "p_adj": 1.0
      },
      "turn_of_month": {
-      "p": 0.234,
-      "stat": -0.0439,
-      "2011\u20132017": {
-       "stat": -0.0764,
-       "p": 0.1434
+      "p": 0.193,
+      "stat": -0.0462,
+      "2011\u20132018": {
+       "stat": -0.0762,
+       "p": 0.1344
       },
-      "2018\u20132026": {
-       "stat": -0.0118,
-       "p": 0.8111
+      "2019\u20132026": {
+       "stat": -0.0162,
+       "p": 0.7471
       },
       "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
-      "p_adj": 0.936
+      "p_adj": 0.839
      },
      "diwali_window": {
-      "p": 0.785,
-      "stat": -0.0172,
-      "2011\u20132017": {
-       "stat": -0.0355,
-       "p": 0.7281
+      "p": 0.752,
+      "stat": -0.0216,
+      "2011\u20132018": {
+       "stat": -0.036,
+       "p": 0.6992
       },
-      "2018\u20132026": {
-       "stat": 0.0005,
-       "p": 0.9955
+      "2019\u20132026": {
+       "stat": -0.0074,
+       "p": 0.94
       },
       "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
       "p_adj": 1.0
@@ -5532,70 +5522,70 @@
    },
    "cycles": {
     "hurst": {
-     "weeks": 827,
+     "weeks": 830,
      "rows": [
       {
        "cycle": "20-week",
-       "strength": 0.99,
-       "global_bar": 2.69,
-       "local_bar": 2.04,
+       "strength": 1.11,
+       "global_bar": 2.59,
+       "local_bar": 2.14,
        "beats_local": false,
        "beats_global": false
       },
       {
        "cycle": "40-week",
-       "strength": 0.69,
-       "global_bar": 2.69,
-       "local_bar": 1.74,
+       "strength": 0.75,
+       "global_bar": 2.59,
+       "local_bar": 1.85,
        "beats_local": false,
        "beats_global": false
       },
       {
        "cycle": "18-month",
-       "strength": 0.16,
-       "global_bar": 2.69,
-       "local_bar": 1.57,
+       "strength": 0.15,
+       "global_bar": 2.59,
+       "local_bar": 1.53,
        "beats_local": false,
        "beats_global": false
       },
       {
        "cycle": "54-month",
-       "strength": 0.21,
-       "global_bar": 2.69,
-       "local_bar": 1.22,
+       "strength": 0.27,
+       "global_bar": 2.59,
+       "local_bar": 1.35,
        "beats_local": false,
        "beats_global": false
       }
      ]
     },
     "volatility_cycles": {
-     "strict_bar": 2.96,
+     "strict_bar": 2.88,
      "peaks": [
       {
-       "weeks": 89.4,
-       "ratio": 3.3,
+       "weeks": 89.7,
+       "ratio": 3.7,
        "beats_strict": true
       },
       {
-       "weeks": 114.1,
-       "ratio": 2.16,
+       "weeks": 114.5,
+       "ratio": 2.51,
        "beats_strict": false
       },
       {
-       "weeks": 24.6,
-       "ratio": 2.01,
+       "weeks": 8.7,
+       "ratio": 2.12,
        "beats_strict": false
       },
       {
-       "weeks": 8.8,
-       "ratio": 1.9,
+       "weeks": 24.7,
+       "ratio": 1.89,
        "beats_strict": false
       }
      ],
      "hurst_windows": {
-      "20-week": 2.01,
-      "40-week": 1.66,
-      "18-month": 3.3,
+      "20-week": 1.89,
+      "40-week": 1.74,
+      "18-month": 3.7,
       "54-month": 0.84
      }
     },
@@ -5604,15 +5594,15 @@
       "count": 14,
       "median_gap_weeks": 53.6,
       "cv": 0.65,
-      "random_cv": 0.58,
-      "p_more_regular": 0.69
+      "random_cv": 0.59,
+      "p_more_regular": 0.683
      },
      "20% lows": {
       "count": 5,
       "median_gap_weeks": 130.5,
       "cv": 0.29,
-      "random_cv": 0.49,
-      "p_more_regular": 0.149
+      "random_cv": 0.46,
+      "p_more_regular": 0.205
      }
     }
    },
@@ -5620,114 +5610,114 @@
     "gann_time_counts": {
      "observed": 0.1282,
      "random_median": 0.2,
-     "p_one_sided": 0.898,
-     "p_adj": 0.898
+     "p_one_sided": 0.9,
+     "p_adj": 0.942
     },
     "anniversaries": {
      "observed": 0.0476,
-     "random_median": 0.0407,
-     "p_one_sided": 0.269,
-     "p_adj": 0.807
+     "random_median": 0.0415,
+     "p_one_sided": 0.314,
+     "p_adj": 0.942
     },
     "equinox_solstice": {
      "observed": 0.1852,
-     "random_median": 0.0923,
-     "p_one_sided": 0.085,
-     "p_adj": 0.34
+     "random_median": 0.0909,
+     "p_one_sided": 0.052,
+     "p_adj": 0.208
     },
     "fibonacci_time": {
      "observed": 0.16,
-     "random_median": 0.1154,
-     "p_one_sided": 0.284,
-     "p_adj": 0.807
+     "random_median": 0.129,
+     "p_one_sided": 0.332,
+     "p_adj": 0.942
     },
     "square_of_nine": {
      "observed": 0.2029,
-     "random_median": 0.2487,
-     "p_one_sided": 0.057,
-     "p_adj": 0.285
+     "random_median": 0.2481,
+     "p_one_sided": 0.037,
+     "p_adj": 0.185
     },
     "_turns": 27
    },
    "planets": {
     "returns": {
      "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
-      "p": 0.715,
-      "in_minus_out": 4.84,
+      "p": 0.679,
+      "in_minus_out": 5.66,
       "share_of_days": 0.504,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Moon phase (8 parts)": {
-      "p": 0.498,
+      "p": 0.5,
       "groups": {
-       "0": -1.46,
-       "1": 27.04,
-       "2": 5.92,
-       "3": -2.2,
-       "4": 9.32,
+       "0": -2.02,
+       "1": 26.57,
+       "2": 6.14,
+       "3": -2.78,
+       "4": 8.22,
        "5": 8.08,
        "6": 18.15,
-       "7": 22.07
+       "7": 22.46
       },
       "type": "groups",
       "p_adj": 1.0
      },
      "Mercury retrograde": {
-      "p": 0.268,
-      "in_minus_out": 11.07,
+      "p": 0.343,
+      "in_minus_out": 11.38,
       "share_of_days": 0.192,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Venus retrograde": {
-      "p": 0.165,
-      "in_minus_out": 20.85,
+      "p": 0.173,
+      "in_minus_out": 21.12,
       "share_of_days": 0.074,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Mars retrograde": {
-      "p": 0.34,
-      "in_minus_out": 10.92,
+      "p": 0.302,
+      "in_minus_out": 11.2,
       "share_of_days": 0.09,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Jupiter retrograde": {
-      "p": 0.784,
-      "in_minus_out": 1.91,
-      "share_of_days": 0.29,
+      "p": 0.877,
+      "in_minus_out": 1.12,
+      "share_of_days": 0.292,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Saturn retrograde": {
-      "p": 0.053,
-      "in_minus_out": 13.65,
+      "p": 0.065,
+      "in_minus_out": 13.94,
       "share_of_days": 0.392,
       "unit": "% per year",
-      "p_adj": 0.588,
-      "2011\u20132017": {
-       "stat": 21.359,
-       "p": 0.102
+      "p_adj": 0.72,
+      "2011\u20132018": {
+       "stat": 21.22,
+       "p": 0.137
       },
-      "2018\u20132026": {
-       "stat": 5.897,
-       "p": 0.768
+      "2019\u20132026": {
+       "stat": 6.715,
+       "p": 0.743
       },
       "year_month_adjusted": {
-       "stat": -0.0093,
-       "p": 0.382
+       "stat": -0.008,
+       "p": 0.475
       }
      },
      "Jupiter sidereal sign (12)": {
-      "p": 0.26,
+      "p": 0.29,
       "groups": {
        "0": 18.55,
        "1": 23.24,
        "2": -7.07,
        "3": -0.08,
-       "4": 18.98,
+       "4": 15.32,
        "5": 13.06,
        "6": 6.41,
        "7": 16.35,
@@ -5740,7 +5730,7 @@
       "p_adj": 1.0
      },
      "Saturn sidereal sign (12)": {
-      "p": 0.434,
+      "p": 0.371,
       "groups": {
        "5": 32.54,
        "6": 18.17,
@@ -5748,13 +5738,13 @@
        "8": 13.79,
        "9": 11.12,
        "10": 10.13,
-       "11": -5.16
+       "11": -6.97
       },
       "type": "groups",
       "p_adj": 1.0
      },
      "Rahu sidereal sign (12)": {
-      "p": 0.427,
+      "p": 0.42,
       "groups": {
        "0": 19.61,
        "1": 17.21,
@@ -5765,6 +5755,7 @@
        "6": 11.4,
        "7": 28.43,
        "8": 39.96,
+       "9": -60.36,
        "10": -9.66,
        "11": 7.25
       },
@@ -5772,53 +5763,53 @@
       "p_adj": 1.0
      },
      "Jupiter\u2013Saturn angle (8 parts)": {
-      "p": 0.02,
+      "p": 0.055,
       "groups": {
        "0": 12.48,
        "1": 17.32,
        "2": -18.85,
-       "3": 67.54,
+       "3": 43.98,
        "4": 25.95,
        "5": 16.53,
        "6": 13.79,
        "7": 1.02
       },
       "type": "groups",
-      "p_adj": 0.24,
-      "2011\u20132017": {
-       "stat": 2.72,
-       "p": 0.545
+      "p_adj": 0.66,
+      "2011\u20132018": {
+       "stat": 2.445,
+       "p": 0.63
       },
-      "2018\u20132026": {
-       "stat": 11.377,
-       "p": 0.027
+      "2019\u20132026": {
+       "stat": 7.256,
+       "p": 0.2
       },
       "year_month_adjusted": {
-       "stat": 0.182,
-       "p": 0.712
+       "stat": 0.1769,
+       "p": 0.737
       }
      },
      "Eclipse window (\u00b13 days)": {
-      "p": 0.446,
-      "in_minus_out": -9.78,
-      "share_of_days": 0.103,
+      "p": 0.606,
+      "in_minus_out": 6.69,
+      "share_of_days": 0.127,
       "unit": "% per year",
       "p_adj": 1.0
      }
     },
     "volatility": {
      "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
-      "p": 0.262,
+      "p": 0.226,
       "in_minus_out": -0.04,
       "share_of_days": 0.504,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Moon phase (8 parts)": {
-      "p": 0.118,
+      "p": 0.134,
       "groups": {
        "0": 0.73,
-       "1": 0.74,
+       "1": 0.73,
        "2": 0.71,
        "3": 0.81,
        "4": 0.75,
@@ -5830,60 +5821,48 @@
       "p_adj": 1.0
      },
      "Mercury retrograde": {
-      "p": 0.31,
+      "p": 0.273,
       "in_minus_out": -0.05,
       "share_of_days": 0.192,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Venus retrograde": {
-      "p": 0.812,
+      "p": 0.807,
       "in_minus_out": 0.02,
       "share_of_days": 0.074,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Mars retrograde": {
-      "p": 0.336,
+      "p": 0.32,
       "in_minus_out": -0.08,
       "share_of_days": 0.09,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Jupiter retrograde": {
-      "p": 0.098,
+      "p": 0.102,
       "in_minus_out": -0.09,
-      "share_of_days": 0.29,
+      "share_of_days": 0.292,
       "unit": "avg |daily move| %, difference",
-      "p_adj": 1.0,
-      "2011\u20132017": {
-       "stat": -0.026,
-       "p": 0.608
-      },
-      "2018\u20132026": {
-       "stat": -0.154,
-       "p": 0.018
-      },
-      "year_month_adjusted": {
-       "stat": -0.018,
-       "p": 0.07
-      }
+      "p_adj": 1.0
      },
      "Saturn retrograde": {
-      "p": 0.349,
+      "p": 0.327,
       "in_minus_out": -0.05,
       "share_of_days": 0.392,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Jupiter sidereal sign (12)": {
-      "p": 0.944,
+      "p": 0.962,
       "groups": {
        "0": 0.68,
        "1": 0.73,
        "2": 0.8,
        "3": 0.76,
-       "4": 0.84,
+       "4": 0.83,
        "5": 0.76,
        "6": 0.68,
        "7": 0.66,
@@ -5896,7 +5875,7 @@
       "p_adj": 1.0
      },
      "Saturn sidereal sign (12)": {
-      "p": 0.318,
+      "p": 0.286,
       "groups": {
        "5": 0.85,
        "6": 0.77,
@@ -5910,7 +5889,7 @@
       "p_adj": 1.0
      },
      "Rahu sidereal sign (12)": {
-      "p": 0.828,
+      "p": 0.87,
       "groups": {
        "0": 0.63,
        "1": 0.72,
@@ -5921,6 +5900,7 @@
        "6": 0.83,
        "7": 0.77,
        "8": 0.85,
+       "9": 0.65,
        "10": 0.71,
        "11": 0.67
       },
@@ -5928,12 +5908,12 @@
       "p_adj": 1.0
      },
      "Jupiter\u2013Saturn angle (8 parts)": {
-      "p": 0.488,
+      "p": 0.564,
       "groups": {
        "0": 0.71,
        "1": 0.62,
        "2": 0.7,
-       "3": 0.99,
+       "3": 0.93,
        "4": 0.77,
        "5": 0.84,
        "6": 0.74,
@@ -5943,61 +5923,61 @@
       "p_adj": 1.0
      },
      "Eclipse window (\u00b13 days)": {
-      "p": 0.277,
+      "p": 0.316,
       "in_minus_out": -0.06,
-      "share_of_days": 0.103,
+      "share_of_days": 0.127,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      }
     },
     "turns": {
      "Eclipses": {
-      "events": 57,
-      "share_turns_within_5d": 0.0,
-      "random_share": 0.112,
-      "p_one_sided": 1.0,
+      "events": 71,
+      "share_turns_within_5d": 0.037,
+      "random_share": 0.136,
+      "p_one_sided": 0.974,
       "p_adj": 1.0
      },
      "Mercury stations": {
       "events": 100,
       "share_turns_within_5d": 0.148,
-      "random_share": 0.187,
-      "p_one_sided": 0.752,
+      "random_share": 0.19,
+      "p_one_sided": 0.787,
       "p_adj": 1.0
      },
      "Mars stations": {
-      "events": 14,
+      "events": 15,
       "share_turns_within_5d": 0.037,
-      "random_share": 0.026,
-      "p_one_sided": 0.522,
+      "random_share": 0.029,
+      "p_one_sided": 0.563,
       "p_adj": 1.0
      },
      "Jupiter & Saturn stations": {
       "events": 61,
       "share_turns_within_5d": 0.074,
-      "random_share": 0.111,
-      "p_one_sided": 0.832,
+      "random_share": 0.113,
+      "p_one_sided": 0.853,
       "p_adj": 1.0
      },
      "Slow-planet aspects (Jup/Sat/Ura/Nep/Plu)": {
       "events": 79,
       "share_turns_within_5d": 0.222,
       "random_share": 0.133,
-      "p_one_sided": 0.15,
-      "p_adj": 1.0
+      "p_one_sided": 0.124,
+      "p_adj": 0.868
      },
      "Sun\u2013Saturn aspects": {
       "events": 95,
-      "share_turns_within_5d": 0.185,
-      "random_share": 0.181,
-      "p_one_sided": 0.569,
+      "share_turns_within_5d": 0.148,
+      "random_share": 0.178,
+      "p_one_sided": 0.773,
       "p_adj": 1.0
      },
      "New and full moons": {
-      "events": 396,
+      "events": 398,
       "share_turns_within_5d": 0.778,
-      "random_share": 0.747,
-      "p_one_sided": 0.486,
+      "random_share": 0.749,
+      "p_one_sided": 0.463,
       "p_adj": 1.0
      }
     },
@@ -6006,103 +5986,103 @@
    "creator_ideas": {
     "rsi": {
      "gfs_bull_21d": {
-      "share_of_days": 0.209,
-      "edge_pct": -0.49,
-      "boot_mean_edge_pct": -0.13,
-      "p": 0.766,
+      "share_of_days": 0.208,
+      "edge_pct": -0.5,
+      "boot_mean_edge_pct": -0.15,
+      "p": 0.76,
       "halves_edge_pct": {
        "2007-2016": -1.39,
-       "2017-2026": 0.04
+       "2017-2026": 0.02
       }
      },
      "gfs_bear_21d": {
       "share_of_days": 0.014,
       "edge_pct": 4.16,
-      "boot_mean_edge_pct": 0.76,
-      "p": 0.9456869009584664,
+      "boot_mean_edge_pct": 0.74,
+      "p": 0.9292929292929293,
       "halves_edge_pct": {
        "2007-2016": null,
-       "2017-2026": 4.41
+       "2017-2026": 4.4
       }
      },
      "range_bull_21d": {
-      "share_of_days": 0.311,
-      "edge_pct": 0.1,
-      "boot_mean_edge_pct": -0.1,
-      "p": 0.31,
+      "share_of_days": 0.31,
+      "edge_pct": 0.09,
+      "boot_mean_edge_pct": -0.14,
+      "p": 0.316,
       "halves_edge_pct": {
        "2007-2016": 0.38,
-       "2017-2026": -0.17
+       "2017-2026": -0.18
       }
      },
      "range_bear_21d": {
-      "share_of_days": 0.158,
-      "edge_pct": -0.14,
-      "boot_mean_edge_pct": 0.09,
-      "p": 0.366,
+      "share_of_days": 0.157,
+      "edge_pct": -0.15,
+      "boot_mean_edge_pct": 0.19,
+      "p": 0.338,
       "halves_edge_pct": {
        "2007-2016": 0.64,
-       "2017-2026": -0.31
+       "2017-2026": -0.32
       }
      },
      "value_buy_21d": {
       "share_of_days": 0.016,
-      "edge_pct": -2.11,
-      "boot_mean_edge_pct": 0.38,
-      "p": 0.9461883408071748,
+      "edge_pct": -1.32,
+      "boot_mean_edge_pct": 0.5,
+      "p": 0.8917050691244239,
       "halves_edge_pct": {
        "2007-2016": null,
-       "2017-2026": -2.32
+       "2017-2026": -1.41
       }
      },
      "gfs_bull_63d": {
-      "share_of_days": 0.209,
-      "edge_pct": -1.28,
-      "boot_mean_edge_pct": -0.3,
-      "p": 0.776,
+      "share_of_days": 0.208,
+      "edge_pct": -1.3,
+      "boot_mean_edge_pct": -0.29,
+      "p": 0.78,
       "halves_edge_pct": {
        "2007-2016": -1.43,
-       "2017-2026": -1.14
+       "2017-2026": -1.17
       }
      },
      "gfs_bear_63d": {
       "share_of_days": 0.014,
-      "edge_pct": 5.8,
-      "boot_mean_edge_pct": 1.77,
-      "p": 0.826797385620915,
+      "edge_pct": 5.32,
+      "boot_mean_edge_pct": 1.61,
+      "p": 0.8534201954397395,
       "halves_edge_pct": {
        "2007-2016": null,
-       "2017-2026": 6.6
+       "2017-2026": 6.1
       }
      },
      "range_bull_63d": {
-      "share_of_days": 0.311,
-      "edge_pct": -0.75,
-      "boot_mean_edge_pct": -0.18,
-      "p": 0.708,
+      "share_of_days": 0.31,
+      "edge_pct": -0.77,
+      "boot_mean_edge_pct": -0.2,
+      "p": 0.704,
       "halves_edge_pct": {
        "2007-2016": -0.58,
-       "2017-2026": -1.05
+       "2017-2026": -1.08
       }
      },
      "range_bear_63d": {
-      "share_of_days": 0.158,
-      "edge_pct": 0.83,
-      "boot_mean_edge_pct": 0.34,
-      "p": 0.626,
+      "share_of_days": 0.157,
+      "edge_pct": 0.9,
+      "boot_mean_edge_pct": 0.33,
+      "p": 0.612,
       "halves_edge_pct": {
        "2007-2016": 2.55,
-       "2017-2026": 0.48
+       "2017-2026": 0.6
       }
      },
      "value_buy_63d": {
       "share_of_days": 0.016,
-      "edge_pct": -4.83,
-      "boot_mean_edge_pct": 0.9,
-      "p": 0.9666666666666667,
+      "edge_pct": -4.85,
+      "boot_mean_edge_pct": 0.71,
+      "p": 0.9559471365638766,
       "halves_edge_pct": {
        "2007-2016": null,
-       "2017-2026": -5.11
+       "2017-2026": -5.14
       }
      },
      "fwd_vol_21d": {
@@ -6117,11 +6097,11 @@
      "squeeze_days": 216,
      "episodes": 38,
      "next20_vol_vs_normal": 0.83,
-     "boot_mean": 0.95,
+     "boot_mean": 0.94,
      "p_vol": 0.99,
      "next20_move_size_vs_normal": 0.74,
      "boot_mean_move": 0.93,
-     "p_move": 0.95,
+     "p_move": 0.956,
      "next20_mean_return_pct": 0.99,
      "all_days_mean_20d_pct": 0.91,
      "share_up_after": 0.62,
@@ -6129,46 +6109,46 @@
     },
     "analogs": {
      "L40_H21": {
-      "rank_corr": 0.028,
-      "boot_mean": 0.003,
-      "p": 0.35,
-      "hit_rate": 0.518,
-      "always_long_hit": 0.552,
+      "rank_corr": 0.025,
+      "boot_mean": -0.007,
+      "p": 0.27,
+      "hit_rate": 0.519,
+      "always_long_hit": 0.553,
       "mean_fwd_when_analogs_up_pct": 0.67,
-      "mean_fwd_all_pct": 0.68,
-      "n_forecasts": 623
+      "mean_fwd_all_pct": 0.69,
+      "n_forecasts": 626
      },
      "L60_H63": {
       "rank_corr": 0.075,
-      "boot_mean": -0.022,
-      "p": 0.07,
-      "hit_rate": 0.582,
-      "always_long_hit": 0.61,
-      "mean_fwd_when_analogs_up_pct": 2.08,
-      "mean_fwd_all_pct": 1.92,
-      "n_forecasts": 615
+      "boot_mean": -0.018,
+      "p": 0.14,
+      "hit_rate": 0.584,
+      "always_long_hit": 0.612,
+      "mean_fwd_when_analogs_up_pct": 2.11,
+      "mean_fwd_all_pct": 1.95,
+      "n_forecasts": 618
      }
     }
    },
    "astrology": {
     "nakshatra": {
      "market": "FMCG",
-     "days": 3885,
+     "days": 3899,
      "from": "2011-02-01",
-     "F": 1.385,
-     "p_F": 0.095,
-     "oos_best9_minus_rest_bp_per_day": 7.48,
-     "p_oos": 0.068,
+     "F": 1.407,
+     "p_F": 0.093,
+     "oos_best9_minus_rest_bp_per_day": 7.8,
+     "p_oos": 0.067,
      "best_nak_mean_bp": 26.3,
-     "worst_nak_mean_bp": -16.7,
-     "all_days_mean_bp": 4.49
+     "worst_nak_mean_bp": -17.2,
+     "all_days_mean_bp": 4.39
     },
     "venus": {
      "market": "FMCG",
      "event_days": 586,
-     "share_of_days": 0.151,
-     "move_ratio_event_vs_other": 0.966,
-     "p": 0.823
+     "share_of_days": 0.15,
+     "move_ratio_event_vs_other": 0.967,
+     "p": 0.809
     },
     "slow_rules": {
      "Jupiter in a Ketu nakshatra (Ashwini, Magha, Mula)": {
@@ -6176,31 +6156,31 @@
        "n_on_months": 19,
        "share_on": 0.099,
        "episodes": 8,
-       "ret1m_on": -0.06,
+       "ret1m_on": -0.24,
        "ret1m_off": 1.02,
-       "p1m": 0.18,
+       "p1m": 0.123,
        "ret3m_on": 0.37,
-       "ret3m_off": 2.94,
+       "ret3m_off": 2.92,
        "p3m": 0.123,
        "ret6m_on": 6.29,
-       "ret6m_off": 5.24,
-       "p6m": 0.698,
+       "ret6m_off": 5.22,
+       "p6m": 0.704,
        "ret12m_on": 18.31,
-       "ret12m_off": 10.49,
+       "ret12m_off": 10.46,
        "p12m": 0.996,
        "crash6m_on": 0.0,
        "crash6m_off": 0.6,
        "p_crash": 0.241,
        "gap6m_first_half": 0.73,
-       "gap6m_second_half": 0.55
+       "gap6m_second_half": 0.59
       },
       "episodes": {
        "episodes": 7,
        "share_right": 0.43,
-       "base_rate": 0.26,
+       "base_rate": 0.27,
        "mean_ret": 1.8,
        "all_months_mean": 5.3,
-       "p_binom": 0.272
+       "p_binom": 0.284
       }
      },
      "Rahu in Dhanishta nakshatra": {
@@ -6218,17 +6198,17 @@
        "n_on_months": 19,
        "share_on": 0.099,
        "episodes": 3,
-       "ret1m_on": 1.3,
+       "ret1m_on": 1.11,
        "ret1m_off": 0.88,
-       "p1m": 0.785,
+       "p1m": 0.697,
        "ret3m_on": 3.44,
-       "ret3m_off": 2.63,
+       "ret3m_off": 2.61,
        "p3m": 0.737,
        "ret6m_on": 8.41,
-       "ret6m_off": 5.04,
+       "ret6m_off": 5.01,
        "p6m": 0.875,
        "ret12m_on": 20.95,
-       "ret12m_off": 10.23,
+       "ret12m_off": 10.21,
        "p12m": 0.977,
        "crash6m_on": 0.0,
        "crash6m_off": 0.6,
@@ -6246,28 +6226,28 @@
        "n_on_months": 50,
        "share_on": 0.26,
        "episodes": 5,
-       "ret1m_on": 0.7,
+       "ret1m_on": 0.63,
        "ret1m_off": 0.99,
-       "p1m": 0.267,
-       "ret3m_on": 1.29,
+       "p1m": 0.217,
+       "ret3m_on": 1.22,
        "ret3m_off": 3.19,
-       "p3m": 0.051,
-       "ret6m_on": 2.81,
+       "p3m": 0.045,
+       "ret6m_on": 2.73,
        "ret6m_off": 6.16,
-       "p6m": 0.025,
-       "ret12m_on": 3.34,
+       "p6m": 0.019,
+       "ret12m_on": 3.25,
        "ret12m_off": 13.48,
        "p12m": 0.0,
        "crash6m_on": 2.2,
        "crash6m_off": 0.0,
        "p_crash": 0.012,
        "gap6m_first_half": 8.37,
-       "gap6m_second_half": -9.03
+       "gap6m_second_half": -9.14
       },
       "episodes": {
        "episodes": 5,
        "share_right": 0.0,
-       "base_rate": 0.26,
+       "base_rate": 0.27,
        "mean_ret": 9.2,
        "all_months_mean": 5.3,
        "p_binom": 1.0
@@ -6278,31 +6258,31 @@
        "n_on_months": 25,
        "share_on": 0.13,
        "episodes": 17,
-       "ret1m_on": 1.48,
+       "ret1m_on": 1.34,
        "ret1m_off": 0.84,
-       "p1m": 0.698,
+       "p1m": 0.656,
        "ret3m_on": 1.83,
-       "ret3m_off": 2.82,
+       "ret3m_off": 2.8,
        "p3m": 0.238,
        "ret6m_on": 1.03,
-       "ret6m_off": 5.96,
+       "ret6m_off": 5.94,
        "p6m": 0.013,
        "ret12m_on": 3.63,
-       "ret12m_off": 12.36,
+       "ret12m_off": 12.33,
        "p12m": 0.0,
        "crash6m_on": 0.0,
        "crash6m_off": 0.6,
        "p_crash": 0.213,
        "gap6m_first_half": -3.73,
-       "gap6m_second_half": -4.19
+       "gap6m_second_half": -4.15
       },
       "episodes": {
        "episodes": 16,
        "share_right": 0.25,
-       "base_rate": 0.26,
+       "base_rate": 0.27,
        "mean_ret": 2.0,
        "all_months_mean": 5.3,
-       "p_binom": 0.642
+       "p_binom": 0.66
       }
      },
      "Saturn in a kendra to the Rahu-Ketu axis": {
@@ -6311,30 +6291,30 @@
        "share_on": 0.302,
        "episodes": 8,
        "ret1m_on": 0.96,
-       "ret1m_off": 0.9,
-       "p1m": 0.586,
+       "ret1m_off": 0.88,
+       "p1m": 0.597,
        "ret3m_on": 3.27,
-       "ret3m_off": 2.45,
-       "p3m": 0.783,
+       "ret3m_off": 2.43,
+       "p3m": 0.788,
        "ret6m_on": 6.56,
-       "ret6m_off": 4.79,
+       "ret6m_off": 4.76,
        "p6m": 0.861,
        "ret12m_on": 13.43,
-       "ret12m_off": 10.16,
+       "ret12m_off": 10.13,
        "p12m": 0.893,
        "crash6m_on": 0.0,
        "crash6m_off": 0.8,
        "p_crash": 1.0,
        "gap6m_first_half": 1.41,
-       "gap6m_second_half": 0.29
+       "gap6m_second_half": 0.34
       },
       "episodes": {
        "episodes": 8,
        "share_right": 0.12,
-       "base_rate": 0.26,
+       "base_rate": 0.27,
        "mean_ret": 10.7,
        "all_months_mean": 5.3,
-       "p_binom": 0.913
+       "p_binom": 0.918
       }
      },
      "Mars with Rahu (same sign, Angarak yog)": {
@@ -6343,30 +6323,30 @@
        "share_on": 0.057,
        "episodes": 8,
        "ret1m_on": 1.66,
-       "ret1m_off": 0.87,
+       "ret1m_off": 0.85,
        "p1m": 0.725,
        "ret3m_on": 2.55,
-       "ret3m_off": 2.71,
+       "ret3m_off": 2.69,
        "p3m": 0.506,
        "ret6m_on": 7.06,
-       "ret6m_off": 5.23,
+       "ret6m_off": 5.21,
        "p6m": 0.711,
        "ret12m_on": 9.06,
-       "ret12m_off": 11.33,
+       "ret12m_off": 11.31,
        "p12m": 0.32,
        "crash6m_on": 0.0,
        "crash6m_off": 0.6,
        "p_crash": 1.0,
        "gap6m_first_half": 2.0,
-       "gap6m_second_half": 2.0
+       "gap6m_second_half": 2.04
       },
       "episodes": {
        "episodes": 8,
        "share_right": 0.12,
-       "base_rate": 0.26,
+       "base_rate": 0.27,
        "mean_ret": 7.4,
        "all_months_mean": 5.3,
-       "p_binom": 0.913
+       "p_binom": 0.918
       }
      },
      "Jupiter-Saturn conjunction (within 15 deg)": {
@@ -6375,22 +6355,22 @@
        "share_on": 0.083,
        "episodes": 1,
        "ret1m_on": 0.79,
-       "ret1m_off": 0.93,
-       "p1m": 0.331,
+       "ret1m_off": 0.91,
+       "p1m": 0.348,
        "ret3m_on": 3.89,
-       "ret3m_off": 2.59,
-       "p3m": 0.648,
+       "ret3m_off": 2.57,
+       "p3m": 0.654,
        "ret6m_on": 9.79,
-       "ret6m_off": 4.93,
+       "ret6m_off": 4.91,
        "p6m": 0.788,
        "ret12m_on": 17.1,
-       "ret12m_off": 10.64,
+       "ret12m_off": 10.62,
        "p12m": 0.654,
        "crash6m_on": 0.0,
        "crash6m_off": 0.6,
        "p_crash": 1.0,
        "gap6m_first_half": null,
-       "gap6m_second_half": 7.68
+       "gap6m_second_half": 7.73
       },
       "episodes": {
        "episodes": 1,
@@ -6402,31 +6382,31 @@
        "n_on_months": 39,
        "share_on": 0.203,
        "episodes": 5,
-       "ret1m_on": 0.02,
+       "ret1m_on": -0.07,
        "ret1m_off": 1.14,
-       "p1m": 0.078,
+       "p1m": 0.076,
        "ret3m_on": -0.87,
-       "ret3m_off": 3.56,
+       "ret3m_off": 3.54,
        "p3m": 0.028,
        "ret6m_on": -0.26,
-       "ret6m_off": 6.73,
-       "p6m": 0.052,
-       "ret12m_on": 1.7,
+       "ret6m_off": 6.7,
+       "p6m": 0.061,
+       "ret12m_on": 1.59,
        "ret12m_off": 13.29,
        "p12m": 0.116,
        "crash6m_on": 0.0,
        "crash6m_off": 0.7,
        "p_crash": 0.326,
        "gap6m_first_half": -3.77,
-       "gap6m_second_half": -11.59
+       "gap6m_second_half": -11.55
       },
       "episodes": {
        "episodes": 4,
        "share_right": 0.25,
-       "base_rate": 0.26,
+       "base_rate": 0.27,
        "mean_ret": 0.7,
        "all_months_mean": 5.3,
-       "p_binom": 0.706
+       "p_binom": 0.714
       }
      },
      "Saturn-Uranus hard aspect (8 deg)": {
@@ -6435,27 +6415,27 @@
        "share_on": 0.146,
        "episodes": 4,
        "ret1m_on": 0.55,
-       "ret1m_off": 0.98,
-       "p1m": 0.323,
+       "ret1m_off": 0.96,
+       "p1m": 0.331,
        "ret3m_on": 2.53,
-       "ret3m_off": 2.73,
+       "ret3m_off": 2.71,
        "p3m": 0.501,
        "ret6m_on": 6.01,
-       "ret6m_off": 5.22,
+       "ret6m_off": 5.2,
        "p6m": 0.619,
        "ret12m_on": 16.32,
-       "ret12m_off": 10.28,
+       "ret12m_off": 10.26,
        "p12m": 0.78,
        "crash6m_on": 0.0,
        "crash6m_off": 0.6,
        "p_crash": 1.0,
        "gap6m_first_half": null,
-       "gap6m_second_half": 4.76
+       "gap6m_second_half": 4.81
       },
       "episodes": {
        "episodes": 4,
        "share_right": 0.0,
-       "base_rate": 0.26,
+       "base_rate": 0.27,
        "mean_ret": 4.8,
        "all_months_mean": 5.3,
        "p_binom": 1.0
@@ -6467,27 +6447,27 @@
        "share_on": 0.13,
        "episodes": 9,
        "ret1m_on": 2.69,
-       "ret1m_off": 0.67,
-       "p1m": 0.986,
+       "ret1m_off": 0.65,
+       "p1m": 0.992,
        "ret3m_on": 8.23,
-       "ret3m_off": 1.92,
+       "ret3m_off": 1.9,
        "p3m": 1.0,
        "ret6m_on": 12.67,
-       "ret6m_off": 4.29,
+       "ret6m_off": 4.27,
        "p6m": 1.0,
        "ret12m_on": 16.1,
-       "ret12m_off": 10.47,
+       "ret12m_off": 10.44,
        "p12m": 0.864,
        "crash6m_on": 0.0,
        "crash6m_off": 0.6,
        "p_crash": 0.526,
        "gap6m_first_half": 6.03,
-       "gap6m_second_half": 8.86
+       "gap6m_second_half": 8.9
       },
       "episodes": {
        "episodes": 8,
        "share_right": 0.0,
-       "base_rate": 0.26,
+       "base_rate": 0.27,
        "mean_ret": 12.7,
        "all_months_mean": 5.3,
        "p_binom": 1.0
@@ -6498,31 +6478,31 @@
        "n_on_months": 73,
        "share_on": 0.38,
        "episodes": 16,
-       "ret1m_on": 1.51,
+       "ret1m_on": 1.46,
        "ret1m_off": 0.55,
-       "p1m": 0.928,
-       "ret3m_on": 2.57,
+       "p1m": 0.886,
+       "ret3m_on": 2.52,
        "ret3m_off": 2.78,
        "p3m": 0.448,
        "ret6m_on": 2.93,
-       "ret6m_off": 6.78,
+       "ret6m_off": 6.75,
        "p6m": 0.066,
        "ret12m_on": 10.33,
-       "ret12m_off": 11.75,
+       "ret12m_off": 11.72,
        "p12m": 0.142,
        "crash6m_on": 1.4,
        "crash6m_off": 0.0,
        "p_crash": 0.283,
        "gap6m_first_half": -1.28,
-       "gap6m_second_half": -6.33
+       "gap6m_second_half": -6.27
       },
       "episodes": {
        "episodes": 15,
        "share_right": 0.13,
-       "base_rate": 0.26,
+       "base_rate": 0.27,
        "mean_ret": 7.1,
        "all_months_mean": 5.3,
-       "p_binom": 0.935
+       "p_binom": 0.941
       }
      },
      "Saturn's 15-year 'rally half' (sidereal Libra to Aries)": {
@@ -6530,16 +6510,16 @@
        "n_on_months": 181,
        "share_on": 0.943,
        "episodes": 1,
-       "ret1m_on": 0.88,
+       "ret1m_on": 0.86,
        "ret1m_off": 1.58,
        "p1m": 0.756,
-       "ret3m_on": 2.59,
+       "ret3m_on": 2.58,
        "ret3m_off": 4.46,
        "p3m": 0.724,
-       "ret6m_on": 5.09,
+       "ret6m_on": 5.07,
        "ret6m_off": 9.35,
        "p6m": 0.784,
-       "ret12m_on": 10.14,
+       "ret12m_on": 10.12,
        "ret12m_off": 28.92,
        "p12m": 1.0,
        "crash6m_on": 0.6,
@@ -6568,11 +6548,11 @@
      ],
      "n": 8,
      "turn_within_1m": 0.25,
-     "base_rate": 0.397,
+     "base_rate": 0.395,
      "p_turn": 1.0,
      "next_3m_abs_move": 0.0592,
      "all_days_abs_move": 0.0621,
-     "p_move": 0.721,
+     "p_move": 0.7,
      "major_only": {
       "2011-06-14": 0,
       "2015-10-02": 0,
@@ -6586,9 +6566,9 @@
    "patterns_absolute": {
     "basics": {
      "start": "2011-07-12",
-     "end": "2026-12-04",
-     "days": 3774,
-     "cagr_price_pct": 14.0,
+     "end": "2026-12-24",
+     "days": 3788,
+     "cagr_price_pct": 13.94,
      "daily_vol_pct": 1.34,
      "skew": -0.36,
      "kurtosis": 8.1,
@@ -6597,12 +6577,12 @@
     "autocorrelation": {
      "daily": {
       "autocorr": 0.035,
-      "n": 3774,
+      "n": 3788,
       "se": 0.016
      },
      "weekly": {
       "autocorr": 0.033,
-      "n": 804,
+      "n": 807,
       "se": 0.035
      },
      "monthly": {
@@ -6623,43 +6603,43 @@
     },
     "vol_clustering": {
      "lag 1": 0.171,
-     "lag 5": 0.169,
-     "lag 20": 0.08,
-     "lag 60": 0.029,
-     "lag 250": -0.001
+     "lag 5": 0.168,
+     "lag 20": 0.079,
+     "lag 60": 0.03,
+     "lag 250": -0.0
     },
     "trend_filter": {
      "next_month_after_up_trend_pct_yr": 12.8,
      "after_down_trend_pct_yr": 15.5,
      "months": 174,
      "share_up_trend": 0.76,
-     "p": 0.785
+     "p": 0.77
     },
     "ma200": {
      "above_pct_yr": 11.5,
      "below_pct_yr": 17.1,
      "vol_above": 1.13,
      "vol_below": 1.7,
-     "p": 0.627
+     "p": 0.635
     },
     "calendar": {
      "day_of_week": {
-      "p": 0.154,
-      "stat": 12.009,
+      "p": 0.136,
+      "stat": 12.3065,
       "2011\u20132018": {
        "stat": 2.8384,
-       "p": 0.7446
+       "p": 0.7451
       },
       "2019\u20132026": {
-       "stat": 26.2664,
-       "p": 0.018
+       "stat": 26.2946,
+       "p": 0.017
       },
       "means_pct": {
        "Mon": -0.021,
-       "Tue": 0.151,
-       "Wed": 0.06,
-       "Thu": 0.03,
-       "Fri": 0.046
+       "Tue": 0.153,
+       "Wed": 0.059,
+       "Thu": 0.027,
+       "Fri": 0.048
       },
       "means_by_half": {
        "2011\u20132018": {
@@ -6671,24 +6651,24 @@
        },
        "2019\u20132026": {
         "Mon": -0.118,
-        "Tue": 0.237,
-        "Wed": 0.122,
-        "Thu": 0.065,
-        "Fri": 0.009
+        "Tue": 0.238,
+        "Wed": 0.119,
+        "Thu": 0.059,
+        "Fri": 0.013
        }
       },
-      "p_adj": 0.463
+      "p_adj": 0.409
      },
      "month_of_year": {
-      "p": 0.237,
-      "stat": 654.7337,
+      "p": 0.227,
+      "stat": 654.8736,
       "2011\u20132018": {
        "stat": 149.1357,
-       "p": 0.9745
+       "p": 0.9725
       },
       "2019\u20132026": {
-       "stat": 1085.838,
-       "p": 0.0355
+       "stat": 1085.9684,
+       "p": 0.0345
       },
       "means_pct": {
        "1": 0.65,
@@ -6702,51 +6682,51 @@
        "9": 1.47,
        "10": 1.79,
        "11": 1.6,
-       "12": 0.51
+       "12": 0.5
       },
-      "p_adj": 0.474
+      "p_adj": 0.454
      },
      "sell_in_may": {
-      "p": 0.252,
-      "stat": -1.1147,
+      "p": 0.268,
+      "stat": -1.116,
       "2011\u20132018": {
        "stat": -0.4356,
-       "p": 0.7316
+       "p": 0.7136
       },
       "2019\u20132026": {
-       "stat": -1.7609,
-       "p": 0.2684
+       "stat": -1.7634,
+       "p": 0.2564
       },
       "note": "stat = winter minus summer, % per month",
-      "p_adj": 0.474
+      "p_adj": 0.454
      },
      "turn_of_month": {
-      "p": 0.027,
-      "stat": 0.1241,
+      "p": 0.021,
+      "stat": 0.1226,
       "2011\u20132018": {
        "stat": 0.0935,
        "p": 0.1934
       },
       "2019\u20132026": {
-       "stat": 0.154,
-       "p": 0.081
+       "stat": 0.151,
+       "p": 0.0675
       },
       "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
-      "p_adj": 0.108
+      "p_adj": 0.105
      },
      "diwali_window": {
-      "p": 0.016,
-      "stat": 0.2443,
+      "p": 0.025,
+      "stat": 0.2391,
       "2011\u20132018": {
        "stat": 0.1505,
-       "p": 0.2234
+       "p": 0.2354
       },
       "2019\u20132026": {
-       "stat": 0.3392,
-       "p": 0.0355
+       "stat": 0.3289,
+       "p": 0.045
       },
       "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
-      "p_adj": 0.08
+      "p_adj": 0.105
      },
      "election_results": {
       "elections": 9,
@@ -6850,23 +6830,23 @@
    "patterns_relative": {
     "basics": {
      "start": "2011-07-12",
-     "end": "2026-12-04",
-     "days": 3774,
-     "cagr_price_pct": 3.17,
+     "end": "2026-12-24",
+     "days": 3788,
+     "cagr_price_pct": 3.26,
      "daily_vol_pct": 0.83,
-     "skew": 0.32,
+     "skew": 0.31,
      "kurtosis": 2.5,
      "share_days_up": 0.495
     },
     "autocorrelation": {
      "daily": {
       "autocorr": -0.004,
-      "n": 3774,
+      "n": 3788,
       "se": 0.016
      },
      "weekly": {
-      "autocorr": -0.001,
-      "n": 804,
+      "autocorr": -0.002,
+      "n": 807,
       "se": 0.035
      },
      "monthly": {
@@ -6875,12 +6855,12 @@
       "se": 0.073
      },
      "quarterly": {
-      "autocorr": -0.006,
+      "autocorr": -0.004,
       "n": 62,
       "se": 0.127
      },
      "yearly": {
-      "autocorr": 0.531,
+      "autocorr": 0.536,
       "n": 16,
       "se": 0.25
      }
@@ -6888,42 +6868,42 @@
     "vol_clustering": {
      "lag 1": 0.147,
      "lag 5": 0.064,
-     "lag 20": 0.07,
-     "lag 60": 0.015,
-     "lag 250": 0.031
+     "lag 20": 0.069,
+     "lag 60": 0.016,
+     "lag 250": 0.032
     },
     "trend_filter": {
-     "next_month_after_up_trend_pct_yr": 5.3,
+     "next_month_after_up_trend_pct_yr": 5.5,
      "after_down_trend_pct_yr": -2.7,
      "months": 174,
      "share_up_trend": 0.66,
-     "p": 0.331
+     "p": 0.319
     },
     "ma200": {
      "above_pct_yr": 2.8,
-     "below_pct_yr": 3.7,
+     "below_pct_yr": 3.9,
      "vol_above": 0.78,
      "vol_below": 0.88,
-     "p": 0.904
+     "p": 0.897
     },
     "calendar": {
      "day_of_week": {
-      "p": 0.543,
-      "stat": 2.1282,
+      "p": 0.504,
+      "stat": 2.2483,
       "2011\u20132018": {
        "stat": 2.7904,
-       "p": 0.2809
+       "p": 0.2724
       },
       "2019\u20132026": {
-       "stat": 3.5197,
-       "p": 0.3553
+       "stat": 3.6191,
+       "p": 0.3373
       },
       "means_pct": {
        "Mon": 0.014,
-       "Tue": 0.051,
+       "Tue": 0.053,
        "Wed": -0.014,
        "Thu": 0.023,
-       "Fri": -0.011
+       "Fri": -0.01
       },
       "means_by_half": {
        "2011\u20132018": {
@@ -6934,25 +6914,25 @@
         "Fri": 0.022
        },
        "2019\u20132026": {
-        "Mon": -0.021,
-        "Tue": 0.065,
-        "Wed": 0.029,
-        "Thu": 0.059,
-        "Fri": -0.044
+        "Mon": -0.022,
+        "Tue": 0.069,
+        "Wed": 0.028,
+        "Thu": 0.058,
+        "Fri": -0.042
        }
       },
-      "p_adj": 0.958
+      "p_adj": 0.838
      },
      "month_of_year": {
-      "p": 0.086,
-      "stat": 271.1266,
+      "p": 0.093,
+      "stat": 270.5645,
       "2011\u20132018": {
        "stat": 182.7677,
-       "p": 0.1384
+       "p": 0.1359
       },
       "2019\u20132026": {
-       "stat": 522.1316,
-       "p": 0.0035
+       "stat": 519.4915,
+       "p": 0.003
       },
       "means_pct": {
        "1": -0.01,
@@ -6966,51 +6946,51 @@
        "9": 1.34,
        "10": -0.17,
        "11": 0.05,
-       "12": 0.03
+       "12": 0.13
       },
-      "p_adj": 0.428
+      "p_adj": 0.468
      },
      "sell_in_may": {
-      "p": 0.326,
-      "stat": -0.5742,
+      "p": 0.352,
+      "stat": -0.5577,
       "2011\u20132018": {
        "stat": 0.1603,
-       "p": 0.8316
+       "p": 0.8221
       },
       "2019\u20132026": {
-       "stat": -1.2794,
-       "p": 0.1654
+       "stat": -1.2463,
+       "p": 0.1804
       },
       "note": "stat = winter minus summer, % per month",
-      "p_adj": 0.958
+      "p_adj": 0.838
      },
      "turn_of_month": {
-      "p": 0.151,
-      "stat": 0.0467,
+      "p": 0.182,
+      "stat": 0.0465,
       "2011\u20132018": {
        "stat": 0.0579,
-       "p": 0.1769
+       "p": 0.1814
       },
       "2019\u20132026": {
-       "stat": 0.0356,
-       "p": 0.5012
+       "stat": 0.0352,
+       "p": 0.4883
       },
       "note": "stat = turn-of-month minus other days, % per day; last day + first 3 = 20% of days",
-      "p_adj": 0.604
+      "p_adj": 0.728
      },
      "diwali_window": {
-      "p": 0.319,
-      "stat": 0.0623,
+      "p": 0.279,
+      "stat": 0.067,
       "2011\u20132018": {
        "stat": 0.0749,
-       "p": 0.3393
+       "p": 0.3378
       },
       "2019\u20132026": {
-       "stat": 0.0498,
-       "p": 0.5977
+       "stat": 0.0592,
+       "p": 0.5452
       },
       "note": "stat = \u00b15 trading days around Lakshmi Puja minus other days, % per day; 43 Diwalis",
-      "p_adj": 0.958
+      "p_adj": 0.838
      },
      "election_results": {
       "elections": 9,
@@ -7085,71 +7065,71 @@
    },
    "cycles": {
     "hurst": {
-     "weeks": 804,
+     "weeks": 807,
      "rows": [
       {
        "cycle": "20-week",
-       "strength": 1.14,
-       "global_bar": 2.69,
-       "local_bar": 2.07,
+       "strength": 1.08,
+       "global_bar": 2.61,
+       "local_bar": 2.01,
        "beats_local": false,
        "beats_global": false
       },
       {
        "cycle": "40-week",
-       "strength": 1.8,
-       "global_bar": 2.69,
-       "local_bar": 1.82,
-       "beats_local": false,
+       "strength": 2.06,
+       "global_bar": 2.61,
+       "local_bar": 1.83,
+       "beats_local": true,
        "beats_global": false
       },
       {
        "cycle": "18-month",
-       "strength": 0.78,
-       "global_bar": 2.69,
-       "local_bar": 1.63,
+       "strength": 0.82,
+       "global_bar": 2.61,
+       "local_bar": 1.58,
        "beats_local": false,
        "beats_global": false
       },
       {
        "cycle": "54-month",
-       "strength": 0.72,
-       "global_bar": 2.69,
-       "local_bar": 1.26,
+       "strength": 0.74,
+       "global_bar": 2.61,
+       "local_bar": 1.33,
        "beats_local": false,
        "beats_global": false
       }
      ]
     },
     "volatility_cycles": {
-     "strict_bar": 2.97,
+     "strict_bar": 2.93,
      "peaks": [
       {
-       "weeks": 43.8,
-       "ratio": 2.7,
-       "beats_strict": false
-      },
-      {
-       "weeks": 164.9,
-       "ratio": 1.58,
+       "weeks": 43.6,
+       "ratio": 2.8,
        "beats_strict": false
       },
       {
        "weeks": 5.4,
-       "ratio": 1.41,
+       "ratio": 1.49,
+       "beats_strict": false
+      },
+      {
+       "weeks": 161.4,
+       "ratio": 1.48,
        "beats_strict": false
       },
       {
        "weeks": 4.3,
-       "ratio": 1.4,
+       "ratio": 1.48,
        "beats_strict": false
       }
      ],
      "hurst_windows": {
-      "20-week": 0.72,
-      "40-week": 2.7,
-      "18-month": 1.15,
-      "54-month": 5.42
+      "20-week": 0.68,
+      "40-week": 2.8,
+      "18-month": 1.09,
+      "54-month": 5.35
      }
     },
     "regular_lows": {
@@ -7157,47 +7137,47 @@
       "count": 21,
       "median_gap_weeks": 25.4,
       "cv": 0.73,
-      "random_cv": 0.59,
-      "p_more_regular": 0.877
+      "random_cv": 0.6,
+      "p_more_regular": 0.863
      },
      "20% lows": {
       "count": 6,
       "median_gap_weeks": 161.0,
       "cv": 0.46,
-      "random_cv": 0.53,
-      "p_more_regular": 0.342
+      "random_cv": 0.54,
+      "p_more_regular": 0.298
      }
     }
    },
    "gann": {
     "gann_time_counts": {
      "observed": 0.2719,
-     "random_median": 0.2089,
-     "p_one_sided": 0.06,
-     "p_adj": 0.3
+     "random_median": 0.2021,
+     "p_one_sided": 0.03,
+     "p_adj": 0.15
     },
     "anniversaries": {
      "observed": 0.0354,
-     "random_median": 0.0417,
-     "p_one_sided": 0.838,
+     "random_median": 0.0414,
+     "p_one_sided": 0.84,
      "p_adj": 1.0
     },
     "equinox_solstice": {
      "observed": 0.0714,
-     "random_median": 0.0909,
-     "p_one_sided": 0.686,
+     "random_median": 0.0943,
+     "p_one_sided": 0.736,
      "p_adj": 1.0
     },
     "fibonacci_time": {
      "observed": 0.1,
-     "random_median": 0.1212,
-     "p_one_sided": 0.676,
+     "random_median": 0.1261,
+     "p_one_sided": 0.713,
      "p_adj": 1.0
     },
     "square_of_nine": {
      "observed": 0.2548,
-     "random_median": 0.2488,
-     "p_one_sided": 0.601,
+     "random_median": 0.2484,
+     "p_one_sided": 0.606,
      "p_adj": 1.0
     },
     "_turns": 42
@@ -7205,70 +7185,70 @@
    "planets": {
     "returns": {
      "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
-      "p": 0.849,
-      "in_minus_out": -3.1,
+      "p": 0.918,
+      "in_minus_out": -1.85,
       "share_of_days": 0.503,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Moon phase (8 parts)": {
-      "p": 0.877,
+      "p": 0.889,
       "groups": {
-       "0": -0.57,
-       "1": 22.83,
-       "2": 0.87,
-       "3": 9.99,
-       "4": 10.21,
+       "0": 0.0,
+       "1": 22.19,
+       "2": 0.79,
+       "3": 9.89,
+       "4": 9.32,
        "5": 25.21,
        "6": 19.18,
-       "7": 17.0
+       "7": 17.77
       },
       "type": "groups",
       "p_adj": 1.0
      },
      "Mercury retrograde": {
-      "p": 0.687,
-      "in_minus_out": -6.11,
+      "p": 0.685,
+      "in_minus_out": -6.03,
       "share_of_days": 0.194,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Venus retrograde": {
       "p": 0.983,
-      "in_minus_out": 0.33,
-      "share_of_days": 0.077,
+      "in_minus_out": 0.39,
+      "share_of_days": 0.076,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Mars retrograde": {
-      "p": 0.793,
-      "in_minus_out": 5.16,
-      "share_of_days": 0.093,
+      "p": 0.76,
+      "in_minus_out": 5.22,
+      "share_of_days": 0.092,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Jupiter retrograde": {
-      "p": 0.958,
-      "in_minus_out": 0.76,
-      "share_of_days": 0.299,
+      "p": 0.991,
+      "in_minus_out": -0.18,
+      "share_of_days": 0.3,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Saturn retrograde": {
-      "p": 0.7,
-      "in_minus_out": 4.44,
+      "p": 0.588,
+      "in_minus_out": 5.18,
       "share_of_days": 0.379,
       "unit": "% per year",
       "p_adj": 1.0
      },
      "Jupiter sidereal sign (12)": {
-      "p": 0.252,
+      "p": 0.25,
       "groups": {
        "0": 34.15,
        "1": 11.7,
        "2": 20.23,
        "3": 15.03,
-       "4": 19.21,
+       "4": 18.23,
        "5": 12.27,
        "6": -20.02,
        "7": -12.6,
@@ -7281,7 +7261,7 @@
       "p_adj": 1.0
      },
      "Saturn sidereal sign (12)": {
-      "p": 0.476,
+      "p": 0.452,
       "groups": {
        "5": -12.69,
        "6": 32.34,
@@ -7289,13 +7269,13 @@
        "8": -8.42,
        "9": 13.4,
        "10": 24.87,
-       "11": 16.47
+       "11": 15.86
       },
       "type": "groups",
       "p_adj": 1.0
      },
      "Rahu sidereal sign (12)": {
-      "p": 0.967,
+      "p": 0.979,
       "groups": {
        "0": 25.89,
        "1": 22.63,
@@ -7305,6 +7285,7 @@
        "5": 8.18,
        "6": 22.57,
        "7": 17.31,
+       "9": -2.11,
        "10": 10.08,
        "11": 26.8
       },
@@ -7312,12 +7293,12 @@
       "p_adj": 1.0
      },
      "Jupiter\u2013Saturn angle (8 parts)": {
-      "p": 0.196,
+      "p": 0.211,
       "groups": {
        "0": 13.76,
        "1": 40.97,
        "2": -1.51,
-       "3": 103.18,
+       "3": 63.34,
        "4": 8.67,
        "5": 28.96,
        "6": 10.32,
@@ -7327,40 +7308,28 @@
       "p_adj": 1.0
      },
      "Eclipse window (\u00b13 days)": {
-      "p": 0.04,
-      "in_minus_out": -39.56,
-      "share_of_days": 0.1,
+      "p": 0.577,
+      "in_minus_out": -10.52,
+      "share_of_days": 0.126,
       "unit": "% per year",
-      "p_adj": 0.48,
-      "2011\u20132018": {
-       "stat": -27.096,
-       "p": 0.232
-      },
-      "2019\u20132026": {
-       "stat": -52.349,
-       "p": 0.071
-      },
-      "year_month_adjusted": {
-       "stat": -0.0857,
-       "p": 0.135
-      }
+      "p_adj": 1.0
      }
     },
     "volatility": {
      "Moon: new (\u00b13.5d) vs full (\u00b13.5d)": {
-      "p": 0.208,
+      "p": 0.194,
       "in_minus_out": -0.06,
       "share_of_days": 0.503,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Moon phase (8 parts)": {
-      "p": 0.401,
+      "p": 0.543,
       "groups": {
        "0": 0.93,
        "1": 0.96,
        "2": 0.95,
-       "3": 0.94,
+       "3": 0.93,
        "4": 1.06,
        "5": 0.95,
        "6": 0.97,
@@ -7370,48 +7339,48 @@
       "p_adj": 1.0
      },
      "Mercury retrograde": {
-      "p": 0.917,
+      "p": 0.938,
       "in_minus_out": -0.01,
       "share_of_days": 0.194,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Venus retrograde": {
-      "p": 0.506,
+      "p": 0.5,
       "in_minus_out": 0.07,
-      "share_of_days": 0.077,
+      "share_of_days": 0.076,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Mars retrograde": {
-      "p": 0.309,
+      "p": 0.307,
       "in_minus_out": -0.11,
-      "share_of_days": 0.093,
+      "share_of_days": 0.092,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Jupiter retrograde": {
-      "p": 0.19,
+      "p": 0.2,
       "in_minus_out": -0.07,
-      "share_of_days": 0.299,
+      "share_of_days": 0.3,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Saturn retrograde": {
-      "p": 0.171,
+      "p": 0.2,
       "in_minus_out": -0.12,
       "share_of_days": 0.379,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      },
      "Jupiter sidereal sign (12)": {
-      "p": 0.504,
+      "p": 0.512,
       "groups": {
        "0": 0.9,
        "1": 0.93,
        "2": 0.94,
        "3": 0.86,
-       "4": 1.03,
+       "4": 1.01,
        "5": 0.8,
        "6": 0.75,
        "7": 1.16,
@@ -7424,7 +7393,7 @@
       "p_adj": 1.0
      },
      "Saturn sidereal sign (12)": {
-      "p": 0.835,
+      "p": 0.814,
       "groups": {
        "5": 1.14,
        "6": 0.91,
@@ -7432,13 +7401,13 @@
        "8": 0.9,
        "9": 1.19,
        "10": 0.84,
-       "11": 0.95
+       "11": 0.94
       },
       "type": "groups",
       "p_adj": 1.0
      },
      "Rahu sidereal sign (12)": {
-      "p": 0.788,
+      "p": 0.8,
       "groups": {
        "0": 0.79,
        "1": 1.08,
@@ -7448,6 +7417,7 @@
        "5": 0.93,
        "6": 0.89,
        "7": 1.03,
+       "9": 0.72,
        "10": 0.92,
        "11": 0.94
       },
@@ -7455,12 +7425,12 @@
       "p_adj": 1.0
      },
      "Jupiter\u2013Saturn angle (8 parts)": {
-      "p": 0.48,
+      "p": 0.53,
       "groups": {
        "0": 1.01,
        "1": 0.84,
        "2": 0.9,
-       "3": 1.35,
+       "3": 1.11,
        "4": 1.01,
        "5": 0.9,
        "6": 0.82,
@@ -7470,61 +7440,61 @@
       "p_adj": 1.0
      },
      "Eclipse window (\u00b13 days)": {
-      "p": 0.474,
+      "p": 0.433,
       "in_minus_out": -0.05,
-      "share_of_days": 0.1,
+      "share_of_days": 0.126,
       "unit": "avg |daily move| %, difference",
       "p_adj": 1.0
      }
     },
     "turns": {
      "Eclipses": {
-      "events": 55,
-      "share_turns_within_5d": 0.119,
-      "random_share": 0.105,
-      "p_one_sided": 0.474,
+      "events": 69,
+      "share_turns_within_5d": 0.143,
+      "random_share": 0.137,
+      "p_one_sided": 0.566,
       "p_adj": 1.0
      },
      "Mercury stations": {
       "events": 98,
       "share_turns_within_5d": 0.143,
-      "random_share": 0.19,
-      "p_one_sided": 0.853,
+      "random_share": 0.193,
+      "p_one_sided": 0.867,
       "p_adj": 1.0
      },
      "Mars stations": {
-      "events": 14,
+      "events": 15,
       "share_turns_within_5d": 0.0,
-      "random_share": 0.027,
+      "random_share": 0.029,
       "p_one_sided": 1.0,
       "p_adj": 1.0
      },
      "Jupiter & Saturn stations": {
       "events": 60,
-      "share_turns_within_5d": 0.071,
+      "share_turns_within_5d": 0.048,
       "random_share": 0.116,
-      "p_one_sided": 0.865,
+      "p_one_sided": 0.957,
       "p_adj": 1.0
      },
      "Slow-planet aspects (Jup/Sat/Ura/Nep/Plu)": {
       "events": 76,
       "share_turns_within_5d": 0.19,
-      "random_share": 0.131,
-      "p_one_sided": 0.164,
+      "random_share": 0.128,
+      "p_one_sided": 0.153,
       "p_adj": 1.0
      },
      "Sun\u2013Saturn aspects": {
       "events": 91,
-      "share_turns_within_5d": 0.167,
-      "random_share": 0.177,
-      "p_one_sided": 0.574,
+      "share_turns_within_5d": 0.19,
+      "random_share": 0.176,
+      "p_one_sided": 0.452,
       "p_adj": 1.0
      },
      "New and full moons": {
-      "events": 385,
+      "events": 387,
       "share_turns_within_5d": 0.786,
-      "random_share": 0.748,
-      "p_one_sided": 0.499,
+      "random_share": 0.749,
+      "p_one_sided": 0.384,
       "p_adj": 1.0
      }
     },
@@ -7533,40 +7503,40 @@
    "creator_ideas": {
     "rsi": {
      "gfs_bull_21d": {
-      "share_of_days": 0.19,
+      "share_of_days": 0.189,
       "edge_pct": 0.46,
-      "boot_mean_edge_pct": -0.0,
-      "p": 0.242,
+      "boot_mean_edge_pct": -0.06,
+      "p": 0.218,
       "halves_edge_pct": {
        "2007-2016": 1.35,
-       "2017-2026": 0.18
+       "2017-2026": 0.17
       }
      },
      "gfs_bear_21d": {
       "share_of_days": 0.03,
       "edge_pct": -3.43,
-      "boot_mean_edge_pct": 0.81,
-      "p": 0.055248618784530384,
+      "boot_mean_edge_pct": 0.7,
+      "p": 0.069164265129683,
       "halves_edge_pct": {
        "2007-2016": null,
-       "2017-2026": -3.22
+       "2017-2026": -3.23
       }
      },
      "range_bull_21d": {
-      "share_of_days": 0.362,
+      "share_of_days": 0.361,
       "edge_pct": 0.62,
-      "boot_mean_edge_pct": 0.02,
-      "p": 0.18,
+      "boot_mean_edge_pct": -0.03,
+      "p": 0.146,
       "halves_edge_pct": {
        "2007-2016": -0.12,
-       "2017-2026": 1.03
+       "2017-2026": 1.02
       }
      },
      "range_bear_21d": {
-      "share_of_days": 0.137,
+      "share_of_days": 0.136,
       "edge_pct": 1.76,
-      "boot_mean_edge_pct": 0.05,
-      "p": 0.93,
+      "boot_mean_edge_pct": 0.01,
+      "p": 0.936,
       "halves_edge_pct": {
        "2007-2016": 2.91,
        "2017-2026": 1.33
@@ -7575,18 +7545,18 @@
      "value_buy_21d": {
       "share_of_days": 0.027,
       "edge_pct": 1.19,
-      "boot_mean_edge_pct": 0.26,
-      "p": 0.3201754385964912,
+      "boot_mean_edge_pct": 0.49,
+      "p": 0.3466666666666667,
       "halves_edge_pct": {
        "2007-2016": 6.05,
-       "2017-2026": -0.99
+       "2017-2026": -1.0
       }
      },
      "gfs_bull_63d": {
-      "share_of_days": 0.19,
+      "share_of_days": 0.189,
       "edge_pct": 1.83,
-      "boot_mean_edge_pct": -0.48,
-      "p": 0.09,
+      "boot_mean_edge_pct": -0.49,
+      "p": 0.1,
       "halves_edge_pct": {
        "2007-2016": 3.71,
        "2017-2026": 1.33
@@ -7595,38 +7565,38 @@
      "gfs_bear_63d": {
       "share_of_days": 0.03,
       "edge_pct": 0.91,
-      "boot_mean_edge_pct": 1.82,
-      "p": 0.4424778761061947,
+      "boot_mean_edge_pct": 1.88,
+      "p": 0.4365781710914454,
       "halves_edge_pct": {
        "2007-2016": null,
        "2017-2026": 1.64
       }
      },
      "range_bull_63d": {
-      "share_of_days": 0.362,
+      "share_of_days": 0.361,
       "edge_pct": 1.63,
-      "boot_mean_edge_pct": -0.2,
-      "p": 0.122,
+      "boot_mean_edge_pct": -0.24,
+      "p": 0.092,
       "halves_edge_pct": {
        "2007-2016": -0.65,
-       "2017-2026": 2.9
+       "2017-2026": 2.89
       }
      },
      "range_bear_63d": {
-      "share_of_days": 0.137,
+      "share_of_days": 0.136,
       "edge_pct": 2.83,
-      "boot_mean_edge_pct": 0.39,
-      "p": 0.854,
+      "boot_mean_edge_pct": 0.46,
+      "p": 0.85,
       "halves_edge_pct": {
        "2007-2016": 3.92,
-       "2017-2026": 2.55
+       "2017-2026": 2.54
       }
      },
      "value_buy_63d": {
       "share_of_days": 0.027,
       "edge_pct": -0.17,
-      "boot_mean_edge_pct": 1.12,
-      "p": 0.6616379310344828,
+      "boot_mean_edge_pct": 1.29,
+      "p": 0.6578947368421053,
       "halves_edge_pct": {
        "2007-2016": 6.95,
        "2017-2026": -3.28
@@ -7648,7 +7618,7 @@
      "p_vol": 1.0,
      "next20_move_size_vs_normal": 0.92,
      "boot_mean_move": 0.93,
-     "p_move": 0.474,
+     "p_move": 0.496,
      "next20_mean_return_pct": 1.62,
      "all_days_mean_20d_pct": 1.08,
      "share_up_after": 0.61,
@@ -7657,45 +7627,45 @@
     "analogs": {
      "L40_H21": {
       "rank_corr": -0.053,
-      "boot_mean": -0.007,
-      "p": 0.81,
-      "hit_rate": 0.549,
+      "boot_mean": -0.002,
+      "p": 0.82,
+      "hit_rate": 0.548,
       "always_long_hit": 0.591,
       "mean_fwd_when_analogs_up_pct": 0.77,
       "mean_fwd_all_pct": 0.93,
-      "n_forecasts": 601
+      "n_forecasts": 604
      },
      "L60_H63": {
       "rank_corr": 0.023,
-      "boot_mean": -0.022,
-      "p": 0.29,
+      "boot_mean": -0.021,
+      "p": 0.285,
       "hit_rate": 0.57,
-      "always_long_hit": 0.607,
+      "always_long_hit": 0.609,
       "mean_fwd_when_analogs_up_pct": 2.95,
       "mean_fwd_all_pct": 2.66,
-      "n_forecasts": 593
+      "n_forecasts": 596
      }
     }
    },
    "astrology": {
     "nakshatra": {
      "market": "Auto",
-     "days": 3774,
+     "days": 3788,
      "from": "2011-07-13",
-     "F": 1.78,
-     "p_F": 0.021,
-     "oos_best9_minus_rest_bp_per_day": 16.49,
-     "p_oos": 0.023,
-     "best_nak_mean_bp": 36.9,
-     "worst_nak_mean_bp": -27.1,
-     "all_days_mean_bp": 5.34
+     "F": 1.786,
+     "p_F": 0.009,
+     "oos_best9_minus_rest_bp_per_day": 16.48,
+     "p_oos": 0.004,
+     "best_nak_mean_bp": 37.1,
+     "worst_nak_mean_bp": -27.0,
+     "all_days_mean_bp": 5.32
     },
     "venus": {
      "market": "Auto",
      "event_days": 566,
-     "share_of_days": 0.15,
-     "move_ratio_event_vs_other": 1.022,
-     "p": 0.308
+     "share_of_days": 0.149,
+     "move_ratio_event_vs_other": 1.023,
+     "p": 0.331
     },
     "slow_rules": {
      "Jupiter in a Ketu nakshatra (Ashwini, Magha, Mula)": {
@@ -7703,9 +7673,9 @@
        "n_on_months": 17,
        "share_on": 0.091,
        "episodes": 8,
-       "ret1m_on": 0.35,
+       "ret1m_on": 0.34,
        "ret1m_off": 1.18,
-       "p1m": 0.318,
+       "p1m": 0.314,
        "ret3m_on": 0.15,
        "ret3m_off": 3.69,
        "p3m": 0.173,
@@ -7719,7 +7689,7 @@
        "crash6m_off": 5.5,
        "p_crash": 0.135,
        "gap6m_first_half": -4.26,
-       "gap6m_second_half": -0.46
+       "gap6m_second_half": -0.45
       },
       "episodes": {
        "episodes": 7,
@@ -7745,7 +7715,7 @@
        "n_on_months": 17,
        "share_on": 0.091,
        "episodes": 3,
-       "ret1m_on": 0.3,
+       "ret1m_on": 0.29,
        "ret1m_off": 1.18,
        "p1m": 0.302,
        "ret3m_on": 2.44,
@@ -7789,7 +7759,7 @@
        "crash6m_off": 6.7,
        "p_crash": 0.512,
        "gap6m_first_half": 1.56,
-       "gap6m_second_half": -5.34
+       "gap6m_second_half": -5.35
       },
       "episodes": {
        "episodes": 5,
@@ -7821,7 +7791,7 @@
        "crash6m_off": 6.9,
        "p_crash": 0.728,
        "gap6m_first_half": -0.42,
-       "gap6m_second_half": 0.05
+       "gap6m_second_half": 0.06
       },
       "episodes": {
        "episodes": 14,
@@ -7841,7 +7811,7 @@
        "ret1m_off": 1.06,
        "p1m": 0.536,
        "ret3m_on": 2.96,
-       "ret3m_off": 3.58,
+       "ret3m_off": 3.57,
        "p3m": 0.443,
        "ret6m_on": 8.55,
        "ret6m_off": 6.42,
@@ -7876,7 +7846,7 @@
        "ret3m_off": 3.42,
        "p3m": 0.457,
        "ret6m_on": 10.27,
-       "ret6m_off": 6.84,
+       "ret6m_off": 6.83,
        "p6m": 0.768,
        "ret12m_on": 11.36,
        "ret12m_off": 14.62,
@@ -7905,7 +7875,7 @@
        "ret1m_off": 1.05,
        "p1m": 0.648,
        "ret3m_on": 9.45,
-       "ret3m_off": 2.84,
+       "ret3m_off": 2.83,
        "p3m": 0.874,
        "ret6m_on": 20.83,
        "ret6m_off": 5.78,
@@ -7917,7 +7887,7 @@
        "crash6m_off": 5.5,
        "p_crash": 0.175,
        "gap6m_first_half": null,
-       "gap6m_second_half": 12.29
+       "gap6m_second_half": 12.3
       },
       "episodes": {
        "episodes": 1,
@@ -7933,7 +7903,7 @@
        "ret1m_off": 1.07,
        "p1m": 0.561,
        "ret3m_on": 2.91,
-       "ret3m_off": 3.52,
+       "ret3m_off": 3.51,
        "p3m": 0.387,
        "ret6m_on": 6.11,
        "ret6m_off": 7.28,
@@ -7997,7 +7967,7 @@
        "ret1m_off": 0.72,
        "p1m": 0.981,
        "ret3m_on": 11.75,
-       "ret3m_off": 2.31,
+       "ret3m_off": 2.3,
        "p3m": 1.0,
        "ret6m_on": 17.53,
        "ret6m_off": 5.66,
@@ -8035,7 +8005,7 @@
        "ret6m_off": 7.75,
        "p6m": 0.33,
        "ret12m_on": 14.12,
-       "ret12m_off": 14.62,
+       "ret12m_off": 14.61,
        "p12m": 0.304,
        "crash6m_on": 7.7,
        "crash6m_off": 5.2,
@@ -8077,10 +8047,10 @@
      "n": 7,
      "turn_within_1m": 0.429,
      "base_rate": 0.382,
-     "p_turn": 0.608,
+     "p_turn": 0.601,
      "next_3m_abs_move": 0.1246,
-     "all_days_abs_move": 0.0935,
-     "p_move": 0.107,
+     "all_days_abs_move": 0.0933,
+     "p_move": 0.106,
      "major_only": {
       "2015-10-02": 1,
       "2020-01-19": 0,
@@ -8093,35 +8063,35 @@
  "industry_momentum": {
   "1m": {
    "months": 184,
-   "top_minus_bottom_pct_yr": -6.4,
-   "p_one_sided": 0.8586,
+   "top_minus_bottom_pct_yr": -6.2,
+   "p_one_sided": 0.8532,
    "first_half_pct_yr": 1.1,
-   "second_half_pct_yr": -13.8,
+   "second_half_pct_yr": -13.5,
    "share_months_top_beats_bottom": 0.51
   },
   "3m": {
    "months": 182,
-   "top_minus_bottom_pct_yr": -3.3,
-   "p_one_sided": 0.7129,
+   "top_minus_bottom_pct_yr": -3.2,
+   "p_one_sided": 0.7101,
    "first_half_pct_yr": -10.3,
-   "second_half_pct_yr": 3.7,
+   "second_half_pct_yr": 3.8,
    "share_months_top_beats_bottom": 0.52
   },
   "6m": {
    "months": 179,
-   "top_minus_bottom_pct_yr": -4.1,
-   "p_one_sided": 0.7506,
+   "top_minus_bottom_pct_yr": -4.0,
+   "p_one_sided": 0.7473,
    "first_half_pct_yr": 5.3,
-   "second_half_pct_yr": -13.3,
+   "second_half_pct_yr": -13.2,
    "share_months_top_beats_bottom": 0.5
   },
   "12m": {
    "months": 173,
-   "top_minus_bottom_pct_yr": -0.1,
-   "p_one_sided": 0.5003,
+   "top_minus_bottom_pct_yr": -0.0,
+   "p_one_sided": 0.4955,
    "first_half_pct_yr": 6.0,
-   "second_half_pct_yr": -6.2,
-   "share_months_top_beats_bottom": 0.5
+   "second_half_pct_yr": -6.0,
+   "share_months_top_beats_bottom": 0.51
   }
  },
  "seasonality_oos": {
@@ -8137,7 +8107,7 @@
     8
    ],
    "second_half_best_minus_worst_pct_per_month": 0.45,
-   "p_one_sided": 0.329
+   "p_one_sided": 0.33
   },
   "IT": {
    "best_months_first_half": [
@@ -8151,7 +8121,7 @@
     9
    ],
    "second_half_best_minus_worst_pct_per_month": 2.1,
-   "p_one_sided": 0.088
+   "p_one_sided": 0.087
   },
   "Energy": {
    "best_months_first_half": [
@@ -8165,7 +8135,7 @@
     5
    ],
    "second_half_best_minus_worst_pct_per_month": 0.02,
-   "p_one_sided": 0.492
+   "p_one_sided": 0.494
   },
   "FMCG": {
    "best_months_first_half": [
@@ -8179,7 +8149,7 @@
     9
    ],
    "second_half_best_minus_worst_pct_per_month": 0.86,
-   "p_one_sided": 0.213
+   "p_one_sided": 0.214
   },
   "Auto": {
    "best_months_first_half": [
@@ -8193,18 +8163,18 @@
     6
    ],
    "second_half_best_minus_worst_pct_per_month": -0.89,
-   "p_one_sided": 0.741
+   "p_one_sided": 0.74
   },
   "pooled": {
    "mean_pct_per_month": 0.51,
-   "p_one_sided": 0.175
+   "p_one_sided": 0.176
   }
  },
  "summary": {
   "tests": 522,
-  "p_below_0.05": 40,
+  "p_below_0.05": 39,
   "expected_by_chance": 26.1,
-  "p_below_0.01": 8,
+  "p_below_0.01": 10,
   "expected_by_chance_0.01": 5.2,
   "survive_holm": 5,
   "survive_bh_q10": 5,
@@ -8213,9 +8183,9 @@
    "calendar": "5/55",
    "creator ideas": "4/65",
    "cycles": "2/35",
-   "gann": "1/25",
+   "gann": "3/25",
    "patterns": "6/50",
-   "planets": "8/155",
+   "planets": "5/155",
    "sector rotation": "0/4"
   }
  }
