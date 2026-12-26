@@ -1,6 +1,6 @@
 """Daily history for individual NSE stocks from Yahoo Finance's public chart endpoint.
 
-Saves data/stocks/<SYMBOL>.csv with close (split/bonus adjusted) and adjclose (also dividend adjusted).
+Saves data/stocks/<SYMBOL>.csv with close, high and low (split/bonus adjusted) and adjclose (also dividend adjusted).
 
     .venv/bin/python research/fetch_stocks.py
 """
@@ -33,7 +33,7 @@ def fetch(symbol, start="1990-01-01"):
     tz = res["meta"].get("exchangeTimezoneName", "Asia/Kolkata")
     idx = pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert(tz).tz_localize(None).normalize()
     q = res["indicators"]["quote"][0]
-    df = pd.DataFrame({"close": q["close"], "volume": q.get("volume"),
+    df = pd.DataFrame({"close": q["close"], "high": q.get("high"), "low": q.get("low"), "volume": q.get("volume"),
                        "adjclose": res["indicators"].get("adjclose", [{}])[0].get("adjclose")}, index=idx)
     df.index.name = "date"
     df = df.dropna(subset=["close"])

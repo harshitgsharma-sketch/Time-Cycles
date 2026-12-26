@@ -1,0 +1,83 @@
+id,made,source,stock,kind,start,end,lo,hi,month,confidence,claim
+m10-consensus-2025-high,2025-05-19,Future predictions by 10 models.xlsx / Summary,ARE&M,year_high,2025-01-01,2025-12-31,,2600,9,high,2025 high ₹2600 in September
+m10-consensus-2025-low,2025-05-19,Future predictions by 10 models.xlsx / Summary,ARE&M,year_low,2025-01-01,2025-12-31,2000,,3,high,2025 low ₹2000 in March
+m10-consensus-2026-high,2025-05-19,Future predictions by 10 models.xlsx / Summary,ARE&M,year_high,2026-01-01,2026-12-31,,3400,10,high,2026 high ₹3400 in October
+m10-consensus-2026-low,2025-05-19,Future predictions by 10 models.xlsx / Summary,ARE&M,year_low,2026-01-01,2026-12-31,2550,,5,high,2026 low ₹2550 in May
+m10-timecycle-2025-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2025-01-01,2025-12-31,,2000,2,medium,Time Cycle: 2025 high ₹2000 in Feb
+m10-timecycle-2025-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2025-01-01,2025-12-31,1200,,5,medium,Time Cycle: 2025 low ₹1200 in May
+m10-fibonacciext-2025-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2025-01-01,2025-12-31,,2100,11,medium,Fibonacci Ext.: 2025 high ₹2100 in Nov
+m10-fibonacciext-2025-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2025-01-01,2025-12-31,1300,,5,medium,Fibonacci Ext.: 2025 low ₹1300 in May
+m10-logregression-2025-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2025-01-01,2025-12-31,,2200,12,medium,Log Regression: 2025 high ₹2200 in Dec
+m10-logregression-2025-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2025-01-01,2025-12-31,1400,,5,medium,Log Regression: 2025 low ₹1400 in May
+m10-elliottwave-2025-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2025-01-01,2025-12-31,,2300,11,medium,Elliott Wave: 2025 high ₹2300 in Nov
+m10-elliottwave-2025-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2025-01-01,2025-12-31,1500,,10,medium,Elliott Wave: 2025 low ₹1500 in Oct
+m10-mlforecast-2025-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2025-01-01,2025-12-31,,2400,3,medium,ML Forecast: 2025 high ₹2400 in Mar
+m10-mlforecast-2025-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2025-01-01,2025-12-31,1600,,2,medium,ML Forecast: 2025 low ₹1600 in Feb
+m10-gannsq9-2025-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2025-01-01,2025-12-31,,2500,3,medium,Gann & Sq.9: 2025 high ₹2500 in Mar
+m10-gannsq9-2025-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2025-01-01,2025-12-31,1700,,2,medium,Gann & Sq.9: 2025 low ₹1700 in Feb
+m10-polyregr-2025-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2025-01-01,2025-12-31,,2600,7,medium,Poly. Regr.: 2025 high ₹2600 in Jul
+m10-polyregr-2025-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2025-01-01,2025-12-31,1800,,8,medium,Poly. Regr.: 2025 low ₹1800 in Aug
+m10-macrocorr-2025-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2025-01-01,2025-12-31,,2700,6,medium,Macro-Corr.: 2025 high ₹2700 in Jun
+m10-macrocorr-2025-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2025-01-01,2025-12-31,1900,,5,medium,Macro-Corr.: 2025 low ₹1900 in May
+m10-neuralnet-2025-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2025-01-01,2025-12-31,,2800,10,medium,Neural Net: 2025 high ₹2800 in Oct
+m10-neuralnet-2025-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2025-01-01,2025-12-31,2000,,2,medium,Neural Net: 2025 low ₹2000 in Feb
+m10-meanreversion-2025-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2025-01-01,2025-12-31,,2900,4,medium,Mean-Reversion: 2025 high ₹2900 in Apr
+m10-meanreversion-2025-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2025-01-01,2025-12-31,2100,,12,medium,Mean-Reversion: 2025 low ₹2100 in Dec
+m10-timecycle-2026-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2026-01-01,2026-12-31,,2700,8,medium,Time Cycle: 2026 high ₹2700 in Aug
+m10-timecycle-2026-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2026-01-01,2026-12-31,1900,,4,medium,Time Cycle: 2026 low ₹1900 in Apr
+m10-fibonacciext-2026-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2026-01-01,2026-12-31,,2800,1,medium,Fibonacci Ext.: 2026 high ₹2800 in Jan
+m10-fibonacciext-2026-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2026-01-01,2026-12-31,2000,,2,medium,Fibonacci Ext.: 2026 low ₹2000 in Feb
+m10-logregression-2026-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2026-01-01,2026-12-31,,2900,1,medium,Log Regression: 2026 high ₹2900 in Jan
+m10-logregression-2026-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2026-01-01,2026-12-31,2100,,3,medium,Log Regression: 2026 low ₹2100 in Mar
+m10-elliottwave-2026-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2026-01-01,2026-12-31,,3000,11,medium,Elliott Wave: 2026 high ₹3000 in Nov
+m10-elliottwave-2026-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2026-01-01,2026-12-31,2200,,12,medium,Elliott Wave: 2026 low ₹2200 in Dec
+m10-mlforecast-2026-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2026-01-01,2026-12-31,,3100,6,medium,ML Forecast: 2026 high ₹3100 in Jun
+m10-mlforecast-2026-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2026-01-01,2026-12-31,2300,,9,medium,ML Forecast: 2026 low ₹2300 in Sep
+m10-gannsq9-2026-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2026-01-01,2026-12-31,,3200,3,medium,Gann & Sq.9: 2026 high ₹3200 in Mar
+m10-gannsq9-2026-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2026-01-01,2026-12-31,2400,,2,medium,Gann & Sq.9: 2026 low ₹2400 in Feb
+m10-polyregr-2026-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2026-01-01,2026-12-31,,3300,10,medium,Poly. Regr.: 2026 high ₹3300 in Oct
+m10-polyregr-2026-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2026-01-01,2026-12-31,2500,,2,medium,Poly. Regr.: 2026 low ₹2500 in Feb
+m10-macrocorr-2026-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2026-01-01,2026-12-31,,3400,11,medium,Macro-Corr.: 2026 high ₹3400 in Nov
+m10-macrocorr-2026-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2026-01-01,2026-12-31,2600,,8,medium,Macro-Corr.: 2026 low ₹2600 in Aug
+m10-neuralnet-2026-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2026-01-01,2026-12-31,,3500,5,medium,Neural Net: 2026 high ₹3500 in May
+m10-neuralnet-2026-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2026-01-01,2026-12-31,2700,,6,medium,Neural Net: 2026 low ₹2700 in Jun
+m10-meanreversion-2026-high,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_high,2026-01-01,2026-12-31,,3600,1,medium,Mean-Reversion: 2026 high ₹3600 in Jan
+m10-meanreversion-2026-low,2025-05-19,Future predictions by 10 models.xlsx / All models,ARE&M,year_low,2026-01-01,2026-12-31,2800,,7,medium,Mean-Reversion: 2026 low ₹2800 in Jul
+live-arem-bull,2025-05-19,Amara Raja/Final/Buy low _ Sell high strategy.docx,ARE&M,bull,2025-05-19,open,,,,high,"""Prime candidate for a bullish reversal trade"" after a 47% fall from the Jun 2024 2-year high"
+live-arem-recovery,2025-05-19,Amara Raja/Final/Buy low _ Sell high strategy.docx,ARE&M,reach_above,2025-05-19,2026-03-03,,1782,,medium,"Recoveries from such lows run +88% to +407% ""often within 6–12 months"": +88% from the ₹947.85 low (3 Mar 2025) is ₹1,782 by Mar 2026"
+live-arem-prior-high,2025-05-19,Amara Raja/Final/Buy low _ Sell high strategy.docx,ARE&M,reach_above,2025-05-19,open,,1714.95,,medium,"Buy-at-low, sell-at-next-high: the trade pays off when the prior 2-year high is regained (closing high ₹1,714.95, Jul 2024)"
+live-castrol-bull,2025-05-16,Castrol Ind/Buy low _ Sell high strategy.docx,CASTROLIND,bull,2025-05-16,open,,,,medium,"""Potential candidate for reversal screening"" after a 27% fall from the Aug 2024 4-year high"
+live-castrol-recovery,2025-05-16,Castrol Ind/Buy low _ Sell high strategy.docx,CASTROLIND,reach_above,2025-05-16,2026-05-15,,333.5,,low,"1-year-interval recoveries run +60% to +180% ""mostly within a year"": +60% from the ₹208.42 low (15 May 2025) is ₹333.5 by May 2026"
+live-castrol-prior-high,2025-05-16,Castrol Ind/Buy low _ Sell high strategy.docx,CASTROLIND,reach_above,2025-05-16,open,,274.85,,medium,"Prior 4-year high regained (closing high ₹274.85, Aug 2024)"
+live-dcb-bull,2025-05-15,DCB Bank/Buy low _ Sell high strategy.docx,DCBBANK,bull,2025-05-15,open,,,,high,"""High-conviction reversal setup"": down 41% from the last 5-year high, ""historically a highly profitable entry zone"""
+live-dcb-prior-high,2025-05-15,DCB Bank/Buy low _ Sell high strategy.docx,DCBBANK,reach_above,2025-05-15,open,,240.75,,medium,"Prior 5-year high regained (closing high ₹240.75, Jun 2019)"
+live-gulf-bull,2025-05-19,Gulf Oil/Buy low _ Sell high strategy.docx,GULFOILLUB,bull,2025-05-19,open,,,,low,"Down 17% from the Sep 2024 high, ""approaching the historical 20% reversal zone — keep it on a close watch for potential bullish positioning"""
+live-gulf-prior-high,2025-05-19,Gulf Oil/Buy low _ Sell high strategy.docx,GULFOILLUB,reach_above,2025-05-19,open,,1478.25,,low,"Prior high regained (closing high ₹1,478.25, Sep 2024)"
+live-symphony-bull,2025-05-22,Symphony/Trading strategies.docx,SYMPHONY,bull,2025-05-22,open,,,,medium,"""May be entering a new breakout phase … could be a valid entry point"" at ₹1,310, above the last major high of ₹1,263"
+live-symphony-hold-breakout,2025-05-22,Symphony/Trading strategies.docx,SYMPHONY,stay_above,2025-05-22,open,1263,,,medium,"A breakout holds only if price stays above the broken high of ₹1,263"
+ai-arem-rest2026-range,2026-03-15,Amara Raja/AI analysis.docx,ARE&M,range,2026-03-16,2026-12-31,750,850,,high,"Rest of 2026: ""It will likely bounce around the ₹750 to ₹850 range"""
+ai-arem-rest2026-down,2026-03-15,Amara Raja/AI analysis.docx,ARE&M,bear,2026-03-13,2026-12-31,,,,medium,"2026: ""The stock will grind sideways-to-down, shaking out retail investors"""
+ai-arem-2026-breakout-attempt,2026-03-15,Amara Raja/AI analysis.docx,ARE&M,reach_above,2026-03-16,2026-12-31,,950,,low,"""2026 → breakout attempt"" (read generously: a test of the ₹950–1,000 resistance zone)"
+ai-arem-12to18m-band,2026-03-15,Amara Raja/AI analysis.docx,ARE&M,range,2026-03-16,2027-09-15,650,1000,,medium,"Next 12–18 months: support ₹650–720, resistance ₹950–1,000"
+ai-arem-2to3y-band,2026-03-15,Amara Raja/AI analysis.docx,ARE&M,range,2026-03-16,2029-03-15,650,1000,,medium,"""Next 2–3 years likely resemble range trading. Expected band: ₹650 – ₹1000"""
+ai-arem-2027-bottom,2026-03-15,Amara Raja/AI analysis.docx,ARE&M,low_in_window,2027-01-01,2027-10-31,,,,high,"""The absolute bottom will form between January and October 2027"""
+ai-arem-2027-rally,2026-03-15,Amara Raja/AI analysis.docx,ARE&M,reach_above,2027-01-01,2029-12-31,,1400,,medium,"""2027 → strong rally""; ""possible target during expansion: ₹1,400–₹1,800"""
+deck-yes-oct-turn,2024-08-11,YES BANK REPORT.pptx (Aug 2024 decks),YESBANK,turn_near,2024-10-01,2024-10-01,,,,medium,"""A minor change in trend should be seen around 01 October 2024 (Mercury sextile event)"""
+deck-yes-dec-top,2024-08-11,YES BANK REPORT.pptx (Aug 2024 decks),YESBANK,turn_near,2024-12-02,2024-12-02,,,,high,"""Temporary top should be formed around 01 December 2024 (completion of Jupiter conjunction cycle)"""
+deck-yes-stop-1590,2024-08-11,YES BANK REPORT.pptx (Aug 2024 decks),YESBANK,stay_above,2024-08-12,open,15.9,,,medium,"The bullish view is ""invalid below 15.90 INR"""
+deck-yes-stop-1075,2024-08-11,YES BANK REPORT.pptx (Aug 2024 decks),YESBANK,stay_above,2024-08-12,open,10.75,,,medium,"New major bullish cycle; ""view invalid below 10.75 INR"""
+deck-yes-bull,2024-08-11,YES BANK REPORT.pptx (Aug 2024 decks),YESBANK,bull,2024-08-12,open,,,,high,"""The stock is in a 9 years bullish cycle till 2030-2031""; market cap to ""grow by 8-9 times in the upcoming 9 years"""
+deck-arem-rest-1100,2024-12-08,ARE & M.pptx (2024 decks; file dated 8 Dec 2024),ARE&M,reach_below,2024-12-09,2026-06-08,1100,,,high,"""The stock shall come to the rest level of 1100-1050"""
+deck-arem-target-1780,2024-12-08,ARE & M.pptx (2024 decks; file dated 8 Dec 2024),ARE&M,reach_above,2024-12-09,2026-06-08,,1780,,high,"""After retest we may see targets of 1780, 2600 & 4000 within next 12-18 months"" (first target, by Jun 2026)"
+deck-arem-top-feb2027,2024-12-08,ARE & M.pptx (2024 decks; file dated 8 Dec 2024),ARE&M,low_in_window,2027-02-01,2027-02-28,,,,medium,"""The top shall be seen around 01 Feb 2027 of this minor bullish cycle"" (open)"
+deck-castrol-bull,2024-10-01,Castrol Ind.pptx (2024 decks; file dated 1 Oct 2024),CASTROLIND,bull,2024-10-01,open,,,,medium,"""In Dec 2023 the stock came out of the accumulation zone and has started a new bullish major cycle"""
+deck-castrol-1000-by-2029,2024-10-01,Castrol Ind.pptx (2024 decks; file dated 1 Oct 2024),CASTROLIND,reach_above,2024-10-01,2029-12-31,,1000,,medium,"""The major bullish cycle 2.0 can reach the price of 1000 by 2029"""
+deck-dcb-bull,2024-09-28,DCB Bank.pptx (2024 decks; file dated 28 Sep 2024),DCBBANK,bull,2024-09-28,open,,,,medium,"""Might [see] some more consolidation till next mars cycle (Jan 2025)""; EMAs converging at 100-130 ""giving indication of major upsides"""
+deck-eil-correct-160,2024-09-29,ENGINEERSIN.pptx (2024 decks; file dated 29 Sep 2024),ENGINERSIN,reach_below,2024-09-30,2025-09-30,160,,,high,"""The stock has topped out and may correct the valuation till 160 to 120"" (scored over one year)"
+deck-eil-bull-to-2027,2024-09-29,ENGINEERSIN.pptx (2024 decks; file dated 29 Sep 2024),ENGINERSIN,bull,2024-09-27,open,,,,low,"""Trading into the Major Bullish Cycle of 52-54 months which will be valid if the stock continues the positive price action till 2027"""
+deck-gulf-bull,2024-09-16,GULFOILLUB.pptx (2024 decks; file dated 16 Sep 2024),GULFOILLUB,bull,2024-09-16,open,,,,high,"""Currently trading in a new bullish cycle which is expected to give 500% returns"""
+deck-gulf-2000,2024-09-16,GULFOILLUB.pptx (2024 decks; file dated 16 Sep 2024),GULFOILLUB,reach_above,2024-09-16,open,,2000,,medium,"""The cycle wise targets would be 2000 - 6000 - 13000 for bull cycles till 2037"" (first target)"
+deck-symphony-bull,2024-09-29,SYMPHONY_.pptx (2024 decks; file dated 29 Sep 2024),SYMPHONY,bull,2024-09-29,open,,,,medium,"""The stock seems to have entered the new bullish cycle""; ""this could be a multibagger event"""
+deck-vindhya-low-1600,2024-09-27,VINDHYATEL.pptx (2024 decks; file dated 27 Sep 2024),VINDHYATEL,low_near,2024-09-27,open,1600,,,high,"""Now stock has completed the fresh new bullish cycle and may show correction""; ""the stock can form a low near 1600"""
+deck-vindhya-3230,2024-09-27,VINDHYATEL.pptx (2024 decks; file dated 27 Sep 2024),VINDHYATEL,reach_above,2024-09-27,open,,3230,,medium,"""After successful retesting and bottoming out stock can easily do the targets of 3230 & 5100"" (first target)"
+deck-vindhya-bb-touch,2024-09-27,VINDHYATEL.pptx (2024 decks; file dated 27 Sep 2024),VINDHYATEL,monthly_bb_lower,2024-10-01,2025-07-31,,,,medium,"""Within next 8-10 months it will again touch the lower band"" (monthly Bollinger Band, 20 months, 2 sigma)"
