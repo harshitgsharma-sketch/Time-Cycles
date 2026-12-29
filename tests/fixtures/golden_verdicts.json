@@ -1,0 +1,400 @@
+{
+ "calls": {
+  "a10_nature": {
+   "claims": {
+    "a10-amo": "descriptive",
+    "a10-enso": "supported",
+    "a10-enso-farm": "not supported",
+    "a10-jevons": "not supported",
+    "a10-moon-in": "not supported",
+    "a10-moon-us": "not supported",
+    "a10-solar": "supported",
+    "a10-solar-stocks": "not supported"
+   },
+   "status": "supported"
+  },
+  "a1_lab": {
+   "claims": {},
+   "status": "method"
+  },
+  "a2_economic": {
+   "claims": {
+    "a2-juglar": "not supported",
+    "a2-kitchin": "not supported",
+    "a2-kondratiev": "descriptive",
+    "a2-kuznets": "not supported",
+    "a2-timer": "not supported"
+   },
+   "status": "not supported"
+  },
+  "a3_credit": {
+   "claims": {
+    "a3-fincycle": "mixed",
+    "a3-gap": "mixed"
+   },
+   "status": "mixed"
+  },
+  "a4_monetary": {
+   "claims": {
+    "a4-curve": "supported",
+    "a4-dollar": "descriptive",
+    "a4-hikes": "mixed",
+    "a4-inflation": "descriptive"
+   },
+   "status": "supported"
+  },
+  "a5_market": {
+   "claims": {
+    "a5-18m-india": "not supported",
+    "a5-18m-us": "not supported",
+    "a5-20w-india": "not supported",
+    "a5-20w-us": "mixed",
+    "a5-40w-india": "not supported",
+    "a5-40w-us": "not supported",
+    "a5-4yr": "not supported",
+    "a5-54m-india": "not supported",
+    "a5-54m-us": "mixed",
+    "a5-may-in": "not supported",
+    "a5-may-old": "not supported",
+    "a5-may-us": "mixed",
+    "a5-midterm": "mixed",
+    "a5-months": "mixed",
+    "a5-oos-india": "not supported",
+    "a5-oos-us": "not supported",
+    "a5-presidential": "not supported"
+   },
+   "status": "mixed"
+  },
+  "a6_sentiment": {
+   "claims": {
+    "a6-cape": "supported",
+    "a6-pendulum": "not supported",
+    "a6-vix-in": "not supported",
+    "a6-vix-us": "not supported"
+   },
+   "status": "supported"
+  },
+  "a7_sectors": {
+   "claims": {
+    "a7-commodity-short": "mixed",
+    "a7-property": "not supported",
+    "a7-rotation": "not supported",
+    "a7-supercycle": "descriptive"
+   },
+   "status": "not supported"
+  },
+  "a8_demography": {
+   "claims": {
+    "a8-spending": "not supported",
+    "a8-turnings": "descriptive"
+   },
+   "status": "descriptive"
+  },
+  "a9_geopolitics": {
+   "claims": {
+    "a9-hegemony": "descriptive",
+    "a9-modelski": "descriptive",
+    "a9-war": "not supported"
+   },
+   "status": "not supported"
+  },
+  "creator_mood": {
+   "/H8_1/p_one_sided": "p>=0.05",
+   "/H8_3/p_one_sided": "p<0.05",
+   "/holm/H8.1": "p>=0.05",
+   "/holm/H8.2 (best horizon x3)": "p>=0.05",
+   "/holm/H8.3": "p>=0.05"
+  },
+  "cycle_court": {
+   "/H10_3_known[0]/verdict": "holds up",
+   "/H10_3_known[1]/verdict": "not proven",
+   "/H10_3_known[2]/verdict": "not proven",
+   "/H10_3_known[3]/verdict": "holds up",
+   "/retrial[0]/p_holm": "p>=0.05",
+   "/retrial[0]/verdict": "not proven",
+   "/retrial[10]/p_holm": "p>=0.05",
+   "/retrial[10]/verdict": "not proven",
+   "/retrial[11]/p_holm": "p>=0.05",
+   "/retrial[11]/verdict": "not proven",
+   "/retrial[12]/p_holm": "p>=0.05",
+   "/retrial[12]/verdict": "not proven",
+   "/retrial[13]/p_holm": "p>=0.05",
+   "/retrial[13]/verdict": "not proven",
+   "/retrial[14]/p_holm": "p>=0.05",
+   "/retrial[14]/verdict": "not proven",
+   "/retrial[15]/p_holm": "p>=0.05",
+   "/retrial[15]/verdict": "not proven",
+   "/retrial[16]/p_holm": "p>=0.05",
+   "/retrial[16]/verdict": "not proven",
+   "/retrial[17]/p_holm": "p>=0.05",
+   "/retrial[17]/verdict": "partly",
+   "/retrial[18]/p_holm": "p>=0.05",
+   "/retrial[18]/verdict": "not proven",
+   "/retrial[19]/p_holm": "p>=0.05",
+   "/retrial[19]/verdict": "not proven",
+   "/retrial[1]/p_holm": "p>=0.05",
+   "/retrial[1]/verdict": "not proven",
+   "/retrial[20]/p_holm": "p<0.05",
+   "/retrial[20]/verdict": "holds up",
+   "/retrial[21]/p_holm": "p>=0.05",
+   "/retrial[21]/verdict": "not proven",
+   "/retrial[2]/p_holm": "p>=0.05",
+   "/retrial[2]/verdict": "not proven",
+   "/retrial[3]/p_holm": "p>=0.05",
+   "/retrial[3]/verdict": "not proven",
+   "/retrial[4]/p_holm": "p>=0.05",
+   "/retrial[4]/verdict": "not proven",
+   "/retrial[5]/p_holm": "p>=0.05",
+   "/retrial[5]/verdict": "not proven",
+   "/retrial[6]/p_holm": "p>=0.05",
+   "/retrial[6]/verdict": "not proven",
+   "/retrial[7]/p_holm": "p>=0.05",
+   "/retrial[7]/verdict": "not proven",
+   "/retrial[8]/p_holm": "p>=0.05",
+   "/retrial[8]/verdict": "not proven",
+   "/retrial[9]/p_holm": "p>=0.05",
+   "/retrial[9]/verdict": "not proven"
+  },
+  "effect_lifecycle": {
+   "/H3_1_pooled/p_one_sided": "p<0.05",
+   "/H3_2_autocorr/p_one_sided": "p<0.05"
+  },
+  "expiry_experiment": {
+   "/family/H2.1 turn of month (controls for expiry)/p_holm": "p<0.05",
+   "/family/H2.2 days after expiry (controls for ToM)/p_holm": "p>=0.05",
+   "/family/H2.3 gap days after vs before expiry/p_holm": "p>=0.05",
+   "/family/H2.5 day after weekly expiry/p_holm": "p>=0.05",
+   "/family/H2.6 expiry-day move size/p_holm": "p>=0.05"
+  },
+  "fake_gurus": {
+   "/H6_1/David Hickson/h21/luck_percentile_hits": "within luck",
+   "/H6_1/David Hickson/h63/luck_percentile_hits": "within luck",
+   "/H6_1/Sharad Jhunjhunwala/h21/luck_percentile_hits": "within luck",
+   "/H6_1/Sharad Jhunjhunwala/h63/luck_percentile_hits": "within luck"
+  },
+  "survivor_stack": {
+   "/family/H4.1 window vs hold (Nifty)/p_holm": "p>=0.05",
+   "/family/H4.1 window vs hold (Sensex)/p_holm": "p>=0.05",
+   "/family/H4.2 window vs hold since Apr 2016 (Sensex)/p_holm": "p>=0.05",
+   "/family/H4.3 stack vs best single (Sensex)/p_holm": "p>=0.05",
+   "/nifty/H4_1_window_vs_hold/p_one_sided": "p>=0.05",
+   "/nifty/H4_2_window_vs_hold_2016/p_one_sided": "p>=0.05",
+   "/nifty/H4_3_avg3_vs_best/p_one_sided": "p>=0.05",
+   "/nifty/H4_3_stack_vs_best/p_one_sided": "p>=0.05",
+   "/sensex/H4_1_window_vs_hold/p_one_sided": "p<0.05",
+   "/sensex/H4_2_window_vs_hold_2016/p_one_sided": "p>=0.05",
+   "/sensex/H4_3_avg3_vs_best/p_one_sided": "p>=0.05",
+   "/sensex/H4_3_stack_vs_best/p_one_sided": "p>=0.05"
+  },
+  "vol_calendar": {
+   "/nifty/H5_1/FOMC (next Indian day)/p_holm": "p>=0.05",
+   "/nifty/H5_1/FOMC (next Indian day)/verdict": "partly",
+   "/nifty/H5_1/NSE monthly expiry/p_holm": "p>=0.05",
+   "/nifty/H5_1/NSE monthly expiry/verdict": "not proven",
+   "/nifty/H5_1/RBI policy/p_holm": "p>=0.05",
+   "/nifty/H5_1/RBI policy/verdict": "not proven",
+   "/nifty/H5_1/US CPI (next Indian day)/p_holm": "p>=0.05",
+   "/nifty/H5_1/US CPI (next Indian day)/verdict": "not proven",
+   "/nifty/H5_1/US option expiry (next Indian day)/p_holm": "p>=0.05",
+   "/nifty/H5_1/US option expiry (next Indian day)/verdict": "partly",
+   "/nifty/H5_1/Union Budget/p_holm": "p>=0.05",
+   "/nifty/H5_1/Union Budget/verdict": "not proven",
+   "/nifty/H5_1_unadjusted/FOMC (next Indian day)/p_holm": "p<0.05",
+   "/nifty/H5_1_unadjusted/FOMC (next Indian day)/verdict": "partly",
+   "/nifty/H5_1_unadjusted/NSE monthly expiry/p_holm": "p>=0.05",
+   "/nifty/H5_1_unadjusted/NSE monthly expiry/verdict": "not proven",
+   "/nifty/H5_1_unadjusted/RBI policy/p_holm": "p>=0.05",
+   "/nifty/H5_1_unadjusted/RBI policy/verdict": "not proven",
+   "/nifty/H5_1_unadjusted/US CPI (next Indian day)/p_holm": "p>=0.05",
+   "/nifty/H5_1_unadjusted/US CPI (next Indian day)/verdict": "not proven",
+   "/nifty/H5_1_unadjusted/US option expiry (next Indian day)/p_holm": "p<0.05",
+   "/nifty/H5_1_unadjusted/US option expiry (next Indian day)/verdict": "holds up",
+   "/nifty/H5_1_unadjusted/Union Budget/p_holm": "p>=0.05",
+   "/nifty/H5_1_unadjusted/Union Budget/verdict": "not proven",
+   "/nifty/H5_3/p_one_sided": "p>=0.05",
+   "/sensex/H5_1/Election results/p_holm": "p<0.05",
+   "/sensex/H5_1/Election results/verdict": "partly",
+   "/sensex/H5_1/FOMC (next Indian day)/p_holm": "p<0.05",
+   "/sensex/H5_1/FOMC (next Indian day)/verdict": "holds up",
+   "/sensex/H5_1/NSE monthly expiry/p_holm": "p>=0.05",
+   "/sensex/H5_1/NSE monthly expiry/verdict": "ruled out (no 25% extra variance)",
+   "/sensex/H5_1/RBI policy/p_holm": "p<0.05",
+   "/sensex/H5_1/RBI policy/verdict": "holds up",
+   "/sensex/H5_1/US CPI (next Indian day)/p_holm": "p>=0.05",
+   "/sensex/H5_1/US CPI (next Indian day)/verdict": "not proven",
+   "/sensex/H5_1/US option expiry (next Indian day)/p_holm": "p>=0.05",
+   "/sensex/H5_1/US option expiry (next Indian day)/verdict": "not proven",
+   "/sensex/H5_1/Union Budget/p_holm": "p<0.05",
+   "/sensex/H5_1/Union Budget/verdict": "holds up",
+   "/sensex/H5_1_unadjusted/Election results/p_holm": "p<0.05",
+   "/sensex/H5_1_unadjusted/Election results/verdict": "partly",
+   "/sensex/H5_1_unadjusted/FOMC (next Indian day)/p_holm": "p<0.05",
+   "/sensex/H5_1_unadjusted/FOMC (next Indian day)/verdict": "holds up",
+   "/sensex/H5_1_unadjusted/NSE monthly expiry/p_holm": "p>=0.05",
+   "/sensex/H5_1_unadjusted/NSE monthly expiry/verdict": "ruled out (no 25% extra variance)",
+   "/sensex/H5_1_unadjusted/RBI policy/p_holm": "p<0.05",
+   "/sensex/H5_1_unadjusted/RBI policy/verdict": "holds up",
+   "/sensex/H5_1_unadjusted/US CPI (next Indian day)/p_holm": "p>=0.05",
+   "/sensex/H5_1_unadjusted/US CPI (next Indian day)/verdict": "not proven",
+   "/sensex/H5_1_unadjusted/US option expiry (next Indian day)/p_holm": "p>=0.05",
+   "/sensex/H5_1_unadjusted/US option expiry (next Indian day)/verdict": "not proven",
+   "/sensex/H5_1_unadjusted/Union Budget/p_holm": "p<0.05",
+   "/sensex/H5_1_unadjusted/Union Budget/verdict": "holds up",
+   "/sensex/H5_3/p_one_sided": "p>=0.05"
+  },
+  "world_twins": {
+   "/family/H7.1/p_holm": "p<0.05",
+   "/family/H7.2/p_holm": "p>=0.05",
+   "/family/H7.3/p_holm": "p<0.05",
+   "/family/H7.5/p_holm": "p>=0.05"
+  }
+ },
+ "files": {
+  "a10_nature": [
+   "gspc_1950_daily.csv",
+   "noaa_amo.txt",
+   "noaa_oni.txt",
+   "nsei_2007_daily.csv",
+   "shiller_ie_data.xls",
+   "silso_monthly.csv",
+   "wb_pinksheet.xlsx"
+  ],
+  "a2_economic": [
+   "oecd_ip_can.json",
+   "oecd_ip_deu.json",
+   "oecd_ip_fra.json",
+   "oecd_ip_gbr.json",
+   "oecd_ip_ita.json",
+   "oecd_ip_jpn.json",
+   "oecd_ip_usa.json",
+   "shiller_ie_data.xls"
+  ],
+  "a3_credit": [
+   "bis_gap_all.csv",
+   "bis_tc.csv"
+  ],
+  "a4_monetary": [
+   "bis_cbpol.csv",
+   "dx-y_nyb_1950_daily.csv",
+   "irx_1950_daily.csv",
+   "shiller_ie_data.xls",
+   "tnx_1950_daily.csv"
+  ],
+  "a5_market": [
+   "gspc_1950_daily.csv",
+   "gspc_2000_daily.csv",
+   "gspc_2018_daily.csv",
+   "nsei_2000_daily.csv",
+   "nsei_2007_daily.csv",
+   "shiller_ie_data.xls"
+  ],
+  "a6_sentiment": [
+   "gspc_1990_daily.csv",
+   "indiavix_2008_daily.csv",
+   "nsei_2007_daily.csv",
+   "shiller_ie_data.xls",
+   "vix_1990_daily.csv"
+  ],
+  "a7_sectors": [
+   "oecd_ip_usa.json",
+   "shiller_home.xls",
+   "shiller_ie_data.xls",
+   "spy_1998_daily.csv",
+   "wb_pinksheet.xlsx",
+   "xlb_1998_daily.csv",
+   "xle_1998_daily.csv",
+   "xlf_1998_daily.csv",
+   "xli_1998_daily.csv",
+   "xlk_1998_daily.csv",
+   "xlp_1998_daily.csv",
+   "xlu_1998_daily.csv",
+   "xlv_1998_daily.csv",
+   "xly_1998_daily.csv"
+  ],
+  "a8_demography": [
+   "000001_ss_1960_daily.csv",
+   "bsesn_1960_daily.csv",
+   "fchi_1960_daily.csv",
+   "ftse_1960_daily.csv",
+   "gdaxi_1960_daily.csv",
+   "gspc_1960_daily.csv",
+   "ks11_1960_daily.csv",
+   "n225_1960_daily.csv",
+   "wb_FP.CPI.TOTL_USA-JPN-CHN-IND-DEU-GBR-FRA-KOR.json",
+   "wb_SP.POP.1564.TO.ZS_USA-JPN-CHN-IND-DEU-GBR-FRA-KOR.json",
+   "wb_SP.POP.4549.FE_USA-JPN-CHN-IND-DEU-GBR-FRA-KOR.json",
+   "wb_SP.POP.4549.MA_USA-JPN-CHN-IND-DEU-GBR-FRA-KOR.json",
+   "wb_SP.POP.TOTL_USA-JPN-CHN-IND-DEU-GBR-FRA-KOR.json"
+  ],
+  "a9_geopolitics": [
+   "owid_deaths-in-wars-project-mars.csv",
+   "owid_gdp-maddison-project-database.csv",
+   "owid_population-long-run-with-projections.csv"
+  ],
+  "creator_mood": [
+   "ohlcv_nsei.csv"
+  ],
+  "cycle_court": [
+   "ephemeris_daily.csv",
+   "ohlcv_bsesn.csv"
+  ],
+  "effect_lifecycle": [
+   "nse_participant_oi.csv",
+   "ohlcv_bsesn.csv",
+   "ohlcv_gspc.csv"
+  ],
+  "expiry_experiment": [
+   "ohlcv_bsesn.csv",
+   "ohlcv_gspc.csv",
+   "ohlcv_nsei.csv"
+  ],
+  "fake_gurus": [
+   "ephemeris_daily.csv",
+   "ohlcv_bsesn.csv",
+   "ohlcv_gspc.csv",
+   "ohlcv_nsei.csv"
+  ],
+  "survivor_stack": [
+   "bis_cbpol.csv",
+   "ohlcv_bsesn.csv",
+   "ohlcv_dx_y_nyb.csv",
+   "ohlcv_nsei.csv"
+  ],
+  "vol_calendar": [
+   "ohlcv_bsesn.csv",
+   "ohlcv_indiavix.csv",
+   "ohlcv_nsei.csv"
+  ],
+  "world_twins": [
+   "ohlcv_000001_ss.csv",
+   "ohlcv_aex.csv",
+   "ohlcv_atx.csv",
+   "ohlcv_axjo.csv",
+   "ohlcv_bfx.csv",
+   "ohlcv_bsesn.csv",
+   "ohlcv_bvsp.csv",
+   "ohlcv_fchi.csv",
+   "ohlcv_ftse.csv",
+   "ohlcv_ftsemib_mi.csv",
+   "ohlcv_gdaxi.csv",
+   "ohlcv_gspc.csv",
+   "ohlcv_gsptse.csv",
+   "ohlcv_hsi.csv",
+   "ohlcv_ibex.csv",
+   "ohlcv_iseq.csv",
+   "ohlcv_jkse.csv",
+   "ohlcv_klse.csv",
+   "ohlcv_ks11.csv",
+   "ohlcv_mxx.csv",
+   "ohlcv_n225.csv",
+   "ohlcv_nz50.csv",
+   "ohlcv_omx.csv",
+   "ohlcv_omxc25.csv",
+   "ohlcv_ssmi.csv",
+   "ohlcv_sti.csv",
+   "ohlcv_ta125_ta.csv",
+   "ohlcv_twii.csv",
+   "ohlcv_xu100_is.csv"
+  ]
+ }
+}

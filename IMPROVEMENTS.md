@@ -17,6 +17,23 @@ Status: ✅ done · ⏳ backlog · ⛔ blocked (data not available here)
 | X1 | Unit tests for the statistics (planted cycle found, random walk mostly rejected, turning points, permutation p-values) | High | ✅ |
 | X2 | Area 5 still uses the old noise test (no momentum, no strict bar), so it is inconsistent with the other nine areas | High | ✅ |
 
+## Repo upgrades
+
+Trust, evidence and usefulness of the repo as a whole (December 2026 review). Done in groups, one pull request each.
+
+| # | Improvement | Priority | Status |
+|---|-------------|----------|--------|
+| T1 | Run the tests in CI on every push and pull request, and publish the dashboard only after they pass | High | ✅ |
+| T2 | Golden verdict tests: freeze every area's claim verdicts and the pre-registered studies' calls on committed fixture data, so a refactor that flips one fails | High | ✅ |
+| T3 | Provenance ledger for downloaded series (source, date fetched, hash) | High | ⏳ |
+| T4 | Scheduled, append-only grading of the forward ledger | High | ⏳ |
+| T5 | "Where are we now" cards on the area pages | Medium | ⏳ |
+| T6 | Work through the open backlog items in this file | Medium | ⏳ |
+| T7 | One shared stats module for `cycles/stats.py` and `research/lab.py` | Medium | ⏳ |
+| T8 | Automatic effect-lifecycle check for every effect that holds up | Medium | ⏳ |
+| T9 | Publishing from `feat/market-cycle-dashboard`: kept, because it is the default branch and no `main` exists; publishing now waits for the tests | High | ✅ |
+| T10 | Cut the dashboard's page weight | Low | ⏳ |
+
 ## Area 1 · Cycle lab
 
 | # | Improvement | Priority | Status |
