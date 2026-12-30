@@ -4,7 +4,7 @@
    "claims": {
     "a10-amo": "descriptive",
     "a10-enso": "supported",
-    "a10-enso-farm": "not supported",
+    "a10-enso-farm": "mixed",
     "a10-jevons": "not supported",
     "a10-moon-in": "not supported",
     "a10-moon-us": "not supported",
@@ -166,6 +166,13 @@
    "/family/H2.5 day after weekly expiry/p_holm": "p>=0.05",
    "/family/H2.6 expiry-day move size/p_holm": "p>=0.05"
   },
+  "fade_check": {
+   "/claims/a5-r-expiry/verdict": "fading",
+   "/claims/a5-r-halloween/verdict": "fading",
+   "/claims/a5-r-volcrush/verdict": "fading",
+   "/claims/a5-r-voldays/verdict": "steady",
+   "/claims/a6-a6-cape/verdict": "steady"
+  },
   "fake_gurus": {
    "/H6_1/David Hickson/h21/luck_percentile_hits": "within luck",
    "/H6_1/David Hickson/h63/luck_percentile_hits": "within luck",
@@ -256,18 +263,15 @@
    "noaa_oni.txt",
    "nsei_2007_daily.csv",
    "shiller_ie_data.xls",
+   "shillerdata.html",
    "silso_monthly.csv",
+   "wb_commodity_markets.html",
    "wb_pinksheet.xlsx"
   ],
   "a2_economic": [
-   "oecd_ip_can.json",
-   "oecd_ip_deu.json",
-   "oecd_ip_fra.json",
-   "oecd_ip_gbr.json",
-   "oecd_ip_ita.json",
-   "oecd_ip_jpn.json",
-   "oecd_ip_usa.json",
-   "shiller_ie_data.xls"
+   "oecd_ip_sdmx.csv",
+   "shiller_ie_data.xls",
+   "shillerdata.html"
   ],
   "a3_credit": [
    "bis_gap_all.csv",
@@ -278,6 +282,7 @@
    "dx-y_nyb_1950_daily.csv",
    "irx_1950_daily.csv",
    "shiller_ie_data.xls",
+   "shillerdata.html",
    "tnx_1950_daily.csv"
   ],
   "a5_market": [
@@ -286,20 +291,24 @@
    "gspc_2018_daily.csv",
    "nsei_2000_daily.csv",
    "nsei_2007_daily.csv",
-   "shiller_ie_data.xls"
+   "shiller_ie_data.xls",
+   "shillerdata.html"
   ],
   "a6_sentiment": [
    "gspc_1990_daily.csv",
    "indiavix_2008_daily.csv",
    "nsei_2007_daily.csv",
    "shiller_ie_data.xls",
+   "shillerdata.html",
    "vix_1990_daily.csv"
   ],
   "a7_sectors": [
-   "oecd_ip_usa.json",
+   "oecd_ip_sdmx.csv",
    "shiller_home.xls",
    "shiller_ie_data.xls",
+   "shillerdata.html",
    "spy_1998_daily.csv",
+   "wb_commodity_markets.html",
    "wb_pinksheet.xlsx",
    "xlb_1998_daily.csv",
    "xle_1998_daily.csv",
@@ -347,6 +356,13 @@
    "ohlcv_bsesn.csv",
    "ohlcv_gspc.csv",
    "ohlcv_nsei.csv"
+  ],
+  "fade_check": [
+   "ohlcv_bsesn.csv",
+   "ohlcv_gspc.csv",
+   "ohlcv_indiavix.csv",
+   "shiller_ie_data.xls",
+   "shillerdata.html"
   ],
   "fake_gurus": [
    "ephemeris_daily.csv",
