@@ -1,13 +1,18 @@
 """Fetchers for every dataset the areas use. All downloads are cached in data/.
 
-Sources (all free, no API key):
-  Yahoo Finance chart API · Robert Shiller's Yale datasets · BIS stats API ·
-  World Bank API and Pink Sheet · Our World in Data grapher CSVs ·
-  DBnomics (OECD industrial production) · SILSO sunspots · NOAA PSL climate indices
+Sources (all free):
+  Yahoo Finance chart API · Robert Shiller's datasets (shillerdata.com) · BIS stats API ·
+  World Bank API and Pink Sheet · Our World in Data grapher CSVs · OECD SDMX API (industrial production) ·
+  SILSO sunspots · NOAA PSL climate indices · FRED API (US M2, credit spreads; only with FRED_API_KEY set)
+
+Shiller's and the World Bank's files move to a new address with each update, so their fetchers read the current
+link from the official page and fall back to the last known address.
 """
 import csv
 import io
 import json
+import os
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -15,6 +20,7 @@ import urllib.request
 import numpy as np
 import pandas as pd
 
+from . import provenance
 from .data import DATA_DIR, fetch_daily
 
 UA = {"User-Agent": "Mozilla/5.0"}
@@ -34,18 +40,36 @@ def _get(url: str, name: str, max_age: float = 7 * DAY) -> bytes:
     DATA_DIR.mkdir(exist_ok=True)
     path = DATA_DIR / name
     if path.exists() and not REFRESH and time.time() - path.stat().st_mtime < max_age:
-        return path.read_bytes()
+        body = path.read_bytes()
+        provenance.note_read(path, body)
+        return body
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
             body = r.read()
         if not body:
             raise ValueError("empty response")
         path.write_bytes(body)
+        provenance.record(path, url, body)
         return body
     except Exception:
         if path.exists():  # stale cache beats nothing
-            return path.read_bytes()
+            body = path.read_bytes()
+            provenance.note_read(path, body)
+            return body
         raise
+
+
+def _find_link(page: str, pattern: str, name: str, fallback: str) -> str:
+    """The current download address on an official page (cached a week); `fallback` if the page can't be read."""
+    try:
+        html = _get(page, name).decode("utf-8", "replace")
+        m = re.search(pattern, html)
+        if m:
+            url = m.group(0).replace("&amp;", "&")
+            return "https:" + url if url.startswith("//") else url
+    except Exception:
+        pass
+    return fallback
 
 
 # ------------------------------------------------------------------ Yahoo
@@ -66,7 +90,9 @@ def yahoo_monthly(symbol: str, start: str = "1950-01-01") -> pd.Series:
 
 def shiller_monthly() -> pd.DataFrame:
     """US stocks, CPI and rates monthly since 1871 (Shiller, ie_data.xls)."""
-    _get("http://www.econ.yale.edu/~shiller/data/ie_data.xls", "shiller_ie_data.xls", 30 * DAY)
+    url = _find_link("https://shillerdata.com/", r"//img1\.wsimg\.com/[^\"']*/ie_data\.xls[^\"']*", "shillerdata.html",
+                     "http://www.econ.yale.edu/~shiller/data/ie_data.xls")
+    _get(url, "shiller_ie_data.xls", 30 * DAY)
     d = pd.read_excel(DATA_DIR / "shiller_ie_data.xls", sheet_name="Data", header=None, skiprows=8)
     d = d.iloc[:, [0, 1, 2, 3, 4, 6, 7, 9]]
     d.columns = ["date", "price", "div", "earn", "cpi", "gs10", "real_price", "real_tr"]
@@ -85,7 +111,9 @@ def shiller_monthly() -> pd.DataFrame:
 
 def shiller_home_annual() -> pd.DataFrame:
     """US real home price index since 1890, annual (Shiller, Fig3-1.xls)."""
-    _get("http://www.econ.yale.edu/~shiller/data/Fig3-1.xls", "shiller_home.xls", 30 * DAY)
+    url = _find_link("https://shillerdata.com/", r"//img1\.wsimg\.com/[^\"']*/Fig3-1[^\"']*\.xls[^\"']*", "shillerdata.html",
+                     "http://www.econ.yale.edu/~shiller/data/Fig3-1.xls")
+    _get(url, "shiller_home.xls", 30 * DAY)
     d = pd.read_excel(DATA_DIR / "shiller_home.xls", header=None, skiprows=7)
     s = pd.DataFrame({"t": pd.to_numeric(d[0], errors="coerce"), "real_home": pd.to_numeric(d[1], errors="coerce")}).dropna()
     s["year"] = np.floor(s["t"]).astype(int)
@@ -122,8 +150,10 @@ def worldbank(indicator: str, countries=("USA", "IND", "JPN", "CHN")) -> pd.Data
 
 def pinksheet_indices() -> pd.DataFrame:
     """World Bank commodity price indices, nominal USD, monthly since 1960."""
-    _get("https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx",
-         "wb_pinksheet.xlsx", 30 * DAY)
+    url = _find_link("https://www.worldbank.org/en/research/commodity-markets",
+                     r"https://thedocs\.worldbank\.org/[^\"']*CMO-Historical-Data-Monthly\.xlsx", "wb_commodity_markets.html",
+                     "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx")
+    _get(url, "wb_pinksheet.xlsx", 30 * DAY)
     d = pd.read_excel(DATA_DIR / "wb_pinksheet.xlsx", sheet_name="Monthly Indices", header=None)
     labels = {}
     for c in range(1, d.shape[1]):
@@ -146,21 +176,52 @@ def owid(slug: str) -> pd.DataFrame:
     return df
 
 
-# --------------------------------------------------------------- DBnomics
+# -------------------------------------------------------------------- OECD
+
+OECD_IP = ("USA", "JPN", "DEU", "GBR", "FRA", "ITA", "CAN")
+
 
 def oecd_ip_us() -> pd.Series:
-    """US industrial production index, monthly since 1919 (OECD via DBnomics)."""
+    """US industrial production index, monthly since 1919 (OECD)."""
     return oecd_ip("USA")
 
 
 def oecd_ip(country: str) -> pd.Series:
-    """Industrial production index, monthly (OECD via DBnomics). country = ISO3, e.g. 'JPN'."""
-    raw = _get(f"https://api.db.nomics.world/v22/series/OECD/DP_LIVE/{country}.INDPROD.TOT.IDX2015.M?observations=1&format=json",
-               f"oecd_ip_{country.lower()}.json")
-    doc = json.loads(raw)["series"]["docs"][0]
-    s = pd.Series(doc["value"], index=pd.to_datetime(doc["period"]), dtype=float)
-    s = s.replace("NA", np.nan).dropna()
+    """Industrial production (total industry, volume index 2015=100, seasonally adjusted), monthly, from OECD's
+    SDMX API. It replaces the DBnomics copy of OECD DP_LIVE, which stopped in late 2023; the two agree closely
+    (monthly growth correlation 0.98-0.9998 over the overlap). country = ISO3, e.g. 'JPN'."""
+    group = OECD_IP if country in OECD_IP else (country,)
+    raw = _get("https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_INDSERV,/"
+               f"{'+'.join(group)}.M.PRVM.IX.BTE.Y...?dimensionAtObservation=AllDimensions&format=csvfile",
+               "oecd_ip_sdmx.csv" if group == OECD_IP else f"oecd_ip_sdmx_{country.lower()}.csv")
+    df = pd.read_csv(io.BytesIO(raw))
+    df = df[df["REF_AREA"] == country]
+    s = pd.Series(pd.to_numeric(df["OBS_VALUE"], errors="coerce").values,
+                  index=pd.to_datetime(df["TIME_PERIOD"], format="%Y-%m"), dtype=float).sort_index().dropna()
+    if s.empty:
+        raise ValueError(f"OECD industrial production: no data for {country}")
     _log(f"OECD industrial production {country}", s.index[-1])
+    return s
+
+
+# -------------------------------------------------------------------- FRED
+
+class NoKey(LookupError):
+    """FRED_API_KEY isn't set: callers skip the series."""
+
+
+def fred(series_id: str) -> pd.Series:
+    """A FRED series through the official API. Needs FRED_API_KEY (a free key; in GitHub Actions, the repo secret of
+    that name). The key is never written to the cache, file names or the provenance ledger."""
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    name = f"fred_{series_id.lower()}.json"
+    if not key and not (DATA_DIR / name).exists():
+        raise NoKey(f"FRED_API_KEY not set: skipping {series_id}")
+    url = (f"https://api.stlouisfed.org/fred/series/observations?series_id={urllib.parse.quote(series_id)}"
+           f"&file_type=json&api_key={urllib.parse.quote(key)}")
+    obs = json.loads(_get(url, name))["observations"]
+    s = pd.Series({pd.Timestamp(o["date"]): float(o["value"]) for o in obs if o["value"] not in (".", "")}).sort_index()
+    _log(f"FRED {series_id}", s.index[-1])
     return s
 
 

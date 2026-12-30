@@ -20,6 +20,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from cycles import provenance  # noqa: E402
 from cycles.sources import yahoo_daily  # noqa: E402
 
 OUT = ROOT / "data" / "nse_participant_oi.csv"
@@ -77,6 +78,7 @@ def main() -> None:
                     pd.concat([have, *got]).sort_values(["date", "party"]).to_csv(OUT, index=False)
     out = pd.concat([have, *got]).drop_duplicates(["date", "party"]).sort_values(["date", "party"])
     out.to_csv(OUT, index=False)
+    provenance.record(OUT, URL.format("<ddmmyyyy>"))
     print(f"saved {out['date'].nunique()} days to {OUT}; {len(miss)} days had no file: {miss[:15]}")
 
 

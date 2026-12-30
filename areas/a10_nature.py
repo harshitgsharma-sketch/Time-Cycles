@@ -131,8 +131,8 @@ def build():
                 [P.bars([str(k) + ("+" if k == 10 else "") for k in range(11)], observed.tolist(), "Recession starts", "--accent-2"),
                  P.line([str(k) + ("+" if k == 10 else "") for k in range(11)], P.ys(expected, 2), "Expected if unrelated", "--ink", 2, dash="dash")],
                 {"xaxis": {"title": {"text": "years since solar minimum"}}, "yaxis": {"title": {"text": "count"}}}),
-        P.chart("El Niño, La Niña and farm prices", f"Change in the World Bank agriculture price index over the calendar year after each December ENSO reading, 1960–2024. "
-                f"p = {p_enso:.2f}{' — a real difference' if p_enso < 0.05 else ' — could be chance'}.",
+        P.chart("El Niño, La Niña and farm prices", f"Change in the World Bank agriculture price index over the calendar year after each December ENSO reading, {agri_ret.index[0].year}–{agri_ret.index[-1].year}. "
+                f"p = {p_enso:.2f}{' before correcting for the five link tests' if p_enso < 0.05 else ' — could be chance'}.",
                 [P.bars([f"{k} (n={int(enso_g.count().get(k, 0))})" for k in enso_order], P.ys(enso_g.mean().reindex(enso_order).values, 1), "Avg change %", ["--accent", "--muted", "--bad"],
                         err=P.ys(enso_g.sem().reindex(enso_order).values, 1),
                         )],

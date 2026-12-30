@@ -1,1 +1,2 @@
 pytest>=8
+opentimestamps>=0.4

@@ -5,6 +5,7 @@ NSE's close-only file (data/nse/nifty50_close_daily.csv) stays the main price se
     .venv/bin/python research/fetch_nifty_ohlc.py   -> data/nse/nifty50_ohlc_yahoo.csv
 """
 import json
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -12,6 +13,8 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from cycles import provenance  # noqa: E402
 
 
 def main():
@@ -26,6 +29,7 @@ def main():
     df = df[~df.index.duplicated(keep="last")].sort_index()
     df.index.name = "date"
     df.round(2).to_csv(ROOT / "data" / "nse" / "nifty50_ohlc_yahoo.csv")
+    provenance.record(ROOT / "data" / "nse" / "nifty50_ohlc_yahoo.csv", url)
     print(f"{df.index[0]:%Y-%m-%d} .. {df.index[-1]:%Y-%m-%d}  {len(df)} days")
 
 

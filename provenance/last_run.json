@@ -1,0 +1,349 @@
+{
+ "generated": "2026-12-30 04:22 UTC",
+ "areas": {
+  "a1": [],
+  "a2": [
+   {
+    "file": "oecd_ip_sdmx.csv",
+    "sha256": "7b13097f2954c1bcdc9d917d7be0fc6b0d2982d3275f714399fd8fd585814cd3",
+    "recorded": true
+   },
+   {
+    "file": "shiller_ie_data.xls",
+    "sha256": "fff204626299078fb5ddfa31272739579de493f8e8a68efdf2ebcdc33578f447",
+    "recorded": true
+   },
+   {
+    "file": "shillerdata.html",
+    "sha256": "42e93ef2fd50428e016b28e5ad3ca4a459f3871c649f594afff3c77888a15390",
+    "recorded": true
+   }
+  ],
+  "a3": [
+   {
+    "file": "bis_gap_all.csv",
+    "sha256": "2a77ae96bf3c4966ebf1f78c0a7df9fa6bb95293e63060ab6499c804324dfc51",
+    "recorded": false
+   },
+   {
+    "file": "bis_tc.csv",
+    "sha256": "0b4c95e2d7a177cfc492df33e7d60ecc4577c35ce34346f79982e17a3ead2841",
+    "recorded": false
+   }
+  ],
+  "a4": [
+   {
+    "file": "bis_cbpol.csv",
+    "sha256": "9a9dfaa17ee0ee13601b19cc7fa8103ecaaec10c66c8427f6ad5b3ab726a9e1c",
+    "recorded": false
+   },
+   {
+    "file": "dx-y_nyb_1950_daily.csv",
+    "sha256": "d53da0d30adc27200e8236056ce5c287d5ab1735fb0c0d97eafda0ee72f2aeb9",
+    "recorded": true
+   },
+   {
+    "file": "irx_1950_daily.csv",
+    "sha256": "2d6bf642e1263a83ffd3ec271f14466b54b5a748eb96c938c7d5ed6cc246ba78",
+    "recorded": true
+   },
+   {
+    "file": "shiller_ie_data.xls",
+    "sha256": "fff204626299078fb5ddfa31272739579de493f8e8a68efdf2ebcdc33578f447",
+    "recorded": true
+   },
+   {
+    "file": "shillerdata.html",
+    "sha256": "42e93ef2fd50428e016b28e5ad3ca4a459f3871c649f594afff3c77888a15390",
+    "recorded": true
+   },
+   {
+    "file": "tnx_1950_daily.csv",
+    "sha256": "eb425e211a2f417723d3df751d460bf15d5e5aa7914910091f9ab2945ee45473",
+    "recorded": true
+   }
+  ],
+  "a5": [
+   {
+    "file": "gspc_1950_daily.csv",
+    "sha256": "87938fb923ab26200472c4818a358f05d84dd918ee9c039f5bbea75de19b37be",
+    "recorded": true
+   },
+   {
+    "file": "gspc_2000_daily.csv",
+    "sha256": "6588f4cf30c947940655ba0c4f43c8f8d90aee5c4b0796a98f67054520988be6",
+    "recorded": true
+   },
+   {
+    "file": "gspc_2018_daily.csv",
+    "sha256": "0d6775ad826c65360ca7e220ed6c16a4e4e502ab4d54965b86b052d655987fe4",
+    "recorded": true
+   },
+   {
+    "file": "nsei_2000_daily.csv",
+    "sha256": "a1300ed70cd3b32cbe0ddf6a29ea44755b5ac5e9f768b6cc1451a3e7e9fc61f2",
+    "recorded": true
+   },
+   {
+    "file": "nsei_2007_daily.csv",
+    "sha256": "a1300ed70cd3b32cbe0ddf6a29ea44755b5ac5e9f768b6cc1451a3e7e9fc61f2",
+    "recorded": true
+   },
+   {
+    "file": "shiller_ie_data.xls",
+    "sha256": "fff204626299078fb5ddfa31272739579de493f8e8a68efdf2ebcdc33578f447",
+    "recorded": true
+   },
+   {
+    "file": "shillerdata.html",
+    "sha256": "42e93ef2fd50428e016b28e5ad3ca4a459f3871c649f594afff3c77888a15390",
+    "recorded": true
+   }
+  ],
+  "a6": [
+   {
+    "file": "gspc_1990_daily.csv",
+    "sha256": "cfed5c120f1b2788e5137a2ac8de97d9c74d6a2c424270d179ccce5238d53e43",
+    "recorded": true
+   },
+   {
+    "file": "indiavix_2008_daily.csv",
+    "sha256": "a401f328cfb08a99ee3821bce2bc9f19d9b78911aaf1f028c637aaf06f273c01",
+    "recorded": true
+   },
+   {
+    "file": "nsei_2007_daily.csv",
+    "sha256": "a1300ed70cd3b32cbe0ddf6a29ea44755b5ac5e9f768b6cc1451a3e7e9fc61f2",
+    "recorded": true
+   },
+   {
+    "file": "shiller_ie_data.xls",
+    "sha256": "fff204626299078fb5ddfa31272739579de493f8e8a68efdf2ebcdc33578f447",
+    "recorded": true
+   },
+   {
+    "file": "shillerdata.html",
+    "sha256": "42e93ef2fd50428e016b28e5ad3ca4a459f3871c649f594afff3c77888a15390",
+    "recorded": true
+   },
+   {
+    "file": "vix_1990_daily.csv",
+    "sha256": "8b8a462411ec069d296c00ea0c635a00608a0f3b4f8b3d677f814d3424d4e8a1",
+    "recorded": true
+   }
+  ],
+  "a7": [
+   {
+    "file": "oecd_ip_sdmx.csv",
+    "sha256": "7b13097f2954c1bcdc9d917d7be0fc6b0d2982d3275f714399fd8fd585814cd3",
+    "recorded": true
+   },
+   {
+    "file": "shiller_home.xls",
+    "sha256": "5e5d5ae8930e217e143863c983c70ce3407c4d87a3085effcce267bd8f3d33ed",
+    "recorded": true
+   },
+   {
+    "file": "shiller_ie_data.xls",
+    "sha256": "fff204626299078fb5ddfa31272739579de493f8e8a68efdf2ebcdc33578f447",
+    "recorded": true
+   },
+   {
+    "file": "shillerdata.html",
+    "sha256": "42e93ef2fd50428e016b28e5ad3ca4a459f3871c649f594afff3c77888a15390",
+    "recorded": true
+   },
+   {
+    "file": "spy_1998_daily.csv",
+    "sha256": "fbb8db0b3365c253a204e3c4c35b38c841fcae7ee68504db06b54162a502507c",
+    "recorded": true
+   },
+   {
+    "file": "wb_commodity_markets.html",
+    "sha256": "edd8ddb117a3cc2bbe09db433e5d7c01f9a1c9f5a686e88c6491775281cd2c1b",
+    "recorded": true
+   },
+   {
+    "file": "wb_pinksheet.xlsx",
+    "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+    "recorded": true
+   },
+   {
+    "file": "xlb_1998_daily.csv",
+    "sha256": "1c6e775c353610d0a8f18b0f1826106e66553f7b69f0c212039bc5bc9cb87370",
+    "recorded": true
+   },
+   {
+    "file": "xle_1998_daily.csv",
+    "sha256": "22725b28a5026e2dc1249fe83302d6c3f175d32c8ac64a77e46362fd8ec201fc",
+    "recorded": true
+   },
+   {
+    "file": "xlf_1998_daily.csv",
+    "sha256": "95a0998923983e4de935890359aad6e767bd48d3f125630a2dfc3096b17f90a8",
+    "recorded": true
+   },
+   {
+    "file": "xli_1998_daily.csv",
+    "sha256": "07fb138c8a1cffe2c1e7ff76fcb57d6d97ee887e4e99afccb51299dc340ca6d1",
+    "recorded": true
+   },
+   {
+    "file": "xlk_1998_daily.csv",
+    "sha256": "ca7e67f1869fa29420b979529fea8726f3703c247f2721d0ed24d09ecd7a7f65",
+    "recorded": true
+   },
+   {
+    "file": "xlp_1998_daily.csv",
+    "sha256": "e0ce268fa3ee9bbf567c38fe1f59d8af9eb6197c21ac5cd93330086377e97c00",
+    "recorded": true
+   },
+   {
+    "file": "xlu_1998_daily.csv",
+    "sha256": "ee8d65b8e2119e311e1af04f800fc985c412c9271856b9e53ccadbf3ecf92408",
+    "recorded": true
+   },
+   {
+    "file": "xlv_1998_daily.csv",
+    "sha256": "bad68ea6952a6fdf2799cfc93f21f63bf37656f114f81dd7fccdd051f9544b3f",
+    "recorded": true
+   },
+   {
+    "file": "xly_1998_daily.csv",
+    "sha256": "a90b3d149f75dab09f1f6d15294e6393abc0d26de2a9a54b952ee2956e385d4d",
+    "recorded": true
+   }
+  ],
+  "a8": [
+   {
+    "file": "000001_ss_1960_daily.csv",
+    "sha256": "252b5152a90f827eaf58102e0af9b699bd5f9592b9f916f1f960a3f1d4851b4b",
+    "recorded": true
+   },
+   {
+    "file": "bsesn_1960_daily.csv",
+    "sha256": "bbd2a2d4e5500c381e819a884cb895b624e92b9ca1d7f9eb04d50cdc764c6f0a",
+    "recorded": true
+   },
+   {
+    "file": "fchi_1960_daily.csv",
+    "sha256": "9c9ba12350fa34fe99507567b2699212ec51f4b5ba453091768531dc2db415e0",
+    "recorded": true
+   },
+   {
+    "file": "ftse_1960_daily.csv",
+    "sha256": "449bc305a233f2a0b5003fc7abb660a4a27ea49325e882f2ecfc7234cb0b1372",
+    "recorded": true
+   },
+   {
+    "file": "gdaxi_1960_daily.csv",
+    "sha256": "f4800429f7810259e9cb8aba835889d233cbf2b7f0c8139f46c04d6d44efb22d",
+    "recorded": true
+   },
+   {
+    "file": "gspc_1960_daily.csv",
+    "sha256": "04d6ec1ec8847d929b7aefd474ab0855972f934389e6feabfb02347493d1fe48",
+    "recorded": true
+   },
+   {
+    "file": "ks11_1960_daily.csv",
+    "sha256": "803386839339bc910c45e2e221d3d5720fc05a6bd87eda920b0595246410db2e",
+    "recorded": true
+   },
+   {
+    "file": "n225_1960_daily.csv",
+    "sha256": "69757ff1559e777c33242b6b75da11a6716c6c10f74c1a7a46d496cf074c0560",
+    "recorded": true
+   },
+   {
+    "file": "wb_FP.CPI.TOTL_USA-JPN-CHN-IND-DEU-GBR-FRA-KOR.json",
+    "sha256": "68a4393a377aaaf033c2b1c106a8c2da6db193be8726a38881b15158451b3d19",
+    "recorded": true
+   },
+   {
+    "file": "wb_SP.POP.1564.TO.ZS_USA-JPN-CHN-IND-DEU-GBR-FRA-KOR.json",
+    "sha256": "224a14413a71e24b3f0e3ac62a1cf85c96f0bc1d235c08e21c225f9f6d8b230e",
+    "recorded": true
+   },
+   {
+    "file": "wb_SP.POP.4549.FE_USA-JPN-CHN-IND-DEU-GBR-FRA-KOR.json",
+    "sha256": "7801e9a37ddea02bd331aea2b4617b3a4c5202b66b9201c621c55db01adbac9e",
+    "recorded": true
+   },
+   {
+    "file": "wb_SP.POP.4549.MA_USA-JPN-CHN-IND-DEU-GBR-FRA-KOR.json",
+    "sha256": "e9142bff2447e0db5c3f8fb0bdfd5c9c6faae08cd8e52ac9ab37b0b1c028cf44",
+    "recorded": true
+   },
+   {
+    "file": "wb_SP.POP.TOTL_USA-JPN-CHN-IND-DEU-GBR-FRA-KOR.json",
+    "sha256": "c27f9426fee44e97bde01e97f64ded45ffb418ca415bcb850ee055ee27d71296",
+    "recorded": true
+   }
+  ],
+  "a9": [
+   {
+    "file": "owid_deaths-in-wars-project-mars.csv",
+    "sha256": "a1b63f739dc4f800458fb41557cba517343a77a7dfae7c8c502012758d26b2c5",
+    "recorded": true
+   },
+   {
+    "file": "owid_gdp-maddison-project-database.csv",
+    "sha256": "e3bc6e72dc11e75dcb93f4354d76ced7eae6c367fb56ed8b6bfccec92d857b9d",
+    "recorded": true
+   },
+   {
+    "file": "owid_population-long-run-with-projections.csv",
+    "sha256": "607ea0e254508c342a38ce158d6d97efa5739474b3d43ef38625815a98cbac09",
+    "recorded": true
+   }
+  ],
+  "a10": [
+   {
+    "file": "gspc_1950_daily.csv",
+    "sha256": "87938fb923ab26200472c4818a358f05d84dd918ee9c039f5bbea75de19b37be",
+    "recorded": true
+   },
+   {
+    "file": "noaa_amo.txt",
+    "sha256": "9bf4d13f5c695ed96ac1bfcca60d1a7fcf5cf0e7586cbb39a6734e5c42111eab",
+    "recorded": true
+   },
+   {
+    "file": "noaa_oni.txt",
+    "sha256": "1905bedfa3bf25b1d851629fac32797fa5882610cb13f8b1da5b5f71b0a0b23e",
+    "recorded": true
+   },
+   {
+    "file": "nsei_2007_daily.csv",
+    "sha256": "a1300ed70cd3b32cbe0ddf6a29ea44755b5ac5e9f768b6cc1451a3e7e9fc61f2",
+    "recorded": true
+   },
+   {
+    "file": "shiller_ie_data.xls",
+    "sha256": "fff204626299078fb5ddfa31272739579de493f8e8a68efdf2ebcdc33578f447",
+    "recorded": true
+   },
+   {
+    "file": "shillerdata.html",
+    "sha256": "42e93ef2fd50428e016b28e5ad3ca4a459f3871c649f594afff3c77888a15390",
+    "recorded": true
+   },
+   {
+    "file": "silso_monthly.csv",
+    "sha256": "89f7a2e6044d4b5f50d1d5fad1a0987d971b3bef5861b8244586319d5bfc1e79",
+    "recorded": true
+   },
+   {
+    "file": "wb_commodity_markets.html",
+    "sha256": "edd8ddb117a3cc2bbe09db433e5d7c01f9a1c9f5a686e88c6491775281cd2c1b",
+    "recorded": true
+   },
+   {
+    "file": "wb_pinksheet.xlsx",
+    "sha256": "d7a0549513bec7dc4e3d86973f9ff723082cfd045b2c4a3283b6a4088ecc4e14",
+    "recorded": true
+   }
+  ]
+ }
+}

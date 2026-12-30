@@ -1,4 +1,4 @@
-# Run the test suite: statistics checks, the forward ledger's seal, and the golden verdicts
+# Run the test suite: statistics checks, the forward ledger's seal, provenance, and the golden verdicts
 # (every area and eight pre-registered studies re-run offline on tests/fixtures/, ~7 min).
 # Tests never download anything: tests/conftest.py blocks connections to other hosts.
 #
@@ -30,4 +30,15 @@ jobs:
             requirements.txt
             requirements-dev.txt
       - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Append-only files only grew
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --depth=1 origin "$BASE"
+          for f in research/ledger/predictions.jsonl provenance/downloads.jsonl; do
+            git show "$BASE:$f" > "$RUNNER_TEMP/base.jsonl" 2>/dev/null || : > "$RUNNER_TEMP/base.jsonl"
+            [ -f "$f" ] || continue
+            python -m cycles.provenance append-only "$RUNNER_TEMP/base.jsonl" "$f"
+          done
       - run: pytest -q tests

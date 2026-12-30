@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from . import provenance
+
 MARKETS = {
     "nifty": {"symbol": "^NSEI", "name": "Nifty 50"},
     "spx": {"symbol": "^GSPC", "name": "S&P 500"},
@@ -22,6 +24,7 @@ def fetch_daily(symbol: str, start: str = "2000-01-01", refresh: bool = False) -
     safe = symbol.strip("^").lower().replace("=", "_").replace(".", "_")
     cache = DATA_DIR / f"{safe}_{start[:4]}_daily.csv"
     if cache.exists() and not refresh and time.time() - cache.stat().st_mtime < CACHE_MAX_AGE:
+        provenance.note_read(cache)
         return pd.read_csv(cache, parse_dates=["date"], index_col="date")["close"]
 
     p1 = int(pd.Timestamp(start).timestamp())
@@ -47,4 +50,5 @@ def fetch_daily(symbol: str, start: str = "2000-01-01", refresh: bool = False) -
     close = close.dropna()
     close = close[~close.index.duplicated(keep="last")].sort_index()
     close.to_frame().to_csv(cache)
+    provenance.record(cache, url)
     return close
