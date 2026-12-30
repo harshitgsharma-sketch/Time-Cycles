@@ -7,6 +7,9 @@
 # One-time setup: repo Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
 name: Publish dashboard
 
+# Nothing is published unless the test suite passes (the `tests` job runs tests.yml first).
+# feat/market-cycle-dashboard is the repo's default branch and, today, the only one that publishes:
+# there is no `main` yet. Keep both until the default branch is renamed to main, then drop the feature name.
 on:
   push:
     branches: [main, feat/market-cycle-dashboard]
@@ -23,7 +26,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
   build:
+    needs: tests
     runs-on: ubuntu-latest
     outputs:
       artifact: ${{ steps.name.outputs.artifact }}

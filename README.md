@@ -27,12 +27,18 @@ python3 -m http.server 8777 --directory dashboard
 
 Open http://localhost:8777. Downloads are cached in `data/` (not committed). A full run takes about a minute.
 
-Tests for the statistics:
+## Tests and CI
 
 ```bash
 .venv/bin/pip install -r requirements-dev.txt
-.venv/bin/python -m pytest -q tests
+.venv/bin/python -m pytest -q tests                 # everything, about 7 minutes
+.venv/bin/python -m pytest -q tests -m "not slow"   # the quick checks only, under a minute
 ```
+
+- `tests/test_stats.py`, `test_court.py`, `test_ledger.py`: the statistics, the Cycle Court and the sealed forward ledger.
+- `tests/test_golden_verdicts.py`: re-runs all ten areas and eight pre-registered studies offline on frozen data (`tests/fixtures/area_data.tar.xz`) and fails if any verdict changes from `tests/fixtures/golden_verdicts.json`. If a change is meant to move a verdict, rebuild with `.venv/bin/python tests/fixtures/make_fixtures.py` and say in the commit which verdicts moved.
+- Tests never download anything: `tests/conftest.py` blocks connections to other hosts.
+- GitHub Actions runs the suite on Python 3.12 for every push and pull request (`.github/workflows/tests.yml`). The Pages workflow runs the same tests first and publishes only if they pass.
 
 ## Publish it
 
@@ -41,7 +47,7 @@ Tests for the statistics:
 GitHub Pages, using the included workflow `.github/workflows/pages.yml`:
 
 1. One time: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Push to `main` or `feat/market-cycle-dashboard` (or run **Actions → Publish dashboard → Run workflow**).
+2. Push to `main` or `feat/market-cycle-dashboard` (or run **Actions → Publish dashboard → Run workflow**). The tests run first; a failing test stops the publish.
 3. The site appears at https://harshitgsharma-sketch.github.io/Time-Cycles/
 
 The same workflow also publishes **Period Patterns** (`period-patterns/`), a separate dashboard of week-to-week, month-to-month, quarter-to-quarter and year-to-year patterns in the Nifty 50 and five stocks. It appears at https://harshitgsharma-sketch.github.io/Time-Cycles/period-patterns/, with no links to or from Time Cycles. To refresh it, run `research/period_patterns.py`, then `research/build_period_dashboard.py`, and commit `period-patterns/data.js` (see [period-patterns/README.md](period-patterns/README.md)).
@@ -77,7 +83,7 @@ See [IMPROVEMENTS.md](IMPROVEMENTS.md) for the critical review: 10 improvements 
 - `areas/aN_*.py`: one module per area, each returning its page, plain-language takeaway, claims and current readings
 - `run.py`: runs all areas and writes the hub
 - `dashboard/`: the static site; `assets/render.js` (shared template, meters, glossary, freshness), `assets/glossary.js`, `data/hub.js` (all claims and readings)
-- `tests/`: checks for the statistics
+- `tests/`: checks for the statistics, the ledger and the golden verdicts; `tests/fixtures/` holds the frozen data
 
 ## Known gaps
 
