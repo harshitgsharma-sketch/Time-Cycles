@@ -239,13 +239,23 @@ def slug(text):
 
 # ------------------------------------------------------------------- write
 
+def _short(x: float):
+    """Exported numbers keep 6 significant digits (2 decimals at 100,000 and above): enough for any chart or table,
+    and it trims the page data the browser downloads (T10)."""
+    if not math.isfinite(x):
+        return None
+    if x == 0 or abs(x) >= 1e5:
+        return round(x, 2)
+    return float(f"{x:.6g}")
+
+
 def _clean(o):
     if isinstance(o, dict):
         return {k: _clean(v) for k, v in o.items()}
     if isinstance(o, (list, tuple)):
         return [_clean(v) for v in o]
     if isinstance(o, (np.floating, float)):
-        return None if not math.isfinite(float(o)) else round(float(o), 8)
+        return _short(float(o))
     if isinstance(o, np.integer):
         return int(o)
     if isinstance(o, np.bool_):

@@ -84,6 +84,19 @@ def _replication(claims):
         c["evidence"] = f"{c.get('evidence') or ''} Elsewhere: {s['verdict']} ({how}; research/REPLICATION.md).".strip()
 
 
+def _write_guide(generated):
+    """B6: the numbers the Indian-investor guide and its calculator quote, from the pre-registered survivor study (#4)."""
+    f = page.OUT_DIR.parents[1] / "research" / "out" / "survivor_stack.json"
+    if not f.exists():
+        return
+    n = json.loads(f.read_text())["nifty"]
+    keep = ("cagr", "vol", "max_dd", "terminal_x", "turnover_per_year", "time_in_market", "cost_per_year")
+    data = {"generated": generated, "market": n.get("market", "Nifty 50"), "from": n["from"], "to": n["to"],
+            "strategies": {k: {m: v[m] for m in keep if m in v} for k, v in n["strategies"].items()},
+            "tax": n["H4_4_tax"]}
+    (page.OUT_DIR / "guide.js").write_text("window.GUIDE = " + json.dumps(data, separators=(",", ":")) + ";\n")
+
+
 def main():
     refresh = "--refresh" in sys.argv
     sources.REFRESH = refresh
@@ -140,6 +153,7 @@ def main():
 
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     page.write_hub(sorted(cards, key=lambda c: c["num"]), generated, claims, now, HISTORY)
+    _write_guide(generated)
     provenance.write_last_run(inputs, generated)  # which cached files (by SHA-256) each area's verdicts came from
     lab_page.write()  # New tests page, upcoming events
     print(f"{len(claims)} claims, {len(now)} current readings → dashboard/data/hub.js")

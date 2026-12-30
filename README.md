@@ -44,6 +44,7 @@ Check them with `.venv/bin/python -m cycles.provenance verify` (the chain) and `
 ```
 
 - `tests/test_stats.py`, `test_court.py`, `test_ledger.py`, `test_ledger_stamps.py`: the statistics, the Cycle Court, the sealed forward ledger and its public timestamps.
+- `tests/test_site.py`, `test_guide_calc.py`: every dashboard is published with the shared bar and the light chart bundle; the calculator's rules and its agreement with the survivor study.
 - `tests/test_provenance.py`, `test_freshness.py`, `test_fade_check.py`: the download ledger, the old-data flags, and the rule that every claim that holds up has a fade check or a stated exemption.
 - `tests/test_golden_verdicts.py`: re-runs all ten areas and eight pre-registered studies offline on frozen data (`tests/fixtures/area_data.tar.xz`) and fails if any verdict changes from `tests/fixtures/golden_verdicts.json`. If a change is meant to move a verdict, rebuild with `.venv/bin/python tests/fixtures/make_fixtures.py` and say in the commit which verdicts moved.
 - Tests never download anything: `tests/conftest.py` blocks connections to other hosts.
@@ -52,7 +53,7 @@ Check them with `.venv/bin/python -m cycles.provenance verify` (the chain) and `
 
 ## Publish it
 
-`dashboard/` is a complete static site (data files included; Plotly loads from cdnjs), so any static host can serve it as-is.
+`dashboard/` is a complete static site (data files included; Plotly's cartesian bundle loads from cdnjs), so any static host can serve it as-is. Charts are drawn as they scroll near view; if Plotly can't load (offline, blocked), each chart says so and the text, tables and verdicts still work.
 
 GitHub Pages, using the included workflow `.github/workflows/pages.yml`:
 
@@ -60,12 +61,17 @@ GitHub Pages, using the included workflow `.github/workflows/pages.yml`:
 2. Push to `main` or `feat/market-cycle-dashboard` (or run **Actions → Publish dashboard → Run workflow**). The tests run first; a failing test stops the publish.
 3. The site appears at https://harshitgsharma-sketch.github.io/Time-Cycles/
 
-The same workflow also publishes **Period Patterns** (`period-patterns/`), a separate dashboard of week-to-week, month-to-month, quarter-to-quarter and year-to-year patterns in the Nifty 50 and five stocks. It appears at https://harshitgsharma-sketch.github.io/Time-Cycles/period-patterns/, with no links to or from Time Cycles. To refresh it, run `research/period_patterns.py`, then `research/build_period_dashboard.py`, and commit `period-patterns/data.js` (see [period-patterns/README.md](period-patterns/README.md)).
+`scripts/build_site.sh` assembles what gets published: `dashboard/` at the root and each separate dashboard in its own folder, so existing links keep working. Preview it locally with `sh scripts/build_site.sh _site && python3 -m http.server 8778 --directory _site`.
 
-Three more separate dashboards are published the same way:
+**One front door.** The six separate dashboards below are listed on the home page and in the sidebar. Each loads `dashboard/assets/frontdoor.js`, a bar at the top with a way home, the other dashboards and site-wide search. Search (`dashboard/assets/search.js`) covers pages, dashboards, areas, every claim, today's readings and the glossary.
+
+The same workflow also publishes **Period Patterns** (`period-patterns/`), a separate dashboard of week-to-week, month-to-month, quarter-to-quarter and year-to-year patterns in the Nifty 50 and five stocks. It appears at https://harshitgsharma-sketch.github.io/Time-Cycles/period-patterns/. To refresh it, run `research/period_patterns.py`, then `research/build_period_dashboard.py`, and commit `period-patterns/data.js` (see [period-patterns/README.md](period-patterns/README.md)).
+
+Five more separate dashboards are published the same way:
 - **Nifty Horizons** (`nifty-horizons/`) at https://harshitgsharma-sketch.github.io/Time-Cycles/nifty-horizons/. It covers how one week, month, quarter or year relates to the next, and holding-period odds. Refresh with `research/broad_lens.py`, then `research/build_horizons_dashboard.py` (see [nifty-horizons/README.md](nifty-horizons/README.md)).
 - **Seasons and Turns** (`seasons-turns/`) at https://harshitgsharma-sketch.github.io/Time-Cycles/seasons-turns/. It covers best and worst months, weeks, quarters and years, and turning-point timing. Refresh with `research/seasons_turns.py`, `research/march_oos.py`, then `research/build_seasons_dashboard.py` (see [seasons-turns/README.md](seasons-turns/README.md)).
 - **Nifty Long Run** (`nifty-long-run/`) at https://harshitgsharma-sketch.github.io/Time-Cycles/nifty-long-run/. It tests 29 signals against the next 3–5 years; only valuation (dividend yield and P/B) survives, as a walk-forward valuation gate. Refresh with `research/fetch_nifty_ohlc.py`, `research/multi_year.py`, then `research/build_longrun_dashboard.py` (see [nifty-long-run/README.md](nifty-long-run/README.md)).
+- **Nifty Calendar** (`nifty-calendar/`) and **Stock Calendar** (`stock-calendar/`): the earlier calendar dashboards that Period Patterns replaced, now published too so old links work (see their READMEs).
 
 To refresh the numbers before publishing: `.venv/bin/python run.py --refresh`, check locally, commit `dashboard/data/`, push.
 
@@ -82,9 +88,10 @@ See [IMPROVEMENTS.md](IMPROVEMENTS.md) for the critical review: 10 improvements 
   - **check, commit, republish:** the job checks that nothing old changed, then commits and republishes.
 - **Findings** (`index.html`): every claim grouped by verdict (holds up / partly / doesn't / can't be tested), one plain sentence each
 - **Where we are now** (`now.html`): today's readings with a trust label
+- **What works for an Indian investor** (`guide.html`): the short list of findings that hold up (live verdicts), what the survivor study found tax and costs leave of timing, what doesn't work, and a calculator that compares holding an index fund with a timing strategy after trading costs, STCG/LTCG, the LTCG exemption, slab tax and cess. Every rate can be edited. Numbers come from `dashboard/data/guide.js` (written by `run.py` from `research/out/survivor_stack.json`); the calculator is `dashboard/assets/guide-calc.js`, tested in `tests/test_guide_calc.py`. Research tool, not advice.
 - **All claims** (`claims.html`): search and filter by verdict, market, time scale and area; filters live in the URL so views can be shared
 - **Cycle map** (`map.html`): every cycle on one log time scale, coloured by verdict
-- **Area pages** (`area.html?id=aN`): verdict → now → the evidence that settles it → supporting detail → method (collapsed); India/US switch; link to any chart with `#`
+- **Area pages** (`area.html?id=aN`): verdict → today at a glance (readings with trust labels, or a note when an area has none) → now → the evidence that settles it → supporting detail → method (collapsed); India/US switch; link to any chart with `#`
 - **Glossary** and **What changed & data dates** (findings history, dataset freshness)
 
 ## Layout
@@ -98,7 +105,8 @@ See [IMPROVEMENTS.md](IMPROVEMENTS.md) for the critical review: 10 improvements 
 - `cycles/history.py`: findings that changed after reviews
 - `areas/aN_*.py`: one module per area, each returning its page, plain-language takeaway, claims and current readings
 - `run.py`: runs all areas and writes the hub
-- `dashboard/`: the static site; `assets/render.js` (shared template, meters, glossary, freshness), `assets/glossary.js`, `data/hub.js` (all claims and readings)
+- `dashboard/`: the static site; `assets/render.js` (shared template, meters, glossary, freshness, lazy charts), `assets/search.js` (site search and site map), `assets/frontdoor.js` (the bar on the separate dashboards), `assets/guide-calc.js` (the tax and costs calculator), `assets/glossary.js`, `data/hub.js` (all claims and readings)
+- `scripts/build_site.sh`: assembles the published site (used by the Pages workflow)
 - `tests/`: checks for the statistics, the ledger and the golden verdicts; `tests/fixtures/` holds the frozen data
 
 ## Known gaps

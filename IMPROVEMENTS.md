@@ -27,15 +27,17 @@ Trust, evidence and usefulness of the repo as a whole (December 2026 review). Do
 | T2 | Golden verdict tests: freeze every area's claim verdicts and the pre-registered studies' calls on committed fixture data, so a refactor that flips one fails | High | ✅ |
 | T3 | Provenance ledger for downloaded series (source, date fetched, hash), and which inputs each area's verdicts came from | High | ✅ |
 | T4 | Scheduled, append-only grading of the forward ledger (weekdays, with the price file's hash in every result) | High | ✅ |
-| T5 | "Where are we now" cards on the area pages | Medium | ⏳ |
+| T5 | "Where are we now" cards on the area pages: today's readings with trust labels at the top of each area, or a note when it has none | Medium | ✅ |
 | T6 | Work through the open backlog items in this file | Medium | ⏳ |
 | T7 | One shared stats module: `research/lab.py`'s statistics moved into `cycles/stats.py` (lab re-exports them; existing functions unchanged) | Medium | ✅ |
 | T8 | Automatic fade check for every claim that holds up, or a stated exemption; a test enforces it (`research/fade_check.py`) | Medium | ✅ |
 | T9 | Publishing from `feat/market-cycle-dashboard`: kept, because it is the default branch and no `main` exists; publishing now waits for the tests | High | ✅ |
-| T10 | Cut the dashboard's page weight | Low | ⏳ |
+| T10 | Cut the dashboard's page weight: Plotly's cartesian bundle (361 KB vs 971 KB compressed), charts drawn as they near view, exported numbers to 6 significant digits (about 8% smaller data), and an offline note when charts can't load | Low | ✅ |
 | A2 | Current data: Shiller from shillerdata.com, OECD production from the SDMX API, World Bank commodities from the live link, FRED through its API when a key is set; old-data flags on verdicts | High | ✅ |
 | A3 | Public timestamps for the ledger (OpenTimestamps, with a verify command) and monthly rule-based forecasts from claims that hold up | High | ✅ |
 | A4 | Replication of 12 surviving claims in 15 more markets, pre-registered (#11), Holm across markets ([research/REPLICATION.md](research/REPLICATION.md)) | High | ✅ |
+| B5 | One front door: every dashboard published and listed, a shared bar with a way home and search on the separate dashboards, site-wide search in the sidebar, old URLs unchanged | High | ✅ |
+| B6 | "What works for an Indian investor" guide with a tax and costs calculator (research tool, not advice) | High | ✅ |
 | A5 | Rename the default branch to `main` (steps prepared in the Group A pull request; the owner does it) | Medium | ⏳ |
 
 ## Area 1 · Cycle lab

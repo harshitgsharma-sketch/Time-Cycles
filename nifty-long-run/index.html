@@ -89,7 +89,7 @@ footer p { margin: 0 0 8px; max-width: 95ch; }
     <p>Research tool, not trading advice. Rebuild: <code>research/fetch_nifty_ohlc.py</code> → <code>research/multi_year.py</code> → <code>research/build_longrun_dashboard.py</code>.</p>
   </footer>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly-cartesian.min.js"></script>
 <script src="data.js"></script>
 <script>
 (function () {
@@ -169,5 +169,6 @@ footer p { margin: 0 0 8px; max-width: 95ch; }
   requestAnimationFrame(() => draws.visible.forEach(d => d()));
 })();
 </script>
+<script src="../assets/frontdoor.js" defer></script>
 </body>
 </html>

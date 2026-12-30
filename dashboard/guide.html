@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What works for an Indian investor · Time Cycles</title>
+<link rel="stylesheet" href="assets/site.css?v=4">
+<style>
+  .lead { font-size: 17px; line-height: 1.6; max-width: 70ch; }
+  .claims-list { display: grid; gap: 8px; }
+  .calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+  @media (max-width: 860px) { .calc { grid-template-columns: 1fr; } }
+  .calc fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px 12px; margin: 0 0 12px; }
+  .calc legend { font-size: 13px; font-weight: 600; color: var(--muted); padding: 0 4px; }
+  .calc .row { display: grid; grid-template-columns: 1fr 120px; gap: 10px; align-items: center; padding: 4px 0; font-size: 14px; }
+  .calc .row span small { display: block; color: var(--muted); font-size: 12.5px; }
+  .calc input[type=number] { font: inherit; font-size: 14px; width: 100%; padding: 5px 8px; border: 1px solid var(--line-2); border-radius: 7px;
+    background: var(--card); color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+  .calc label.chk { display: flex; gap: 8px; align-items: center; font-size: 14px; padding: 4px 0; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+  .presets button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); cursor: pointer; }
+  .presets button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .out table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .out th, .out td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+  .out th:first-child, .out td:first-child { text-align: left; }
+  .big { font-size: 26px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .note { font-size: 13.5px; color: var(--muted); max-width: 72ch; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Site"></nav>
+  <div class="main">
+    <button class="menu-btn" type="button" aria-label="Open menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Menu</button>
+    <div class="wrap">
+      <header>
+        <h1>What works for an Indian investor</h1>
+        <p class="q">The short list of findings that survive fair tests, and what tax and trading costs leave of them.</p>
+      </header>
+      <p class="lead"><b>This is a research summary, not advice.</b> It says what the tests on this site found, not what you should do.
+        Your own situation and tax position matter, and the rules change. For decisions, speak to a SEBI-registered adviser.</p>
+      <p class="lead">The finding behind almost everything here: <b>most timing ideas don't beat holding a low-cost index fund</b>.
+        The few that do beat chance are small, they fade once known, and in India short-term capital gains tax takes most of what's left.</p>
+
+      <div class="group-head"><h2>What holds up</h2><span class="c">Live verdicts from the tests; click any one for the evidence.</span></div>
+      <div class="claims-list" id="works"></div>
+      <p class="note" style="margin-top:10px">The Nifty's own valuation signal (P/B and dividend yield vs the next 3–5 years) is on the
+        <a href="nifty-long-run/">Nifty Long Run</a> dashboard. It is also issued each month as a dated forecast on the <a href="ledger.html">forward ledger</a>.</p>
+
+      <div class="group-head"><h2>How to read these</h2></div>
+      <div class="card"><div class="html"><ul>
+        <li><b>Risk, not direction.</b> Budget, RBI and the day after a Fed decision bring bigger moves, and India VIX falls once the Budget is out. That helps you size positions and expect swings; it doesn't tell you which way the market goes.</li>
+        <li><b>Valuation is slow.</b> Expensive markets have given lower returns over the next 3–10 years. That's a reason to adjust how much you hold, rarely to sell everything, and it says nothing about next month.</li>
+        <li><b>Calendar effects are fading.</b> The expiry window and Halloween effects are real in history, but they have been getting weaker. India is the exception for Halloween: there it shows nothing.</li>
+        <li><b>The yield curve is a US recession warning.</b> It has a good record for the US economy, but it isn't a trading signal for Indian stocks.</li>
+      </ul></div></div>
+
+      <div class="group-head" id="tax"><h2>What tax and costs do to timing</h2><span class="c" id="tax-sub"></span></div>
+      <div class="card"><div class="tbl" style="max-height:none" id="taxtbl"></div>
+        <p class="help" style="margin-top:10px">Day by day, with dividends, interest on cash, trading costs and Indian tax (simplified: STCG 15% then 20% from 23 Jul 2024, slab 30% on dividends and interest, 12.5% LTCG at the end for holding).
+          From the pre-registered <a href="lab.html">survivor study</a>.</p></div>
+
+      <div class="group-head"><h2>What doesn't work</h2><span class="c">Popular ideas that looked no different from chance.</span></div>
+      <div class="claims-list" id="fails"></div>
+
+      <div class="group-head" id="calculator"><h2>Tax and costs calculator</h2><span class="c">Holding an index fund vs a timing strategy, after costs and tax.</span></div>
+      <div class="presets" id="presets" role="group" aria-label="Start from"></div>
+      <div class="calc">
+        <form id="f" onsubmit="return false">
+          <fieldset><legend>Money and time</legend>
+            <div class="row"><span>Amount invested (₹)</span><input type="number" id="amt" value="1000000" min="0" step="10000"></div>
+            <div class="row"><span>Years</span><input type="number" id="yrs" value="20" min="1" max="50" step="1"></div>
+          </fieldset>
+          <fieldset><legend>Market (% a year)</legend>
+            <div class="row"><span>Index price growth<small>Excluding dividends</small></span><input type="number" id="p" value="9.9" step="0.1"></div>
+            <div class="row"><span>Dividend yield</span><input type="number" id="d" value="1.3" step="0.1"></div>
+            <div class="row"><span>Cash / liquid fund yield<small>Earned while the strategy is out</small></span><input type="number" id="c" value="6.5" step="0.1"></div>
+          </fieldset>
+          <fieldset><legend>Timing strategy</legend>
+            <div class="row"><span>Return before costs and tax (% a year)<small>Including its cash interest and dividends</small></span><input type="number" id="rs" value="13.8" step="0.1"></div>
+            <div class="row"><span>Share of the time invested (%)</span><input type="number" id="f_in" value="23" min="0" max="100" step="1"></div>
+            <div class="row"><span>Round trips a year<small>One buy and one sell of the whole portfolio</small></span><input type="number" id="n" value="12" min="0" step="1"></div>
+            <div class="row"><span>Cost to buy (%)<small>Brokerage, exchange, stamp duty, GST</small></span><input type="number" id="cb" value="0.035" step="0.001"></div>
+            <div class="row"><span>Cost to sell (%)<small>Including STT</small></span><input type="number" id="cs" value="0.021" step="0.001"></div>
+          </fieldset>
+          <fieldset><legend>Tax (individual, equity funds)</legend>
+            <div class="row"><span>Short-term capital gains (%)<small>Equity held under 12 months</small></span><input type="number" id="stcg" value="20" step="0.5"></div>
+            <div class="row"><span>Long-term capital gains (%)</span><input type="number" id="ltcg" value="12.5" step="0.5"></div>
+            <div class="row"><span>LTCG exemption (₹ a year)</span><input type="number" id="ex" value="125000" step="5000"></div>
+            <div class="row"><span>Your slab rate (%)<small>On dividends and liquid-fund interest</small></span><input type="number" id="slab" value="30" step="1"></div>
+            <div class="row"><span>Cess and surcharge (%)<small>4% health and education cess; add surcharge if it applies</small></span><input type="number" id="cess" value="4" step="0.5"></div>
+            <label class="chk"><input type="checkbox" id="harvest" checked> Holder sells and rebuys each year to use the LTCG exemption</label>
+          </fieldset>
+        </form>
+        <div class="out card" aria-live="polite">
+          <div id="res"></div>
+          <p class="note" style="margin-top:12px"><b>How it works:</b> a year-by-year model, simpler than the study above.
+            The holder pays slab tax on dividends yearly and LTCG when selling at the end (harvesting tax-free gains each year if ticked).
+            The strategy's market gains are taxed as STCG every financial year, with losses carried forward. Its cash interest and dividends are taxed at your slab rate.
+            Costs are not deductible. For the tested strategies it lands within about 5% of the study's day-by-day result.</p>
+          <p class="note">Defaults: the expiry-window strategy as tested (<span id="def-src"></span>), costs from the study, and tax rates
+            from the July 2024 Budget. <b>Check current rates before relying on any of them.</b></p>
+        </div>
+      </div>
+
+      <footer id="foot">Research tool, not investment, tax or trading advice.</footer>
+    </div>
+  </div>
+</div>
+<script src="assets/glossary.js?v=2"></script>
+<script src="assets/render.js?v=5"></script>
+<script src="data/hub.js"></script>
+<script src="data/guide.js"></script>
+<script src="assets/guide-calc.js?v=1"></script>
+<script>
+shell("guide");
+const H = window.HUB, G = window.GUIDE;
+const byId = Object.fromEntries(H.claims.map(c => [c.id, c]));
+const list = (ids, el) => { document.getElementById(el).innerHTML = ids.map(i => byId[i]).filter(Boolean).map(c => claimRow(c)).join(""); };
+list(["r-voldays", "r-volcrush", "a6-cape", "r-expiry", "r-halloween", "r-fade", "a4-curve"], "works");
+list(["r-stack", "a5-oos-india", "a5-may-in", "a6-vix-in", "r-sharad", "r-famous", "r-astrocalls", "r-nakshatra", "a10-moon-in", "r-mood"], "fails");
+
+const x = v => v == null ? "–" : v.toFixed(2) + "×", pc = v => v == null ? "–" : (v >= 0 ? "+" : "") + (v * 100).toFixed(1) + " pts";
+const NAMES = { window: "Expiry window (day after expiry to 3rd trading day)", tom: "Turn of the month", day1: "Day after expiry only" };
+if (G) {
+  document.getElementById("tax-sub").textContent = `${G.market}, ${G.from.slice(0, 4)}–${G.to.slice(0, 4)}: how many times your money grew.`;
+  document.getElementById("taxtbl").innerHTML = `<table><thead><tr><th>Strategy</th><th>Before tax</th><th>Holding, before tax</th><th>After tax</th><th>Holding, after tax</th><th>Edge a year, before → after tax</th></tr></thead><tbody>` +
+    Object.entries(G.tax).map(([k, t]) => `<tr><td>${esc(NAMES[k] || k)}</td><td>${x(t.pre_tax_strategy_x)}</td><td>${x(t.pre_tax_hold_x)}</td><td><b>${x(t.after_tax_strategy_x)}</b></td><td><b>${x(t.after_tax_hold_x)}</b></td>` +
+      `<td>${pc(t.edge_pre_tax_cagr)} → ${pc(t.edge_after_tax_cagr)}</td></tr>`).join("") + `</tbody></table>`;
+}
+guideCalc(document.getElementById("f"), document.getElementById("res"), document.getElementById("presets"), G);
+document.getElementById("def-src").textContent = G ? `${G.market} ${G.from.slice(0, 4)}–${G.to.slice(0, 4)}` : "survivor study";
+</script>
+</body>
+</html>

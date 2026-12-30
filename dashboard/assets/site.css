@@ -196,3 +196,23 @@ a.claim:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line))
 .strip .legend b { font-size: 28px; line-height: 1; font-weight: 700; color: var(--v); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .strip .legend span { font-size: 14px; color: var(--muted); }
 .strip .legend a:hover span { color: var(--ink); text-decoration: underline; }
+
+/* ---------- site search (assets/search.js) ---------- */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tc-search { position: relative; margin: 0 4px 14px; }
+.tc-search input { width: 100%; font: inherit; font-size: 14px; padding: 7px 10px; border-radius: 7px; border: 1px solid var(--shell-2);
+  background: var(--shell-2); color: var(--shell-ink); }
+.tc-search input::placeholder { color: var(--shell-muted); }
+.tc-results { position: absolute; z-index: 30; left: 0; top: calc(100% + 4px); width: min(420px, 86vw); max-height: 70vh; overflow-y: auto;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 8px 28px rgba(5, 10, 20, .22); padding: 4px; }
+.tc-results a { display: grid; gap: 1px; padding: 8px 10px; border-radius: 7px; color: var(--ink); text-decoration: none; font-size: 14px; }
+.tc-results a:hover, .tc-results a[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 10%, transparent); text-decoration: none; }
+.tc-results .k { font-size: 11.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.tc-results .tc-hit[class*="v-"] .k { color: var(--v); }
+.tc-results .s { font-size: 13px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tc-results .tc-none { margin: 8px 10px; font-size: 14px; color: var(--muted); }
+.tc-results .tc-all { border-top: 1px solid var(--line); border-radius: 0 0 7px 7px; color: var(--accent); font-weight: 500; }
+
+/* ---------- offline / chart-library note ---------- */
+.offline-note { background: color-mix(in srgb, var(--warn) 12%, var(--card)); border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--line));
+  border-radius: var(--radius); padding: 10px 14px; font-size: 14px; margin: 0 0 16px; }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cycle Map</title>
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body>
 <div class="layout">
@@ -23,9 +23,9 @@
     </div>
   </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly-cartesian.min.js"></script>
 <script src="assets/glossary.js?v=2"></script>
-<script src="assets/render.js?v=4"></script>
+<script src="assets/render.js?v=5"></script>
 <script src="data/hub.js"></script>
 <script>
 shell("map");
@@ -61,6 +61,7 @@ function render() {
     hoverlabel: { align: "left" },
   }));
   const div = document.getElementById("map");
+  if (!window.Plotly) { div.style.height = "auto"; div.innerHTML = `<p class="offline-note">The chart library (Plotly, from cdnjs.cloudflare.com) didn't load, so the map can't be drawn. Every cycle is still listed on <a href="claims.html?s=period">All claims, sorted by time scale</a>.</p>`; return; }
   Plotly.react(div, resolveColors(traces), layout, { displayModeBar: false, responsive: true });
   div.removeAllListeners && div.removeAllListeners("plotly_click");
   div.on("plotly_click", e => { const pt = e.points[0]; if (pt && pt.customdata) location.href = pt.customdata[3]; });
