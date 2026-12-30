@@ -156,6 +156,8 @@
       ${link("lab.html", "Ten new tests", "lab")}
       ${link("court.html", "Cycle Court", "court")}
       ${link("ledger.html", "Forward ledger", "ledger")}
+      ${link("creators.html", "Creator track records", "creators")}
+      ${link("noise.html", "Real cycle or noise?", "noise")}
       <h3>Ten areas</h3>
       ${H.areas.map(a => `<a class="nav ${vcls(a.status)}" href="${a.href}" ${a.id === active ? 'aria-current="page"' : ""} title="${esc(VERDICT[a.status] || a.status)}">
         <span><span class="n">${a.num}</span>${esc(a.title)}</span><span class="dot"></span></a>`).join("")}
@@ -170,7 +172,7 @@
     if (window.tcSearch) tcSearch(q);
     else {
       const s = document.createElement("script");
-      s.src = "assets/search.js?v=1"; s.onload = () => tcSearch(q);
+      s.src = "assets/search.js?v=2"; s.onload = () => tcSearch(q);
       document.head.appendChild(s);
     }
     const btn = document.querySelector(".menu-btn");
@@ -184,7 +186,7 @@
     return `<a class="claim ${vcls(c.verdict)}" href="${c.href}">
       <span class="t">${esc(c.claim)}</span>
       <span class="m">${opts.pill === false ? "" : vpill(c.verdict) + "<br>"}${meter(c.metric, c.verdict)}</span>
-      <span class="s">${glossify(c.takeaway, true)} ${opts.evidence === false ? "" : `<span class="meta">${glossify(c.evidence, true)}</span>`}</span>
+      <span class="s">${glossify(c.takeaway, true)} ${opts.evidence === false ? "" : `<span class="meta">${glossify(c.takeaway && c.evidence.startsWith(c.takeaway) ? c.evidence.slice(c.takeaway.length).trim() : c.evidence, true)}</span>`}</span>
       <span class="meta">${esc(meta)}</span></a>`;
   };
   window.periodLabel = function (p) {

@@ -39,3 +39,16 @@ def test_light_chart_bundle_everywhere():
     banned = re.compile(r'type["\']?\s*:\s*["\'](pie|sankey|scatter3d|surface|scattergeo|choropleth|scattermapbox|sunburst|treemap|candlestick|ohlc|indicator|table|parcoords|scatterpolar)["\']')
     for f in html + list((ROOT / "dashboard/data").glob("*.js")) + [ROOT / d / "data.js" for d in DIVES] + list((ROOT / "dashboard/assets").glob("*.js")):
         assert not banned.search(f.read_text()), f
+
+
+def test_creator_csv_matches_asset_classes_columns():
+    import csv
+    stances = list(csv.reader((ROOT / "research/creators/stances.csv").open()))
+    grades = list(csv.reader((ROOT / "research/creators/grades.csv").open()))
+    assert stances[0] == ["ledger_id", "date", "date_precision", "channel", "speaker", "video", "url", "item", "item_kind", "stance",
+                          "confidence", "horizon_months", "evidence", "source_note", "added"]
+    assert grades[0] == ["ledger_id", "channel", "item", "date", "stance", "horizon_months", "due", "status", "excess_pct", "benchmark", "correct"]
+    ids = [r[0] for r in stances[1:]]
+    assert len(ids) == len(set(ids)) and all(i.startswith("TC-") for i in ids)
+    assert [r[0] for r in grades[1:]] == ids
+    assert (ROOT / "dashboard/data/creator-stances.csv").read_text() == (ROOT / "research/creators/stances.csv").read_text()

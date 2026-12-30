@@ -38,6 +38,7 @@
         <p class="lead" id="lead"></p>
       </div>
       <div class="strip" id="tally" aria-label="Claims by verdict"></div>
+      <div id="cotw"></div>
       <div class="start">
         <a href="now.html"><b>Where we are now</b><span>Today's readings, with how far to trust each one</span></a>
         <a href="guide.html"><b>What works for an Indian investor</b><span>The short list, and what tax and costs leave of it</span></a>
@@ -46,6 +47,8 @@
         <a href="lab.html"><b>Ten new tests</b><span>December 2026: expiry rules, 29 markets, tax, fake gurus</span></a>
         <a href="court.html"><b>Cycle Court</b><span>Try your own timing claim on 29 years of the Sensex</span></a>
         <a href="ledger.html"><b>Forward ledger</b><span>Predictions made before the fact, then scored</span></a>
+        <a href="noise.html"><b>Real cycle or noise?</b><span>Try to spot the real cycle, then see how the test decides</span></a>
+        <a href="creators.html"><b>Creator track records</b><span>Every scored YouTube and TV forecaster on one board</span></a>
         <a href="area.html?id=a1"><b>How we test</b><span>Why most chart 'cycles' are noise</span></a>
         <a href="nifty.html"><b>Nifty 50 deep dive</b><span>36 years of NSE data vs Hurst, Gann and the planets</span></a>
       </div>
@@ -68,7 +71,7 @@
   </div>
 </div>
 <script src="assets/glossary.js?v=2"></script>
-<script src="assets/render.js?v=5"></script>
+<script src="assets/render.js?v=6"></script>
 <script src="data/hub.js"></script>
 <script>
 shell("home");
@@ -81,6 +84,27 @@ const INTRO = {
 };
 const LIMIT = { "supported": 99, "mixed": 99, "not supported": 6, "descriptive": 5 };
 
+// C7: one claim a week, the same for every visitor. The pool is every tested claim with a verdict, in id order,
+// stepped by ISO week so the pick changes each Monday and cycles through everything.
+function isoWeek(d) {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return [t.getUTCFullYear(), Math.ceil(((t - y0) / 864e5 + 1) / 7)];
+}
+// Claims that Cycle Court can try directly (same days, same test), with the court's URL encoding.
+const COURTABLE = { "a5-may-in": "down.month-5-6-7-8-9-10", "r-dayafter": "up.exp_k-1", "r-tom-world": "up.tom-1", "r-diwali": "up.diwali_window-1",
+  "a10-moon-in": "up.new_moon-1" };
+function claimOfTheWeek() {
+  const pool = H.claims.filter(c => ["supported", "mixed", "not supported"].includes(c.verdict)).sort((a, b) => a.id < b.id ? -1 : 1);
+  if (!pool.length) return;
+  const [y, w] = isoWeek(new Date());
+  const c = pool[(y * 53 + w) % pool.length];
+  const court = COURTABLE[c.id];
+  document.getElementById("cotw").innerHTML = `<div class="group-head"><h2>Claim of the week</h2><span class="c">Week ${w}, ${y}. A different tested claim every Monday.</span></div>
+    ${claimRow(c)}
+    <p class="help" style="margin:8px 0 0">${court ? `<a href="court.html?claim=${court}">Put it on trial yourself in Cycle Court</a> · ` : `<a href="court.html">Try a timing claim of your own in Cycle Court</a> · `}<a href="claims.html">all claims</a></p>`;
+}
 function render() {
   const sel = getMarket();
   const claims = H.claims.filter(c => marketMatch(c.market, sel));
@@ -108,6 +132,7 @@ function render() {
 if (H) {
   marketSwitch(document.getElementById("mk"), render);
   render();
+  claimOfTheWeek();
   document.getElementById("areas").innerHTML = H.areas.map(a => `
     <a class="${vcls(a.status)}" href="${a.href}"><span class="top"><b><span class="n">${a.num}</span>${esc(a.title)}</b>${vpill(a.status)}</span>
       <span class="tk">${glossify(a.takeaway || "", true)}</span></a>`).join("");

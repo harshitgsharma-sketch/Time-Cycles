@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real cycle or noise? · Time Cycles</title>
+<link rel="stylesheet" href="assets/site.css?v=4">
+<style>
+  .lead { font-size: 17px; line-height: 1.6; max-width: 70ch; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 0; }
+  .row button { font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); cursor: pointer; }
+  .row button.primary { background: var(--accent); border-color: var(--accent); color: var(--card); }
+  .row button:disabled { opacity: .5; cursor: default; }
+  .quiz { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 760px) { .quiz { grid-template-columns: 1fr; } }
+  .quiz .chart { height: 220px; }
+  .big { font-size: 22px; font-weight: 700; margin: 8px 0 0; }
+  input[type=range] { width: min(360px, 100%); }
+  .out { font-size: 15px; margin: 10px 0 0; max-width: 72ch; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Site"></nav>
+  <div class="main">
+    <button class="menu-btn" type="button" aria-label="Open menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Menu</button>
+    <div class="wrap">
+      <header>
+        <h1>Real cycle or noise?</h1>
+        <p class="q">Why most cycles people see in charts aren't there, and how this site tells the difference. Three short steps, all running in your browser.</p>
+      </header>
+
+      <h2 class="section-title">1. Your eyes find cycles in pure chance</h2>
+      <section class="card">
+        <p class="help">This is a coin-flip price: every week it moves up or down at random, with nothing planted. The dots are the swing lows a chart reader would mark.</p>
+        <div class="chart" id="c1" style="height:300px"></div>
+        <p class="out" id="o1"></p>
+        <div class="row"><button type="button" id="b1">Flip a new series</button></div>
+      </section>
+
+      <h2 class="section-title">2. Can you spot the real one?</h2>
+      <section class="card">
+        <p class="help">One of these has a real cycle planted in it; the other is pure chance. Which one?</p>
+        <div class="row" role="group" aria-label="How strong is the planted cycle"><span class="sub">Planted cycle:</span>
+          <button type="button" data-a="4">obvious</button><button type="button" data-a="2" class="primary">medium</button><button type="button" data-a="1">faint</button></div>
+        <div class="quiz" style="margin-top:12px"><div><b>A</b><div class="chart" id="qa"></div></div><div><b>B</b><div class="chart" id="qb"></div></div></div>
+        <div class="row"><button type="button" id="pa">A has the cycle</button><button type="button" id="pb">B has the cycle</button><button type="button" id="qn">Next pair</button></div>
+        <p class="big" id="qr" aria-live="polite"></p><p class="out" id="qs"></p>
+      </section>
+
+      <h2 class="section-title">3. How the site decides</h2>
+      <section class="card">
+        <p class="help">The test breaks the series into waves of every length and measures how strong each one is (the spectrum). Then it does the same for 200 coin-flip series of the same size. Two lines come from them:</p>
+        <ul class="help">
+          <li><b>The noise band</b> is how strong chance alone gets at each length, 95% of the time.</li>
+          <li><b>The strict bar</b> matters because the test looks at dozens of lengths at once, so some length will beat its band by luck. The bar is how far above its band chance's <i>tallest</i> peak gets, 95% of the time. Only a cycle above the strict bar counts as "holds up".</li>
+        </ul>
+        <label for="amp"><b>Strength of a planted 26-week cycle:</b> <span id="ampv"></span></label><br>
+        <input type="range" id="amp" min="0" max="4" step="0.25" value="0">
+        <div class="chart" id="c3" style="height:320px"></div>
+        <p class="out" id="o3" aria-live="polite"></p>
+        <div class="row"><button type="button" id="b3">New random background</button></div>
+        <p class="help">This is the site's method in miniature. The real test uses random walks with the same weekly moves and momentum as the market (red noise for smooth series like sunspots), plus robustness checks. See <a href="area.html?id=a1">How we test</a> and the <a href="glossary.html#strict-bar">glossary</a>.</p>
+      </section>
+      <footer id="foot">Research tool, not trading advice.</footer>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly-cartesian.min.js"></script>
+<script src="assets/glossary.js?v=2"></script>
+<script src="assets/render.js?v=6"></script>
+<script src="data/hub.js"></script>
+<script src="assets/noise.js?v=1"></script>
+<script>
+shell("noise");
+const N = TCNoise, $ = id => document.getElementById(id), W = 260;
+const opt = { displayModeBar: false, responsive: true };
+const has = !!window.Plotly;
+const offline = id => { const el = $(id); el.style.height = "auto"; el.innerHTML = `<p class="offline-note">The chart library didn't load (you may be offline), so this chart can't be drawn. The text below still works.</p>`; };
+const plot = (id, traces, layout) => has ? Plotly.react(id, resolveColors(traces), mergeLayout(baseLayout(), resolveColors(layout)), opt) : offline(id);
+let seed = Math.floor(Math.random() * 1e6);
+
+// 1. eyes
+function one() {
+  const px = N.series(seed, W), lo = N.lows(px, 6), gaps = lo.slice(1).map((v, i) => v - lo[i]);
+  const m = gaps.reduce((s, v) => s + v, 0) / (gaps.length || 1), sd = Math.sqrt(gaps.reduce((s, v) => s + (v - m) ** 2, 0) / (gaps.length || 1));
+  plot("c1", [{ y: px, mode: "lines", line: { color: "--ink", width: 1.6 }, hoverinfo: "skip" },
+    { x: lo, y: lo.map(i => px[i]), mode: "markers", marker: { color: "--accent", size: 9 }, hovertemplate: "low in week %{x}<extra></extra>" }],
+    { showlegend: false, margin: { t: 10 }, xaxis: { title: { text: "weeks" } }, yaxis: { title: { text: "price" } } });
+  $("o1").innerHTML = gaps.length > 1 ? `The lows come every <b>${m.toFixed(0)} weeks</b>, give or take ${sd.toFixed(0)}. It's easy to call that a ${m.toFixed(0)}-week cycle and project the next low, but nothing here repeats: it's chance. Flip a few more and you'll "find" a different cycle each time.` : "Flip again for more swings.";
+}
+$("b1").onclick = () => { seed++; one(); };
+
+// 2. quiz
+let amp = 2, ans = 0, score = [0, 0], qseed = seed + 5000;
+function quiz() {
+  const period = 20 + (qseed % 17), planted = N.series(qseed, W, period, amp), plain = N.series(qseed + 1, W);
+  ans = qseed % 2;
+  const [a, b] = ans ? [plain, planted] : [planted, plain];
+  for (const [id, y] of [["qa", a], ["qb", b]]) plot(id, [{ y, mode: "lines", line: { color: "--ink", width: 1.4 }, hoverinfo: "skip" }], { showlegend: false, margin: { t: 6, b: 30 }, yaxis: { showticklabels: false } });
+  $("qr").textContent = ""; $("pa").disabled = $("pb").disabled = false;
+  quiz.period = period;
+}
+function guess(g) {
+  const right = g === ans; score[0] += right; score[1]++;
+  $("qr").textContent = right ? "Right." : `Not this time: it was ${ans ? "B" : "A"}.`;
+  $("qs").innerHTML = `Score: ${score[0]} of ${score[1]}. The planted cycle was ${quiz.period} weeks long. ${amp <= 1 ? "Faint cycles are close to a coin flip by eye. Real market cycles, if they exist, would be at least this faint." : "Try “faint”: that's closer to the size anyone claims for a market cycle."}`;
+  $("pa").disabled = $("pb").disabled = true;
+}
+$("pa").onclick = () => guess(0); $("pb").onclick = () => guess(1);
+$("qn").onclick = () => { qseed += 2; quiz(); };
+document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+  amp = +b.dataset.a; document.querySelectorAll("[data-a]").forEach(x => x.classList.toggle("primary", x === b)); quiz();
+});
+
+// 3. the test
+let tseed = seed + 9000;
+function three() {
+  const a = +$("amp").value;
+  $("ampv").textContent = a === 0 ? "none (pure chance)" : `${a} × a typical week's move`;
+  const r = N.test(N.series(tseed, W, 26, a), 200, 11);
+  plot("c3", [
+    { x: r.per, y: r.band.map(v => v * r.strict), mode: "lines", name: "strict bar", line: { color: "--bad", width: 1.5, dash: "dash" } },
+    { x: r.per, y: r.band, mode: "lines", name: "noise band (95%)", line: { color: "--muted", width: 1.5 }, fill: "tozeroy", fillcolor: "--muted@0.12" },
+    { x: r.per, y: r.pow, mode: "lines+markers", name: "this series", line: { color: "--accent", width: 2 }, marker: { size: 4 }, hovertemplate: "%{x:.0f} weeks: %{y:.3g}<extra></extra>" }],
+    { margin: { t: 10 }, legend: { orientation: "h", y: 1.1 }, xaxis: { type: "log", tickvals: [8, 10, 13, 20, 26, 40, 52, 80], title: { text: "cycle length, weeks" } }, yaxis: { title: { text: "strength" }, rangemode: "tozero" } });
+  const near26 = r.per.reduce((b, p, j) => Math.abs(p - 26) < Math.abs(r.per[b] - 26) ? j : b, 0);
+  $("o3").innerHTML = `Strongest wave: <b>${r.best.period.toFixed(0)} weeks</b>, at ${r.best.strength.toFixed(2)}× the noise band; the strict bar is ${r.strict.toFixed(2)}×. Verdict: <b>${r.verdict}</b>.` +
+    (a === 0 ? ` With nothing planted, some length usually pokes above the grey band anyway; that's why the band alone isn't enough.`
+      : ` The planted 26-week wave measures ${r.ratio[near26].toFixed(2)}× its band${r.ratio[near26] > r.strict ? ", above the strict bar." : ". Not enough yet: keep raising it."}`);
+}
+$("amp").oninput = three;
+$("b3").onclick = () => { tseed++; three(); };
+
+one(); quiz(); three();
+</script>
+</body>
+</html>

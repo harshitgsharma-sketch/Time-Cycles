@@ -53,7 +53,7 @@
   }
 
   const s = document.createElement("script");
-  s.src = BASE + "assets/search.js?v=1";
+  s.src = BASE + "assets/search.js?v=2";
   s.onload = () => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", build) : build());
   document.head.appendChild(s);
 })();

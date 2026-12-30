@@ -1,0 +1,193 @@
+ledger_id,channel,item,date,stance,horizon_months,due,status,excess_pct,benchmark,correct
+TC-0001,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2020-12-16,-1,1,2021-01,graded,5.49,index return over the stated horizon,0
+TC-0002,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2021-01-13,-1,1,2021-02,graded,4.11,index return over the stated horizon,0
+TC-0003,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2021-02-28,1,1,2021-03,graded,1.11,index return over the stated horizon,1
+TC-0004,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2021-04-21,1,3,2021-07,graded,9.34,index return over the stated horizon,1
+TC-0005,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2021-06-26,-1,2,2021-08,graded,4.9,index return over the stated horizon,0
+TC-0006,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2021-07-17,-1,0,2021-08,graded,-0.24,index return over the stated horizon,1
+TC-0007,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2021-07-24,-1,1,2021-08,graded,6.78,index return over the stated horizon,0
+TC-0008,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2021-08-07,-1,1,2021-09,graded,6.92,index return over the stated horizon,0
+TC-0009,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2021-12-31,1,1,2022-01,graded,1.28,index return over the stated horizon,1
+TC-0010,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2022-06-04,1,3,2022-09,graded,6.52,index return over the stated horizon,1
+TC-0011,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2022-07-16,1,3,2022-10,graded,8.96,index return over the stated horizon,1
+TC-0012,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2022-08-29,-1,3,2022-11,graded,8.35,index return over the stated horizon,0
+TC-0013,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2022-12-07,-1,3,2023-03,graded,-4.34,index return over the stated horizon,1
+TC-0014,Sharad Jhunjhunwala (@sharadjhun),SEC_BANK,2022-12-10,-1,24,2024-12,graded,16.33,index return over the stated horizon,0
+TC-0015,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2022-12-18,-1,1,2023-01,graded,-2.05,index return over the stated horizon,1
+TC-0016,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2023-01-28,-1,3,2023-04,graded,3.7,index return over the stated horizon,0
+TC-0017,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2023-03-12,-1,3,2023-06,graded,7.71,index return over the stated horizon,0
+TC-0018,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2023-12-27,-1,1,2024-01,graded,0.38,index return over the stated horizon,0
+TC-0019,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2024-01-26,-1,1,2024-02,graded,3.6,index return over the stated horizon,0
+TC-0020,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2024-06-13,-1,3,2024-09,graded,8.37,index return over the stated horizon,0
+TC-0021,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2024-12-22,1,3,2025-03,graded,-1.01,index return over the stated horizon,0
+TC-0022,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2025-01-26,1,3,2025-04,graded,5.38,index return over the stated horizon,1
+TC-0023,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2025-03-30,-1,0,2025-04,graded,-0.35,index return over the stated horizon,1
+TC-0024,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2026-03-08,1,3,2026-06,graded,-5.27,index return over the stated horizon,0
+TC-0025,Sharad Jhunjhunwala (@sharadjhun),SEC_BANK,2026-04-14,1,3,2026-07,graded,3.87,index return over the stated horizon,1
+TC-0026,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2026-07-19,1,3,2026-10,graded,-4.88,index return over the stated horizon,0
+TC-0027,Sharad Jhunjhunwala (@sharadjhun),NIFTY50,2026-10-25,1,1,2026-11,graded,14.24,index return over the stated horizon,1
+TC-0028,David Hickson (Hurst cycles),GLB_SP500,2018-09-20,1,1,2018-10,graded,-5.56,index return over the stated horizon,0
+TC-0029,David Hickson (Hurst cycles),GLB_SP500,2019-06-21,1,1,2019-07,graded,1.86,index return over the stated horizon,1
+TC-0030,David Hickson (Hurst cycles),GLB_SP500,2019-07-15,-1,1,2019-08,graded,-2.92,index return over the stated horizon,1
+TC-0031,David Hickson (Hurst cycles),GLB_SP500,2019-07-25,-1,2,2019-09,graded,-1.23,index return over the stated horizon,1
+TC-0032,David Hickson (Hurst cycles),GLB_SP500,2019-08-02,-1,1,2019-09,graded,-0.88,index return over the stated horizon,1
+TC-0033,David Hickson (Hurst cycles),GLB_SP500,2019-08-08,-1,1,2019-09,graded,1.37,index return over the stated horizon,0
+TC-0034,David Hickson (Hurst cycles),GLB_SP500,2019-08-23,-1,2,2019-10,graded,5.53,index return over the stated horizon,0
+TC-0035,David Hickson (Hurst cycles),GLB_SP500,2019-09-03,-1,1,2019-10,graded,-0.64,index return over the stated horizon,1
+TC-0036,David Hickson (Hurst cycles),GLB_SP500,2019-09-23,-1,1,2019-10,graded,0.14,index return over the stated horizon,0
+TC-0037,David Hickson (Hurst cycles),GLB_SP500,2019-10-24,1,1,2019-11,graded,3.32,index return over the stated horizon,1
+TC-0038,David Hickson (Hurst cycles),GLB_SP500,2019-11-27,1,1,2019-12,graded,2.15,index return over the stated horizon,1
+TC-0039,David Hickson (Hurst cycles),GLB_SP500,2019-12-20,1,1,2020-01,graded,3.24,index return over the stated horizon,1
+TC-0040,David Hickson (Hurst cycles),GLB_SP500,2020-02-25,-1,1,2020-03,graded,-20.86,index return over the stated horizon,1
+TC-0041,David Hickson (Hurst cycles),GLB_SP500,2020-03-12,-1,1,2020-04,graded,11.33,index return over the stated horizon,0
+TC-0042,David Hickson (Hurst cycles),GLB_SP500,2020-06-03,-1,2,2020-08,graded,5.5,index return over the stated horizon,0
+TC-0043,David Hickson (Hurst cycles),GLB_SP500,2020-09-23,1,1,2020-10,graded,6.69,index return over the stated horizon,1
+TC-0044,David Hickson (Hurst cycles),GLB_SP500,2020-10-15,1,1,2020-11,graded,2.92,index return over the stated horizon,1
+TC-0045,David Hickson (Hurst cycles),GLB_SP500,2020-10-28,1,1,2020-11,graded,11.23,index return over the stated horizon,1
+TC-0046,David Hickson (Hurst cycles),GLB_SP500,2021-01-30,1,1,2021-02,graded,4.2,index return over the stated horizon,1
+TC-0047,David Hickson (Hurst cycles),GLB_SP500,2021-02-13,1,1,2021-03,graded,0.71,index return over the stated horizon,1
+TC-0048,David Hickson (Hurst cycles),GLB_SP500,2021-02-27,-1,1,2021-03,graded,4.2,index return over the stated horizon,0
+TC-0049,David Hickson (Hurst cycles),GLB_SP500,2021-03-06,1,1,2021-04,graded,6.04,index return over the stated horizon,1
+TC-0050,David Hickson (Hurst cycles),GLB_SP500,2021-03-13,1,1,2021-04,graded,5.03,index return over the stated horizon,1
+TC-0051,David Hickson (Hurst cycles),GLB_SP500,2021-03-20,-1,1,2021-04,graded,5.67,index return over the stated horizon,0
+TC-0052,David Hickson (Hurst cycles),GLB_SP500,2021-04-10,1,1,2021-05,graded,1.44,index return over the stated horizon,1
+TC-0053,David Hickson (Hurst cycles),GLB_SP500,2021-04-17,1,1,2021-05,graded,-0.53,index return over the stated horizon,0
+TC-0054,David Hickson (Hurst cycles),GLB_SP500,2021-05-08,1,1,2021-06,graded,-0.13,index return over the stated horizon,0
+TC-0055,David Hickson (Hurst cycles),GLB_SP500,2021-05-17,-1,1,2021-06,graded,1.45,index return over the stated horizon,0
+TC-0056,David Hickson (Hurst cycles),GLB_SP500,2021-06-07,1,1,2021-07,graded,3.11,index return over the stated horizon,1
+TC-0057,David Hickson (Hurst cycles),GLB_SP500,2021-07-12,-1,1,2021-08,graded,1.19,index return over the stated horizon,0
+TC-0058,David Hickson (Hurst cycles),GLB_SP500,2021-07-19,-1,1,2021-08,graded,4.45,index return over the stated horizon,0
+TC-0059,David Hickson (Hurst cycles),GLB_SP500,2021-08-30,-1,1,2021-09,graded,-3.74,index return over the stated horizon,1
+TC-0060,David Hickson (Hurst cycles),GLB_SP500,2021-09-13,-1,1,2021-10,graded,-2.64,index return over the stated horizon,1
+TC-0061,David Hickson (Hurst cycles),GLB_SP500,2021-09-20,-1,1,2021-10,graded,3.72,index return over the stated horizon,0
+TC-0062,David Hickson (Hurst cycles),GLB_SP500,2021-10-04,1,1,2021-11,graded,7.68,index return over the stated horizon,1
+TC-0063,David Hickson (Hurst cycles),GLB_SP500,2021-10-11,1,1,2021-11,graded,7.43,index return over the stated horizon,1
+TC-0064,David Hickson (Hurst cycles),GLB_SP500,2021-11-08,-1,1,2021-12,graded,-0.01,index return over the stated horizon,1
+TC-0065,David Hickson (Hurst cycles),GLB_SP500,2021-11-15,-1,1,2021-12,graded,0.58,index return over the stated horizon,0
+TC-0066,David Hickson (Hurst cycles),GLB_SP500,2021-11-23,-1,1,2021-12,graded,0.75,index return over the stated horizon,0
+TC-0067,David Hickson (Hurst cycles),GLB_SP500,2021-11-29,-1,1,2021-12,graded,2.96,index return over the stated horizon,0
+TC-0068,David Hickson (Hurst cycles),GLB_SP500,2022-01-11,-1,1,2022-02,graded,-4.43,index return over the stated horizon,1
+TC-0069,David Hickson (Hurst cycles),GLB_SP500,2022-01-24,-1,1,2022-02,graded,-4.19,index return over the stated horizon,1
+TC-0070,David Hickson (Hurst cycles),GLB_SP500,2022-01-31,1,1,2022-02,graded,-2.86,index return over the stated horizon,0
+TC-0071,David Hickson (Hurst cycles),GLB_SP500,2022-03-28,1,1,2022-04,graded,-8.56,index return over the stated horizon,0
+TC-0072,David Hickson (Hurst cycles),GLB_SP500,2022-04-04,1,1,2022-05,graded,-6.16,index return over the stated horizon,0
+TC-0073,David Hickson (Hurst cycles),GLB_SP500,2022-04-13,-1,3,2022-07,graded,-13.12,index return over the stated horizon,1
+TC-0074,David Hickson (Hurst cycles),GLB_SP500,2022-04-25,-1,1,2022-05,graded,-8.25,index return over the stated horizon,1
+TC-0075,David Hickson (Hurst cycles),GLB_SP500,2022-05-09,-1,1,2022-06,graded,3.12,index return over the stated horizon,0
+TC-0076,David Hickson (Hurst cycles),GLB_SP500,2022-05-16,-1,2,2022-07,graded,-4.42,index return over the stated horizon,1
+TC-0077,David Hickson (Hurst cycles),GLB_SP500,2022-05-23,-1,2,2022-07,graded,-0.17,index return over the stated horizon,1
+TC-0078,David Hickson (Hurst cycles),GLB_SP500,2022-06-06,1,1,2022-07,graded,-5.31,index return over the stated horizon,0
+TC-0079,David Hickson (Hurst cycles),GLB_SP500,2022-07-18,1,1,2022-08,graded,12.38,index return over the stated horizon,1
+TC-0080,David Hickson (Hurst cycles),GLB_SP500,2022-07-25,-1,1,2022-08,graded,4.08,index return over the stated horizon,0
+TC-0081,David Hickson (Hurst cycles),GLB_SP500,2022-08-08,1,1,2022-09,graded,-3.87,index return over the stated horizon,0
+TC-0082,David Hickson (Hurst cycles),GLB_SP500,2022-08-15,-1,1,2022-09,graded,-8.17,index return over the stated horizon,1
+TC-0083,David Hickson (Hurst cycles),GLB_SP500,2022-09-12,1,1,2022-10,graded,-12.69,index return over the stated horizon,0
+TC-0084,David Hickson (Hurst cycles),GLB_SP500,2022-09-26,-1,3,2022-12,graded,5.19,index return over the stated horizon,0
+TC-0085,David Hickson (Hurst cycles),GLB_SP500,2022-10-03,-1,3,2023-01,graded,3.96,index return over the stated horizon,0
+TC-0086,David Hickson (Hurst cycles),GLB_SP500,2022-10-17,-1,1,2022-11,graded,8.53,index return over the stated horizon,0
+TC-0087,David Hickson (Hurst cycles),GLB_SP500,2022-10-31,1,1,2022-11,graded,5.38,index return over the stated horizon,1
+TC-0088,David Hickson (Hurst cycles),GLB_SP500,2022-11-14,1,1,2022-12,graded,0.96,index return over the stated horizon,1
+TC-0089,David Hickson (Hurst cycles),GLB_SP500,2022-12-05,-1,1,2023-01,graded,-4.77,index return over the stated horizon,1
+TC-0090,David Hickson (Hurst cycles),GLB_SP500,2022-12-12,-1,1,2023-01,graded,-0.19,index return over the stated horizon,1
+TC-0091,David Hickson (Hurst cycles),GLB_SP500,2022-12-19,-1,1,2023-01,graded,4.06,index return over the stated horizon,0
+TC-0092,David Hickson (Hurst cycles),GLB_SP500,2023-01-16,-1,1,2023-02,graded,3.43,index return over the stated horizon,0
+TC-0093,David Hickson (Hurst cycles),GLB_SP500,2023-01-23,1,1,2023-02,graded,-0.72,index return over the stated horizon,0
+TC-0094,David Hickson (Hurst cycles),GLB_SP500,2023-01-30,1,1,2023-02,graded,-1.65,index return over the stated horizon,0
+TC-0095,David Hickson (Hurst cycles),GLB_SP500,2023-02-06,-1,1,2023-03,graded,-2.9,index return over the stated horizon,1
+TC-0096,David Hickson (Hurst cycles),GLB_SP500,2023-02-13,-1,1,2023-03,graded,-5.93,index return over the stated horizon,1
+TC-0097,David Hickson (Hurst cycles),GLB_SP500,2023-02-20,-1,1,2023-03,graded,-1.87,index return over the stated horizon,1
+TC-0098,David Hickson (Hurst cycles),GLB_SP500,2023-03-20,1,1,2023-04,graded,5.14,index return over the stated horizon,1
+TC-0099,David Hickson (Hurst cycles),GLB_SP500,2023-04-24,1,1,2023-05,graded,0.21,index return over the stated horizon,1
+TC-0100,David Hickson (Hurst cycles),GLB_SP500,2023-05-03,-1,1,2023-06,graded,4.68,index return over the stated horizon,0
+TC-0101,David Hickson (Hurst cycles),GLB_SP500,2023-05-15,-1,1,2023-06,graded,5.71,index return over the stated horizon,0
+TC-0102,David Hickson (Hurst cycles),GLB_SP500,2023-05-22,-1,2,2023-07,graded,8.63,index return over the stated horizon,0
+TC-0103,David Hickson (Hurst cycles),GLB_SP500,2023-07-31,1,3,2023-10,graded,-10.28,index return over the stated horizon,0
+TC-0104,David Hickson (Hurst cycles),GLB_SP500,2023-08-07,1,1,2023-09,graded,-1.17,index return over the stated horizon,0
+TC-0105,David Hickson (Hurst cycles),GLB_SP500,2023-08-14,-1,1,2023-09,graded,-0.5,index return over the stated horizon,1
+TC-0106,David Hickson (Hurst cycles),GLB_SP500,2023-08-21,1,1,2023-09,graded,0.06,index return over the stated horizon,1
+TC-0107,David Hickson (Hurst cycles),GLB_SP500,2023-08-28,1,2,2023-10,graded,-6.68,index return over the stated horizon,0
+TC-0108,David Hickson (Hurst cycles),GLB_SP500,2023-09-11,-1,1,2023-10,graded,-2.88,index return over the stated horizon,1
+TC-0109,David Hickson (Hurst cycles),GLB_SP500,2023-09-18,-1,1,2023-10,graded,-1.8,index return over the stated horizon,1
+TC-0110,David Hickson (Hurst cycles),GLB_SP500,2023-09-25,-1,2,2023-11,graded,5.05,index return over the stated horizon,0
+TC-0111,David Hickson (Hurst cycles),GLB_SP500,2023-10-09,1,1,2023-11,graded,0.99,index return over the stated horizon,1
+TC-0112,David Hickson (Hurst cycles),GLB_SP500,2023-10-23,-1,2,2023-12,graded,12.56,index return over the stated horizon,0
+TC-0113,David Hickson (Hurst cycles),GLB_SP500,2023-10-30,-1,3,2024-01,graded,16.29,index return over the stated horizon,0
+TC-0114,David Hickson (Hurst cycles),GLB_SP500,2023-12-11,-1,1,2024-01,graded,3.41,index return over the stated horizon,0
+TC-0115,David Hickson (Hurst cycles),GLB_SP500,2023-12-18,1,1,2024-01,graded,2.09,index return over the stated horizon,1
+TC-0116,David Hickson (Hurst cycles),GLB_SP500,2024-01-22,1,1,2024-02,graded,2.71,index return over the stated horizon,1
+TC-0117,David Hickson (Hurst cycles),GLB_SP500,2024-01-29,-1,1,2024-02,graded,2.88,index return over the stated horizon,0
+TC-0118,David Hickson (Hurst cycles),GLB_SP500,2024-02-19,-1,2,2024-04,graded,0.11,index return over the stated horizon,0
+TC-0119,David Hickson (Hurst cycles),GLB_SP500,2024-02-26,-1,1,2024-03,graded,2.64,index return over the stated horizon,0
+TC-0120,David Hickson (Hurst cycles),GLB_SP500,2024-03-04,-1,1,2024-04,graded,1.57,index return over the stated horizon,0
+TC-0121,David Hickson (Hurst cycles),GLB_SP500,2024-03-11,-1,1,2024-04,graded,0.83,index return over the stated horizon,0
+TC-0122,David Hickson (Hurst cycles),GLB_SP500,2024-04-08,1,1,2024-05,graded,-0.28,index return over the stated horizon,0
+TC-0123,David Hickson (Hurst cycles),GLB_SP500,2024-04-15,-1,1,2024-05,graded,3.65,index return over the stated horizon,0
+TC-0124,David Hickson (Hurst cycles),GLB_SP500,2024-04-22,1,1,2024-05,graded,6.2,index return over the stated horizon,1
+TC-0125,David Hickson (Hurst cycles),GLB_SP500,2024-04-29,1,1,2024-05,graded,2.95,index return over the stated horizon,1
+TC-0126,David Hickson (Hurst cycles),GLB_SP500,2024-05-13,1,1,2024-06,graded,3.82,index return over the stated horizon,1
+TC-0127,David Hickson (Hurst cycles),GLB_SP500,2024-05-27,1,1,2024-06,graded,3.26,index return over the stated horizon,1
+TC-0128,David Hickson (Hurst cycles),GLB_SP500,2024-06-24,-1,1,2024-07,graded,-0.38,index return over the stated horizon,1
+TC-0129,David Hickson (Hurst cycles),GLB_SP500,2024-07-08,1,1,2024-08,graded,-5.97,index return over the stated horizon,0
+TC-0130,David Hickson (Hurst cycles),GLB_SP500,2024-07-22,1,1,2024-08,graded,0.59,index return over the stated horizon,1
+TC-0131,David Hickson (Hurst cycles),GLB_SP500,2024-08-05,-1,2,2024-10,graded,9.9,index return over the stated horizon,0
+TC-0132,David Hickson (Hurst cycles),GLB_SP500,2024-08-19,1,1,2024-09,graded,0.18,index return over the stated horizon,1
+TC-0133,David Hickson (Hurst cycles),GLB_SP500,2024-09-09,1,1,2024-10,graded,5.12,index return over the stated horizon,1
+TC-0134,David Hickson (Hurst cycles),GLB_SP500,2024-09-30,-1,1,2024-10,graded,1.22,index return over the stated horizon,0
+TC-0135,David Hickson (Hurst cycles),GLB_SP500,2024-10-28,1,1,2024-11,graded,3.4,index return over the stated horizon,1
+TC-0136,David Hickson (Hurst cycles),GLB_SP500,2024-11-11,1,1,2024-12,graded,1.38,index return over the stated horizon,1
+TC-0137,David Hickson (Hurst cycles),GLB_SP500,2024-11-25,1,1,2024-12,graded,0.84,index return over the stated horizon,1
+TC-0138,David Hickson (Hurst cycles),GLB_SP500,2024-12-09,-1,3,2025-03,graded,-8.78,index return over the stated horizon,1
+TC-0139,David Hickson (Hurst cycles),GLB_SP500,2025-01-13,-1,3,2025-04,graded,-7.37,index return over the stated horizon,1
+TC-0140,David Hickson (Hurst cycles),GLB_SP500,2025-01-27,-1,1,2025-02,graded,-0.94,index return over the stated horizon,1
+TC-0141,David Hickson (Hurst cycles),GLB_SP500,2025-02-10,-1,3,2025-05,graded,-3.66,index return over the stated horizon,1
+TC-0142,David Hickson (Hurst cycles),GLB_SP500,2025-02-24,1,1,2025-03,graded,-3.45,index return over the stated horizon,0
+TC-0143,David Hickson (Hurst cycles),GLB_SP500,2025-04-07,-1,2,2025-06,graded,18.53,index return over the stated horizon,0
+TC-0144,David Hickson (Hurst cycles),GLB_SP500,2025-05-19,1,3,2025-08,graded,7.51,index return over the stated horizon,1
+TC-0145,David Hickson (Hurst cycles),GLB_SP500,2025-06-02,-1,1,2025-07,graded,4.91,index return over the stated horizon,0
+TC-0146,David Hickson (Hurst cycles),GLB_SP500,2025-06-16,1,1,2025-07,graded,4.38,index return over the stated horizon,1
+TC-0147,David Hickson (Hurst cycles),GLB_SP500,2025-06-30,1,1,2025-07,graded,2.55,index return over the stated horizon,1
+TC-0148,David Hickson (Hurst cycles),GLB_SP500,2025-07-14,-1,1,2025-08,graded,2.83,index return over the stated horizon,0
+TC-0149,David Hickson (Hurst cycles),GLB_SP500,2025-07-28,-1,1,2025-08,graded,1.19,index return over the stated horizon,0
+TC-0150,David Hickson (Hurst cycles),GLB_SP500,2025-08-11,-1,1,2025-09,graded,2.49,index return over the stated horizon,0
+TC-0151,David Hickson (Hurst cycles),GLB_SP500,2025-10-06,-1,1,2025-11,graded,0.46,index return over the stated horizon,0
+TC-0152,David Hickson (Hurst cycles),GLB_SP500,2025-11-03,-1,1,2025-12,graded,-0.03,index return over the stated horizon,1
+TC-0153,David Hickson (Hurst cycles),GLB_SP500,2025-11-17,-1,1,2025-12,graded,0.73,index return over the stated horizon,0
+TC-0154,David Hickson (Hurst cycles),GLB_SP500,2025-12-15,-1,1,2026-01,graded,1.88,index return over the stated horizon,0
+TC-0155,David Hickson (Hurst cycles),GLB_SP500,2026-01-26,1,1,2026-02,graded,-0.06,index return over the stated horizon,0
+TC-0156,David Hickson (Hurst cycles),GLB_SP500,2026-03-09,-1,2,2026-05,graded,7.96,index return over the stated horizon,0
+TC-0157,David Hickson (Hurst cycles),GLB_SP500,2026-03-23,1,1,2026-04,graded,8.46,index return over the stated horizon,1
+TC-0158,David Hickson (Hurst cycles),GLB_SP500,2026-04-07,1,1,2026-05,graded,11.31,index return over the stated horizon,1
+TC-0159,David Hickson (Hurst cycles),GLB_SP500,2026-04-20,1,1,2026-05,graded,3.44,index return over the stated horizon,1
+TC-0160,David Hickson (Hurst cycles),GLB_SP500,2026-05-04,1,1,2026-06,graded,4.9,index return over the stated horizon,1
+TC-0161,David Hickson (Hurst cycles),GLB_SP500,2026-05-18,-1,1,2026-06,graded,0.23,index return over the stated horizon,0
+TC-0162,David Hickson (Hurst cycles),GLB_SP500,2026-06-01,1,1,2026-07,graded,-1.54,index return over the stated horizon,0
+TC-0163,David Hickson (Hurst cycles),GLB_SP500,2026-06-15,-1,1,2026-07,graded,-0.27,index return over the stated horizon,1
+TC-0164,David Hickson (Hurst cycles),GLB_SP500,2026-06-29,-1,2,2026-08,graded,3.91,index return over the stated horizon,0
+TC-0165,David Hickson (Hurst cycles),GLB_SP500,2026-08-17,-1,1,2026-09,graded,-2.5,index return over the stated horizon,1
+TC-0166,David Hickson (Hurst cycles),GLB_SP500,2026-08-31,-1,1,2026-09,graded,-0.45,index return over the stated horizon,1
+TC-0167,David Hickson (Hurst cycles),GLB_SP500,2026-09-14,-1,1,2026-10,graded,2.43,index return over the stated horizon,0
+TC-0168,David Hickson (Hurst cycles),GLB_SP500,2026-10-12,-1,1,2026-11,graded,-3.67,index return over the stated horizon,1
+TC-0169,David Hickson (Hurst cycles),GLB_SP500,2026-10-26,-1,1,2026-11,graded,-6.2,index return over the stated horizon,1
+TC-0170,David Hickson (Hurst cycles),GLB_SP500,2026-11-09,1,1,2026-12,pending,,index return over the stated horizon,
+TC-0171,David Hickson (Hurst cycles),GLB_SP500,2026-11-23,1,1,2026-12,pending,,index return over the stated horizon,
+TC-0172,Dr. Jai Madaan (TV and podcast guest),NIFTY50,2025-02-07,1,11,2026-01,graded,,Nifty +10.5% in 2025 vs +8.8% in 2024,1
+TC-0173,Dr. Jai Madaan (TV and podcast guest),NIFTY50,2025-02-07,1,11,2026-01,graded,,7 Feb-31 Mar -0.2%; 1 Apr-31 Dec +11.1%,1
+TC-0174,Dr. Jai Madaan (TV and podcast guest),SEC_BANK,2025-02-07,1,11,2026-01,graded,,Bank Nifty +18.8% vs Nifty +10.9%,1
+TC-0175,Dr. Jai Madaan (TV and podcast guest),SEC_REALTY,2025-02-07,1,11,2026-01,graded,,Nifty Realty -4.3%,0
+TC-0176,Dr. Jai Madaan (TV and podcast guest),SEC_METAL,2025-02-07,1,11,2026-01,graded,,Nifty Metal +30.1%,1
+TC-0177,Dr. Jai Madaan (TV and podcast guest),TC_DEFENCE_HAL_BEL,2025-02-07,1,11,2026-01,graded,,HAL+BEL average +29.6%,1
+TC-0178,Dr. Jai Madaan (TV and podcast guest),CMD_GOLD,2025-02-07,1,17,2026-07,graded,,"To 30 Jun 2026: gold (Rs) +51%, silver ($) +84%",1
+TC-0179,Dr. Jai Madaan (TV and podcast guest),CMD_GOLD,2025-10-24,1,5,2026-03,graded,,"March range ~Rs 1.39-1.64L, 31 Mar ~Rs 1.49L",1
+TC-0180,Dr. Jai Madaan (TV and podcast guest),SEC_PHARMA,2025-10-24,1,5,2026-03,graded,,Pharma -0.6% vs Nifty -13.4%,1
+TC-0181,Dr. Jai Madaan (TV and podcast guest),SEC_METAL,2025-10-24,1,5,2026-03,graded,,Metal +7.6% vs Nifty -13.4%,1
+TC-0182,Dr. Jai Madaan (TV and podcast guest),SEC_AUTO,2025-10-24,-1,5,2026-03,graded,,Auto -12.3% vs Nifty -13.4% (to March),0
+TC-0183,Dr. Jai Madaan (TV and podcast guest),TC_DEFENCE_HAL_BEL,2025-10-24,1,5,2026-03,graded,,HAL+BEL -16.3% vs Nifty -13.4% (to March),0
+TC-0184,Dr. Jai Madaan (TV and podcast guest),NIFTY50,2025-10-24,1,12,2026-10,graded,,Nifty fell 13.4% to 30 Mar 2026; Samvat year -12.4%,0
+TC-0185,Dr. Jai Madaan (TV and podcast guest),NIFTY50,2025-10-24,1,1,2025-11,graded,,"Peak 27 Nov (+0.6% from 21 Nov), then down",1
+TC-0186,Dr. Jai Madaan (TV and podcast guest),NIFTY50,2025-10-24,1,4,2026-02,graded,,30 Jan -> 6 Feb +1.5%,1
+TC-0187,Dr. Jai Madaan (TV and podcast guest),NIFTY50,2025-10-24,1,9,2026-07,partial,,"31 Mar -> 18 Dec 2026 +15.2%, with a 10% drawdown",
+TC-0188,Dr. Jai Madaan (TV and podcast guest),NIFTY50,2026-11-18,-1,1,2026-12,open,,18 Nov -> 18 Dec +2.0% (open),
+TC-0189,Prashant Kapoor (AstroKapoor),NIFTY50,2025-09-18,1,6,2026-03,graded,-9.0,Nifty move from the call's start,0
+TC-0190,"Prof. Krish Murali Eswar (KP astrology, Astro Learn)",NIFTY50,2026-06-15,-1,8,2027-02,pending: not yet: worst fall -10.3%; Nifty now +3.7% from the start (window open to 12 Apr 2027),+3.7,Nifty move from the call's start,
+TC-0191,Naresh Kumar (Astro Naresh),NIFTY50,2025-09-27,-1,1,2025-10,pending: wrong so far: Nifty +2.2% since; 16 Nov closed up,+2.2,Nifty move from the call's start,
+TC-0192,Kaalabiravaa Financial Astrology,NIFTY50,2026-11-15,1,1,2026-12,graded,+4.0,Nifty move from the call's start,0

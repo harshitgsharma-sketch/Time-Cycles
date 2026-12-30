@@ -1,11 +1,11 @@
 """B6: the Indian-investor calculator (dashboard/assets/guide-calc.js), run in node (CI) or macOS JavaScript for
 Automation (local). Skips if neither is installed."""
 import json
-import shutil
-import subprocess
 from pathlib import Path
 
 import pytest
+
+from jsrun import run_js
 
 CALC = Path(__file__).resolve().parents[1] / "dashboard" / "assets" / "guide-calc.js"
 SURV = Path(__file__).resolve().parents[1] / "research" / "out" / "survivor_stack.json"
@@ -39,18 +39,8 @@ JSON.stringify(out);
 
 
 def _run(js: str) -> dict:
-    src = CALC.read_text()
     survivor = json.dumps(json.loads(SURV.read_text())["nifty"])
-    body = src + "\n" + js.replace("INPUT", survivor)
-    if shutil.which("node"):
-        res = subprocess.run(["node", "-e", body.replace("JSON.stringify(out);", "console.log(JSON.stringify(out));")],
-                             capture_output=True, text=True, timeout=60)
-    elif shutil.which("osascript"):
-        res = subprocess.run(["osascript", "-l", "JavaScript", "-e", body], capture_output=True, text=True, timeout=60)
-    else:
-        pytest.skip("no JavaScript runtime")
-    assert res.returncode == 0, res.stderr
-    return json.loads(res.stdout.strip().splitlines()[-1])
+    return run_js(CALC, js.replace("INPUT", survivor))
 
 
 def test_calculator_rules():

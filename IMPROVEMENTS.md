@@ -38,6 +38,10 @@ Trust, evidence and usefulness of the repo as a whole (December 2026 review). Do
 | A4 | Replication of 12 surviving claims in 15 more markets, pre-registered (#11), Holm across markets ([research/REPLICATION.md](research/REPLICATION.md)) | High | ✅ |
 | B5 | One front door: every dashboard published and listed, a shared bar with a way home and search on the separate dashboards, site-wide search in the sidebar, old URLs unchanged | High | ✅ |
 | B6 | "What works for an Indian investor" guide with a tax and costs calculator (research tool, not advice) | High | ✅ |
+| C7 | Cycle Court: shareable claim links (`court.html?claim=…`), a downloadable PNG verdict card, and a claim of the week on the home page | Medium | ✅ |
+| C8 | Creator track-record board (`creators.html`), with the stances and grades as CSV in Asset-Classes' format (`research/creator_board.py` → `research/creators/`) | Medium | ✅ |
+| C9 | Interactive "Real cycle or noise?" explainer (`noise.html`): spot the cycle in chance, a real-or-noise quiz, and the spectral test with its noise band and strict bar run in the browser | Medium | ✅ |
+| C10 | Working-paper draft (`paper/`), with every table generated from the results and a test that it is current; not submitted | Medium | ✅ |
 | A5 | Rename the default branch to `main` (steps prepared in the Group A pull request; the owner does it) | Medium | ⏳ |
 
 ## Area 1 · Cycle lab
@@ -51,7 +55,7 @@ Trust, evidence and usefulness of the repo as a whole (December 2026 review). Do
 | 5 | Show the spectrum of the smoothed-noise series, so the Slutsky–Yule trap appears as a false peak | Medium | ✅ |
 | 6 | Detection vs data length (number of repeats) | Medium | ⏳ |
 | 7 | Out-of-sample demo on synthetic data | Low | ⏳ |
-| 8 | Interactive sliders for amplitude and noise | Low | ⏳ |
+| 8 | Interactive sliders for amplitude and noise (the planted-cycle slider on `noise.html`) | Low | ✅ |
 | 9 | Demonstrate Hurst's "summation" (two cycles adding) | Low | ⏳ |
 | 10 | Visual explainer contrasting random walk and red noise | Low | ⏳ |
 

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator track records · Time Cycles</title>
+<link rel="stylesheet" href="assets/site.css?v=4">
+<style>
+  .board table, .calls table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .board th, .board td, .calls th, .calls td { padding: 8px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+  .board th:first-child, .board td:first-child, .calls td.l, .calls th.l { text-align: left; }
+  .board td small { display: block; color: var(--muted); font-size: 12.5px; text-align: left; }
+  .hitbar { display: inline-block; height: 8px; border-radius: 4px; background: var(--accent); vertical-align: middle; margin-left: 6px; }
+  .base { display: inline-block; height: 8px; border-radius: 4px; background: var(--muted); opacity: .45; vertical-align: middle; margin-left: 6px; }
+  .ok { color: var(--good); font-weight: 600; } .no { color: var(--bad); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="side" id="side" aria-label="Site"></nav>
+  <div class="main">
+    <button class="menu-btn" type="button" aria-label="Open menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Menu</button>
+    <div class="wrap">
+      <header>
+        <h1>Creator track records</h1>
+        <p class="q">Every market creator whose dated, public calls this site has scored, on one board. Was the market's next move their way more often than simply staying invested?</p>
+      </header>
+      <section class="card board"><div class="tbl" style="max-height:none" id="board"></div>
+        <p class="help" style="margin-top:10px" id="rule"></p></section>
+
+      <div class="group-head"><h2>Every call</h2><span class="c" id="count"></span></div>
+      <div class="toolbar"><label for="who">Creator</label><select id="who" class="filter"><option value="">All</option></select>
+        <a href="data/creator-stances.csv" download>Download the stances (CSV)</a></div>
+      <section class="card calls"><div class="tbl" id="calls"></div></section>
+
+      <details class="method-group"><summary>The CSV, and merging it with Asset-Classes</summary>
+        <div class="card"><div class="html">
+          <p>The stances use the same columns as Asset-Classes' <code>knowledge/creator-stances.csv</code>, and the grades use those of its <code>research/creators/grades.csv</code> (Asset-Classes PR #28), so the two ledgers can be stacked.</p>
+          <ul>
+            <li><b>Ids</b> are <code>TC-0001</code>…, repository-qualified as <code>time-cycles:TC-0001</code>. Asset-Classes' are <code>asset-classes:CS-0001</code>…</li>
+            <li><b>Items</b> use Asset-Classes' ids where its board has the asset (<code>NIFTY50</code>, <code>GLB_SP500</code>, <code>SEC_BANK</code>, <code>CMD_GOLD</code>…). Assets it doesn't track get a <code>TC_</code> prefix, for example <code>TC_DEFENCE_HAL_BEL</code>.</li>
+            <li><b>Stance</b> is +1 for up or better and −1 for down or worse. <b>Horizon</b> is the creator's own, in months.</li>
+            <li><b>Grades.</b> For bull/bear calls, <code>excess_pct</code> is the index move over that horizon and <code>correct</code> is whether it went the creator's way. For window and sector calls, <code>benchmark</code> holds the outcome as written in the write-up.</li>
+          </ul>
+          <p>Built by <code>research/creator_board.py</code> into <code>research/creators/</code>. Nothing is re-scored there: each creator was scored in their own write-up, linked in the board above.</p>
+        </div></div></details>
+      <footer id="foot">Research tool, not investment advice. A creator's record is what they said in public, as dated and logged; calls made elsewhere (Telegram, paid groups) aren't here.</footer>
+    </div>
+  </div>
+</div>
+<script src="assets/glossary.js?v=2"></script>
+<script src="assets/render.js?v=6"></script>
+<script src="data/hub.js"></script>
+<script src="data/creators.js"></script>
+<script>
+shell("creators");
+const C = window.CREATORS, $ = id => document.getElementById(id);
+const GH = "https://github.com/harshitgsharma-sketch/Time-Cycles/blob/feat/market-cycle-dashboard/";
+const pc = v => v == null ? "–" : Math.round(v * 100) + "%";
+const cls = v => v === "Skill shown" ? "ok" : v === "No skill shown" ? "no" : "sub";
+$("board").innerHTML = `<table><thead><tr><th>Creator</th><th>Calls</th><th>Graded</th><th>Right</th><th>Baseline</th><th>Luck p</th><th>Verdict</th></tr></thead><tbody>` +
+  C.board.map(b => `<tr><td><b>${esc(b.channel)}</b><small>${esc(b.method)} · <a href="${GH}${b.write_up}">write-up</a></small></td>
+    <td>${b.calls}</td><td>${b.graded}</td>
+    <td>${pc(b.hit_rate)}<span class="hitbar" style="width:${Math.round(60 * b.hit_rate)}px"></span></td>
+    <td>${b.baseline == null ? `<span class="sub" title="${esc(b.baseline_label)}">none</span>` : `${pc(b.baseline)}<span class="base" style="width:${Math.round(60 * b.baseline)}px"></span>`}</td>
+    <td>${b.p == null ? "–" : b.p.toFixed(2)}</td><td class="${cls(b.verdict)}">${esc(b.verdict)}</td></tr>`).join("") + `</tbody></table>`;
+$("rule").innerHTML = `<b>Baseline</b>: how often simply being long would have been right on the same dates. Markets rise more often than they fall, so a forecaster has to beat this, not 50%.
+  <b>Luck p</b>: how often the same calls with their directions shuffled do as well. <b>Verdict</b>: skill needs p below 0.05 and a hit rate above the baseline; fewer than ${C.min_graded} graded calls is a log, not a verdict.`;
+const who = [...new Set(C.calls.map(c => c.channel))];
+who.forEach(w => $("who").add(new Option(w, w)));
+function draw() {
+  const sel = $("who").value, list = C.calls.filter(c => !sel || c.channel === sel).slice().sort((a, b) => a.date < b.date ? 1 : -1);
+  $("count").textContent = `${list.length} calls`;
+  $("calls").innerHTML = `<table><thead><tr><th class="l">Date</th><th class="l">Creator</th><th class="l">Call</th><th>Asset</th><th>Stance</th><th>Horizon</th><th class="l">Result</th></tr></thead><tbody>` +
+    list.map(c => `<tr><td class="l" style="white-space:nowrap">${esc(c.date_precision === "month" ? c.date.slice(0, 7) : c.date)}</td><td class="l">${esc(c.channel)}</td>
+      <td class="l">${c.url ? `<a href="${esc(c.url)}" rel="noopener">${esc(c.evidence)}</a>` : esc(c.evidence)}</td><td>${esc(c.item)}</td><td>${c.stance > 0 ? "▲ up" : "▼ down"}</td><td>${c.horizon_months} mo</td>
+      <td class="l">${c.correct === 1 ? '<span class="ok">✔</span>' : c.correct === 0 ? '<span class="no">✘</span>' : '<span class="sub">open</span>'} ${c.excess_pct !== "" ? `${c.excess_pct > 0 ? "+" : ""}${c.excess_pct}%` : esc(c.benchmark || c.status)}</td></tr>`).join("") + `</tbody></table>`;
+}
+$("who").onchange = draw;
+draw();
+</script>
+</body>
+</html>

@@ -11,6 +11,8 @@
     { t: "Ten new tests", h: "lab.html", d: "December 2026 pre-registered studies", k: "lab expiry tax fake gurus studies" },
     { t: "Cycle Court", h: "court.html", d: "Test your own timing claim on the Sensex", k: "court try test claim" },
     { t: "Forward ledger", h: "ledger.html", d: "Predictions made before the fact, then scored", k: "predictions forecasts track record timestamp" },
+    { t: "Creator track records", h: "creators.html", d: "Every scored market creator on one board, with the CSV", k: "youtube gurus forecasters astrologers calls hickson sharad jai madaan track record" },
+    { t: "Real cycle or noise?", h: "noise.html", d: "Interactive: why chart cycles fool the eye, and the strict bar", k: "explainer noise random walk spectrum strict bar quiz" },
     { t: "Nifty 50: 36 years", h: "nifty.html", d: "NSE data vs Hurst, Gann and the planets", k: "nifty deep dive hurst gann planets" },
     { t: "Period Patterns", h: "period-patterns/", d: "Does one week, month, quarter or year predict the next?", k: "dashboard week month quarter year stocks momentum", dive: 1 },
     { t: "Nifty Horizons", h: "nifty-horizons/", d: "Holding-period odds and how one period relates to the next", k: "dashboard holding period odds", dive: 1 },
