@@ -38,6 +38,24 @@
   const DIRS = [["up", "stronger"], ["down", "weaker"], ["either", "different"]];
   const $ = id => document.getElementById(id);
   let S = { dir: "up", c: [["exp_k", [1]], null] };
+  // C7: the claim lives in the URL (?claim=dir.key-v-v.key-v), so any verdict can be shared as a link.
+  const encode = s => [s.dir, ...s.c.filter(Boolean).map(([k, v]) => [k, ...v].join("-"))].join(".");
+  function decode(t) {
+    const [dir, ...cs] = String(t || "").split(".");
+    if (!DIRS.some(d => d[0] === dir) || !cs.length || cs.length > 2) return null;
+    const c = cs.map(x => { const [k, ...v] = x.split("-"); return F[k] ? [k, v.map(Number).filter(Number.isFinite)] : null; });
+    if (c.some(x => !x || !x[1].length)) return null;
+    return { dir, c: [c[0], c[1] || null] };
+  }
+  const fromUrl = decode(new URLSearchParams(location.search).get("claim"));
+  if (fromUrl) S = fromUrl;
+  // A claim in words, for the verdict card and the page title.
+  function sentence(s) {
+    const part = ([k, v]) => { const f = F[k]; if (!f[2]) return f[1]; const labs = Object.fromEntries(f[2]); return `${f[1]}: ${v.map(x => labs[x] ?? x).join(", ")}`; };
+    const p = PRESETS.find(p => !s.c[1] && p[1] === s.dir && JSON.stringify(p[2]) === JSON.stringify(s.c[0]));
+    const what = s.c.filter(Boolean).map(part).join(" + ");
+    return { name: p ? p[0] : what, detail: what, dir: s.dir === "up" ? "stronger" : s.dir === "down" ? "weaker" : "different" };
+  }
 
   // ---------------------------------------------------------------- the test
   const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
@@ -115,6 +133,7 @@
       out.innerHTML = `<div class="verdict-block v-none"><span class="vpill v-none">Can't be tried</span><p class="take">${r.n ? `Only ${r.n} days match.` : "No days match."}</p><div class="ev">The court needs at least 10. Pick more values or drop the second condition.</div></div>`;
       return;
     }
+    history.replaceState(null, "", `${location.pathname}?claim=${encode(S)}`);
     const id = JSON.stringify([S.dir, S.c.filter(Boolean)]);
     if (!tries.includes(id)) { tries.push(id); try { sessionStorage.setItem(KEY, JSON.stringify(tries)); } catch (e) {} }
     const k = tries.length, [cls, label] = V[r.v], want = S.dir === "up" ? 1 : S.dir === "down" ? -1 : Math.sign(r.eff);
@@ -129,7 +148,10 @@
       <div class="ev">${r.n.toLocaleString("en-GB")} days since ${D.from.slice(0, 4)}. ${luck} (p = ${r.p.toFixed(r.p < .01 ? 4 : 2)}). First half of the history ${r.h[0] == null ? "too few days" : pct(r.h[0])}, second half ${r.h[1] == null ? "too few days" : pct(r.h[1])}.
       ${r.v === "unproven" ? `An effect of up to ${pct(r.bound).slice(1)} a day could still be hiding.` : ""}</div>
       <p class="tries">${k === 1 ? "This is the first claim you've tried. Each extra try gives luck another chance." :
-        `You've tried <b>${k} claims</b> this visit. With that many, expect about ${(k * .05).toFixed(k < 20 ? 1 : 0)} to pass by luck, so a fair pass mark is now p below ${(.05 / k).toFixed(4)}.${strict ? " <b>This one doesn't clear it.</b>" : ""}`}</p></div>`;
+        `You've tried <b>${k} claims</b> this visit. With that many, expect about ${(k * .05).toFixed(k < 20 ? 1 : 0)} to pass by luck, so a fair pass mark is now p below ${(.05 / k).toFixed(4)}.${strict ? " <b>This one doesn't clear it.</b>" : ""}`}</p>
+      <div class="share"><button type="button" id="card-btn">Download verdict card (PNG)</button><button type="button" id="link-btn">Copy link to this claim</button><span id="share-msg" class="sub" aria-live="polite"></span></div></div>`;
+    $("card-btn").onclick = () => verdictCard(r, label, cls, take);
+    $("link-btn").onclick = () => { try { navigator.clipboard.writeText(location.href); $("share-msg").textContent = "Link copied"; } catch (e) { $("share-msg").textContent = location.href; } };
     draw(r);
   }
   function draw(r) {
@@ -143,6 +165,51 @@
     Plotly.react("h2", resolveColors([{ type: "bar", x: r.eras.map(e => e.label), y: r.eras.map(e => e.eff == null ? null : e.eff / 100), customdata: r.eras.map(e => e.k), marker: { color: "--accent" }, hovertemplate: "%{x}: %{y:.2f}%, %{customdata} days<extra></extra>" }]),
       mergeLayout(base, resolveColors({ showlegend: false, xaxis: { type: "category" }, yaxis: { title: { text: "Extra return per day, %" }, zeroline: true, zerolinecolor: "--muted" } })), opt);
   }
+  // C7: a 1200×630 PNG of the verdict, drawn on a canvas in the browser. Nothing is uploaded.
+  function verdictCard(r, label, cls, take) {
+    const W = 1200, H = 630, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const g = cv.getContext("2d"), css = getComputedStyle(document.documentElement);
+    const col = { "v-supported": "#23774a", "v-mixed": "#9a6c06", "v-not-supported": "#b0352b", "v-none": "#5d6673" }[cls] || "#5d6673";
+    const font = (w, s) => `${w} ${s}px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif`;
+    const wrap = (text, x, y, maxW, lh, maxLines) => {
+      const words = text.split(/\s+/); let line = "", n = 0;
+      for (let i = 0; i < words.length; i++) {
+        const t = line ? line + " " + words[i] : words[i];
+        if (g.measureText(t).width > maxW && line) {
+          if (++n === maxLines) { g.fillText(line.replace(/\s*\S*$/, "") + " …", x, y); return y + lh; }
+          g.fillText(line, x, y); y += lh; line = words[i];
+        } else line = t;
+      }
+      if (line) { g.fillText(line, x, y); y += lh; }
+      return y;
+    };
+    g.fillStyle = "#f6f7f9"; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#16233a"; g.fillRect(0, 0, W, 76);
+    g.fillStyle = "#e8edf5"; g.font = font(700, 30); g.fillText("Time Cycles · Cycle Court", 56, 49);
+    const s = sentence(S);
+    g.fillStyle = "#5d6673"; g.font = font(500, 26); g.fillText(`Claim: the Sensex is ${s.dir} on`, 56, 140);
+    g.fillStyle = "#18202b"; g.font = font(700, 46); let y = wrap(s.name, 56, 196, W - 112, 54, 2);
+    if (s.detail !== s.name) { g.fillStyle = "#5d6673"; g.font = font(400, 24); y = wrap(s.detail, 56, y, W - 112, 30, 1); }
+    y += 18;
+    g.font = font(700, 30); const pw = g.measureText(label).width + 48;
+    g.fillStyle = col; g.beginPath(); g.roundRect ? g.roundRect(56, y, pw, 54, 27) : g.rect(56, y, pw, 54); g.fill();
+    g.fillStyle = "#fff"; g.fillText(label, 80, y + 37);
+    g.fillStyle = "#18202b"; g.font = font(500, 30); wrap(take.replace(/<[^>]+>/g, ""), 56 + pw + 28, y + 37, W - 112 - pw - 28, 38, 2);
+    y += 110;
+    g.fillStyle = "#5d6673"; g.font = font(400, 24);
+    const half = x => x == null ? "too few days" : pct(x);
+    g.fillText(`${r.n.toLocaleString("en-GB")} days, ${D.from.slice(0, 4)}–${D.to.slice(0, 4)} · luck p = ${r.p.toFixed(r.p < .01 ? 4 : 2)} · halves ${half(r.h[0])} / ${half(r.h[1])}`, 56, Math.min(y, H - 90));
+    g.fillStyle = "#2550b8"; g.font = font(600, 22);
+    g.fillText("Try your own claim: harshitgsharma-sketch.github.io/Time-Cycles/court.html", 56, H - 40);
+    g.fillStyle = "#5d6673"; g.font = font(400, 18); g.textAlign = "right"; g.fillText("Research tool, not trading advice", W - 56, H - 40); g.textAlign = "left";
+    cv.toBlob(b => {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(b);
+      a.download = `cycle-court-${encode(S).replace(/[^a-z0-9.-]/gi, "_").slice(0, 60)}.png`;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }, "image/png");
+  }
+  window.courtCard = () => document.getElementById("card-btn") && document.getElementById("card-btn").click();
+
   function update(focus) { controls(); if (typeof focus === "string") { const f = document.querySelector(focus); if (f) f.focus(); } verdict(); }
 
   shell("court");
