@@ -29,6 +29,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lab  # noqa: E402
@@ -231,7 +232,7 @@ def calibration(X: pd.DataFrame, px: pd.Series, n: int = 500) -> dict:
         h = sum(x == "holds up" for x in v)
         ph = h + sum(x == "partly" for x in v)
         out[kind] = {"claims": n, "holds_up_rate": h / n, "p_below_05_rate": ph / n,
-                     "upper_ci95_holds": float(lab.stats.binomtest(h, n).proportion_ci().high)}
+                     "upper_ci95_holds": float(stats.binomtest(h, n).proportion_ci().high)}
     o = pd.DataFrame(overlap, columns=["held", "tom_share"])
     out["tom_share_of_rule_days"] = {"rules that held up": float(o[o.held].tom_share.mean()), "the rest": float(o[~o.held].tom_share.mean())}
     return out

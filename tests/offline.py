@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDIES = ["cycle_court", "expiry_experiment", "world_twins", "effect_lifecycle", "survivor_stack",
-           "vol_calendar", "fake_gurus", "creator_mood"]  # pre-registered studies (research/PREREGISTRATION.md)
+           "vol_calendar", "fake_gurus", "creator_mood", "fade_check"]  # pre-registered studies (research/PREREGISTRATION.md)
 AREAS = ["a1_lab", "a2_economic", "a3_credit", "a4_monetary", "a5_market", "a6_sentiment",
          "a7_sectors", "a8_demography", "a9_geopolitics", "a10_nature"]
 

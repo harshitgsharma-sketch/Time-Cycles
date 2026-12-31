@@ -25,14 +25,18 @@ Trust, evidence and usefulness of the repo as a whole (December 2026 review). Do
 |---|-------------|----------|--------|
 | T1 | Run the tests in CI on every push and pull request, and publish the dashboard only after they pass | High | ✅ |
 | T2 | Golden verdict tests: freeze every area's claim verdicts and the pre-registered studies' calls on committed fixture data, so a refactor that flips one fails | High | ✅ |
-| T3 | Provenance ledger for downloaded series (source, date fetched, hash) | High | ⏳ |
-| T4 | Scheduled, append-only grading of the forward ledger | High | ⏳ |
+| T3 | Provenance ledger for downloaded series (source, date fetched, hash), and which inputs each area's verdicts came from | High | ✅ |
+| T4 | Scheduled, append-only grading of the forward ledger (weekdays, with the price file's hash in every result) | High | ✅ |
 | T5 | "Where are we now" cards on the area pages | Medium | ⏳ |
 | T6 | Work through the open backlog items in this file | Medium | ⏳ |
-| T7 | One shared stats module for `cycles/stats.py` and `research/lab.py` | Medium | ⏳ |
-| T8 | Automatic effect-lifecycle check for every effect that holds up | Medium | ⏳ |
+| T7 | One shared stats module: `research/lab.py`'s statistics moved into `cycles/stats.py` (lab re-exports them; existing functions unchanged) | Medium | ✅ |
+| T8 | Automatic fade check for every claim that holds up, or a stated exemption; a test enforces it (`research/fade_check.py`) | Medium | ✅ |
 | T9 | Publishing from `feat/market-cycle-dashboard`: kept, because it is the default branch and no `main` exists; publishing now waits for the tests | High | ✅ |
 | T10 | Cut the dashboard's page weight | Low | ⏳ |
+| A2 | Current data: Shiller from shillerdata.com, OECD production from the SDMX API, World Bank commodities from the live link, FRED through its API when a key is set; old-data flags on verdicts | High | ✅ |
+| A3 | Public timestamps for the ledger (OpenTimestamps, with a verify command) and monthly rule-based forecasts from claims that hold up | High | ✅ |
+| A4 | Replication of 12 surviving claims in 15 more markets, pre-registered (#11), Holm across markets ([research/REPLICATION.md](research/REPLICATION.md)) | High | ✅ |
+| A5 | Rename the default branch to `main` (steps prepared in the Group A pull request; the owner does it) | Medium | ⏳ |
 
 ## Area 1 · Cycle lab
 

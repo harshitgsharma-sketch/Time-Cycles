@@ -30,6 +30,24 @@ def _panel_data(gaps):
     return pd.DataFrame(rows)
 
 
+def _spreads(panels, now_items) -> str:
+    """US corporate credit spreads from FRED's API, if a key is set. Context only: no claim rests on them."""
+    try:
+        baa = S.fred("BAA10Y")
+        hy = S.fred("BAMLH0A0HYM2")
+    except S.NoKey:
+        return "US credit spreads not shown (set FRED_API_KEY to add them)."
+    except Exception as e:
+        return f"US credit spreads not shown (FRED: {type(e).__name__})."
+    baa_m, hy_m = baa.resample("MS").mean(), hy.resample("MS").mean()
+    panels.append(P.role(P.chart("US credit spreads", "Moody's Baa corporate yield minus the 10-year Treasury (FRED BAA10Y), and the ICE BofA US high-yield spread "
+                                 "(BAMLH0A0HYM2). Spreads widen into recessions. Context only: no claim on this page rests on them.",
+                                 [P.series_line(baa_m, "Baa − 10y", "--accent"), P.series_line(hy_m, "High-yield spread", "--accent-2")],
+                                 {"yaxis": {"title": {"text": "points"}}}, P.recessions("1960-01-01")), "support", "US"))
+    now_items.append(P.now_item("US high-yield spread", f"{hy.iloc[-1]:.2f}", f"Points over Treasuries, {hy.index[-1]:%d %b %Y} (FRED).", "low", "US"))
+    return "US credit spreads (FRED API)."
+
+
 def build():
     tc = S.bis("WS_TC", "2.0", "Q.US+IN+JP+CN+GB.P.A.M.770.A", "bis_tc.csv")
     gap_all = S.bis("WS_CREDIT_GAP", "1.0", "Q..P.A.C", "bis_gap_all.csv")
@@ -123,9 +141,10 @@ def build():
         g_in = gaps["IN"]
         now_items.append(P.now_item("Credit gap · India", f"{g_in.iloc[-1]:+.1f}", f"points above trend, {g_in.index[-1]:%b %Y}.", "medium", "India",
                                     "bad" if g_in.iloc[-1] > 10 else None))
+    spread_note = _spreads(panels, now_items)
     takeaway = "Credit booms are a real but modest warning sign for banking crises; they don't keep time."
     evidence = f"Across 44 countries and {n_crises} crises the credit gap scores AUROC {a3:.2f} (0.5 = coin flip, 0.7 = useful)."
     return {"id": "a3", "num": 3, "title": "Credit and debt cycles", "question": "Do debt booms build and bust in a repeating pattern?",
             "status": status, "headline": head,
-            "sources": "BIS total credit and credit-to-GDP gap statistics (44 economies); Laeven & Valencia (2018) systemic banking crises; NBER recessions.",
+            "sources": "BIS total credit and credit-to-GDP gap statistics (44 economies); Laeven & Valencia (2018) systemic banking crises; NBER recessions; " + spread_note,
             "panels": panels, "takeaway": takeaway, "evidence": evidence, "claims": claims, "now": now_items}

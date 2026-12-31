@@ -176,3 +176,40 @@ Not a hypothesis test but the system that turns the above into true out-of-sampl
 - **17 Dec 2026, #9: results dates.** NSE's public filings page gave real filing times, so the volume-spike fallback was not used. The feed stops in February 2025. The reaction is measured over days −1 to +1 because filings can trail announcements. Survivorship checks and the windows before and after results week (−10..−6, −5..−2, +2..+6) were added after the first run and are exploratory.
 - **17 Dec 2026, #8: channels and dates.** Titles came from five channels. Channels where under 2% of titles score were dropped (set before any returns were compared). Videos whose date had to be interpolated across more than 21 days were dropped after a first run had been seen; that fix removed the first run's two weak results (see CREATOR_MOOD.md).
 - **17 Dec 2026, #1: control predictions.** A randomly timed prediction is issued each month as a benchmark for luck.
+
+---
+
+## #11 Replication across 15 more markets (`research/replication.py`), registered 29 Dec 2026, before any of it was run
+
+**Question.** Do the site's claims that hold up or partly hold up appear in other markets, when only index prices are used?
+
+**Markets (Yahoo daily closes from 1993, or as far back as Yahoo goes), local expiry rule in brackets:** Brazil `^BVSP` (Wednesday nearest the 15th), Mexico `^MXX` (3rd Fri), Indonesia `^JKSE` (none), Korea `^KS11` (2nd Thu), Taiwan `^TWII` (3rd Wed), South Africa `^J203.JO` (from 2012; none), Malaysia `^KLSE` (none), Turkey `XU100.IS` (none), Israel `^TA125.TA` (none), Hong Kong `^HSI` (2nd-last business day), China `000001.SS` (none), Japan `^N225` (2nd Fri), Singapore `^STI` (none), Australia `^AXJO` (3rd Thu), Canada `^GSPTSE` (3rd Fri). Returns: log close-to-close, cleaned as in #7 (stale-price runs and |r| ≥ 25% dropped). Argentina, Chile, Thailand, the Philippines, Saudi Arabia, Egypt and Vietnam were checked first and have no usable Yahoo history.
+
+**Overlap, said up front.** 13 of these markets were already in #7 (turn of the month, Halloween, day after expiry). For those three claims this is a re-run with new code and a longer sample, not an independent sample; South Africa and two years of new data are the only fresh evidence.
+
+**Claims re-run (12).** Direction = the direction claimed on the site. Effects use OLS with Newey-West errors unless stated; p is one-sided in the claimed direction.
+
+| # | Claim (site id) | Test in each market |
+|---|---|---|
+| R1 | Turn of the month (r-tom-world) | Daily return on the last + first 3 trading days minus other days |
+| R2 | Day after monthly expiry (r-dayafter) | Day after local expiry vs other days, controlling for the turn of the month. Markets with an expiry rule only (9) |
+| R3 | Expiry window (r-expiry) | Day after local expiry through the 3rd trading day of the next month vs other days. Markets with an expiry rule only |
+| R4 | Quarter-end dressing (r-qend, the quarter-end half) | Last 5 trading days of each quarter vs other days |
+| R5 | Halloween / Sell in May (r-halloween, a5-may-us) | Monthly return, Nov–Apr minus May–Oct |
+| R6 | Some calendar months are reliably better (a5-months) | Permutation test of month-of-year means (stats.group_test, 3,000 shuffles); not directional |
+| R7 | Years ending in 7 are bear years (r-gann7) | Calendar-year return, years ending in 7 minus others; plain OLS |
+| R8 | Hurst 20-week cycle (a5-20w-us) | Weekly log closes, spectral test vs momentum-matched random walks (stats.spectral_test, kind "rw", 1,000 surrogates); band 18–22 weeks beats the strict bar |
+| R9 | Hurst 54-month cycle (a5-54m-us) | As R8, band 48–60 months |
+| R10 | Timing effects fade (r-fade) | Yearly turn-of-month effect; fade rule of research/fade_check.py (one-sided slope towards zero) |
+| R11 | The day after a Fed decision brings bigger moves (r-voldays, Fed part) | Squared return over the trailing 60-day mean squared return, first local session after each FOMC decision vs other days |
+| R12 | A strong dollar hurts local stocks (r-dollar) | One point a year (December): dollar index change over the past 12 months vs the market's next 12 months; Spearman correlation, one-sided negative |
+
+**Not re-run, and why:** credit gap and financial cycle (already 44 countries), yield curve and Fed hikes (US recessions), CAPE (needs earnings), midterm effect (US politics), Diwali, Budget and RBI days, the Tuesday switch and Budget VIX (Indian events), retail positioning, results drift and run-up, Navratri autos (Indian stock-level or positioning data), commodity cycle, solar and ENSO (not market-specific).
+
+**Verdict per claim (fixed now):**
+- Per market: p < 0.05 after Holm across the markets tested for that claim counts as a significant market.
+- Directional claims (R1–R5, R7, R10–R12): **replicates** if a sign test across markets (one-sided binomial, share in the claimed direction) has p < 0.05 *and* a random-effects pooled estimate (where an effect and standard error exist) is in the claimed direction with p < 0.05; **partly** if one of the two holds; **does not replicate** if neither.
+- Non-directional and cycle claims (R6, R8, R9): **replicates** if the number of markets with p < 0.05 (R6) or beating the strict bar (R8, R9) is significantly above the 5% expected by chance (one-sided binomial p < 0.05); **does not replicate** otherwise.
+- The 12 claim-level p-values (sign test, or the binomial for R6, R8, R9) are Holm-corrected together; a "replicates" verdict needs the corrected value below 0.05.
+- Results go to `research/out/replication.json` and `research/REPLICATION.md`. The site's verdicts for India and the US are not changed by this study; it adds a "replicates elsewhere?" line to each re-run claim.
+- **29 Dec 2026, #11: market count.** The text says R2 and R3 use the 9 markets with an expiry rule; the listed rules give 8 (Brazil, Mexico, Korea, Taiwan, Hong Kong, Japan, Australia, Canada). Counting slip only; nothing else changed. An exploratory R3 with a turn-of-month control was added after the run and gives no verdict (REPLICATION.md).

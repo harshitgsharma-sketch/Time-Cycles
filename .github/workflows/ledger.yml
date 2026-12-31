@@ -1,0 +1,74 @@
+# Keep the forward ledger running: every weekday evening, India time.
+#
+#  1. grade   research/ledger.py grade downloads fresh Nifty (and India VIX) closes and appends a result line for
+#             every prediction whose window has closed, with the SHA-256 of the price file it used.
+#  2. issue   research/ledger.py issue appends predictions that have come within 45 days, including the monthly
+#             rule-based forecasts (Halloween, Budget VIX crush, P/B valuation gate). Already-issued ids are skipped.
+#  3. stamp   research/ledger_stamps.py stamps the new chain head with OpenTimestamps (only its hash leaves the
+#             runner) and upgrades earlier proofs once Bitcoin has confirmed them.
+#  4. check   predictions.jsonl and provenance/downloads.jsonl may only grow: no old line may change.
+#  5. commit  to this branch, then ask Pages to republish (pushes made with GITHUB_TOKEN don't start other
+#             workflows by themselves).
+#
+# Scheduled runs only happen on the default branch.
+name: Run forward ledger
+
+on:
+  schedule:
+    - cron: "30 14 * * 1-5"  # 20:00 IST, after the NSE close and Yahoo's end-of-day update
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ledger
+  cancel-in-progress: false
+
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt opentimestamps-client
+      - name: Keep a copy of the append-only files
+        run: |
+          mkdir -p "$RUNNER_TEMP/before"
+          cp research/ledger/predictions.jsonl "$RUNNER_TEMP/before/predictions.jsonl"
+          [ -f provenance/downloads.jsonl ] && cp provenance/downloads.jsonl "$RUNNER_TEMP/before/downloads.jsonl" || true
+      - name: Grade
+        run: python research/ledger.py grade
+      - name: Issue
+        run: python research/ledger.py issue
+      - name: Timestamp
+        run: |
+          python research/ledger_stamps.py stamp
+          python research/ledger_stamps.py upgrade
+      - name: Check nothing old was rewritten
+        run: |
+          python -m cycles.provenance append-only "$RUNNER_TEMP/before/predictions.jsonl" research/ledger/predictions.jsonl
+          python -m cycles.provenance append-only "$RUNNER_TEMP/before/downloads.jsonl" provenance/downloads.jsonl
+          python -m cycles.provenance verify
+          python research/ledger.py verify
+      - name: Commit and republish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add research/ledger dashboard/data/ledger.js
+          [ -f provenance/downloads.jsonl ] && git add provenance/downloads.jsonl
+          if git diff --cached --quiet -- research/ledger; then
+            echo "Nothing new in the ledger today."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Forward ledger: grade, issue and timestamp ($(date -u +%Y-%m-%d))"
+          git push
+          gh workflow run pages.yml --ref "$GITHUB_REF_NAME"

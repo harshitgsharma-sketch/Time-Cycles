@@ -29,7 +29,9 @@
       <details class="method-group"><summary>How the ledger works</summary>
         <div class="card"><div class="html"><ul>
           <li><b>Locked.</b> Each entry carries a SHA-256 fingerprint of itself and the entry before. Change or delete an old one and every later fingerprint stops matching. Your browser just checked them all.</li>
-          <li><b>What that can't catch.</b> Someone with access could rebuild the whole list. Publishing on GitHub is what fixes the date, because others can then hold a copy.</li>
+          <li><b>What that can't catch, and how it's closed.</b> Someone with access could rebuild the whole list. So the latest fingerprint is also stamped into the Bitcoin blockchain through OpenTimestamps (only the fingerprint leaves the repo). Once confirmed, the proof in <code>research/ledger/stamps/</code> shows every entry up to that line existed by that block's date. Anyone can check it with <code>python research/ledger_stamps.py verify</code>.</li>
+          <li><b>Rule-based forecasts.</b> Besides the calendar signals, three forecasts follow mechanically from findings that hold up: the Halloween effect, India VIX falling across the Budget, and the Nifty's 3-year odds given its P/B decile.</li>
+          <li><b>Graded on a schedule.</b> Every weekday evening (India time) a GitHub job fetches the day's prices, adds a result for each prediction whose window has closed, checks that no earlier line changed, and republishes. Each result names the exact price file it used by its SHA-256.</li>
           <li><b>Probabilities</b> are the signal's past hit rate, pulled toward the usual rate as if 20 ordinary cases had been added.</li>
           <li><b>The control</b> is a random four-day window each month. It should show no skill.</li>
           <li><b>Scoring</b> uses the Brier score: the squared gap between the probability and what happened. A signal earns its place only if its score beats simply quoting the usual rate.</li></ul></div></div>

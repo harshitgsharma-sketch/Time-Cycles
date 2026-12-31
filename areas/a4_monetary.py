@@ -24,6 +24,23 @@ def _runs(mask: pd.Series):
     return out
 
 
+def _m2(panels, now_items) -> str:
+    """US M2 money growth from FRED's API, if a key is set. Context only: no claim rests on it."""
+    try:
+        m2 = S.fred("M2SL")
+    except S.NoKey:
+        return "US M2 money supply not shown (set FRED_API_KEY to add it)."
+    except Exception as e:
+        return f"US M2 money supply not shown (FRED: {type(e).__name__})."
+    g = (m2.pct_change(12) * 100).dropna()
+    panels.append(P.role(P.chart("US money supply growth (M2)", "Year-on-year growth of US M2 (FRED, M2SL). Context for the liquidity story; no claim on this page rests on it.",
+                                 [P.series_line(g, "M2 % y/y", "--c4", fill="tozeroy", fillcolor="--c4@0.10")],
+                                 {"yaxis": {"title": {"text": "% y/y"}}}, P.recessions("1960-01-01") + [P.hline(0, "--line", "solid")]), "support", "US"))
+    now_items.append(P.now_item("US M2 growth", f"{g.iloc[-1]:+.1f}%", f"Year on year, {g.index[-1]:%b %Y} (FRED).", "low", "US",
+                                "bad" if g.iloc[-1] < 0 else None))
+    return "US M2 money supply (FRED API)."
+
+
 def build():
     pol = S.bis("WS_CBPOL", "1.0", "M.US+IN", "bis_cbpol.csv")
     rates = {c: g.set_index("date")["value"].dropna().sort_index() for c, g in pol.groupby("REF_AREA")}
@@ -153,9 +170,10 @@ def build():
         P.now_item("Fed policy rate", f"{us.iloc[-1]:.2f}%", f"{fed_phase[0].upper() + fed_phase[1:]}.", "medium", "US"),
         P.now_item("India policy rate", f"{rates['IN'].iloc[-1]:.2f}%", f"As of {rates['IN'].index[-1]:%b %Y}.", "medium", "India"),
     ]
+    m2_note = _m2(panels, now_items)
     takeaway = "The yield curve is the most reliable recession warning tested here; rates, inflation and the dollar don't follow fixed-length cycles."
     evidence = f"{inv_hits} of {len(judged)} inversions were followed by recession within 2 years, vs {base24:.0%} for a random month ({P.fmt_p(p_inv)})."
     return {"id": "a4", "num": 4, "title": "Monetary and liquidity cycles", "question": "Do interest rates, inflation and the dollar move in repeating cycles?",
             "status": status, "headline": head,
-            "sources": "BIS central bank policy rates; Yahoo Finance (^TNX, ^IRX, DXY); Shiller CPI (Yale); NBER recessions. US M2 money supply not included (FRED blocks scripted downloads).",
+            "sources": "BIS central bank policy rates; Yahoo Finance (^TNX, ^IRX, DXY); Shiller CPI; NBER recessions; " + m2_note,
             "panels": panels, "takeaway": takeaway, "evidence": evidence, "claims": claims, "now": now_items}

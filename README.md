@@ -27,6 +27,14 @@ python3 -m http.server 8777 --directory dashboard
 
 Open http://localhost:8777. Downloads are cached in `data/` (not committed). A full run takes about a minute.
 
+### Where the data came from
+
+`data/` isn't committed, so two committed files record what it held:
+- `provenance/downloads.jsonl`: append-only and hash-chained. Each new version of a downloaded file adds one line: file, source URL, time fetched (UTC), SHA-256, size and last date covered. Re-downloading identical bytes adds nothing.
+- `provenance/last_run.json`: written by `run.py`. For each area, the cached files it read and their SHA-256, so a published verdict can be traced to its exact inputs. `"recorded": false` means the file was cached before the ledger existed; run with `--refresh` to record it.
+
+Check them with `.venv/bin/python -m cycles.provenance verify` (the chain) and `... check` (does `data/` match the latest recorded hashes?).
+
 ## Tests and CI
 
 ```bash
@@ -35,10 +43,12 @@ Open http://localhost:8777. Downloads are cached in `data/` (not committed). A f
 .venv/bin/python -m pytest -q tests -m "not slow"   # the quick checks only, under a minute
 ```
 
-- `tests/test_stats.py`, `test_court.py`, `test_ledger.py`: the statistics, the Cycle Court and the sealed forward ledger.
+- `tests/test_stats.py`, `test_court.py`, `test_ledger.py`, `test_ledger_stamps.py`: the statistics, the Cycle Court, the sealed forward ledger and its public timestamps.
+- `tests/test_provenance.py`, `test_freshness.py`, `test_fade_check.py`: the download ledger, the old-data flags, and the rule that every claim that holds up has a fade check or a stated exemption.
 - `tests/test_golden_verdicts.py`: re-runs all ten areas and eight pre-registered studies offline on frozen data (`tests/fixtures/area_data.tar.xz`) and fails if any verdict changes from `tests/fixtures/golden_verdicts.json`. If a change is meant to move a verdict, rebuild with `.venv/bin/python tests/fixtures/make_fixtures.py` and say in the commit which verdicts moved.
 - Tests never download anything: `tests/conftest.py` blocks connections to other hosts.
 - GitHub Actions runs the suite on Python 3.12 for every push and pull request (`.github/workflows/tests.yml`). The Pages workflow runs the same tests first and publishes only if they pass.
+- On pull requests, CI also checks that `research/ledger/predictions.jsonl` and `provenance/downloads.jsonl` only grew: no existing line may change or disappear.
 
 ## Publish it
 
@@ -65,7 +75,11 @@ See [IMPROVEMENTS.md](IMPROVEMENTS.md) for the critical review: 10 improvements 
 
 - **Ten new tests** (`lab.html`): the December 2026 studies, pre-registered in [research/PREREGISTRATION.md](research/PREREGISTRATION.md); data from `areas/lab_page.py`
 - **Cycle Court** (`court.html`): try any timing claim in the browser against every shift of the calendar; same test as `research/cycle_court.py`
-- **Forward ledger** (`ledger.html`): dated, hash-chained predictions. Update monthly with `research/ledger.py resolve` then `issue`, and commit `research/ledger/` and `dashboard/data/ledger.js`
+- **Forward ledger** (`ledger.html`): dated, hash-chained predictions, run every weekday at 20:00 IST by `.github/workflows/ledger.yml`:
+  - **grade:** results are appended with the SHA-256 of the prices used;
+  - **issue:** new predictions, including rule-based forecasts from findings that hold up (Halloween, India VIX across the Budget, and the Nifty's 3-year odds by P/B decile);
+  - **timestamp:** the chain head is stamped into Bitcoin through OpenTimestamps (`research/ledger/stamps/`; check with `python research/ledger_stamps.py verify`);
+  - **check, commit, republish:** the job checks that nothing old changed, then commits and republishes.
 - **Findings** (`index.html`): every claim grouped by verdict (holds up / partly / doesn't / can't be tested), one plain sentence each
 - **Where we are now** (`now.html`): today's readings with a trust label
 - **All claims** (`claims.html`): search and filter by verdict, market, time scale and area; filters live in the URL so views can be shared
@@ -76,7 +90,9 @@ See [IMPROVEMENTS.md](IMPROVEMENTS.md) for the critical review: 10 improvements 
 ## Layout
 
 - `cycles/sources.py`: fetchers for every dataset, with caching
-- `cycles/stats.py`: spectral test vs noise, turning points, permutation tests
+- `cycles/stats.py`: all shared statistics: spectral test vs noise, turning points, permutation tests, plus the regression, null, Holm/BH, meta-analysis, GARCH and Sharpe tools of the pre-registered studies (`research/lab.py` re-exports them)
+- `cycles/provenance.py`: the download ledger (`provenance/`); `cycles/freshness.py`: flags verdicts resting on old data
+- `research/fade_check.py`: is each claim that holds up getting weaker? `research/replication.py`: the surviving claims re-run in 15 more markets ([research/REPLICATION.md](research/REPLICATION.md))
 - `cycles/page.py`: builds chart/table panels and writes `dashboard/data/*.js`
 - `cycles/analysis.py`, `cycles/data.py`: the Hurst-cycle analysis used by area 5
 - `cycles/history.py`: findings that changed after reviews
@@ -87,7 +103,8 @@ See [IMPROVEMENTS.md](IMPROVEMENTS.md) for the critical review: 10 improvements 
 
 ## Known gaps
 
-- FRED blocks scripted downloads from this setup, so US M2 money supply and Moody's credit spreads are not included.
-- Shiller's dataset currently ends in 2023, and the OECD production series in late 2023.
+- US M2 money supply and credit spreads come from FRED's official API. They appear only when a free API key is set as `FRED_API_KEY` (locally an environment variable; in GitHub Actions a repo secret of that name). Without it those panels are skipped and the page says so. FRED's website download refuses scripts, and the code doesn't try to get around that.
+- NOAA's AMO index stopped in January 2023 (its source, Kaplan SST, ended), so the AMO claim is flagged as resting on old data. Shiller's data now comes from shillerdata.com and OECD industrial production from OECD's SDMX API; both are current.
+- Any verdict that rests on data more than about 12 months old is flagged on the site ("Data check: …"; see `cycles/freshness.py`). Series that end by design (MARS war deaths, Maddison GDP) are exempt.
 
 Research tool, not trading advice.
