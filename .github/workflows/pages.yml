@@ -38,15 +38,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v5
       - name: Assemble the site
-        run: |
-          mkdir _site
-          cp -R dashboard/. _site/
-          mkdir _site/period-patterns
-          cp period-patterns/index.html period-patterns/data.js _site/period-patterns/
-          for d in nifty-horizons seasons-turns nifty-long-run; do
-            mkdir _site/$d
-            cp $d/index.html $d/data.js _site/$d/
-          done
+        # The main site at the root, each separate dashboard in its own folder (they load ../assets/frontdoor.js
+        # for the shared bar and search).
+        run: sh scripts/build_site.sh _site
       # One name per attempt: deploy-pages refuses to run if a re-run leaves two uploads with the same name.
       - id: name
         run: echo "artifact=github-pages-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Time Cycles Area</title>
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body>
 <div class="layout">
@@ -22,9 +22,9 @@
     </div>
   </div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly-cartesian.min.js"></script>
 <script src="assets/glossary.js?v=2"></script>
-<script src="assets/render.js?v=4"></script>
+<script src="assets/render.js?v=5"></script>
 <script src="data/hub.js"></script>
 <script>
 const id = (new URLSearchParams(location.search).get("id") || "a1").replace(/[^a-z0-9]/g, "");
@@ -48,9 +48,30 @@ function draw() {
     (i > 0 ? `<a href="${areas[i - 1].href}" rel="prev">← ${esc(areas[i - 1].title)}</a>` : "") +
     (i >= 0 && i < areas.length - 1 ? `<a href="${areas[i + 1].href}" rel="next">${esc(areas[i + 1].title)} →</a>` : "") + `</span>`;
   redraw = renderArea(A, document.getElementById("area"));
+  nowCards(A);
   const ds = (A.datasets || []).map(d => `${esc(d.name)} to ${fmtMonth(d.end)}${isStale(d.end) ? ' <span class="stale-mark">(stale)</span>' : ""}`).join(" · ");
   document.getElementById("foot").innerHTML = `<b>Sources:</b> ${esc(A.sources)}<br><b>Data coverage:</b> ${ds || "–"} ` +
     `(<a href="changes.html#freshness">all data dates</a>). Research tool, not trading advice.`;
+}
+// T5: today's readings for this area, on the area page itself (the same items as now.html).
+function nowCards(A) {
+  const TRUST = { high: "Backed by evidence", medium: "Useful context", low: "Describes, doesn't predict" };
+  const items = ((window.HUB && HUB.now) || []).filter(n => n.area === A.id);
+  const block = document.querySelector("#area .verdict-block");
+  if (!block) return;
+  const gen = window.HUB && HUB.generated ? ` as of ${esc(HUB.generated.slice(0, 10))}` : "";
+  const detail = (A.panels || []).find(p => p.role === "now");
+  const more = detail ? ` · <a href="#${slug(detail.title)}">details below</a>` : "";
+  const html = items.length
+    ? `<h2 class="section-title" id="now-cards">Today, at a glance<span class="sub" style="font-weight:400;font-size:14px"> · readings${gen}${more}</span></h2>
+       <div class="now-grid" style="margin-bottom:18px">${items.map(n => `<div class="now-card">
+         <span class="l">${esc(n.label)}${n.market && n.market !== "Global" ? ` <span class="badge market">${esc(n.market)}</span>` : ""}</span>
+         <span class="v ${n.tone || ""}">${esc(n.value)}</span>
+         <span class="nt">${glossify(n.note || "")}</span>
+         <span class="sub trust-h ${n.trust}">${TRUST[n.trust] || ""}</span></div>`).join("")}</div>`
+    : `<p class="help" id="now-cards" style="margin:4px 0 18px">No live reading for this area: its evidence is about the past, not today's level. ` +
+      `<a href="now.html">Where we are now</a> lists the current readings from the other areas.</p>`;
+  block.insertAdjacentHTML("afterend", html);
 }
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => location.reload());
 </script>

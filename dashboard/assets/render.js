@@ -136,14 +136,20 @@
   window.marketMatch = (itemMarket, sel) => sel === "all" || !itemMarket || itemMarket === "Global" || itemMarket === sel;
 
   // ------------------------------------------------------------ sidebar shell
+  // The separate dashboards, published beside the main site (see .github/workflows/pages.yml).
+  const DIVES = [["period-patterns/", "Period Patterns"], ["nifty-horizons/", "Nifty Horizons"], ["seasons-turns/", "Seasons and Turns"],
+    ["nifty-long-run/", "Nifty Long Run"], ["nifty-calendar/", "Nifty Calendar (earlier)"], ["stock-calendar/", "Stock Calendar (earlier)"]];
   window.shell = function (active) {
     const H = window.HUB || { areas: [] };
     const side = document.getElementById("side");
     if (!side) return;
     const link = (href, label, key) => `<a class="nav" href="${href}" ${key === active ? 'aria-current="page"' : ""}><span>${label}</span></a>`;
     side.innerHTML = `<a class="brand" href="index.html"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M1 11c2.5-6 5-6 7.5 0s5 6 7.5 0 3.5-4 5-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Time Cycles</a>
+      <div class="tc-search"><label for="tc-q" class="sr">Search the site</label>
+        <input id="tc-q" type="search" placeholder="Search claims, areas, terms…"></div>
       ${link("index.html", "Findings", "home")}
       ${link("now.html", "Where we are now", "now")}
+      ${link("guide.html", "What works for an Indian investor", "guide")}
       ${link("claims.html", "All claims", "claims")}
       ${link("map.html", "Cycle map", "map")}
       <h3>Put to the test</h3>
@@ -156,9 +162,17 @@
       <h3>Deep dives</h3>
       <a class="nav v-mixed" href="nifty.html" ${active === "nifty" ? 'aria-current="page"' : ""} title="Partly holds">
         <span><span class="n">◆</span>Nifty 50: 36 years</span><span class="dot"></span></a>
+      ${DIVES.map(([h, t]) => link(h, t, h)).join("")}
       <h3>Reference</h3>
       ${link("glossary.html", "Glossary", "glossary")}
       ${link("changes.html", "What changed & data dates", "changes")}`;
+    const q = side.querySelector("#tc-q");
+    if (window.tcSearch) tcSearch(q);
+    else {
+      const s = document.createElement("script");
+      s.src = "assets/search.js?v=1"; s.onload = () => tcSearch(q);
+      document.head.appendChild(s);
+    }
     const btn = document.querySelector(".menu-btn");
     if (btn) btn.onclick = () => side.classList.toggle("open");
     side.addEventListener("click", e => { if (e.target === side) side.classList.remove("open"); });
@@ -185,6 +199,19 @@
     if (typeof v === "number") return Math.abs(v) >= 100 ? v.toLocaleString("en-GB", { maximumFractionDigits: 0 }) : (Math.round(v * 100) / 100).toString();
     return v == null ? "–" : esc(v);
   }
+  // Charts are drawn only when they come within a screen of view, so a long area page paints at once (T10).
+  const OFFLINE = `<p class="offline-note">The chart library (Plotly, from cdnjs.cloudflare.com) didn't load, so this chart can't be drawn. ` +
+    `You may be offline or a blocker may be stopping it. The text, tables and verdicts on this page still work.</p>`;
+  const near = new Map();
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    const fn = near.get(en.target); io.unobserve(en.target); near.delete(en.target); if (fn) fn();
+  }), { rootMargin: "100% 0px" }) : null;
+  function whenNear(el, fn) {
+    if (!io) return fn();
+    near.set(el, fn); io.observe(el);
+  }
+  window.tcWhenNear = whenNear;
   function makeCard(p, num) {
     const card = document.createElement("section");
     card.className = "card" + (p.wide ? " wide" : "");
@@ -206,9 +233,13 @@
       div.className = "chart"; div.style.height = (p.height || 320) + "px";
       card.appendChild(div);
       draw = () => {
+        if (!window.Plotly) { div.style.height = "auto"; div.innerHTML = OFFLINE; return; }
         if (div.dataset.drawn) { Plotly.Plots.resize(div); return; }
-        div.dataset.drawn = "1";
-        Plotly.newPlot(div, resolve(p.traces), merge(baseLayout(), resolve(p.layout || {})), { displayModeBar: false, responsive: true });
+        whenNear(div, () => {
+          if (div.dataset.drawn) return;
+          div.dataset.drawn = "1";
+          Plotly.newPlot(div, resolve(p.traces), merge(baseLayout(), resolve(p.layout || {})), { displayModeBar: false, responsive: true });
+        });
       };
     } else if (p.kind === "table") {
       const head = p.columns.map(c => `<th>${esc(c)}</th>`).join("");
